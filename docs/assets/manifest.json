@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "directory": "docs/assets",
+  "description": "Authentic documentation screenshots captured from the repository's interactive UI mockup for the root README.",
+  "sourceCommit": "7c482320f9bcd1f6f8bfee96cf8cff2879c5803a",
+  "capturedOn": "2026-12-18",
+  "capture": "Playwright Chromium, 1440x900 viewport, loaded from the local Vite development server. Original PNG captures were converted to WebP with Pillow (quality 84, method 6); no content retouching.",
+  "author": "Grand View Garden contributors",
+  "license": "MIT",
+  "rights": "Screenshots of this repository's own interface and original generated artwork. No third-party interface, logos, fonts, or assets were added by the capture or conversion.",
+  "assets": [
+    {
+      "id": "start-dark",
+      "file": "start-dark.webp",
+      "role": "README hero capture: start screen in the dark Xuan Ye theme",
+      "route": "#/start",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 140276,
+      "sha256": "8c2e094723b8da0b96026fd96d0702bf52fbb9e431887d4d6ac38bf718ea7cb0"
+    },
+    {
+      "id": "mainMap-light",
+      "file": "mainMap-light.webp",
+      "role": "README garden-map capture in the light Chen Jian theme",
+      "route": "#/mainMap",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 200414,
+      "sha256": "8ef7e9dbc2b53f2a2f6b14b8aa78a1a6a5b85f294d1c64fd61d5b8362837a586"
+    }
+  ]
+}

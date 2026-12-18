@@ -56,14 +56,21 @@ export function listMarkdownFiles(root = REPOSITORY_ROOT) {
 
 /**
  * Human-facing documentation that must merge as a three-file bilingual pair.
- * Agent instructions and GitHub's single-file UI templates are outside scope.
+ * This includes every README.md at any depth, the root governance documents,
+ * and every Markdown file under docs/. Agent instructions and GitHub's
+ * single-file UI templates are outside scope.
  * @param {string} file Repository-relative POSIX path.
  * @returns {boolean}
  */
 export function isInScopeSource(file) {
   const normalized = file.replaceAll('\\', '/').replace(/^\.\//, '');
   if (!normalized.endsWith('.md') || normalized.endsWith('.zh.md')) return false;
-  return ROOT_BILINGUAL_SOURCES.has(normalized) || normalized.startsWith('docs/');
+  if (path.posix.basename(normalized) === 'AGENTS.md') return false;
+  return (
+    path.posix.basename(normalized) === 'README.md' ||
+    ROOT_BILINGUAL_SOURCES.has(normalized) ||
+    normalized.startsWith('docs/')
+  );
 }
 
 /**

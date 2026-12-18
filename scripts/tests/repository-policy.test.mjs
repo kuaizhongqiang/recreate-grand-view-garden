@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
+  collectAgentHandbooks,
   parseSkillFrontMatter,
   REPOSITORY_ROOT,
   SKILL_ANCHORS,
@@ -12,7 +13,7 @@ import {
   validateSkillPointer,
 } from '../repository-policy.mjs';
 
-const AGENT_ANCHORS = new Set(Object.values(SKILL_ANCHORS));
+const HANDBOOKS = collectAgentHandbooks(REPOSITORY_ROOT).handbooks;
 const POINTER_SOURCE = fs.readFileSync(
   path.join(REPOSITORY_ROOT, '.agents/skills/bilingual-docs/SKILL.md'),
   'utf8',
@@ -44,6 +45,22 @@ test('a missing required governance file is reported', (t) => {
   const root = copyRepository(t);
   fs.rmSync(path.join(root, '.github/CODEOWNERS'));
   assert.ok(validateRepository(root).includes('Missing required repository file: .github/CODEOWNERS'));
+});
+
+test('layered handbooks, local READMEs, and the documentation asset manifest are required', (t) => {
+  for (const relativePath of [
+    'src/AGENTS.md',
+    'docs/README.md',
+    'blender/README.md',
+    'docs/assets/manifest.json',
+  ]) {
+    const root = copyRepository(t);
+    fs.rmSync(path.join(root, relativePath));
+    assert.ok(
+      validateRepository(root).includes(`Missing required repository file: ${relativePath}`),
+      `expected missing-file error for ${relativePath}`,
+    );
+  }
 });
 
 test('a missing web scaffold file or build script is reported', (t) => {
@@ -143,11 +160,17 @@ test('AGENTS.md rejects Chinese prose but allows Chinese inside inline code and 
   assert.deepEqual(validateRepository(untouched), []);
 });
 
-test('a nested AGENTS.md and extra files under .agents are rejected', (t) => {
+test('nested AGENTS.md handbooks are allowed, validated, and English-only', (t) => {
   const root = copyRepository(t);
-  fs.writeFileSync(path.join(root, 'docs', 'AGENTS.md'), '# Another manual\n');
+  fs.mkdirSync(path.join(root, 'src', 'feature'), { recursive: true });
+  const nestedHandbook = path.join(root, 'src', 'feature', 'AGENTS.md');
+  fs.writeFileSync(nestedHandbook, '# Feature handbook\n\nKeep this local guidance concise.\n');
   let errors = validateRepository(root);
-  assert.ok(errors.some((error) => error.includes('AGENTS.md must be the only agent manual')));
+  assert.deepEqual(errors, []);
+
+  fs.appendFileSync(nestedHandbook, '\n只允许英文正文。\n');
+  errors = validateRepository(root);
+  assert.ok(errors.some((error) => error.includes('src/feature/AGENTS.md must be written in English')));
 
   const extraFileRoot = copyRepository(t);
   fs.mkdirSync(path.join(extraFileRoot, '.agents/skills/bilingual-docs/references'), { recursive: true });
@@ -160,8 +183,8 @@ test('a nested AGENTS.md and extra files under .agents are rejected', (t) => {
 });
 
 test('skill pointers are valid complete pointers', () => {
-  assert.deepEqual(validateSkillPointer(POINTER_SOURCE, 'bilingual-docs', AGENT_ANCHORS), []);
-  assert.deepEqual(validateSkillPointer(BLENDER_POINTER_SOURCE, 'blender-modeling', AGENT_ANCHORS), []);
+  assert.deepEqual(validateSkillPointer(POINTER_SOURCE, 'bilingual-docs', HANDBOOKS), []);
+  assert.deepEqual(validateSkillPointer(BLENDER_POINTER_SOURCE, 'blender-modeling', HANDBOOKS), []);
 });
 
 test('the Blender skill pointer and its handbook section are required', (t) => {
@@ -178,10 +201,10 @@ test('the Blender skill pointer and its handbook section are required', (t) => {
     BLENDER_POINTER_SOURCE.replace('#blender-modeling', '#repository-management'),
   );
   errors = validateRepository(wrongAnchorRoot);
-  assert.ok(errors.some((error) => error.includes('"blender-modeling" must point to "#blender-modeling"')));
+  assert.ok(errors.some((error) => error.includes('blender/AGENTS.md#blender-modeling')));
 
   const missingSectionRoot = copyRepository(t);
-  const agentsPath = path.join(missingSectionRoot, 'AGENTS.md');
+  const agentsPath = path.join(missingSectionRoot, 'blender', 'AGENTS.md');
   fs.writeFileSync(
     agentsPath,
     fs.readFileSync(agentsPath, 'utf8').replace('## Blender modeling', '## Blender authoring'),
@@ -189,22 +212,36 @@ test('the Blender skill pointer and its handbook section are required', (t) => {
   errors = validateRepository(missingSectionRoot);
   assert.ok(
     errors.some((error) =>
-      error.includes('missing required H2 section for the "blender-modeling" pointer (#blender-modeling)'),
+      error.includes(
+        'blender/AGENTS.md: missing required H2 section for the "blender-modeling" pointer (#blender-modeling)',
+      ),
     ),
   );
 });
 
-test('a skill pointer rejects extra instructions, a wrong target anchor, and Chinese text', () => {
+test('a skill pointer rejects extra instructions, wrong targets, and Chinese text', () => {
   const extra = `${POINTER_SOURCE.trimEnd()}\n\nRun npm test before every commit.\n`;
-  let errors = validateSkillPointer(extra, 'bilingual-docs', AGENT_ANCHORS);
+  let errors = validateSkillPointer(extra, 'bilingual-docs', HANDBOOKS);
   assert.ok(errors.some((error) => error.includes('exactly two non-empty lines')));
 
   const wrongAnchor = POINTER_SOURCE.replace('#bilingual-documentation', '#repository-management');
-  errors = validateSkillPointer(wrongAnchor, 'bilingual-docs', AGENT_ANCHORS);
-  assert.ok(errors.some((error) => error.includes('must point to "#bilingual-documentation"')));
+  errors = validateSkillPointer(wrongAnchor, 'bilingual-docs', HANDBOOKS);
+  assert.ok(errors.some((error) => error.includes('docs/AGENTS.md#bilingual-documentation')));
+
+  const missingFile = POINTER_SOURCE.replace('../../../docs/AGENTS.md', '../../../missing/AGENTS.md');
+  errors = validateSkillPointer(missingFile, 'bilingual-docs', HANDBOOKS);
+  assert.ok(
+    errors.some(
+      (error) => error.includes('missing/AGENTS.md') && error.includes('not an existing AGENTS.md handbook'),
+    ),
+  );
+
+  const outsideRepository = POINTER_SOURCE.replace('../../../docs/AGENTS.md', '../../../../AGENTS.md');
+  errors = validateSkillPointer(outsideRepository, 'bilingual-docs', HANDBOOKS);
+  assert.ok(errors.some((error) => error.includes('must stay inside the repository')));
 
   const chinese = POINTER_SOURCE.replace('# Bilingual documentation', '# 双语文档');
-  errors = validateSkillPointer(chinese, 'bilingual-docs', AGENT_ANCHORS);
+  errors = validateSkillPointer(chinese, 'bilingual-docs', HANDBOOKS);
   assert.ok(errors.some((error) => error.includes('must be written in English')));
 });
 

@@ -2,65 +2,83 @@
 
 English | [中文](README.zh.md)
 
-An open-source project recreating the Grand View Garden from *Dream of the Red Chamber* with Three.js, exploring ink-wash 3D and cel-shaded art direction. The web application runs on Vite with TypeScript, JavaScript, CSS, and HTML; Blender is the agent-facing modeling intermediary.
+**An open-source, browser-based reimagining of the Grand View Garden from *Dream of the Red Chamber*.**
 
-## Project Status
+Grand View Garden is building an explorable 3D interpretation of the novel's garden on a modern web stack. The repository currently ships an interactive, landscape desktop interface prototype that establishes the visual language, information architecture, and engineering standards for the project.
 
-- Current stage: repository governance, collaboration infrastructure, the minimal web scaffold, and the first UI mockup are in place. The planning documents are still being written.
-- The UI mockup is an interactive, landscape-only proposal for HTML and a future Windows shell. It includes four hash routes, the requested interface components, two complete themes, and original generated artwork. It does not yet contain a playable 3D scene, garden models, an approved planning baseline, a Windows wrapper, or a published release.
-- Confirmed web stack: Vite + TypeScript + JavaScript + CSS + HTML.
-- Modeling workflow: Blender is the agent-facing intermediary. No `.blend` sources or exported models have been committed yet.
-- Human-facing documentation uses paired files (`.md`, `.zh.md`, `.i18n.yaml`). Agent-facing files in `AGENTS.md` and `.agents/` are English-only. The project uses the MIT License.
+## Preview
 
-## Technology Direction
+| Dark theme: Xuan Ye, opening screen | Light theme: Chen Jian, garden map |
+| --- | --- |
+| ![Grand View Garden start screen in the dark Xuan Ye theme](docs/assets/start-dark.webp) | ![Interactive garden map in the light Chen Jian theme](docs/assets/mainMap-light.webp) |
+| Original key art, seal typography, and primary entry points. | Place pins, contextual guidance, orientation map, and function rail in the reviewed proposal. |
 
-| Topic | Current convention | Status |
-| --- | --- | --- |
-| Web application | Vite + TypeScript + JavaScript + CSS + HTML | Confirmed stack; interactive UI mockup in place |
-| 3D runtime | Three.js | Initial runtime direction; installed, with `src/viewport.js` retained; mockup does not mount it |
-| 3D modeling | Blender as the agent-facing intermediary | Project skill and workflow documented; no assets yet |
-| Art direction | Ink-wash 3D and cel-shaded rendering for scenes; Chinese lacquer-and-ink UI direction for the mockup | 3D direction remains initial; UI mockup is a review proposal |
-| Documentation language | Human docs: `.md` + `.zh.md` + `.i18n.yaml`; agent files: English-only | In effect |
-| Open-source license | MIT | In effect |
+## Current status
 
-The planning documents are not finished. Until a planning baseline is reviewed and approved, ideas, discussions, and drafts must not be presented as settled design specifications.
+> **Current stage: interface prototype.** The project does not yet include a playable 3D garden, an approved planning baseline, a Windows wrapper, a backend, or a published release. Mockup labels, dialogue, and visual values remain review proposals.
 
-## Repository Map
+## What is in the repository
 
-- [AGENTS.md](AGENTS.md): the only agent handbook (English-only, for AI agents).
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to raise issues, submit changes, and pass the gates.
-- [GOVERNANCE.md](GOVERNANCE.md): branch model, review requirements, merge rules, and how to change them.
-- [SECURITY.md](SECURITY.md): how to report security problems privately.
-- [Development guide](docs/development.md): local commands, the web scaffold, dependencies, and the Blender workflow.
-- [UI mockup guide](docs/ui-mockup.md): landscape routes, components, themes, tokens, artwork provenance, and the icon and no-emoji policy.
-- [UI artwork manifest](public/images/ui/manifest.json): generated illustration prompts, model, checksums, and licenses.
-- [Bilingual documentation contract](docs/i18n/README.md): the three-file pairing model, language switchers, structural parity, and consistency records.
-- [Bilingual documentation skill](.agents/skills/bilingual-docs/SKILL.md): a pointer-only entry that routes agents to `AGENTS.md`; it contains no independent rules.
-- [Repository management skill](.agents/skills/repo-management/SKILL.md): a pointer-only entry that routes agents to `AGENTS.md`; it contains no independent rules.
-- [Blender modeling skill](.agents/skills/blender-modeling/SKILL.md): a pointer-only entry to the Blender modeling rules in `AGENTS.md`.
-- [Repository Gate workflow](.github/workflows/repository-gate.yml): automated bilingual pairing, policy, test, and build checks on pull requests and `main`.
-- [PR template](.github/PULL_REQUEST_TEMPLATE.md) and [issue forms](.github/ISSUE_TEMPLATE/config.yml): context required for every collaboration.
-- [MIT License](LICENSE): the legal terms that apply to this project.
+| Area | Available today |
+| --- | --- |
+| Interactive prototype | Four hash routes, seven named components, selectable places and hotspots, keyboard dialogue responses, and a landscape desktop layout reviewed at `1280x720`, `1440x900`, and `1920x1080`. |
+| Design system | Two complete themes sharing one semantic token surface, with live token and layer review sheets. |
+| Artwork | Seven original AI-assisted illustrations: three scenes in both themes plus one character portrait, each registered with prompt, model, license, dimensions, and checksum. |
+| 3D foundation | Vite + TypeScript + JavaScript + CSS + HTML, with Three.js installed and `src/viewport.js` retained. The current mockup does not mount a 3D scene. |
+| Modeling | Blender inspection, modeling, export, and provenance conventions documented for agent-assisted work. No `.blend` sources or `.glb` models have been committed yet. |
+| Planning | Formal planning documents are unfinished. No scene list, architectural layout, script, or final art specification is approved. |
 
-## Local Development
+## Quick start
 
-Node.js 22.12 or newer is required. Install the locked dependencies and start the Vite development server:
+Node.js 22.12 or newer, npm, and Git are required. Clone the repository and start the development server:
 
 ```text
+git clone https://github.com/kuaizhongqiang/recreate-grand-view-garden.git
+cd recreate-grand-view-garden
 npm ci
 npm run dev
 ```
 
-`npm run build` typechecks and writes production assets to `dist/`; `npm run preview` serves that build. `npm test` runs the validator suite, and `npm run check` runs the TypeScript, bilingual pairing, and repository policy checks. See the [development guide](docs/development.md) for the dependency list and Blender workflow.
+Open the local URL printed by Vite in a landscape desktop viewport. Use the top review bar to move between routes, switch `玄夜` / `晨笺`, inspect tokens, and toggle layers; `?theme=light#/mainMap` is a convenient direct review link.
 
-The current page renders the landscape UI mockup. Use the top review bar to switch routes, themes, the token sheet, and component layers. The page is not a final game client and does not yet mount the Three.js viewport.
+Run local verification:
+
+```text
+npm test
+npm run check
+npm run build
+npm run preview
+```
+
+## Repository map
+
+| Path | Responsibility |
+| --- | --- |
+| `src/` | Vite application code for routing, components, icons, theme tokens, and interactions. See the [web interface guide](src/README.md). |
+| `src/styles/` | Semantic design tokens, complete dark and light theme blocks, and token-driven mockup styles. |
+| `scripts/` | Dependency-free Node.js validators and tests for documentation, policy, and UI integrity. See the [validation guide](scripts/README.md). |
+| `public/images/ui/` | Generated illustrations, their provenance manifest, and the [artwork guide](public/images/ui/README.md). |
+| `docs/` | Product, UI, development, and bilingual documentation guides, indexed by the [documentation index](docs/README.md). |
+| `blender/` | Reserved workspace for editable sources and reproducible modeling scripts. See the [Blender guide](blender/README.md). |
+| `public/models/` | Reserved runtime location for reviewed model exports served by Vite; it currently contains only a placeholder. |
+| `.github/` | Repository Gate workflow, pull request template, issue forms, code owners, and Dependabot configuration. |
+
+## Engineering standards
+
+A credible open-source project needs more than a polished screen. The repository treats visual quality, licensing, and reproducibility as testable requirements:
+
+- **Reproducible builds.** Node.js requirements are declared in `package.json`, dependencies are locked in `package-lock.json`, and setup starts with `npm ci`.
+- **Required review gates.** Every pull request runs `bilingual-docs` and `repository-policy`; the policy job installs locked dependencies, runs the test suite, builds the app, and runs the full check. `main` is protected and accepts squash merges only.
+- **Token-driven visual system.** Both themes expose the same semantic tokens, referenced tokens must be defined, and component styling must not introduce raw colour literals.
+- **Traceable assets and dependencies.** The project uses the MIT License and ISC-licensed Lucide icons, pins workflow actions to full commit SHAs, and records artwork, prompts, dimensions, and checksums in the [UI artwork manifest](public/images/ui/manifest.json) and [README screenshot manifest](docs/assets/manifest.json).
+- **Documentation for people and agents.** Human guides are maintained as English, Chinese, and a generated consistency record. AI agents start at [AGENTS.md](AGENTS.md) and then follow the directory-level handbook for each area they touch.
 
 ## Contributing
 
-Before starting, read [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md). If you use an AI coding agent, tell it to read [AGENTS.md](AGENTS.md) first. Formal project content must not use emoji; interface icons use the locked, ISC-licensed Lucide library. The `main` branch is protected. Every change goes through a pull request linked to an issue, passes review and automated checks, and enters the trunk as a squash merge.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md) before opening a change. If you use an AI coding agent, point it to [AGENTS.md](AGENTS.md) first so it can load the applicable local handbook. Formal project content must not contain emoji; interface icons use the locked, ISC-licensed Lucide library. Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-This project is released under the [MIT License](LICENSE), copyright `kuaizhongqiang`. The `LICENSE` file keeps the standard English legal text without translation or alteration. If any explanation conflicts with `LICENSE`, `LICENSE` controls.
+This project is released under the [MIT License](LICENSE), copyright `kuaizhongqiang`. The `LICENSE` file keeps the standard English legal text without translation or alteration; if any explanation conflicts with it, `LICENSE` controls. Third-party notices and asset provenance are recorded in the relevant manifests and guides.
 
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

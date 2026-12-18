@@ -63,9 +63,9 @@ npm run check
 
 ## 文档要求
 
-面向人类的文档由同一目录下的三个文件组成：英文源文件 `foo.md`、中文对应文件 `foo.zh.md` 与生成的一致性记录 `foo.i18n.yaml`。范围内的语料包括根目录的 [README.md](README.zh.md)、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md`，以及 `docs/` 下的每一份 Markdown 文档。不要在只改一种语言的情况下合并，也不要手工修改哈希值。
+面向人类的文档由同一目录下的三个文件组成：英文源文件 `foo.md`、中文对应文件 `foo.zh.md` 与生成的一致性记录 `foo.i18n.yaml`。范围内的语料包括根目录的 [README.md](README.zh.md)、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md`，任意目录深度的 `README.md`，以及 `docs/` 下的每一份 Markdown 文档。不要在只改一种语言的情况下合并，也不要手工修改哈希值。
 
-在 H1 后紧接着放置语言切换（英文文件为 `English | [中文](foo.zh.md)`，中文文件为 `[English](foo.md) | 中文`）。两个文件必须镜像标题层级、围栏代码、表格尺寸、列表形状与语义链接目标；指向范围内文档的链接在英文侧使用 `.md`，在中文侧使用 `.zh.md`。请遵循完整的[双语文档契约](docs/i18n/README.zh.md)，其中包括术语与排版规范。[AGENTS.md](AGENTS.md) 是唯一的纯英文 AI 智能体手册；`.agents/` 下的文件只是指向它的指针，`.github/` 下的单文件 GitHub 界面模板不属于配对语料。`LICENSE` 的标准英文法律文本不改写。
+在 H1 后紧接着放置语言切换（英文文件为 `English | [中文](foo.zh.md)`，中文文件为 `[English](foo.md) | 中文`）。两个文件必须镜像标题层级、围栏代码、表格尺寸、列表形状与语义链接目标；指向范围内文档的链接在英文侧使用 `.md`，在中文侧使用 `.zh.md`。请遵循完整的[双语文档契约](docs/i18n/README.zh.md)，其中包括术语与排版规范。[AGENTS.md](AGENTS.md) 是面向 AI 智能体的根级纯英文手册；有独立规则的路径可以配置自己的 `AGENTS.md`，`.agents/` 下的文件只是指向适用手册的指针。`.github/` 下的单文件 GitHub 界面模板不属于配对语料。`LICENSE` 的标准英文法律文本不改写。
 
 两种语言内容一致后，运行 `npm run i18n:record -- <source.md>`，再运行 `npm run check:docs` 与 `npm run check`。配对检查通过只确认文件齐全、结构镜像、链接语言环境与记录哈希相符；译文准确性与自然度仍由评审负责。如果文件组不完整，请把 PR 保持为 Draft。PR 标题使用一种语言，PR 正文需提供中英文摘要；Issue 和评审讨论可使用中文或英文。
 

@@ -93,9 +93,14 @@ function reRecord(root) {
 
 test('in-scope discovery selects human docs only', () => {
   assert.equal(isInScopeSource('README.md'), true);
+  assert.equal(isInScopeSource('src/README.md'), true);
+  assert.equal(isInScopeSource('public/images/ui/README.md'), true);
   assert.equal(isInScopeSource('docs/guide.md'), true);
   assert.equal(isInScopeSource('docs/guide.zh.md'), false);
+  assert.equal(isInScopeSource('src/notes.md'), false);
   assert.equal(isInScopeSource('AGENTS.md'), false);
+  assert.equal(isInScopeSource('docs/AGENTS.md'), false);
+  assert.equal(isInScopeSource('src/AGENTS.md'), false);
   assert.equal(isInScopeSource('.agents/skills/bilingual-docs/SKILL.md'), false);
   assert.equal(isInScopeSource('.github/PULL_REQUEST_TEMPLATE.md'), false);
 });
@@ -221,6 +226,17 @@ test('recordPairs --all records complete pairs and skips incomplete ones', (t) =
   assert.deepEqual(validateBilingualPair(root, 'README.md'), []);
 });
 
+test('a directory-level README.md is required to merge with both language siblings', (t) => {
+  const root = createFixture(t);
+  writePair(root);
+  fs.mkdirSync(path.join(root, 'src'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'src', 'README.md'), '# Web interface\n');
+
+  const errors = validateBilingualCorpus(root).errors;
+  assert.ok(errors.some((error) => error.includes('src/README.zh.md') && error.includes('missing Chinese counterpart')));
+  assert.ok(errors.some((error) => error.includes('src/README.i18n.yaml') && error.includes('missing consistency record')));
+});
+
 test('the checked-in documentation corpus satisfies the pairing gate', () => {
   const result = validateBilingualCorpus();
   assert.deepEqual(result.errors, []);
@@ -229,8 +245,13 @@ test('the checked-in documentation corpus satisfies the pairing gate', () => {
     'GOVERNANCE.md',
     'README.md',
     'SECURITY.md',
+    'blender/README.md',
+    'docs/README.md',
     'docs/development.md',
     'docs/i18n/README.md',
     'docs/ui-mockup.md',
+    'public/images/ui/README.md',
+    'scripts/README.md',
+    'src/README.md',
   ].sort());
 });

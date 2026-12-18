@@ -14,11 +14,11 @@
 
 ## 范围与排除
 
-范围内：根目录的 `README.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md`，以及 `docs/` 下的每一份 Markdown 文档。
+范围内：根目录的 `README.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md`，任意目录深度的 `README.md`，以及 `docs/` 下的每一份 Markdown 文档。
 
 以下文件不在配对语料范围内：
 
-- `AGENTS.md` 与 `.agents/`：纯英文智能体说明；每个技能文件都只是指向 `AGENTS.md` 的指针。
+- 任意深度的 `AGENTS.md` 与 `.agents/`：纯英文智能体说明；每个技能文件都只是指向适用手册的指针。
 - `.github/`：Pull Request 模板与 Issue 表单等单文件 GitHub 界面模板。因为 GitHub 只读取一个文件，它们可以包含内嵌的双语提示。
 - `LICENSE`：标准英文法律文本，不得改写或用翻译替代。
 - 生成目录、第三方依赖目录与依赖构建目录。
@@ -63,4 +63,4 @@ npm run check
 
 ## 与智能体文件的关系
 
-[AGENTS.md](../../AGENTS.md) 是唯一的纯英文 AI 智能体操作手册。`.agents/skills/` 下的文件只是纯指针存根，不属于任何双语文件组。`.github/` 下的 GitHub 界面模板按上述范围说明继续留在配对语料之外。人类贡献者在修改仓库规则前应阅读 [CONTRIBUTING.md](../../CONTRIBUTING.zh.md) 与 [GOVERNANCE.md](../../GOVERNANCE.zh.md)。
+[AGENTS.md](../../AGENTS.md) 是面向 AI 智能体的根级纯英文操作手册。目录级 `AGENTS.md` 为其管辖路径补充本地规则；`.agents/skills/` 下的文件只是纯指针存根，不属于任何双语文件组。`.github/` 下的 GitHub 界面模板按上述范围说明继续留在配对语料之外。人类贡献者在修改仓库规则前应阅读 [CONTRIBUTING.md](../../CONTRIBUTING.zh.md) 与 [GOVERNANCE.md](../../GOVERNANCE.zh.md)。
