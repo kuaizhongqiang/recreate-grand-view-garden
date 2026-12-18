@@ -1,0 +1,53 @@
+# Feature Development Planning Overview
+
+English | [中文](README.zh.md)
+
+This documentation set is the planning proposal for main task 2, "feature development." It currently covers only stage 1, "roaming and simple interactions": visitors enter the 3D Grand View Garden, walk, look around and perform simple interactions. The other three directions keep extension space only; this set does not design their features in detail. Literature review, 3D modelling and level design, and scriptwriting belong to their own workstreams; this set defines only the handoff interfaces.
+
+> Status: proposal, pending review. Unless marked "confirmed," the thresholds, structures, identifiers and recommendations in this set are proposals for review, not approved implementation scope or a schedule.
+
+## Confirmed direction and current scope
+
+- The product is a 3D web recreation of Grand View Garden from *Dream of the Red Chamber*: first build the scene, then extend the experience in stages on the same scene base.
+- The directions named by the user are roaming and simple interactions, simple RPG quests, animation and video production, and an open Red Chamber world. This round clarified that **only stage 1, "roaming and simple interactions," is planned now**; the other directions get extension space only.
+- Earlier discussions recorded that the first roaming version uses first-person walking; neither the demonstration area nor the final art is locked by feature development, so simple planes and boxes will prove the interactions first; the web comes first, and Windows packaging will be evaluated only after the web works.
+- Repository facts: the Vite + TypeScript + JavaScript + CSS + HTML and Three.js scaffold, UI prototype, shader preview, 120-chapter literature corpus and empty narrative schema exist. There is no playable garden and no formal planning baseline yet.
+
+## What this documentation answers
+
+| Document | Question it answers |
+| --- | --- |
+| [Scope and extension boundaries](01-scope-and-boundaries.md) | What does feature development own in stage 1? What is out of scope? What boundaries remain for later directions? |
+| [Functional architecture](02-architecture.md) | What makes up the stage 1 runtime? How do modules divide responsibility, and where are the extension points? |
+| [Stage 1 functional specification](03-stage1-functional-specs.md) | Which testable requirements exist in stage 1? What counts as done? |
+| [Data and content contracts](04-content-contracts.md) | How does development receive the results of literature review, modelling and scripts? How are IDs, versions, saves and validation defined? |
+| [Quality, delivery and decisions](05-quality-delivery-decisions.md) | What are the quality bar, verification methods, milestones, work packages, risks and open decisions? |
+
+## Core positions
+
+1. Make one walkable garden work end to end first; do not pre-build a complete RPG, animation system or open world in stage 1.
+2. Prove an end-to-end vertical slice first, then expand content and polish.
+3. Drive scenes, interactions and dialogue with versioned content rather than hard-coding them.
+4. Leave data, module and state boundaries for later directions without building systems nobody uses yet.
+5. Give every Must requirement a demonstrable, reviewable acceptance signal instead of substituting dates or verbal "done."
+
+## Where the four directions sit in this version
+
+| Direction | Treatment in this version |
+| --- | --- |
+| Stage 1 Roaming and simple interactions | The full planning subject of this set: scope, architecture, specification, contracts, quality and delivery |
+| Stage 2 Simple RPG quests | Only extension boundaries in scope and architecture; no feature design and no implementation milestone |
+| Stage 3 Animation and video | The same: extension boundaries only, no feature design and no implementation milestone |
+| Stage 4 Open Red Chamber world | Extension boundaries only; what "open" means is unconfirmed, so it does not enter design |
+
+## Document status and change
+
+- Status terms: "confirmed" means a constraint stated by the user or verified in the repository; "proposal" means a recommendation in this document; "open" means a question for the user or reviewers.
+- Requirement, decision and milestone identifiers stay stable within this set so issues and acceptance records can refer to them.
+- This set is not a development commitment before review. After review, a change to scope or acceptance criteria must use an issue and PR to state the affected items, update both languages and regenerate the records.
+
+## Related items
+
+- Repository delivery and review process: [contributing](../../CONTRIBUTING.md) and [governance](../../GOVERNANCE.md).
+- Planning-document index: [documentation index](../README.md).
+- GitHub tracking: [documentation issue #28](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/28) and [stage 1 milestone-level tracking issue #29](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/29) (proposal, pending review).

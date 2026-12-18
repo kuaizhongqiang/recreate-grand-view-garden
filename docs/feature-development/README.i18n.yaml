@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for README.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/feature-development/README.md
+/feature-development-planning-overview:
+  en: 04442071cf3446fa
+  zh: c868eb0eab84fd20
+/feature-development-planning-overview/confirmed-direction-and-current-scope:
+  en: 2317945d85ec9c4a
+  zh: 6a6651f50c51fe12
+/feature-development-planning-overview/what-this-documentation-answers:
+  en: 64014730f360ebce
+  zh: 06c05e0863af93f1
+/feature-development-planning-overview/core-positions:
+  en: 90ae5dc862a92b51
+  zh: 69cf0810b62aee6b
+/feature-development-planning-overview/where-the-four-directions-sit-in-this-version:
+  en: 6ce9e0a12468b34e
+  zh: afa81bf5efa8a6c1
+/feature-development-planning-overview/document-status-and-change:
+  en: c31adfa1eee4c679
+  zh: afea4ff4ea3c2262
+/feature-development-planning-overview/related-items:
+  en: 914f6f90f19aa496
+  zh: 93f77b1b09c94312

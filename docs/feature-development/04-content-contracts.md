@@ -1,0 +1,82 @@
+# Data and Content Contracts
+
+English | [中文](04-content-contracts.zh.md)
+
+Feature development does not hard-code scenes, interactions or dialogue. This document proposes the content format, identifier rules, state boundaries and validation requirements for stage 1, "roaming and simple interactions," as the interface between development and the literature, modelling and script workstreams. It is a conceptual contract, not a final JSON Schema. Before implementation, actual fields, schemas and positive and negative tests must be reviewed and checked in together.
+
+## Single sources of truth
+
+| Data | Sole source | How the runtime uses it |
+| --- | --- | --- |
+| Formal narrative entities, locations, events, scenes and anchors | The existing [narrative data model](../data-model.md) schema and empty template, plus narrative catalogue entries added later after review | The catalogue is empty today; production content references catalogue records only by stable ID, never copies source facts or treats a display name as an ID |
+| Stage 1 blockout narrative entities and anchors | A separate BlockoutFixtureSet inside the blockout content package: filled in the same narrative-schema entity shapes and ID format and marked testOnly | Referenced only by SceneRecord and DialogueDefinition in the same blockout package; not formal narrative records and never entered in the formal catalogue |
+| Editable and runtime models | Repository Blender source files and glTF binary export convention | Load reviewed model assets; record provenance and changes under repository rules |
+| Scene layout, interactions, inspect information and stage 1 dialogue | Versioned content package | Drives scenes, focus, prompts and UI after validation; executes no code from content |
+| Settings and local state | User's browser local storage | Stores only a few serializable fields; not part of the content package |
+
+## Stage 1 content package
+
+A content package is the data unit stage 1 can load and validate as a whole, carrying its own version. The following records and minimum responsibilities must be covered; field names and nesting are settled before implementation.
+
+| Record | Minimum content | Consumer | First needed |
+| --- | --- | --- | --- |
+| WorldManifest | schemaVersion, worldId, contentVersion, entrySceneId, scene list | App entry and loader | Stage 1 |
+| SceneRecord | Reference to narrative Scene ID; model assets; spawn anchor; walkable and blocker information; interaction bindings; optional scene environment settings | Scene runtime, collision, loader | Stage 1 |
+| InteractionDefinition | ID, anchorId, action kind, prompt text or text key, target reference | Focus and interaction system, UI | Stage 1 |
+| InfoDefinition | ID, title, description text, optional source reference | Inspect information panel | Stage 1 |
+| DialogueDefinition | ID, speaker Character ID, ordered lines or short replies | Dialogue UI | Stage 1 |
+| BlockoutFixtureSet (blockout packages only) | testOnly marker; Character, Location, Scene, Anchor and other placeholder records in the narrative schema entity shapes; same prefixes and ID format (for example character-blockout-guide) | Content validator, loader, blockout acceptance | Stage 1 |
+
+Stage 1 dialogue only needs to advance in order and end; it has no conditional branches or quest effects. Records needed by later directions, such as timelines and quests, extend this through new types and versioned schemas; this version does not define their fields.
+
+## Stage 1 action vocabulary
+
+| Action kind | Behaviour | Target reference |
+| --- | --- | --- |
+| inspect | Open the information panel and suspend roaming input; restore on close | InfoDefinition ID |
+| talk | Open simple dialogue and suspend roaming input; restore on completion or close | DialogueDefinition ID |
+| travel | Load the target scene and arrive at the specified spawn anchor; show loading state and errors | Scene ID and anchor |
+
+Action kinds are a runtime allowlist. Adding or changing an action requires schema, validator, UI behaviour and test updates; content fields cannot inject arbitrary functions, code or request URLs. Stage 1 needs no condition or effect language; if one arrives later, it extends the same validated exit.
+
+## Identifier and reference rules
+
+- Keep the narrative catalogue prefixes and format: character-, location-, event-, scene-, anchor- and so on; runtime adds world-, interaction-, info- and dialogue- prefixes.
+- Runtime IDs use lowercase ASCII and hyphens, contain no display name or path; they are unique within a content package, and cross-record references must resolve.
+- Display names may change; IDs do not change because of renaming. An ID must never point to a different object; retired records stay and are never reused.
+- References use IDs only. Prompts, speakers, place names and descriptions come from their records without rewriting the authoritative source.
+- Narrative references in production content resolve only to the reviewed narrative catalogue; a blockout package may resolve only testOnly placeholder records in the BlockoutFixtureSet in the same package, and must not reference catalogue records or mix with production content.
+- Chinese content text and program UI copy are kept separate; a full localisation design is outside stage 1.
+
+## Coordinates, units and anchors
+
+- The recommendation is glTF and Three.js defaults: a right-handed coordinate system, Y up and metre units; world origin, facing and ground conventions go in WorldManifest and are confirmed jointly by level design and development.
+- The existing narrative schema's SceneAnchor contains kind, position, rotationY, radius and related fields. Until the coordinate convention is settled, blockout anchor coordinates are temporary and represent neither final layout nor dimensions.
+- Interaction definitions point to a scene anchor through anchorId; anchors, model, collision and walkable information must align. Loading reviews check that selected points really sit in the right places.
+- Stage 1 may represent walkable and blocker information with simple geometry if it supports FD-P1-02 and FD-P1-03 acceptance; terrain, navigation meshes or complex physics wait for later.
+- Any change to coordinates or models requires rechecking anchors and collision; do not hide data misalignment with magic offsets in code.
+
+## Settings, local persistence and versions
+
+- Stage 1 persists only a few serializable settings (at least mouse sensitivity). Current scene, player position, active dialogue, dialogue progress, interaction completion or other visit progress is not saved; there is no save-game feature for them. They are session state only and do not survive refresh or exit.
+- The local storage envelope contains at least schemaVersion, the owning worldId, settings and updatedAt. It stores JSON data only, never DOM, renderer objects or runtime instances.
+- Writes complete at stable states; a corrupted, incomplete or unknown-version record must not crash the page and needs a recoverable default or reset path. The settings page offers restore defaults.
+- If storage fails, the current session remains usable with an understandable notice; cross-device or cross-browser sync is not promised.
+- Any later persistent progress reuses the versioned root structure and documents migrations; do not pre-add progress fields before that stage.
+
+## Validation and compatibility
+
+- Pre-load validation covers duplicate IDs, unresolved references, a missing entry scene, missing required models, unknown action kinds, invalid fields and unusable spawn anchors; it also confirms each narrative reference resolves only to its allowed source (the formal catalogue or the testOnly fixture set in the same blockout package).
+- Errors identify file path, record ID and field; an invalid package is rejected before an operable state and gives a readable reason rather than silently skipping or leaving a blank screen.
+- Validators have both passing and rejecting tests; adding a field or record type updates the schema, documentation and failure-path tests together.
+- Stage 1 stays strict about undeclared fields; schemaVersion distinguishes compatibility. A meaning-changing upgrade documents migration and never silently accepts the old format.
+- Record contentVersion in a build; future outputs that need reproduction must be traceable to content version and build version.
+
+## Content handoff sequence
+
+1. Source workstreams deliver reviewed records with stable IDs, models or text, plus provenance and licence information.
+2. Development writes runtime references into the content package, runs schema and cross-reference validation, and loads it into the real scene to verify anchors.
+3. Only validated and confirmed content enters the default package; blockout samples stay recognisable and never impersonate production content.
+4. To change a contract, update documentation and schema first, then validator and samples, then runtime; every change uses the same issue and PR.
+
+The stage 1 blockout content package needs minimum placeholder records such as Scene, Anchor and Character. Feature development drafts them under this contract inside a separate BlockoutFixtureSet carried by that blockout package, using the same narrative-schema entity shapes and ID format, with the set and records clearly marked testOnly or blockout. Only the same blockout package may reference them; they are used only for stage 1 testing, do not enter the formal narrative catalogue and do not represent literature review conclusions. Production records still follow the sourced process in item 1.

@@ -1,0 +1,49 @@
+# Bilingual-pair consistency record for 02-architecture.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/feature-development/02-architecture.md
+/functional-architecture-and-extension-points:
+  en: c1239e11ce9db4f7
+  zh: 5a2c6e402967f965
+/functional-architecture-and-extension-points/design-constraints:
+  en: ae33b6c316938d7d
+  zh: 6ac6390ab4294e63
+/functional-architecture-and-extension-points/layered-structure:
+  en: 7e7b810b5679043e
+  zh: 60c5bba4ab561a2d
+/functional-architecture-and-extension-points/main-runtime-flow:
+  en: 0a446d4ff6137f46
+  zh: 59ffcf498c953ab2
+/functional-architecture-and-extension-points/key-modules-working-names:
+  en: 0cf2078dbdf86041
+  zh: 9423b37c7e37dbf1
+/functional-architecture-and-extension-points/key-design-rules:
+  en: 7aa4595fdb7860dc
+  zh: f49ea838a52c0e8e
+/functional-architecture-and-extension-points/key-design-rules/separate-scenes-session-and-persistent-state:
+  en: e5f481b2742bbea8
+  zh: cc424ff21270175a
+/functional-architecture-and-extension-points/key-design-rules/one-input-context-at-a-time:
+  en: a376808749102586
+  zh: 7a2fdd94696a162c
+/functional-architecture-and-extension-points/key-design-rules/keep-dom-ui-separate-from-the-canvas:
+  en: a59a7303ba3251f4
+  zh: 8e208433f4faa0f4
+/functional-architecture-and-extension-points/key-design-rules/content-driven-bounded-rules:
+  en: a68d1ac67fd5605d
+  zh: 137b2f6d94ea9b5a
+/functional-architecture-and-extension-points/key-design-rules/time-presentation-and-resource-cleanup:
+  en: 103260fd3abffd7f
+  zh: 935e305b8eaf7dfe
+/functional-architecture-and-extension-points/key-design-rules/recoverable-failures-no-speculative-abstraction:
+  en: 2420d52c53b6af93
+  zh: 7d60645b05e7edc5
+/functional-architecture-and-extension-points/relationship-to-existing-repository-content:
+  en: b93cf0e5ac061c4c
+  zh: 95da3071fda97d33
+/functional-architecture-and-extension-points/attachment-points-for-later-directions:
+  en: 8d83b3ff7e8d5d4b
+  zh: ecb167384ae88afe
+/functional-architecture-and-extension-points/alternatives-not-adopted:
+  en: 92901a9d8fd31c75
+  zh: a318097c27588dd2

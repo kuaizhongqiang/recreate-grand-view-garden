@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 03-stage1-functional-specs.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/feature-development/03-stage1-functional-specs.md
+/stage-1-functional-specification-and-acceptance:
+  en: eeca5daee04cb8da
+  zh: aa4fe7ad6d1e967d
+/stage-1-functional-specification-and-acceptance/conventions:
+  en: 5ac1a45104b3e518
+  zh: e76b5124f187c3c4
+/stage-1-functional-specification-and-acceptance/must-functional-requirements:
+  en: c6edd592bbf8e9e5
+  zh: 1a7a02f8781854aa
+/stage-1-functional-specification-and-acceptance/reference-acceptance-script:
+  en: 123f12741ff6221c
+  zh: 1b9cd6d3068329fa
+/stage-1-functional-specification-and-acceptance/interaction-with-quality-requirements:
+  en: 3dfdc18c5d259af0
+  zh: e0eb533ac7dd154e
+/stage-1-functional-specification-and-acceptance/changing-scope:
+  en: 8f17dcec432b5a26
+  zh: 379706230d2459e6
