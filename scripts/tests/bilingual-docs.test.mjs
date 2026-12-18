@@ -229,6 +229,7 @@ test('the checked-in documentation corpus satisfies the pairing gate', () => {
     'GOVERNANCE.md',
     'README.md',
     'SECURITY.md',
+    'docs/development.md',
     'docs/i18n/README.md',
   ].sort());
 });

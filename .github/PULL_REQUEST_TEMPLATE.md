@@ -54,6 +54,7 @@ Summarize the change and its rationale.
 列出实际执行的命令、结果或截图；不要只写“已测试”。
 
 ```text
+npm run build
 npm test
 npm run check
 ```
@@ -66,6 +67,7 @@ npm run check
 List the commands actually run and their results or screenshots; do not write only “tested.”
 
 ```text
+npm run build
 npm test
 npm run check
 ```

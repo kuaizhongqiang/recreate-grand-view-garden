@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- README.md
 /grand-view-garden:
-  en: d67bd2c250aa7dde
-  zh: 21b9e4b293009b9b
+  en: 4ec6b610aeac69ae
+  zh: 84ab9ab0293b15bc
 /grand-view-garden/project-status:
-  en: 1ae606f7ef08f1de
-  zh: d2818e80bf2cd040
-/grand-view-garden/initial-direction:
-  en: 4775bbd499021b53
-  zh: faa88b3ade1b4e0f
+  en: db147ceb289a1723
+  zh: 32c12ebb60438117
+/grand-view-garden/technology-direction:
+  en: 371b6a788358b99f
+  zh: 86738ba308c94783
 /grand-view-garden/repository-map:
-  en: cab47eeabacc5ef6
-  zh: 36e6814a00e57b41
-/grand-view-garden/local-checks:
-  en: a73d0d1c904a3dc6
-  zh: 5f7c13496d69ba5c
+  en: 3e857d11817e3168
+  zh: e5380221935e2a00
+/grand-view-garden/local-development:
+  en: 09091c31cbb520b5
+  zh: 39260bd579a57876
 /grand-view-garden/contributing:
   en: c60cd481bdfad575
   zh: 174090e63cb218e3
