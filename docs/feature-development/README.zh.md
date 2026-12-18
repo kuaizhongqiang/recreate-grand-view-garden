@@ -11,6 +11,8 @@
 - 产品形态是复刻《红楼梦》大观园的三维 Web；先做出场景，再在同一个场景底座上分期拓展体验。
 - 用户列出的拓展方向：漫游 + 简单交互、RPG 简单任务、制作动画与视频、开放红楼世界。本轮已明确：**现在只考虑阶段 1「漫游 + 简单交互」**，其他方向只预留扩展空间。
 - 此前的阶段讨论已记录：首版漫游采用第一人称步行；示范区与最终美术不在功能开发里锁定，先用简单的面片与方盒搭出验证用场景；先做 Web，Web 跑通后再评估 Windows 封装。
+- 用户本轮确认的首版漫游主线：加载页 → Start 页（漫游、RPG、动画等多个入口，当前只有漫游可用）→ 大观园主场景 WASD 漫游 → 撞门或点击 road list 进入院落/室内子场景 → 点击多个人物进行简版对话、点击物品看介绍 → 撞门回主场景。
+- 首批示例包括怡红院、潇湘馆（其中的林黛玉、紫鹃）与贾母屋子的摆件等；它们是首批内容示例，不是最终完整名单。当前对白可用简版或占位内容，不等待正式剧本。
 - 仓库现状：Vite + TypeScript + JavaScript + CSS + HTML 与 Three.js 的脚手架、UI 原型、Shader 预览、120 回文献语料与空叙事 Schema 已存在；当前没有可游玩的园林，也没有正式策划基线。
 
 ## 这套文档回答什么
@@ -50,4 +52,4 @@
 
 - 仓库交付与评审流程见 [参与贡献](../../CONTRIBUTING.zh.md) 与 [治理规则](../../GOVERNANCE.zh.md)。
 - 策划文档索引见 [文档索引](../README.zh.md)。
-- GitHub 跟踪：[文档变更 Issue #28](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/28)；[阶段 1 里程碑级跟踪 Issue #29](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/29)（提案，待评审）。
+- GitHub 跟踪：[阶段 1 里程碑级跟踪 Issue #29](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/29)（提案，待评审）；[本次漫游主线文档微调 Issue #31](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/31)。

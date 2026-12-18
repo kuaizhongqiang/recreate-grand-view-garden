@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- docs/feature-development/03-stage1-functional-specs.md
 /stage-1-functional-specification-and-acceptance:
-  en: eeca5daee04cb8da
-  zh: aa4fe7ad6d1e967d
+  en: 65fd10972a1bd477
+  zh: 910dfaefa9595997
 /stage-1-functional-specification-and-acceptance/conventions:
-  en: 5ac1a45104b3e518
-  zh: e76b5124f187c3c4
+  en: 47aeb8b582105c7c
+  zh: 4b707f40287f8be9
 /stage-1-functional-specification-and-acceptance/must-functional-requirements:
-  en: c6edd592bbf8e9e5
-  zh: 1a7a02f8781854aa
+  en: bf4ec49005a7151f
+  zh: 56287492c4714845
 /stage-1-functional-specification-and-acceptance/reference-acceptance-script:
-  en: 123f12741ff6221c
-  zh: 1b9cd6d3068329fa
+  en: f82c1dfa9f5c820a
+  zh: 4a4d65573dfaa404
 /stage-1-functional-specification-and-acceptance/interaction-with-quality-requirements:
   en: 3dfdc18c5d259af0
   zh: e0eb533ac7dd154e

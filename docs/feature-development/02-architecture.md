@@ -38,22 +38,23 @@ Versioned content packages and reviewed runtime assets
 
 1. The app entry obtains the content package and startup configuration to load.
 2. Before loading, validate the schema, ID references and required asset declarations; on failure report an error with the file path and record ID.
-3. Create the render and update loop, show a loading state and load the entry scene; on failure give a readable reason and retry.
-4. Activate the scene: resolve the spawn anchor, place the player, register colliders and interaction bindings, and establish the matching presentation state.
-5. Each frame reads input for the active input context, updates movement and collision with the frame delta from the clock, renders the scene and syncs a presentation snapshot.
-6. Interaction focus or activation only changes state or issues a bounded action; the app coordinator handles showing information or dialogue, or switching scenes.
-7. A scene switch enters the loading context first: stop movement and interaction, release pointer lock and the current interaction, release the old scene's geometry, materials, textures and listeners, then load the target scene; success returns to the world context, while failure stays on a readable error surface with retry or return.
+3. Create the render and update loop, first show the loading page and load the startup assets; when ready show the Start page, and on failure give a readable reason and retry.
+4. The Start page offers multiple entries such as Roaming, RPG and Animation; only Roaming currently enters loading and starts the world, while the other buttons are disabled or state that they are not yet available and dispatch no unimplemented feature.
+5. When roaming loading completes, activate the Grand View Garden main scene: resolve the spawn anchor, place the player, register collision, doorway trigger areas and road list entries; after entering a courtyard/room sub-scene, register the character and object interactions defined for that scene.
+6. Each frame reads input for the active input context, updates movement and collision with the frame delta from the clock, renders the scene and syncs a presentation snapshot; door trigger areas are evaluated only in the world context, and each transition fires only once.
+7. Clicking a character or object in a sub-scene, clicking a road list entry, or walking into a doorway trigger area only issues a bounded talk, inspect or travel action; the app coordinator handles information, dialogue, loading and scene switching.
+8. Starting travel enters the loading context: stop movement and interaction, release pointer lock and the current interaction, release the old scene's geometry, materials, textures and listeners, then load the target scene; success returns to world, while failure stays on a readable error surface with retry or return. The return anchor must be valid and must not immediately trigger the doorway again.
 
 ## Key modules (working names)
 
 | Module | Stage 1 responsibility | Space kept for later |
 | --- | --- | --- |
-| App shell and loading | Startup, loading state, top-level errors, retry, page-unload cleanup | May accept more content package types later; this version builds no registry |
-| Scene runtime | Load and activate a Scene; bind anchors to interactions, collision and spawn points | Scene records may gain fields or content types later, but must be versioned and validated |
+| App shell and loading | Loading page, Start page and entry-button states, top-level errors and retry, page-unload cleanup; only Roaming is currently enabled | When a later direction is added, connect its button to an independently reviewed entry; this version builds no plugin registry |
+| Scene runtime | Activate and dispose the Grand View Garden main scene and courtyard/room sub-scenes; bind spawn, return, doorway trigger and road list targets, plus character and object anchors inside courtyard/room sub-scenes | Scene records may gain fields or content types later, but must be versioned and validated |
 | First-person controller | Movement, view, collision and recovery at boundaries | Time is injectable for repeatable tests and future camera takeover |
-| Interaction system | Pick one focus, show a prompt, execute the inspect, talk and travel actions | Actions share one bounded dispatch exit that later behaviour can extend with validation |
+| Interaction system | In courtyard/room sub-scenes, hit characters and objects by mouse click or keyboard focus, evaluate doorway trigger areas and execute the inspect, talk and travel actions | Click interactions and doorway triggers share one bounded dispatch exit that later behaviour can extend with validation |
 | Content loading and validation | Parse content packages, check references, report errors, supply blockout samples | New content types arrive as separate data files and validator extensions |
-| Presentation | Prompts, information, dialogue, pause, help, settings; keyboard focus and visible state | New panels may be added later, but components must not hard-code a specific plot |
+| Presentation | Loading page, Start page and disabled/not-yet-available button feedback, road list, prompts, information, dialogue, pause, help, settings; keyboard focus and visible state | New panels may be added later, but components must not hard-code a specific plot |
 | Session state and settings | Hold the current interaction context, temporary presentation state and serializable settings | Persisted structure carries schemaVersion; further progress fields may be added later |
 
 ## Key design rules
@@ -64,6 +65,14 @@ Versioned content packages and reviewed runtime assets
 - Session state lives only in the current page: current scene, player position, active dialogue and input context belong to the runtime and are not promised to survive a reload.
 - Persistent settings hold only a few serializable fields such as mouse sensitivity; they use local storage with a schemaVersion and fall back to defaults if corrupted.
 - Local UI state such as hover, focus and animation stays in the DOM and never enters world state or persistence.
+
+### Entry, doorways and road list
+
+- The Roaming entry on the Start page works with the loading page and loading context; buttons for other directions only show unavailable or not-yet-available states and never navigate to an empty route or unfinished feature.
+- Walking into a doorway trigger area ("door collision") and clicking a road list entry both call the same travel target: destination scene and arrival anchor; both share loading state, old scene disposal, errors and retry.
+- Doorway trigger areas are evaluated only in the world context; evaluation stops once loading begins, and the next evaluation happens only after the target scene is active and the world conditions hold again.
+- The arrival anchor must not sit inside a doorway trigger that would fire immediately; main-to-sub-scene, sub-scene-to-main and road list entries all check this rule.
+- Road list entries come from versioned content data and list only enabled, resolvable destinations; clicking an entry enters the corresponding sub-scene through the normal loading flow.
 
 ### One input context at a time
 

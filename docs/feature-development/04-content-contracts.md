@@ -11,7 +11,7 @@ Feature development does not hard-code scenes, interactions or dialogue. This do
 | Formal narrative entities, locations, events, scenes and anchors | The existing [narrative data model](../data-model.md) schema and empty template, plus narrative catalogue entries added later after review | The catalogue is empty today; production content references catalogue records only by stable ID, never copies source facts or treats a display name as an ID |
 | Stage 1 blockout narrative entities and anchors | A separate BlockoutFixtureSet inside the blockout content package: filled in the same narrative-schema entity shapes and ID format and marked testOnly | Referenced only by SceneRecord and DialogueDefinition in the same blockout package; not formal narrative records and never entered in the formal catalogue |
 | Editable and runtime models | Repository Blender source files and glTF binary export convention | Load reviewed model assets; record provenance and changes under repository rules |
-| Scene layout, interactions, inspect information and stage 1 dialogue | Versioned content package | Drives scenes, focus, prompts and UI after validation; executes no code from content |
+| Scene layout, doorways and road list, character and object placement, inspect information and stage 1 dialogue | Versioned content package | After validation drives scenes, click targeting, doorway triggers, prompts and UI; executes no code from content |
 | Settings and local state | User's browser local storage | Stores only a few serializable fields; not part of the content package |
 
 ## Stage 1 content package
@@ -21,27 +21,28 @@ A content package is the data unit stage 1 can load and validate as a whole, car
 | Record | Minimum content | Consumer | First needed |
 | --- | --- | --- | --- |
 | WorldManifest | schemaVersion, worldId, contentVersion, entrySceneId, scene list | App entry and loader | Stage 1 |
-| SceneRecord | Reference to narrative Scene ID; model assets; spawn anchor; walkable and blocker information; interaction bindings; optional scene environment settings | Scene runtime, collision, loader | Stage 1 |
-| InteractionDefinition | ID, anchorId, action kind, prompt text or text key, target reference | Focus and interaction system, UI | Stage 1 |
+| SceneRecord | Reference to narrative Scene ID; scene kind (Grand View Garden main scene or courtyard/room sub-scene) and linked parent/child scenes; model assets; spawn and return anchors; walkable and blocker information; doorway trigger areas; character and object placement and interaction bindings; optional scene environment settings | Scene runtime, collision, loader | Stage 1 |
+| InteractionDefinition | ID, anchorId, action kind, trigger mode (click or entering a trigger area), prompt text or text key, target reference | Interaction system, UI | Stage 1 |
 | InfoDefinition | ID, title, description text, optional source reference | Inspect information panel | Stage 1 |
 | DialogueDefinition | ID, speaker Character ID, ordered lines or short replies | Dialogue UI | Stage 1 |
+| RoadListEntry | ID, display name, target Scene ID and arrival anchor, order or grouping, enabled state | Road list UI, scene switching | Stage 1 |
 | BlockoutFixtureSet (blockout packages only) | testOnly marker; Character, Location, Scene, Anchor and other placeholder records in the narrative schema entity shapes; same prefixes and ID format (for example character-blockout-guide) | Content validator, loader, blockout acceptance | Stage 1 |
 
-Stage 1 dialogue only needs to advance in order and end; it has no conditional branches or quest effects. Records needed by later directions, such as timelines and quests, extend this through new types and versioned schemas; this version does not define their fields.
+Stage 1 dialogue only needs to show the speaker name, advance in order and end or close; simple or placeholder text is allowed without waiting for the final script, and there are no conditional branches or quest effects. One sub-scene may contain multiple interactable characters; a character's dialogue may use placeholder text first and be replaced later by the script workstream. Records needed by later directions, such as timelines and quests, extend this through new types and versioned schemas; this version does not define their fields.
 
 ## Stage 1 action vocabulary
 
 | Action kind | Behaviour | Target reference |
 | --- | --- | --- |
-| inspect | Open the information panel and suspend roaming input; restore on close | InfoDefinition ID |
-| talk | Open simple dialogue and suspend roaming input; restore on completion or close | DialogueDefinition ID |
-| travel | Load the target scene and arrive at the specified spawn anchor; show loading state and errors | Scene ID and anchor |
+| inspect | After clicking an interactable object, open the information panel and suspend roaming input; restore on close | InfoDefinition ID |
+| talk | After clicking a character, open simple dialogue showing the speaker name and simple or placeholder text, and suspend roaming input; restore on completion or close | DialogueDefinition ID |
+| travel | After walking into a doorway trigger area (door collision) or clicking a road list entry, load the target scene and arrive at the specified anchor; show loading state and errors | Scene ID and anchor |
 
 Action kinds are a runtime allowlist. Adding or changing an action requires schema, validator, UI behaviour and test updates; content fields cannot inject arbitrary functions, code or request URLs. Stage 1 needs no condition or effect language; if one arrives later, it extends the same validated exit.
 
 ## Identifier and reference rules
 
-- Keep the narrative catalogue prefixes and format: character-, location-, event-, scene-, anchor- and so on; runtime adds world-, interaction-, info- and dialogue- prefixes.
+- Keep the narrative catalogue prefixes and format: character-, location-, event-, scene-, anchor- and so on; runtime adds world-, interaction-, info-, dialogue- and roadlist- prefixes.
 - Runtime IDs use lowercase ASCII and hyphens, contain no display name or path; they are unique within a content package, and cross-record references must resolve.
 - Display names may change; IDs do not change because of renaming. An ID must never point to a different object; retired records stay and are never reused.
 - References use IDs only. Prompts, speakers, place names and descriptions come from their records without rewriting the authoritative source.
@@ -53,6 +54,7 @@ Action kinds are a runtime allowlist. Adding or changing an action requires sche
 - The recommendation is glTF and Three.js defaults: a right-handed coordinate system, Y up and metre units; world origin, facing and ground conventions go in WorldManifest and are confirmed jointly by level design and development.
 - The existing narrative schema's SceneAnchor contains kind, position, rotationY, radius and related fields. Until the coordinate convention is settled, blockout anchor coordinates are temporary and represent neither final layout nor dimensions.
 - Interaction definitions point to a scene anchor through anchorId; anchors, model, collision and walkable information must align. Loading reviews check that selected points really sit in the right places.
+- A doorway trigger area is defined by a scene anchor and radius or region; walking in triggers travel. Arrival and return anchors must not sit inside a region that would immediately trigger the same door again. Road list targets must point to an enabled sub-scene and a valid anchor.
 - Stage 1 may represent walkable and blocker information with simple geometry if it supports FD-P1-02 and FD-P1-03 acceptance; terrain, navigation meshes or complex physics wait for later.
 - Any change to coordinates or models requires rechecking anchors and collision; do not hide data misalignment with magic offsets in code.
 
@@ -66,7 +68,7 @@ Action kinds are a runtime allowlist. Adding or changing an action requires sche
 
 ## Validation and compatibility
 
-- Pre-load validation covers duplicate IDs, unresolved references, a missing entry scene, missing required models, unknown action kinds, invalid fields and unusable spawn anchors; it also confirms each narrative reference resolves only to its allowed source (the formal catalogue or the testOnly fixture set in the same blockout package).
+- Pre-load validation covers duplicate IDs, unresolved references, a missing entry scene, missing required models, unknown action kinds, invalid fields and unusable spawn anchors; an invalid doorway trigger or arrival anchor, a road list pointing to a missing or disabled scene, or a missing character or object anchor must fail too; it also confirms each narrative reference resolves only to its allowed source (the formal catalogue or the testOnly fixture set in the same blockout package).
 - Errors identify file path, record ID and field; an invalid package is rejected before an operable state and gives a readable reason rather than silently skipping or leaving a blank screen.
 - Validators have both passing and rejecting tests; adding a field or record type updates the schema, documentation and failure-path tests together.
 - Stage 1 stays strict about undeclared fields; schemaVersion distinguishes compatibility. A meaning-changing upgrade documents migration and never silently accepts the old format.
