@@ -30,6 +30,7 @@ The following proposal-only suite is the planning baseline for the "feature deve
 - [Stage 1 functional specification](feature-development/03-stage1-functional-specs.md): Must requirements, acceptance signals, and the reference acceptance script.
 - [Data and content contracts](feature-development/04-content-contracts.md): sources of truth, identifiers, content vocabulary, coordinates, settings, and validation.
 - [Quality, delivery and decisions](feature-development/05-quality-delivery-decisions.md): quality baseline, verification, definition of done, milestones, work packages, risks, and open decisions.
+- [Functional sandbox design and development](feature-development/06-dev-sandbox.md): the development-owned minimal 3D environment for running and accepting stage 1 before formal level design — purpose, topology, placeholders, build approach, acceptance, and limits.
 
 ## Directory guides
 

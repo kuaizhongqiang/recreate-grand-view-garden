@@ -13,6 +13,7 @@
 - 此前的阶段讨论已记录：首版漫游采用第一人称步行；示范区与最终美术不在功能开发里锁定，先用简单的面片与方盒搭出验证用场景；先做 Web，Web 跑通后再评估 Windows 封装。
 - 用户本轮确认的首版漫游主线：加载页 → Start 页（漫游、RPG、动画等多个入口，当前只有漫游可用）→ 大观园主场景 WASD 漫游 → 撞门或点击 road list 进入院落/室内子场景 → 点击多个人物进行简版对话、点击物品看介绍 → 撞门回主场景。
 - 首批示例包括怡红院、潇湘馆（其中的林黛玉、紫鹃）与贾母屋子的摆件等；它们是首批内容示例，不是最终完整名单。当前对白可用简版或占位内容，不等待正式剧本。
+- 用户进一步明确：**功能开发先于三维地编**；功能开发需要并负责一个最简单的三维「功能验证环境」，用少量基本几何体与占位内容，让上述功能在正式模型与地编前就能实际运行、演示和验收。设计与开发见[功能验证环境设计与开发](06-dev-sandbox.zh.md)。
 - 仓库现状：Vite + TypeScript + JavaScript + CSS + HTML 与 Three.js 的脚手架、UI 原型、Shader 预览、120 回文献语料与空叙事 Schema 已存在；当前没有可游玩的园林，也没有正式策划基线。
 
 ## 这套文档回答什么
@@ -24,6 +25,7 @@
 | [阶段 1 功能规格](03-stage1-functional-specs.zh.md) | 阶段 1 有哪些可测试的功能需求？做到什么程度算完成？ |
 | [数据与内容契约](04-content-contracts.zh.md) | 开发如何接收文献、模型与剧本的成果？ID、版本、保存与校验怎么定？ |
 | [质量、交付与决策](05-quality-delivery-decisions.zh.md) | 质量标准、验证方式、里程碑、工作包、风险与待拍板问题是什么？ |
+| [功能验证环境设计与开发](06-dev-sandbox.zh.md) | 开发在正式三维地编之前用什么样的最小三维环境来实际运行、验收功能？如何搭建，验收到什么程度？ |
 
 ## 核心主张
 
@@ -32,6 +34,7 @@
 3. 场景、交互与对话由版本化内容驱动，不写死在代码里。
 4. 为后续方向留下数据、模块与状态边界，但不实现没有使用者的系统。
 5. 每项 Must 需求都有可演示、可复核的验收信号，不用日期或口头完成代替验收。
+6. 功能开发先于三维地编：用开发自建的最小功能验证环境实际运行代码，不等待正式模型；验证环境明确标为 testOnly，不冒充正式场景。
 
 ## 四个方向在本版中的位置
 
@@ -52,4 +55,4 @@
 
 - 仓库交付与评审流程见 [参与贡献](../../CONTRIBUTING.zh.md) 与 [治理规则](../../GOVERNANCE.zh.md)。
 - 策划文档索引见 [文档索引](../README.zh.md)。
-- GitHub 跟踪：[阶段 1 里程碑级跟踪 Issue #29](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/29)（提案，待评审）；[本次漫游主线文档微调 Issue #31](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/31)。
+- GitHub 跟踪：[阶段 1 里程碑级跟踪 Issue #29](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/29)（提案，待评审）；[功能验证环境文档 Issue #33](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/33)。

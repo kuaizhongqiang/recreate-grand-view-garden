@@ -254,6 +254,7 @@ test('the checked-in documentation corpus satisfies the pairing gate', () => {
     'docs/feature-development/03-stage1-functional-specs.md',
     'docs/feature-development/04-content-contracts.md',
     'docs/feature-development/05-quality-delivery-decisions.md',
+    'docs/feature-development/06-dev-sandbox.md',
     'docs/feature-development/README.md',
     'docs/i18n/README.md',
     'docs/shader-preview.md',

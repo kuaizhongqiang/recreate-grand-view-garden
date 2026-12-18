@@ -13,6 +13,7 @@ This documentation set is the planning proposal for main task 2, "feature develo
 - Earlier discussions recorded that the first roaming version uses first-person walking; neither the demonstration area nor the final art is locked by feature development, so simple planes and boxes will prove the interactions first; the web comes first, and Windows packaging will be evaluated only after the web works.
 - The first roaming journey confirmed by the user this round: loading page → Start page (multiple entries such as Roaming, RPG and Animation; only Roaming is usable now) → roaming the Grand View Garden main scene with WASD → entering a courtyard/room sub-scene by walking into a door or clicking the road list → clicking characters for simple dialogue and objects for descriptions → walking into a door to return to the main scene.
 - First-batch examples include Yihong Courtyard, Xiaoxiang Lodge (with Lin Daiyu and Zijuan) and ornaments in Grandmother Jia's room; they are first-batch content examples, not the final complete list. Dialogue may use simple or placeholder text for now without waiting for the final script.
+- The user further confirmed that **feature development precedes 3D level design**: feature development needs and owns a minimal 3D "functional sandbox" that uses a few primitive shapes and placeholder content so the journeys above can actually run, be demonstrated and be accepted before production models and level design arrive. Its design and development are in [functional sandbox design and development](06-dev-sandbox.md).
 - Repository facts: the Vite + TypeScript + JavaScript + CSS + HTML and Three.js scaffold, UI prototype, shader preview, 120-chapter literature corpus and empty narrative schema exist. There is no playable garden and no formal planning baseline yet.
 
 ## What this documentation answers
@@ -24,6 +25,7 @@ This documentation set is the planning proposal for main task 2, "feature develo
 | [Stage 1 functional specification](03-stage1-functional-specs.md) | Which testable requirements exist in stage 1? What counts as done? |
 | [Data and content contracts](04-content-contracts.md) | How does development receive the results of literature review, modelling and scripts? How are IDs, versions, saves and validation defined? |
 | [Quality, delivery and decisions](05-quality-delivery-decisions.md) | What are the quality bar, verification methods, milestones, work packages, risks and open decisions? |
+| [Functional sandbox design and development](06-dev-sandbox.md) | What minimal 3D environment does development build and use to run and accept features before formal level design? How is it built and how far does it go? |
 
 ## Core positions
 
@@ -32,6 +34,7 @@ This documentation set is the planning proposal for main task 2, "feature develo
 3. Drive scenes, interactions and dialogue with versioned content rather than hard-coding them.
 4. Leave data, module and state boundaries for later directions without building systems nobody uses yet.
 5. Give every Must requirement a demonstrable, reviewable acceptance signal instead of substituting dates or verbal "done."
+6. Feature development precedes 3D level design: run the code in a development-owned minimal functional sandbox without waiting for production models; mark the sandbox testOnly and never let it pose as a production scene.
 
 ## Where the four directions sit in this version
 
@@ -52,4 +55,4 @@ This documentation set is the planning proposal for main task 2, "feature develo
 
 - Repository delivery and review process: [contributing](../../CONTRIBUTING.md) and [governance](../../GOVERNANCE.md).
 - Planning-document index: [documentation index](../README.md).
-- GitHub tracking: [stage 1 milestone-level tracking issue #29](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/29) (proposal, pending review) and [this roaming-journey documentation revision issue #31](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/31).
+- GitHub tracking: [stage 1 milestone-level tracking issue #29](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/29) (proposal, pending review) and [functional sandbox documentation issue #33](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/33).

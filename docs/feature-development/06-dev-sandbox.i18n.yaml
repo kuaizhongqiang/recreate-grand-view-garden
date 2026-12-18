@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 06-dev-sandbox.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/feature-development/06-dev-sandbox.md
+/functional-sandbox-design-and-development:
+  en: 4d37027a382616c5
+  zh: c2b872e0ae84b966
+/functional-sandbox-design-and-development/purpose-and-position:
+  en: c5092edaeca40df5
+  zh: b10cb20489d766cd
+/functional-sandbox-design-and-development/design-principles:
+  en: 485233c50917c541
+  zh: 7c900560a0453bb1
+/functional-sandbox-design-and-development/minimum-scene-composition:
+  en: 19fa99a52002bfef
+  zh: 269e17d9d36b9e7a
+/functional-sandbox-design-and-development/placeholder-content-and-interactions:
+  en: 19ada0fac0926b80
+  zh: 011b9c69c4205ad7
+/functional-sandbox-design-and-development/development-approach-and-integration:
+  en: a49dda5482e3e15e
+  zh: a595541b71660c4f
+/functional-sandbox-design-and-development/development-order-and-acceptance:
+  en: 93382bafb6d02db9
+  zh: a3b5d50df29e0e03
+/functional-sandbox-design-and-development/limits-and-handoff-to-later-work:
+  en: df42a28ea283f91d
+  zh: e8b9e85d9481ee43
