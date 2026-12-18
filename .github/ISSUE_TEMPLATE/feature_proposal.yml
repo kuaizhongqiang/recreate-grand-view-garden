@@ -1,0 +1,57 @@
+name: "功能提案 / Feature proposal"
+description: "提出新的仓库能力、协作流程或后续项目功能；它本身不代表策划已批准。 / Propose a new repository capability, collaboration process, or future project feature; a proposal is not an approved plan."
+title: "[Proposal]: "
+labels:
+  - "type: feature"
+  - "status: needs-triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先描述问题，再提出方案。涉及尚未定稿的策划或美术方向时，请明确写出假设与未决事项。
+
+        Describe the problem before the solution. For unfinished planning or art direction, state assumptions and open questions explicitly.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "要解决的问题 / Problem to solve"
+      description: "谁遇到了什么问题，当前为什么不够用？ / Who is affected, and why is the current state insufficient?"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "建议方案 / Proposed approach"
+      description: "描述期望结果、关键约束和可能的实现方向。 / Describe the desired outcome, key constraints, and possible approach."
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "范围与非目标 / Scope and non-goals"
+      description: "本次应覆盖什么？明确哪些不在范围内。 / What should this cover, and what is explicitly out of scope?"
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: "影响与备选方案 / Impact and alternatives"
+      description: "是否影响 Three.js 技术方向、水墨三维或三渲二美术方向、双语文档、许可证、安全或现有门禁？考虑过哪些替代方案？ / Does it affect the Three.js direction, ink-wash or cel-shaded art, bilingual docs, licensing, security, or existing gates? What alternatives did you consider?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "补充上下文 / Additional context"
+      description: "相关 Issue、参考资料、草图或待决问题。 / Related issues, references, sketches, or open questions."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "提交前检查 / Before submitting"
+      options:
+        - label: "我已搜索现有 Issue，并确认此提案聚焦单一主题。 / I searched existing issues and kept this proposal focused on one topic."
+          required: true
+        - label: "我理解未获批准的提案不等于已定稿的策划或设计规格。 / I understand an unapproved proposal is not finalized planning or a design specification."
+          required: true
+        - label: "此提案不包含密钥、个人数据或其他敏感信息。 / This proposal contains no secrets, personal data, or other sensitive information."
+          required: true
