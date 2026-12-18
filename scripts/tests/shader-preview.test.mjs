@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { isShaderPreviewRequest } from '../../src/shader-preview/request.js';
 import {
@@ -48,4 +49,20 @@ test('shader control values are clamped to their slider bounds', () => {
 test('unknown shader controls are rejected instead of reaching a uniform', () => {
   assert.equal(clampShaderSetting('inkOpacity', 1), null);
   assert.equal(clampShaderSetting('', 1), null);
+});
+
+test('paper grain samples world-space positions rather than screen pixels', () => {
+  const shaders = readFileSync(new URL('../../src/shader-preview/shaders.ts', import.meta.url), 'utf8');
+  const post = shaders.slice(shaders.indexOf('export const inkPostFragmentShader'));
+  assert.match(post, /uniform mat4 uInverseProjection;/);
+  assert.match(post, /uniform mat4 uCameraMatrixWorld;/);
+  assert.match(post, /vec2 paperPosition = rawDepth > 0\.99999/);
+  assert.match(post, /worldPosition\.xz \* 42\.0/);
+  assert.doesNotMatch(post, /paperPosition\s*=\s*gl_FragCoord/);
+
+  const inkPass = readFileSync(new URL('../../src/shader-preview/ink-pass.ts', import.meta.url), 'utf8');
+  assert.match(inkPass, /uInverseProjection:/);
+  assert.match(inkPass, /uCameraMatrixWorld:/);
+  assert.match(inkPass, /camera\.projectionMatrixInverse/);
+  assert.match(inkPass, /camera\.matrixWorld/);
 });
