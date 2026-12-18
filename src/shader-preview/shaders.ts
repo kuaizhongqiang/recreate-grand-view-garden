@@ -27,6 +27,16 @@ float fbm(vec2 p) {
   }
   return value;
 }
+
+// Large, soft pigment-variation field shared by the cel colour blocks. It is
+// anchored in world space so the wash stays on surfaces while the camera moves;
+// the y shear keeps tall walls and foliage from sampling a single value.
+float largeWash(vec3 worldPosition) {
+  vec2 p = worldPosition.xz * 0.19 + vec2(worldPosition.y * 0.30, -worldPosition.y * 0.21);
+  float broad = valueNoise(p + vec2(5.7, 1.3));
+  float detail = valueNoise(p * 2.05 + vec2(11.3, 7.1));
+  return clamp(((broad * 0.72 + detail * 0.28) - 0.5) * 2.8, -1.0, 1.0);
+}
 `;
 
 const OUTPUT_GLSL = /* glsl */ `
@@ -144,6 +154,13 @@ vec3 celToneWithLight(vec3 interpolatedNormal, vec3 worldPosition, vec3 lightTon
   color = mix(color, lightTone, upper);
   float visibility = celShadow(worldPosition, normal, lightDir);
   color = mix(uToneDark, color, mix(1.0, visibility, uReceiveShadow));
+  // The block boundary stays crisp, but pigment density drifts inside it like
+  // a large wet wash instead of filling with one flat colour. Pooled pigment
+  // warms slightly; thinner wash cools slightly.
+  float wash = largeWash(worldPosition);
+  color *= 1.0 + wash * 0.24;
+  color = mix(color, color * vec3(1.045, 1.005, 0.955), clamp(wash, 0.0, 1.0) * 0.55);
+  color = mix(color, color * vec3(0.958, 1.0, 1.04), clamp(-wash, 0.0, 1.0) * 0.45);
   return color;
 }
 
@@ -180,9 +197,13 @@ void main() {
 
 export const flatFragmentShader = /* glsl */ `
 uniform vec3 uFlatColor;
+varying vec3 vWorldPos;
+
+${NOISE_GLSL}
 
 void main() {
-  gl_FragColor = vec4(uFlatColor, 1.0);
+  vec3 color = uFlatColor * (1.0 + largeWash(vWorldPos) * 0.18);
+  gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}
 }
 `;
@@ -350,6 +371,7 @@ void main() {
 
   float visibility = celShadow(vWorldPos, vec3(0.0, 1.0, 0.0), normalize(uLightDirection));
   color = mix(uWaterDark, color, visibility);
+  color *= 1.0 + largeWash(vWorldPos) * 0.18;
 
   gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}
@@ -463,6 +485,7 @@ void main() {
   float crownCut = 0.68 + dither * 0.6;
   float crown = smoothstep(crownCut - 0.010, crownCut + 0.010, height);
   color = mix(color, mix(uRidgeColor, uPaper, 0.16), crown);
+  color *= 1.0 + largeWash(vWorldPos) * 0.17;
   gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}
 }
@@ -539,13 +562,36 @@ void main() {
 
   vec3 color = texture2D(tColor, vUv).rgb;
   vec2 paperPosition = gl_FragCoord.xy / max(1.0, uPixelRatio);
-  float tooth = valueNoise(paperPosition * 0.85 + vec2(3.1, 8.4));
-  float fiber = fbm(paperPosition * vec2(0.024, 0.12) + vec2(9.3, 2.4));
-  float grain = (tooth - 0.5) * 0.55 + (fiber - 0.5) * 0.35;
   float paperAmount = clamp(uPaperGrain, 0.0, 1.5);
-  color *= 1.0 + grain * paperAmount * 0.07;
-  color = mix(color, uPaper, paperAmount * 0.02);
+
+  // Hand-made paper: fine tooth, pulp flecks, a broad cloud of pulp density
+  // and two crossed fibre fields. The cloud supplies the large paper grain;
+  // the tooth and fibres stay fine enough to read as texture, not mud.
+  float tooth = valueNoise(paperPosition * 0.66 + vec2(3.1, 8.4));
+  float pulp = valueNoise(paperPosition * 1.95 + vec2(1.7, 4.6));
+  float cloud = valueNoise(paperPosition * vec2(0.016, 0.024) + vec2(4.2, 7.9)) * 0.62
+    + valueNoise(paperPosition * vec2(0.041, 0.057) + vec2(8.1, 3.2)) * 0.38;
+  float fibreA = fbm(paperPosition * vec2(0.022, 0.105) + vec2(9.3, 2.4));
+  vec2 turnedFibre = mat2(0.82, 0.57, -0.57, 0.82) * paperPosition;
+  float fibreB = fbm(turnedFibre * vec2(0.058, 0.012) + vec2(2.7, 6.8));
+  // The contour ridges of the stretched noise fields read as long, slightly
+  // wavy cellulose strands lying in two directions.
+  float ridgeA = 1.0 - abs(fibreA - 0.5) * 2.0;
+  float ridgeB = 1.0 - abs(fibreB - 0.5) * 2.0;
+  float strands = smoothstep(0.85, 0.96, ridgeA) + smoothstep(0.87, 0.97, ridgeB);
+  float fleck = smoothstep(0.74, 0.84, pulp) * (1.0 - smoothstep(0.88, 0.96, pulp));
+
+  float grain = (tooth - 0.5) * 0.50
+    + (pulp - 0.5) * 0.22
+    + (cloud - 0.5) * 1.40
+    + (fibreA - 0.5) * 0.55
+    + (fibreB - 0.5) * 0.40;
+  color *= 1.0 + grain * paperAmount * 0.175;
+  color = mix(color, uPaper, clamp(paperAmount * (0.024 + strands * 0.052), 0.0, 0.18));
+  color *= 1.0 - fleck * paperAmount * 0.06;
   color = mix(color, uInk, clamp(inkAmount, 0.0, 0.95));
+  // Let the tooth interrupt the ink slightly so lines also feel printed.
+  color *= 1.0 + (tooth - 0.5) * paperAmount * 0.035;
 
   gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}

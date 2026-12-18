@@ -14,7 +14,7 @@
 ## 设计与实现
 
 - [UI 原型指南](ui-mockup.zh.md)：横向路由、组件、主题、令牌、评审控件与美术来源记录。
-- [Shader 预览指南](shader-preview.zh.md)：独立的 `?preview=shader` 场景、三阶三渲二材质与方向光软阴影及接受阴影、克制的轮廓与纸面合成阶段、控件、代码地图与验证边界。
+- [Shader 预览指南](shader-preview.zh.md)：独立的 `?preview=shader` 场景、带大尺寸颜料晕染的三阶三渲二材质、柔和滤波的方向光投射及接受阴影、克制的轮廓与分层手工纸合成阶段、控件、代码地图与验证边界。
 - [开发指南](development.zh.md)：本地命令、Web 脚手架、依赖、验证与 Blender 工作流。
 - [文献语料与叙事数据模型](data-model.zh.md)：固定来源、导入文本结构、JSON Schema、空模板与扩展边界。
 - [双语文档契约](i18n/README.zh.md)：三文件配对模型、范围、翻译规则与一致性记录。
