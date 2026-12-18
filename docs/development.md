@@ -45,7 +45,7 @@ The default entry renders the interactive, landscape-only UI mockup proposed for
 | `src/styles/mockup.css` | Landscape desktop mockup component styles |
 | `src/styles.css` | Style entry point importing tokens and mockup styles |
 | `src/viewport.js` | Retained empty Three.js viewport setup, checked through JSDoc |
-| `src/shader-preview/` | Standalone Three.js preview: query helper, palettes, GLSL shaders, procedural world, controls, and styles |
+| `src/shader-preview/` | Standalone Three.js preview: query helper, palettes, ink-tone and screen-space composite GLSL, procedural world, controls, and styles |
 | `data/literature/hongloumeng/` | Pinned 120-chapter corpus, chapter records, and provenance manifest |
 | `data/schema/` | Proposed narrative catalog schema and empty collection template |
 | `scripts/import-hongloumeng.mjs` | Deterministic importer for the pinned upstream corpus |
