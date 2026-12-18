@@ -1,234 +1,160 @@
 import { Color, Vector3 } from 'three';
 
 export const COLOR_KEYS = [
+  'paper',
+  'paperWarm',
+  'paperShade',
+  'inkDeep',
+  'inkDark',
+  'inkMid',
+  'inkSoft',
+  'inkWash',
+  'inkMist',
+  'cinnabar',
+  'cinnabarDeep',
+  'gold',
+  'goldDeep',
   'skyTop',
   'skyHorizon',
-  'skyGlow',
   'sunDisc',
   'cloudLight',
   'cloudShadow',
-  'fog',
-  'sunLight',
-  'ambientSky',
-  'ambientGround',
-  'groundEarth',
-  'groundMoss',
-  'groundStone',
-  'groundInk',
-  'leafLight',
-  'leafDark',
-  'grassLight',
-  'grassDark',
-  'bambooStem',
-  'lotusLeaf',
-  'lotusPetal',
-  'roof',
-  'roofRidge',
-  'timberRed',
-  'timberDark',
-  'wall',
-  'stone',
-  'stoneDark',
-  'gold',
-  'window',
-  'lantern',
-  'waterDeep',
-  'waterShallow',
-  'waterFoam',
-  'waterSparkle',
-  'mountainNear',
-  'mountainFar',
+  'ridgeFar',
+  'ridgeMid',
+  'ridgeNear',
+  'groundLight',
+  'groundMid',
+  'groundDark',
+  'waterLight',
+  'waterMid',
+  'waterDark',
 ] as const;
 
 export type ColorKey = (typeof COLOR_KEYS)[number];
 
-export const NUMBER_KEYS = [
-  'sunIntensity',
-  'ambientIntensity',
-  'lanternIntensity',
-  'fogNear',
-  'fogFar',
-] as const;
-
-export type NumberKey = (typeof NUMBER_KEYS)[number];
-
 export interface Palette {
   colors: Record<ColorKey, Color>;
-  numbers: Record<NumberKey, number>;
   sunDirection: Vector3;
 }
 
-export type TimeId = 'morning' | 'noon' | 'dusk';
+export type MoodId = 'plain' | 'dense' | 'cinnabar';
 
-export const TIME_PRESETS = [
-  { id: 'morning', label: '晨岚' },
-  { id: 'noon', label: '晴昼' },
-  { id: 'dusk', label: '暮色' },
-] as const satisfies ReadonlyArray<{ id: TimeId; label: string }>;
+export const MOOD_PRESETS = [
+  { id: 'plain', label: '清墨' },
+  { id: 'dense', label: '浓墨' },
+  { id: 'cinnabar', label: '朱砂' },
+] as const satisfies ReadonlyArray<{ id: MoodId; label: string }>;
 
 interface RawPreset {
   colors: Record<ColorKey, number>;
-  numbers: Record<NumberKey, number>;
   sunDirection: readonly [number, number, number];
 }
 
-const PRESET_DATA: Record<TimeId, RawPreset> = {
-  morning: {
+const PRESET_DATA: Record<MoodId, RawPreset> = {
+  plain: {
     colors: {
-      skyTop: 0x67a1a8,
-      skyHorizon: 0xf5e7c8,
-      skyGlow: 0xf5bd78,
-      sunDisc: 0xfff3d4,
-      cloudLight: 0xfff6e4,
-      cloudShadow: 0xa9bfc0,
-      fog: 0xd7e2d5,
-      sunLight: 0xfff0d1,
-      ambientSky: 0xdbeae4,
-      ambientGround: 0x5d6250,
-      groundEarth: 0x928b6c,
-      groundMoss: 0x61825b,
-      groundStone: 0xb8ae96,
-      groundInk: 0x2e4037,
-      leafLight: 0x8dbb76,
-      leafDark: 0x3d6950,
-      grassLight: 0xaac57b,
-      grassDark: 0x50774f,
-      bambooStem: 0x7b975d,
-      lotusLeaf: 0x4d886a,
-      lotusPetal: 0xf2adb3,
-      roof: 0x354a47,
-      roofRidge: 0x9a947b,
-      timberRed: 0x8f4a36,
-      timberDark: 0x4b2f25,
-      wall: 0xddd2ba,
-      stone: 0xb0ab9a,
-      stoneDark: 0x686b61,
-      gold: 0xd1aa65,
-      window: 0xf5d9a0,
-      lantern: 0xffcb72,
-      waterDeep: 0x225566,
-      waterShallow: 0x77ae9d,
-      waterFoam: 0xe5ede0,
-      waterSparkle: 0xfff0c8,
-      mountainNear: 0x507576,
-      mountainFar: 0x84a4a5,
+      paper: 0xf2ead8,
+      paperWarm: 0xe8d9be,
+      paperShade: 0xd0c9b9,
+      inkDeep: 0x111715,
+      inkDark: 0x1b2522,
+      inkMid: 0x3a4a44,
+      inkSoft: 0x66746c,
+      inkWash: 0x9ba49b,
+      inkMist: 0xc9cbc0,
+      cinnabar: 0xba3e2a,
+      cinnabarDeep: 0x7e2d24,
+      gold: 0xd0a160,
+      goldDeep: 0x996c42,
+      skyTop: 0xdcd6c6,
+      skyHorizon: 0xf3ecd9,
+      sunDisc: 0xc0462e,
+      cloudLight: 0xf8f2e4,
+      cloudShadow: 0xbfc5bb,
+      ridgeFar: 0xb9beb3,
+      ridgeMid: 0x87938c,
+      ridgeNear: 0x4e5d56,
+      groundLight: 0xe9e1ce,
+      groundMid: 0xb8b8a8,
+      groundDark: 0x727c72,
+      waterLight: 0xf4eddd,
+      waterMid: 0xcacbc0,
+      waterDark: 0x53645c,
     },
-    numbers: {
-      sunIntensity: 2.5,
-      ambientIntensity: 1.25,
-      lanternIntensity: 0.2,
-      fogNear: 45,
-      fogFar: 120,
-    },
-    sunDirection: [0.62, 0.28, -0.68],
+    sunDirection: [-0.48, 0.115, -0.86],
   },
-  noon: {
+  dense: {
     colors: {
-      skyTop: 0x4a90b3,
-      skyHorizon: 0xd9e9e2,
-      skyGlow: 0xffe2a0,
-      sunDisc: 0xfff9e9,
-      cloudLight: 0xfffcf3,
-      cloudShadow: 0xb6cfd1,
-      fog: 0xcbdcd8,
-      sunLight: 0xfff8e5,
-      ambientSky: 0xddeceb,
-      ambientGround: 0x5c644e,
-      groundEarth: 0x958e6a,
-      groundMoss: 0x608557,
-      groundStone: 0xbbb49d,
-      groundInk: 0x314137,
-      leafLight: 0x95c074,
-      leafDark: 0x3d6c47,
-      grassLight: 0xb3c77c,
-      grassDark: 0x53754a,
-      bambooStem: 0x748f56,
-      lotusLeaf: 0x4d8463,
-      lotusPetal: 0xf7bcc2,
-      roof: 0x314649,
-      roofRidge: 0xa5a289,
-      timberRed: 0x98442f,
-      timberDark: 0x4d2c22,
-      wall: 0xe6dcc7,
-      stone: 0xb5b19f,
-      stoneDark: 0x6a6e64,
-      gold: 0xd6ae68,
-      window: 0xffe4ae,
-      lantern: 0xffd481,
-      waterDeep: 0x1f617a,
-      waterShallow: 0x72b3a5,
-      waterFoam: 0xe2f0e7,
-      waterSparkle: 0xfff9de,
-      mountainNear: 0x5f7e82,
-      mountainFar: 0x95afb0,
+      paper: 0xe3dfd2,
+      paperWarm: 0xd4cebe,
+      paperShade: 0xb6b5a9,
+      inkDeep: 0x0b100f,
+      inkDark: 0x141c1b,
+      inkMid: 0x2b3a36,
+      inkSoft: 0x4d5f59,
+      inkWash: 0x7f9088,
+      inkMist: 0xb3bbb2,
+      cinnabar: 0x9a3d2f,
+      cinnabarDeep: 0x642921,
+      gold: 0xb78d59,
+      goldDeep: 0x7e603c,
+      skyTop: 0xaab8b2,
+      skyHorizon: 0xd6d9ce,
+      sunDisc: 0xe9e2cc,
+      cloudLight: 0xecebe0,
+      cloudShadow: 0x8f9f98,
+      ridgeFar: 0x9ca9a2,
+      ridgeMid: 0x61756d,
+      ridgeNear: 0x233630,
+      groundLight: 0xd6d6c9,
+      groundMid: 0x99a399,
+      groundDark: 0x4a5a52,
+      waterLight: 0xdcddd1,
+      waterMid: 0xa6b0a7,
+      waterDark: 0x2f453f,
     },
-    numbers: {
-      sunIntensity: 2.9,
-      ambientIntensity: 1.45,
-      lanternIntensity: 0.06,
-      fogNear: 50,
-      fogFar: 145,
-    },
-    sunDirection: [0.32, 0.75, -0.45],
+    sunDirection: [0.42, 0.13, -0.88],
   },
-  dusk: {
+  cinnabar: {
     colors: {
-      skyTop: 0x1e3353,
-      skyHorizon: 0xef9f73,
-      skyGlow: 0xf47f58,
-      sunDisc: 0xffd8a6,
-      cloudLight: 0xffd4b2,
-      cloudShadow: 0x746583,
-      fog: 0xc28f86,
-      sunLight: 0xffd2a0,
-      ambientSky: 0x8b93a8,
-      ambientGround: 0x3e3b3b,
-      groundEarth: 0x7b6c5d,
-      groundMoss: 0x4b5e52,
-      groundStone: 0x9f8f84,
-      groundInk: 0x262e34,
-      leafLight: 0x8f9163,
-      leafDark: 0x3c4c41,
-      grassLight: 0x9f9667,
-      grassDark: 0x485944,
-      bambooStem: 0x76805b,
-      lotusLeaf: 0x547565,
-      lotusPetal: 0xe6a29b,
-      roof: 0x2c383f,
-      roofRidge: 0x9c7d6c,
-      timberRed: 0x7a392e,
-      timberDark: 0x3f2423,
-      wall: 0xcdb8a5,
-      stone: 0x9c9088,
-      stoneDark: 0x53525a,
-      gold: 0xd9a46d,
-      window: 0xffbd72,
-      lantern: 0xffb260,
-      waterDeep: 0x1f3454,
-      waterShallow: 0xbd7b72,
-      waterFoam: 0xf2cfb8,
-      waterSparkle: 0xffc98c,
-      mountainNear: 0x464b60,
-      mountainFar: 0x7e6e82,
+      paper: 0xf0dfc5,
+      paperWarm: 0xe4c7a2,
+      paperShade: 0xc8b298,
+      inkDeep: 0x181511,
+      inkDark: 0x261e1a,
+      inkMid: 0x4c3c34,
+      inkSoft: 0x78665a,
+      inkWash: 0xad9d90,
+      inkMist: 0xd5c7b1,
+      cinnabar: 0xc9482f,
+      cinnabarDeep: 0x8c2d23,
+      gold: 0xe3ac59,
+      goldDeep: 0xa76e3e,
+      skyTop: 0xe2c6a5,
+      skyHorizon: 0xf3e1c4,
+      sunDisc: 0xc43d28,
+      cloudLight: 0xf7e8cf,
+      cloudShadow: 0xc4a796,
+      ridgeFar: 0xc4a995,
+      ridgeMid: 0x927a6e,
+      ridgeNear: 0x504139,
+      groundLight: 0xead5b8,
+      groundMid: 0xb8a08a,
+      groundDark: 0x746457,
+      waterLight: 0xf1e1ca,
+      waterMid: 0xc9ae98,
+      waterDark: 0x5b4d45,
     },
-    numbers: {
-      sunIntensity: 2.3,
-      ambientIntensity: 0.75,
-      lanternIntensity: 2.4,
-      fogNear: 38,
-      fogFar: 110,
-    },
-    sunDirection: [-0.6, 0.18, -0.72],
+    sunDirection: [-0.66, 0.085, -0.76],
   },
 };
 
-export function createPalette(time: TimeId): Palette {
-  const source = PRESET_DATA[time];
+export function createPalette(mood: MoodId): Palette {
+  const source = PRESET_DATA[mood];
   const colors = {} as Record<ColorKey, Color>;
   for (const key of COLOR_KEYS) colors[key] = new Color(source.colors[key]);
   return {
     colors,
-    numbers: { ...source.numbers },
     sunDirection: new Vector3(...source.sunDirection).normalize(),
   };
 }
@@ -238,7 +164,6 @@ export function clonePalette(source: Palette): Palette {
   for (const key of COLOR_KEYS) colors[key] = source.colors[key].clone();
   return {
     colors,
-    numbers: { ...source.numbers },
     sunDirection: source.sunDirection.clone(),
   };
 }
@@ -247,14 +172,11 @@ export function clonePalette(source: Palette): Palette {
 export function mixPalette(output: Palette, from: Palette, to: Palette, t: number): void {
   const amount = Math.min(1, Math.max(0, t));
   for (const key of COLOR_KEYS) output.colors[key].copy(from.colors[key]).lerp(to.colors[key], amount);
-  for (const key of NUMBER_KEYS) {
-    output.numbers[key] = from.numbers[key] + (to.numbers[key] - from.numbers[key]) * amount;
-  }
   output.sunDirection.copy(from.sunDirection).lerp(to.sunDirection, amount).normalize();
 }
 
-export const TIME_PALETTES: Record<TimeId, Palette> = {
-  morning: createPalette('morning'),
-  noon: createPalette('noon'),
-  dusk: createPalette('dusk'),
+export const MOOD_PALETTES: Record<MoodId, Palette> = {
+  plain: createPalette('plain'),
+  dense: createPalette('dense'),
+  cinnabar: createPalette('cinnabar'),
 };

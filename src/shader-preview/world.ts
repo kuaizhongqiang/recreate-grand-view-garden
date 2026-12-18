@@ -1,4 +1,4 @@
-﻿import {
+import {
   BackSide,
   BoxGeometry,
   BufferAttribute,
@@ -7,40 +7,37 @@
   CircleGeometry,
   ConeGeometry,
   CylinderGeometry,
-  DataTexture,
-  DirectionalLight,
   DodecahedronGeometry,
   DoubleSide,
   Float32BufferAttribute,
-  Fog,
   FrontSide,
   Group,
-  HemisphereLight,
   InstancedMesh,
   Mesh,
-  MeshBasicMaterial,
-  MeshToonMaterial,
-  NearestFilter,
   Object3D,
   PerspectiveCamera,
   PlaneGeometry,
-  PointLight,
   Quaternion,
-  RedFormat,
   Scene,
   ShaderMaterial,
   SphereGeometry,
   Vector3,
+  Vector2,
   type Material,
 } from 'three';
 import type { ColorKey, Palette } from './palette';
 import {
   cloudFragmentShader,
   cloudVertexShader,
+  flatFragmentShader,
   foliageFragmentShader,
   foliageVertexShader,
   groundFragmentShader,
   groundVertexShader,
+  inkFragmentShader,
+  inkVertexShader,
+  ridgeFragmentShader,
+  ridgeVertexShader,
   skyFragmentShader,
   skyVertexShader,
   stalkFragmentShader,
@@ -53,13 +50,14 @@ export interface ShaderSettings {
   wind: number;
   waves: number;
   clouds: number;
+  lineWeight: number;
+  paperGrain: number;
 }
 
 export interface ShaderWorld {
   scene: Scene;
   camera: PerspectiveCamera;
   update(time: number, settings: ShaderSettings): void;
-  applyPalette(palette: Palette): void;
   dispose(): void;
 }
 
@@ -292,51 +290,86 @@ function finishBladeGeometry(sink: BladeGeometrySink): BufferGeometry {
 
 export function createShaderWorld(palette: Palette): ShaderWorld {
   const scene = new Scene();
-  scene.background = palette.colors.fog;
-  const fog = new Fog(palette.colors.fog.getHex(), palette.numbers.fogNear, palette.numbers.fogFar);
-  fog.color = palette.colors.fog;
-  scene.fog = fog;
+  scene.background = palette.colors.paper;
 
-  const camera = new PerspectiveCamera(43, 1, 0.1, 420);
-  camera.position.set(21.0, 11.2, 23.5);
-  camera.lookAt(1.6, 2.8, -4.5);
+  const camera = new PerspectiveCamera(39, 1, 0.1, 420);
+  camera.position.set(17.5, 8.0, 26.5);
+  camera.lookAt(-2.2, 2.9, -7.4);
 
   const timeUniform = { value: 0 };
   const windUniform = { value: 0.65 };
   const waveUniform = { value: 0.85 };
   const cloudUniform = { value: 0.95 };
-  const fogUniform = { value: palette.colors.fog };
-  const fogNearUniform = { value: palette.numbers.fogNear };
-  const fogFarUniform = { value: palette.numbers.fogFar };
   const sunDirectionUniform = { value: palette.sunDirection };
-  const sunLightUniform = { value: palette.colors.sunLight };
+  const modelingLight = new Vector3(-0.42, 0.72, 0.55).normalize();
 
-  const gradientMap = new DataTexture(new Uint8Array([48, 108, 176, 240, 255]), 5, 1, RedFormat);
-  gradientMap.minFilter = NearestFilter;
-  gradientMap.magFilter = NearestFilter;
-  gradientMap.generateMipmaps = false;
-  gradientMap.needsUpdate = true;
+  type InkVariant = 'standard' | 'foliage' | 'stalk';
+  type ToneSet = readonly [light: ColorKey, mid: ColorKey, dark: ColorKey];
+  interface InkOptions {
+    lightCut?: number;
+    darkCut?: number;
+    bias?: number;
+    roughness?: number;
+    frequency?: number;
+    doubleSided?: boolean;
+    node?: ColorKey;
+  }
 
-  const toonCache = new Map<ColorKey, MeshToonMaterial>();
-  const toon = (key: ColorKey): MeshToonMaterial => {
-    const cached = toonCache.get(key);
+  const inkCache = new Map<string, ShaderMaterial>();
+  const ink = (id: string, tones: ToneSet, options: InkOptions = {}, variant: InkVariant = 'standard'): ShaderMaterial => {
+    const cacheKey = `${id}:${variant}`;
+    const cached = inkCache.get(cacheKey);
     if (cached) return cached;
-    const material = new MeshToonMaterial({
-      color: 0xffffff,
-      gradientMap,
+    const vertexShader = variant === 'foliage'
+      ? foliageVertexShader
+      : variant === 'stalk'
+        ? stalkVertexShader
+        : inkVertexShader;
+    const fragmentShader = variant === 'foliage'
+      ? foliageFragmentShader
+      : variant === 'stalk'
+        ? stalkFragmentShader
+        : inkFragmentShader;
+    const uniforms: Record<string, { value: unknown }> = {
+      uLightDirection: { value: modelingLight },
+      uToneLight: { value: palette.colors[tones[0]] },
+      uToneMid: { value: palette.colors[tones[1]] },
+      uToneDark: { value: palette.colors[tones[2]] },
+      uLightCut: { value: options.lightCut ?? 0.56 },
+      uDarkCut: { value: options.darkCut ?? 0.08 },
+      uToneBias: { value: options.bias ?? 0 },
+      uEdgeRoughness: { value: options.roughness ?? 0.08 },
+      uEdgeFrequency: { value: options.frequency ?? 2.6 },
+    };
+    if (variant !== 'standard') {
+      uniforms.uTime = timeUniform;
+      uniforms.uWind = windUniform;
+    }
+    if (variant === 'stalk') uniforms.uNodeColor = { value: palette.colors[options.node ?? tones[0]] };
+    const material = new ShaderMaterial({
+      name: `ink-${id}`,
+      vertexShader,
+      fragmentShader,
+      uniforms,
+      side: options.doubleSided ? DoubleSide : FrontSide,
     });
-    material.color = palette.colors[key];
-    toonCache.set(key, material);
+    inkCache.set(cacheKey, material);
     return material;
   };
 
-  const basicCache = new Map<ColorKey, MeshBasicMaterial>();
-  const basic = (key: ColorKey): MeshBasicMaterial => {
-    const cached = basicCache.get(key);
+  const flatCache = new Map<ColorKey, ShaderMaterial>();
+  const flat = (key: ColorKey): ShaderMaterial => {
+    const cached = flatCache.get(key);
     if (cached) return cached;
-    const material = new MeshBasicMaterial({ color: 0xffffff });
-    material.color = palette.colors[key];
-    basicCache.set(key, material);
+    const material = new ShaderMaterial({
+      name: `flat-${key}`,
+      vertexShader: inkVertexShader,
+      fragmentShader: flatFragmentShader,
+      uniforms: {
+        uFlatColor: { value: palette.colors[key] },
+      },
+    });
+    flatCache.set(key, material);
     return material;
   };
 
@@ -412,27 +445,6 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     return mesh;
   };
 
-  // Lights
-  const hemisphere = new HemisphereLight(0xffffff, 0x444444, palette.numbers.ambientIntensity);
-  hemisphere.color = palette.colors.ambientSky;
-  hemisphere.groundColor = palette.colors.ambientGround;
-  scene.add(hemisphere);
-
-  const sunLight = new DirectionalLight(0xffffff, palette.numbers.sunIntensity);
-  sunLight.color = palette.colors.sunLight;
-  sunLight.position.copy(palette.sunDirection).multiplyScalar(58);
-  scene.add(sunLight);
-  scene.add(sunLight.target);
-
-  const warmLights: Array<{ light: PointLight; weight: number }> = [];
-  const addWarmLight = (x: number, y: number, z: number, weight = 1): void => {
-    const light = new PointLight(0xffffff, 0, 9, 2);
-    light.color = palette.colors.lantern;
-    light.position.set(x, y, z);
-    scene.add(light);
-    warmLights.push({ light, weight });
-  };
-
   // Sky
   const sky = new Mesh(
     new SphereGeometry(180, 32, 20),
@@ -440,18 +452,14 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
       vertexShader: skyVertexShader,
       fragmentShader: skyFragmentShader,
       uniforms: {
-        uTime: timeUniform,
         uSunDirection: sunDirectionUniform,
         uSkyTop: { value: palette.colors.skyTop },
         uSkyHorizon: { value: palette.colors.skyHorizon },
-        uSkyGlow: { value: palette.colors.skyGlow },
         uSunDisc: { value: palette.colors.sunDisc },
-        uFog: fogUniform,
       },
       side: BackSide,
       depthTest: false,
       depthWrite: false,
-      fog: false,
     }),
   );
   sky.frustumCulled = false;
@@ -461,14 +469,10 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
   // Clouds
   const cloudGeometry = new PlaneGeometry(1, 1);
   const cloudSites = [
-    { x: -42, y: 18.0, z: -60, width: 28, height: 10, seed: 0.13, opacity: 0.86 },
-    { x: -12, y: 18.5, z: -68, width: 34, height: 12, seed: 0.37, opacity: 0.86 },
-    { x: 24, y: 19.5, z: -64, width: 34, height: 12, seed: 0.59, opacity: 0.88 },
-    { x: 55, y: 17.0, z: -40, width: 24, height: 9, seed: 0.73, opacity: 0.8 },
-    { x: -64, y: 17.0, z: -24, width: 26, height: 10, seed: 0.81, opacity: 0.76 },
-    { x: 60, y: 20.0, z: 14, width: 28, height: 11, seed: 0.89, opacity: 0.76 },
-    { x: -34, y: 19.0, z: 48, width: 28, height: 10, seed: 0.23, opacity: 0.7 },
-    { x: 20, y: 19.0, z: 64, width: 28, height: 10, seed: 0.49, opacity: 0.68 },
+    { x: -56, y: 20.5, z: -54, width: 31, height: 9.5, seed: 0.13, opacity: 0.88 },
+    { x: 36, y: 22.5, z: -58, width: 31, height: 9.5, seed: 0.37, opacity: 0.8 },
+    { x: 58, y: 27.0, z: -46, width: 22, height: 7.0, seed: 0.59, opacity: 0.7 },
+    { x: -77, y: 17.0, z: -30, width: 21, height: 7.0, seed: 0.71, opacity: 0.7 },
   ];
   const clouds: Mesh[] = [];
   cloudSites.forEach((site) => {
@@ -488,7 +492,6 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
       depthWrite: false,
       depthTest: true,
       side: DoubleSide,
-      fog: false,
     });
     const cloud = new Mesh(cloudGeometry, material);
     cloud.position.set(site.x, site.y, site.z);
@@ -516,15 +519,10 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     vertexShader: groundVertexShader,
     fragmentShader: groundFragmentShader,
     uniforms: {
-      uGroundEarth: { value: palette.colors.groundEarth },
-      uGroundMoss: { value: palette.colors.groundMoss },
-      uGroundStone: { value: palette.colors.groundStone },
-      uGroundInk: { value: palette.colors.groundInk },
-      uSunLight: sunLightUniform,
-      uSunDirection: sunDirectionUniform,
-      uFog: fogUniform,
-      uFogNear: fogNearUniform,
-      uFogFar: fogFarUniform,
+      uGroundLight: { value: palette.colors.groundLight },
+      uGroundWash: { value: palette.colors.groundMid },
+      uGroundDark: { value: palette.colors.groundDark },
+      uPaper: { value: palette.colors.paper },
     },
   });
   scene.add(new Mesh(groundGeometry, groundMaterial));
@@ -540,55 +538,98 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
       uniforms: {
         uTime: timeUniform,
         uWave: waveUniform,
-        uWaterDeep: { value: palette.colors.waterDeep },
-        uWaterShallow: { value: palette.colors.waterShallow },
-        uWaterFoam: { value: palette.colors.waterFoam },
-        uWaterSparkle: { value: palette.colors.waterSparkle },
-        uSunDirection: sunDirectionUniform,
-        uSunLight: sunLightUniform,
-        uFog: fogUniform,
-        uFogNear: fogNearUniform,
-        uFogFar: fogFarUniform,
+        uWaterLight: { value: palette.colors.waterLight },
+        uWaterMid: { value: palette.colors.waterMid },
+        uWaterDark: { value: palette.colors.waterDark },
+        uPondCenter: { value: new Vector2(0, POND_CZ) },
+        uPondRadii: { value: new Vector2(POND_RX, POND_RZ) },
       },
-      transparent: true,
-      depthWrite: false,
       side: FrontSide,
     }),
   );
   water.position.set(0, WATER_LEVEL, POND_CZ);
-  water.renderOrder = 1;
   scene.add(water);
 
   // Pavilion
+  const wallMaterial = ink('wall', ['paper', 'inkMist', 'inkSoft'], {
+    lightCut: 0.47,
+    darkCut: 0.05,
+    bias: 0.05,
+    roughness: 0.05,
+    frequency: 2.1,
+  });
+  const roofMaterial = ink('roof', ['inkSoft', 'inkMid', 'inkDeep'], {
+    lightCut: 0.94,
+    darkCut: 0.42,
+    bias: -0.02,
+    roughness: 0.08,
+    frequency: 1.8,
+  });
+  const roofRidgeMaterial = ink('roofRidge', ['paperShade', 'inkWash', 'inkSoft'], {
+    lightCut: 0.58,
+    darkCut: 0.05,
+    bias: 0.12,
+    roughness: 0.05,
+    frequency: 4.0,
+  });
+  const timberMaterial = ink('timber', ['cinnabarDeep', 'inkDark', 'inkDeep'], {
+    lightCut: 0.6,
+    darkCut: 0.06,
+    bias: 0.05,
+    roughness: 0.06,
+    frequency: 2.5,
+  });
+  const timberDarkMaterial = ink('timberDark', ['inkMid', 'inkDark', 'inkDeep'], {
+    lightCut: 0.72,
+    darkCut: 0.1,
+    bias: -0.05,
+    roughness: 0.05,
+    frequency: 3.0,
+  });
+  const stoneMaterial = ink('stone', ['paperShade', 'inkWash', 'inkSoft'], {
+    lightCut: 0.62,
+    darkCut: 0.12,
+    bias: 0.02,
+    roughness: 0.12,
+    frequency: 2.4,
+  });
+  const stoneDarkMaterial = ink('stoneDark', ['inkWash', 'inkSoft', 'inkMid'], {
+    lightCut: 0.66,
+    darkCut: 0.11,
+    bias: 0.03,
+    roughness: 0.12,
+    frequency: 2.4,
+  });
+
   const baseY = terrainHeight(0, -11.4);
   const pavilion = new Group();
   pavilion.position.set(0, baseY, -11.4);
   scene.add(pavilion);
 
   const floorY = 0.95;
-  addBox(pavilion, 8.8, 0.46, 6.8, 0, 0.23, 0, toon('stoneDark'));
-  addBox(pavilion, 7.9, 0.5, 5.9, 0, 0.7, 0, toon('stone'));
-  addBox(pavilion, 2.6, 0.3, 0.58, 0, 0.16, 3.58, toon('stone'));
-  addBox(pavilion, 2.5, 0.3, 0.52, 0, 0.46, 3.15, toon('stone'));
+  addBox(pavilion, 8.8, 0.46, 6.8, 0, 0.23, 0, stoneDarkMaterial);
+  addBox(pavilion, 7.9, 0.5, 5.9, 0, 0.7, 0, stoneMaterial);
+  addBox(pavilion, 2.6, 0.3, 0.58, 0, 0.16, 3.58, stoneMaterial);
+  addBox(pavilion, 2.5, 0.3, 0.52, 0, 0.46, 3.15, stoneMaterial);
 
   for (const x of [-2.7, 2.7]) {
     for (const z of [-2, 2]) {
-      addCylinder(pavilion, 0.15, 0.17, 3.15, x, floorY + 3.15 / 2, z, toon('timberRed'), 10);
-      addCylinder(pavilion, 0.23, 0.27, 0.14, x, floorY + 0.07, z, toon('stoneDark'), 12);
-      addCylinder(pavilion, 0.18, 0.18, 0.14, x, floorY + 3.07, z, toon('gold'), 10);
+      addCylinder(pavilion, 0.15, 0.17, 3.15, x, floorY + 3.15 / 2, z, timberMaterial, 10);
+      addCylinder(pavilion, 0.23, 0.27, 0.14, x, floorY + 0.07, z, stoneDarkMaterial, 12);
+      addCylinder(pavilion, 0.18, 0.18, 0.14, x, floorY + 3.07, z, flat('gold'), 10);
     }
   }
-  for (const z of [-2, 2]) addBox(pavilion, 5.92, 0.26, 0.28, 0, 4.13, z, toon('timberDark'));
-  for (const x of [-2.7, 2.7]) addBox(pavilion, 0.28, 0.26, 4.3, x, 4.13, 0, toon('timberDark'));
+  for (const z of [-2, 2]) addBox(pavilion, 5.92, 0.26, 0.28, 0, 4.13, z, timberDarkMaterial);
+  for (const x of [-2.7, 2.7]) addBox(pavilion, 0.28, 0.26, 4.3, x, 4.13, 0, timberDarkMaterial);
 
-  addBox(pavilion, 5.2, 2.95, 0.14, 0, floorY + 2.95 / 2, -2.02, toon('wall'));
+  addBox(pavilion, 5.2, 2.95, 0.14, 0, floorY + 2.95 / 2, -2.02, wallMaterial);
   for (const x of [-1.45, 1.45]) {
-    addBox(pavilion, 1.5, 1.65, 0.08, x, 2.7, -1.93, toon('timberDark'));
-    addBox(pavilion, 1.28, 1.42, 0.04, x, 2.7, -1.88, basic('window'));
+    addBox(pavilion, 1.5, 1.65, 0.08, x, 2.7, -1.93, timberDarkMaterial);
+    addBox(pavilion, 1.28, 1.42, 0.04, x, 2.7, -1.88, flat('gold'));
     for (const dx of [-0.32, 0, 0.32]) {
-      addBox(pavilion, 0.055, 1.42, 0.07, x + dx, 2.7, -1.845, toon('timberDark'));
+      addBox(pavilion, 0.055, 1.42, 0.07, x + dx, 2.7, -1.845, timberDarkMaterial);
     }
-    addBox(pavilion, 1.28, 0.055, 0.07, x, 2.7, -1.842, toon('timberDark'));
+    addBox(pavilion, 1.28, 0.055, 0.07, x, 2.7, -1.842, timberDarkMaterial);
   }
 
   const addRail = (x1: number, z1: number, x2: number, z2: number): void => {
@@ -598,12 +639,12 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     const centerX = (x1 + x2) / 2;
     const centerZ = (z1 + z2) / 2;
     const alongX = Math.abs(dx) >= Math.abs(dz);
-    addBox(pavilion, alongX ? length : 0.075, 0.075, alongX ? 0.075 : length, centerX, 1.82, centerZ, toon('timberRed'));
-    addBox(pavilion, alongX ? length : 0.055, 0.055, alongX ? 0.055 : length, centerX, 1.34, centerZ, toon('timberDark'));
+    addBox(pavilion, alongX ? length : 0.075, 0.075, alongX ? 0.075 : length, centerX, 1.82, centerZ, timberMaterial);
+    addBox(pavilion, alongX ? length : 0.055, 0.055, alongX ? 0.055 : length, centerX, 1.34, centerZ, timberDarkMaterial);
     const count = Math.max(2, Math.round(length / 0.3));
     for (let index = 1; index < count; index += 1) {
       const t = index / count;
-      addBox(pavilion, 0.05, 0.86, 0.05, x1 + dx * t, 1.38, z1 + dz * t, toon('timberDark'));
+      addBox(pavilion, 0.05, 0.86, 0.05, x1 + dx * t, 1.38, z1 + dz * t, timberDarkMaterial);
     }
   };
   addRail(-2.7, -2, -2.7, 2);
@@ -611,12 +652,12 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
   addRail(-2.7, 2, -1.25, 2);
   addRail(1.25, 2, 2.7, 2);
 
-  addCylinder(pavilion, 0.62, 0.62, 0.075, 0, 1.555, 0, toon('timberRed'), 18);
-  addCylinder(pavilion, 0.13, 0.2, 0.5, 0, 1.27, 0, toon('timberDark'), 10);
-  addCylinder(pavilion, 0.27, 0.3, 0.34, -0.9, 1.2, 0.35, toon('timberDark'), 12);
-  addCylinder(pavilion, 0.27, 0.3, 0.34, 0.9, 1.2, 0.35, toon('timberDark'), 12);
+  addCylinder(pavilion, 0.62, 0.62, 0.075, 0, 1.555, 0, timberMaterial, 18);
+  addCylinder(pavilion, 0.13, 0.2, 0.5, 0, 1.27, 0, timberDarkMaterial, 10);
+  addCylinder(pavilion, 0.27, 0.3, 0.34, -0.9, 1.2, 0.35, timberDarkMaterial, 12);
+  addCylinder(pavilion, 0.27, 0.3, 0.34, 0.9, 1.2, 0.35, timberDarkMaterial, 12);
 
-  const roof = new Mesh(createRoofGeometry(4.36, 4.72, 7.15, 0.52, 10), toon('roof'));
+  const roof = new Mesh(createRoofGeometry(4.36, 4.72, 7.15, 0.52, 10), roofMaterial);
   pavilion.add(roof);
   for (const sx of [-1, 1]) {
     for (const sz of [-1, 1]) {
@@ -629,48 +670,26 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
       for (let index = 0; index < points.length - 1; index += 1) {
         const start = points[index];
         const end = points[index + 1];
-        if (start && end) addCylinderBetween(pavilion, start, end, 0.052, toon('roofRidge'));
+        if (start && end) addCylinderBetween(pavilion, start, end, 0.052, roofRidgeMaterial);
       }
     }
   }
-  addSphere(pavilion, 0.2, 0, 7.24, 0, toon('roofRidge'));
-  addCylinder(pavilion, 0.065, 0.1, 0.55, 0, 7.57, 0, toon('gold'), 8);
-  const roofTip = new Mesh(new ConeGeometry(0.17, 0.48, 8), toon('gold'));
+  addSphere(pavilion, 0.2, 0, 7.24, 0, roofRidgeMaterial);
+  addCylinder(pavilion, 0.065, 0.1, 0.55, 0, 7.57, 0, flat('gold'), 8);
+  const roofTip = new Mesh(new ConeGeometry(0.17, 0.48, 8), flat('gold'));
   roofTip.position.set(0, 7.99, 0);
   pavilion.add(roofTip);
 
   for (const x of [-2.15, 2.15]) {
-    const lantern = addSphere(pavilion, 0.19, x, 3.82, 2.32, basic('lantern'), 1.18);
+    const lantern = addSphere(pavilion, 0.19, x, 3.82, 2.32, flat('cinnabar'), 1.18);
     lantern.renderOrder = 0;
-    addCylinder(pavilion, 0.105, 0.105, 0.055, x, 4.05, 2.32, toon('gold'), 10);
-    addCylinder(pavilion, 0.017, 0.017, 0.34, x, 3.43, 2.32, toon('gold'), 5);
-    addWarmLight(x, baseY + 3.55, 2.32 - 11.4, 1);
+    addCylinder(pavilion, 0.105, 0.105, 0.055, x, 4.05, 2.32, flat('gold'), 10);
+    addCylinder(pavilion, 0.017, 0.017, 0.34, x, 3.43, 2.32, flat('gold'), 5);
   }
-
-  // Stone lantern beside the pond
-  const lanternX = 6.8;
-  const lanternZ = 7.2;
-  const lanternY = terrainHeight(lanternX, lanternZ);
-  const stoneLantern = new Group();
-  stoneLantern.position.set(lanternX, lanternY, lanternZ);
-  scene.add(stoneLantern);
-  addCylinder(stoneLantern, 0.38, 0.44, 0.22, 0, 0.11, 0, toon('stoneDark'), 10);
-  addCylinder(stoneLantern, 0.15, 0.19, 1.25, 0, 0.84, 0, toon('stone'), 10);
-  addBox(stoneLantern, 0.68, 0.12, 0.68, 0, 1.52, 0, toon('stoneDark'));
-  addBox(stoneLantern, 0.44, 0.42, 0.44, 0, 1.8, 0, basic('lantern'));
-  for (const x of [-0.23, 0.23]) {
-    for (const z of [-0.23, 0.23]) addBox(stoneLantern, 0.055, 0.48, 0.055, x, 1.8, z, toon('stoneDark'));
-  }
-  const lanternRoof = new Mesh(new ConeGeometry(0.52, 0.38, 4), toon('stoneDark'));
-  lanternRoof.position.set(0, 2.25, 0);
-  lanternRoof.rotation.y = Math.PI / 4;
-  stoneLantern.add(lanternRoof);
-  addSphere(stoneLantern, 0.09, 0, 2.49, 0, toon('stone'));
-  addWarmLight(lanternX, lanternY + 1.8, lanternZ, 0.8);
 
   // Rocks
   const rockGeometries = [createRockGeometry(3.1), createRockGeometry(9.4), createRockGeometry(17.7)];
-  const rockMaterials = [toon('stone'), toon('stoneDark')];
+  const rockMaterials = [stoneMaterial, stoneDarkMaterial];
   const rockSites: Array<{ x: number; z: number; sx: number; sy: number; sz: number; ry: number; material: number; geometry: number }> = [
     { x: -5.2, z: -8.6, sx: 0.9, sy: 1.48, sz: 0.75, ry: 0.4, material: 0, geometry: 0 },
     { x: -5.95, z: -8.25, sx: 0.55, sy: 0.95, sz: 0.55, ry: 1.15, material: 1, geometry: 1 },
@@ -687,12 +706,11 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     scene.add(rock);
   });
   const shoreRng = mulberry32(801);
-  for (let index = 0; index < 10; index += 1) {
-    const angle = (index / 10) * TAU + 0.4;
+  for (let index = 0; index < 6; index += 1) {
+    const angle = (index / 6) * TAU + 0.4;
     const radiusFactor = 1.02 + shoreRng() * 0.13;
     const x = Math.cos(angle) * POND_RX * radiusFactor;
     const z = POND_CZ + Math.sin(angle) * POND_RZ * radiusFactor;
-    if (Math.hypot(x - lanternX, z - lanternZ) < 1.3) continue;
     const scale = 0.22 + shoreRng() * 0.36;
     const rock = new Mesh(rockGeometries[index % rockGeometries.length], rockMaterials[index % 2]);
     rock.position.set(x, terrainHeight(x, z) + scale * 0.52, z);
@@ -701,21 +719,31 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     scene.add(rock);
   }
 
-  // Distant ink-wash ridge silhouettes, built as two ring curtains so the
+  // Distant ink-wash ridge silhouettes, built as three ring curtains so the
   // skyline stays organic instead of reading as a row of cones.
-  const ridgeMaterials = new Map<string, MeshBasicMaterial>();
-  const ridgeMaterial = (key: ColorKey): MeshBasicMaterial => {
+  const ridgeMaterials = new Map<string, ShaderMaterial>();
+  const ridgeMaterial = (key: ColorKey): ShaderMaterial => {
     const cached = ridgeMaterials.get(key);
     if (cached) return cached;
-    const material = new MeshBasicMaterial({ color: 0xffffff, side: DoubleSide });
-    material.color = palette.colors[key];
+    const material = new ShaderMaterial({
+      vertexShader: ridgeVertexShader,
+      fragmentShader: ridgeFragmentShader,
+      uniforms: {
+        uRidgeColor: { value: palette.colors[key] },
+        uPaper: { value: palette.colors.paper },
+      },
+      side: DoubleSide,
+    });
     ridgeMaterials.set(key, material);
     return material;
   };
-  const farRidge = new Mesh(createRidgeGeometry(91, 5, 21, 5.4), ridgeMaterial('mountainFar'));
+  const farRidge = new Mesh(createRidgeGeometry(99, 6, 24, 5.4), ridgeMaterial('ridgeFar'));
   farRidge.frustumCulled = false;
   scene.add(farRidge);
-  const nearRidge = new Mesh(createRidgeGeometry(65, 3.4, 11.5, 12.8), ridgeMaterial('mountainNear'));
+  const middleRidge = new Mesh(createRidgeGeometry(79, 4.8, 17, 8.9), ridgeMaterial('ridgeMid'));
+  middleRidge.frustumCulled = false;
+  scene.add(middleRidge);
+  const nearRidge = new Mesh(createRidgeGeometry(58, 3.5, 11, 12.8), ridgeMaterial('ridgeNear'));
   nearRidge.frustumCulled = false;
   scene.add(nearRidge);
 
@@ -735,10 +763,10 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     false,
     'centripetal',
   );
-  const stoneCount = 28;
+  const stoneCount = 22;
   const pathStones = new InstancedMesh(
     new CylinderGeometry(0.5, 0.56, 0.12, 9),
-    toon('stone'),
+    stoneMaterial,
     stoneCount,
   );
   const dummy = new Object3D();
@@ -766,44 +794,28 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     stalkFlex[index] = stalkGeometry.attributes.position.getY(index);
   }
   stalkGeometry.setAttribute('aFlex', new BufferAttribute(stalkFlex, 1));
-  const stalkMaterial = new ShaderMaterial({
-    vertexShader: stalkVertexShader,
-    fragmentShader: stalkFragmentShader,
-    uniforms: {
-      uTime: timeUniform,
-      uWind: windUniform,
-      uStemColor: { value: palette.colors.bambooStem },
-      uSunLight: sunLightUniform,
-      uSunDirection: sunDirectionUniform,
-      uFog: fogUniform,
-      uFogNear: fogNearUniform,
-      uFogFar: fogFarUniform,
-    },
-  });
-  const leafMaterial = new ShaderMaterial({
-    vertexShader: foliageVertexShader,
-    fragmentShader: foliageFragmentShader,
-    uniforms: {
-      uTime: timeUniform,
-      uWind: windUniform,
-      uFoliageLight: { value: palette.colors.leafLight },
-      uFoliageDark: { value: palette.colors.leafDark },
-      uSunLight: sunLightUniform,
-      uSunDirection: sunDirectionUniform,
-      uFog: fogUniform,
-      uFogNear: fogNearUniform,
-      uFogFar: fogFarUniform,
-    },
-    side: DoubleSide,
-  });
+  const stalkMaterial = ink('bambooStalk', ['inkWash', 'inkSoft', 'inkDark'], {
+    lightCut: 0.58,
+    darkCut: 0.08,
+    bias: -0.02,
+    roughness: 0.06,
+    frequency: 4.2,
+    node: 'paperShade',
+  }, 'stalk');
+  const leafMaterial = ink('bambooLeaf', ['inkSoft', 'inkMid', 'inkDark'], {
+    lightCut: 0.62,
+    darkCut: 0.08,
+    bias: -0.06,
+    roughness: 0.05,
+    frequency: 4.1,
+    doubleSided: true,
+  }, 'foliage');
 
   const bambooSites: Array<[number, number]> = [
-    [-13.5, -8.5], [-11.2, -9.6], [-15.4, -4.8], [-12.6, -6.2],
-    [-16.3, -0.8], [-13.5, -1.7], [-15.2, 3.0], [-12.3, 3.4],
-    [-15.0, 6.8], [-11.8, 7.6], [-16.4, 9.2], [-9.8, 6.2],
-    [-8.6, 9.8], [-11.2, 11.6],
-    [13.6, -10.6], [15.8, -8.0], [12.8, -12.4], [15.2, -4.6],
-    [17.0, -1.0], [15.5, 2.6], [17.2, 6.2], [16.0, 10.4],
+    [-15.2, -4.8], [-13.5, -6.2], [-16.0, -0.8], [-13.4, -1.5],
+    [-14.8, 2.8], [-12.4, 3.2], [-14.6, 6.8], [-11.8, 7.4],
+    [-13.8, 10.0], [-10.2, 9.6],
+    [14.8, -8.8], [16.2, -5.6], [15.4, 1.6],
   ];
   const leafSink: BladeGeometrySink = { positions: [], flex: [] };
   const bambooRng = mulberry32(271828);
@@ -851,7 +863,7 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
   const grassRng = mulberry32(314159);
   let grassSites = 0;
   let grassAttempts = 0;
-  while (grassSites < 44 && grassAttempts < 700) {
+  while (grassSites < 18 && grassAttempts < 500) {
     grassAttempts += 1;
     let x: number;
     let z: number;
@@ -866,8 +878,6 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     }
     if (terrainHeight(x, z) < 0.055) continue;
     if (x > -4.7 && x < 4.7 && z > -15.2 && z < -7.1) continue;
-    if (Math.hypot(x - lanternX, z - lanternZ) < 0.95) continue;
-    if (Math.hypot(x - 6.8, z - 7.2) < 0.95) continue;
     grassSites += 1;
     const blades = 8 + Math.floor(grassRng() * 6);
     for (let blade = 0; blade < blades; blade += 1) {
@@ -887,22 +897,14 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
       );
     }
   }
-  const grassMaterial = new ShaderMaterial({
-    vertexShader: foliageVertexShader,
-    fragmentShader: foliageFragmentShader,
-    uniforms: {
-      uTime: timeUniform,
-      uWind: windUniform,
-      uFoliageLight: { value: palette.colors.grassLight },
-      uFoliageDark: { value: palette.colors.grassDark },
-      uSunLight: sunLightUniform,
-      uSunDirection: sunDirectionUniform,
-      uFog: fogUniform,
-      uFogNear: fogNearUniform,
-      uFogFar: fogFarUniform,
-    },
-    side: DoubleSide,
-  });
+  const grassMaterial = ink('grass', ['inkSoft', 'inkMid', 'inkDark'], {
+    lightCut: 0.63,
+    darkCut: 0.08,
+    bias: -0.08,
+    roughness: 0.05,
+    frequency: 4.2,
+    doubleSided: true,
+  }, 'foliage');
   const grass = new Mesh(finishBladeGeometry(grassSink), grassMaterial);
   grass.frustumCulled = false;
   scene.add(grass);
@@ -911,43 +913,45 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
   const padGeometry = new CircleGeometry(1, 20, 0.22, TAU - 0.44);
   padGeometry.rotateX(-Math.PI / 2);
   const padSites: Array<[number, number, number, number]> = [
-    [3.5, 2.1, 0.72, 0.4],
-    [4.4, 1.1, 0.54, 1.7],
-    [-3.2, 2.7, 0.66, 2.4],
-    [-4.6, 1.6, 0.58, 0.9],
-    [5.4, -1.5, 0.6, 3.0],
-    [4.2, -2.6, 0.74, 2.3],
-    [-2.8, -2.9, 0.6, 1.1],
-    [-5.5, -1.8, 0.5, 0.2],
-    [2.1, 3.6, 0.55, 2.8],
-    [-1.2, -3.9, 0.65, 0.7],
+    [3.8, 1.9, 0.75, 0.4],
+    [4.9, 0.6, 0.55, 1.7],
+    [-3.6, 2.4, 0.68, 2.4],
+    [-4.9, 0.9, 0.56, 0.9],
+    [-2.4, -2.6, 0.6, 1.1],
+    [4.3, -2.4, 0.7, 2.3],
   ];
+  const lotusLeafMaterial = ink('lotusLeaf', ['inkWash', 'inkSoft', 'inkDark'], {
+    lightCut: 0.78,
+    darkCut: 0.45,
+    roughness: 0.42,
+    frequency: 3.4,
+  });
+  const lotusStemMaterial = ink('lotusStem', ['inkSoft', 'inkMid', 'inkDark'], {
+    lightCut: 0.64,
+    darkCut: 0.1,
+    bias: -0.05,
+    roughness: 0.05,
+    frequency: 3.8,
+  });
+  const lotusBudMaterial = ink('lotusBud', ['cinnabar', 'cinnabarDeep', 'inkDark'], {
+    lightCut: 0.58,
+    darkCut: 0.03,
+    bias: 0.04,
+    roughness: 0.05,
+    frequency: 4.0,
+  });
   padSites.forEach(([x, z, radius, rotation]) => {
-    const pad = new Mesh(padGeometry, toon('lotusLeaf'));
+    const pad = new Mesh(padGeometry, lotusLeafMaterial);
     pad.position.set(x, WATER_LEVEL + 0.012, z);
     pad.scale.set(radius, 1, radius);
     pad.rotation.y = rotation;
     scene.add(pad);
   });
   for (const [x, z] of [[3.45, 1.9], [-3.25, 2.75]] as Array<[number, number]>) {
-    addCylinder(scene, 0.012, 0.016, 0.3, x, WATER_LEVEL + 0.13, z, toon('lotusLeaf'), 6);
-    const bud = addSphere(scene, 0.13, x, WATER_LEVEL + 0.27, z, toon('lotusPetal'), 1.55);
+    addCylinder(scene, 0.012, 0.016, 0.3, x, WATER_LEVEL + 0.13, z, lotusStemMaterial, 6);
+    const bud = addSphere(scene, 0.13, x, WATER_LEVEL + 0.27, z, lotusBudMaterial, 1.55);
     bud.rotation.z = 0.08;
   }
-
-  const applyPalette = (next: Palette): void => {
-    sunLight.position.copy(next.sunDirection).multiplyScalar(58);
-    sunLight.intensity = next.numbers.sunIntensity;
-    hemisphere.intensity = next.numbers.ambientIntensity;
-    for (const { light, weight } of warmLights) {
-      light.intensity = next.numbers.lanternIntensity * 8 * weight;
-    }
-    fogNearUniform.value = next.numbers.fogNear;
-    fogFarUniform.value = next.numbers.fogFar;
-    fog.near = next.numbers.fogNear;
-    fog.far = next.numbers.fogFar;
-  };
-  applyPalette(palette);
 
   const update = (time: number, settings: ShaderSettings): void => {
     timeUniform.value = time;
@@ -970,8 +974,7 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     });
     for (const geometry of geometries) geometry.dispose();
     for (const material of materials) material.dispose();
-    gradientMap.dispose();
   };
 
-  return { scene, camera, update, applyPalette, dispose };
+  return { scene, camera, update, dispose };
 }

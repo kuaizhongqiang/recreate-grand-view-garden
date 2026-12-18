@@ -2,13 +2,19 @@ import { PerspectiveCamera, SRGBColorSpace, Vector3, WebGLRenderer } from 'three
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { icon, type IconName } from '../ui/icons';
 import {
-  TIME_PALETTES,
-  TIME_PRESETS,
+  MOOD_PALETTES,
+  MOOD_PRESETS,
   clonePalette,
   mixPalette,
+  type MoodId,
   type Palette,
-  type TimeId,
 } from './palette';
+import { createInkPostPass } from './ink-pass';
+import {
+  SHADER_CONTROL_DEFINITIONS,
+  SHADER_DEFAULT_SETTINGS,
+  clampShaderSetting,
+} from './settings.js';
 import { createShaderWorld, type ShaderSettings } from './world';
 import './preview.css';
 
@@ -24,34 +30,33 @@ interface CameraPreset {
 }
 
 const CAMERA_PRESETS: readonly CameraPreset[] = [
-  { id: 'overview', label: '全景', icon: 'Mountain', position: [21.0, 11.2, 23.5], target: [1.6, 2.8, -4.5] },
-  { id: 'water', label: '近水', icon: 'Droplets', position: [10.5, 3.1, 12.5], target: [0.4, 1.2, -5.2] },
-  { id: 'pavilion', label: '水榭', icon: 'Landmark', position: [7.2, 5.0, 4.6], target: [0, 3.4, -10.8] },
-  { id: 'bamboo', label: '竹林', icon: 'Trees', position: [-4.6, 4.4, 7.0], target: [-12.5, 3.5, -2.2] },
+  { id: 'overview', label: '全景', icon: 'Mountain', position: [17.5, 8.0, 26.5], target: [-2.2, 2.9, -7.4] },
+  { id: 'water', label: '近水', icon: 'Droplets', position: [10.5, 3.4, 12.6], target: [-1.0, 1.6, -8.4] },
+  { id: 'pavilion', label: '水榭', icon: 'Landmark', position: [6.4, 5.2, 2.6], target: [-0.9, 4.2, -11.4] },
+  { id: 'bamboo', label: '竹林', icon: 'Trees', position: [-3.0, 3.8, 8.0], target: [-14.0, 4.0, 0.2] },
 ];
 
-const TIME_ICONS: Record<TimeId, IconName> = {
-  morning: 'Sunrise',
-  noon: 'Sun',
-  dusk: 'Sunset',
+const MOOD_ICONS: Record<MoodId, IconName> = {
+  plain: 'Feather',
+  dense: 'Cloud',
+  cinnabar: 'Sunset',
 };
 
-const DEFAULT_SETTINGS: ShaderSettings = { wind: 0.65, waves: 0.85, clouds: 0.95 };
-const TIME_TRANSITION_SECONDS = 0.85;
+const DEFAULT_SETTINGS: ShaderSettings = { ...SHADER_DEFAULT_SETTINGS };
+const MOOD_TRANSITION_SECONDS = 0.85;
 const CAMERA_TRANSITION_SECONDS = 0.95;
 
-const RANGE_DEFINITIONS: ReadonlyArray<{
-  key: RangeControl;
-  label: string;
-  icon: IconName;
-  min: number;
-  max: number;
-  step: number;
-}> = [
-  { key: 'wind', label: '风力', icon: 'Wind', min: 0, max: 1.5, step: 0.05 },
-  { key: 'waves', label: '水波', icon: 'Waves', min: 0, max: 1.8, step: 0.05 },
-  { key: 'clouds', label: '云量', icon: 'Cloud', min: 0, max: 1.5, step: 0.05 },
-];
+const RANGE_ICONS: Record<RangeControl, IconName> = {
+  wind: 'Wind',
+  waves: 'Waves',
+  clouds: 'Cloud',
+  lineWeight: 'Feather',
+  paperGrain: 'Layers',
+};
+const RANGE_DEFINITIONS = SHADER_CONTROL_DEFINITIONS.map((definition) => ({
+  ...definition,
+  icon: RANGE_ICONS[definition.key],
+}));
 
 interface CameraMove {
   fromPosition: Vector3;
@@ -63,9 +68,9 @@ interface CameraMove {
 }
 
 function previewMarkup(): string {
-  const timeButtons = TIME_PRESETS.map((preset) => `
-    <button class="sp-choice${preset.id === 'morning' ? ' is-active' : ''}" type="button" data-sp-time="${preset.id}" aria-pressed="${preset.id === 'morning'}">
-      ${icon(TIME_ICONS[preset.id], 16)}
+  const moodButtons = MOOD_PRESETS.map((preset) => `
+    <button class="sp-choice${preset.id === 'plain' ? ' is-active' : ''}" type="button" data-sp-mood="${preset.id}" aria-pressed="${preset.id === 'plain'}">
+      ${icon(MOOD_ICONS[preset.id], 16)}
       <span>${preset.label}</span>
     </button>`).join('');
   const cameraButtons = CAMERA_PRESETS.map((preset) => `
@@ -88,17 +93,17 @@ function previewMarkup(): string {
       <div class="shader-brand">
         <span class="shader-brand__seal" aria-hidden="true">观</span>
         <div>
-          <p class="shader-brand__eyebrow">水墨三维 · 渲染试验</p>
+          <p class="shader-brand__eyebrow">水墨三维 · 三渲二试验</p>
           <h1 class="shader-brand__title">Shader 预览</h1>
         </div>
       </div>
       <a class="shader-back" href="./">${icon('ArrowLeft', 16)}<span>返回界面原型</span></a>
     </header>
     <div class="shader-intro">
-      <p class="shader-intro__kicker">小场景 · 01</p>
-      <p class="shader-intro__copy">天空、云、地形、风动植被、水榭与水面。<br />简单几何体先行，验证材质方向。</p>
+      <p class="shader-intro__kicker">小场景 · 02</p>
+      <p class="shader-intro__copy">纸底、焦墨、淡墨与一点朱砂。<br />硬边色块、书写笔线与留白。</p>
     </div>
-    <aside class="shader-panel" data-shader-panel aria-label="Shader 预览调试面板">
+    <aside class="shader-panel" data-shader-panel aria-label="水墨三渲二调试面板">
       <header class="shader-panel__head">
         <div>
           <p class="shader-panel__kicker">${icon('SlidersHorizontal', 14)}<span>实时调试</span></p>
@@ -107,16 +112,16 @@ function previewMarkup(): string {
         <button class="shader-icon-button" type="button" data-sp-action="collapse-panel" aria-label="收起参数面板" title="收起参数面板">${icon('PanelRightClose', 17)}</button>
       </header>
       <div class="shader-panel__body">
-        <section class="sp-group" aria-labelledby="sp-time-title">
-          <div class="sp-group__head"><h3 id="sp-time-title">天时</h3><span data-sp-time-readout>晨岚</span></div>
-          <div class="sp-choice-row sp-choice-row--three" role="group" aria-label="选择时段">${timeButtons}</div>
+        <section class="sp-group" aria-labelledby="sp-mood-title">
+          <div class="sp-group__head"><h3 id="sp-mood-title">墨调</h3><span data-sp-mood-readout>清墨</span></div>
+          <div class="sp-choice-row sp-choice-row--three" role="group" aria-label="选择墨调">${moodButtons}</div>
         </section>
         <section class="sp-group" aria-labelledby="sp-camera-title">
           <div class="sp-group__head"><h3 id="sp-camera-title">镜头视角</h3><span>${icon('Camera', 14)}<span>可拖动</span></span></div>
           <div class="sp-choice-grid" role="group" aria-label="选择镜头视角">${cameraButtons}</div>
         </section>
         <section class="sp-group" aria-labelledby="sp-controls-title">
-          <div class="sp-group__head"><h3 id="sp-controls-title">风物参数</h3><span>实时生效</span></div>
+          <div class="sp-group__head"><h3 id="sp-controls-title">风物与笔墨</h3><span>实时生效</span></div>
           <div class="sp-ranges">${sliders}</div>
         </section>
         <div class="sp-actions">
@@ -135,7 +140,7 @@ function previewMarkup(): string {
       </footer>
     </aside>
     <button class="shader-panel-open" type="button" data-sp-action="open-panel" hidden>${icon('SlidersHorizontal', 16)}<span>渲染参数</span></button>
-    <div class="shader-caption"><span class="shader-caption__dot" aria-hidden="true"></span><span data-sp-caption>晨岚 · 全景</span></div>
+    <div class="shader-caption"><span class="shader-caption__dot" aria-hidden="true"></span><span data-sp-caption>清墨 · 全景</span></div>
     <div class="shader-hint" aria-hidden="true">拖动旋转 · 滚轮缩放 · 右键平移</div>
     <div class="shader-error" data-sp-error role="alert" hidden>当前浏览器无法初始化 WebGL。请启用硬件加速，或换用支持 WebGL 2 的桌面浏览器。</div>
   </div>`;
@@ -167,7 +172,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
   const openPanelButton = query<HTMLButtonElement>('[data-sp-action="open-panel"]');
   const collapsePanelButton = query<HTMLButtonElement>('[data-sp-action="collapse-panel"]');
   const errorMessage = query<HTMLElement>('[data-sp-error]');
-  const timeReadout = query<HTMLElement>('[data-sp-time-readout]');
+  const moodReadout = query<HTMLElement>('[data-sp-mood-readout]');
   const caption = query<HTMLElement>('[data-sp-caption]');
   const autoRotateInput = query<HTMLInputElement>('[data-sp-autorotate]');
   const stats = {
@@ -195,19 +200,25 @@ export function mountShaderPreview(root: HTMLElement): () => void {
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = SRGBColorSpace;
-  renderer.domElement.setAttribute('aria-label', '水墨三维场景：天空、云朵、竹林、水榭与水面');
+  renderer.domElement.setAttribute('aria-label', '水墨三渲二场景：留白、远山、水榭、荷塘与竹林');
   stage.append(renderer.domElement);
 
-  let timeId: TimeId = 'morning';
+  let moodId: MoodId = 'plain';
   let cameraId: CameraId = 'overview';
   const settings: ShaderSettings = { ...DEFAULT_SETTINGS };
-  const palette: Palette = clonePalette(TIME_PALETTES[timeId]);
+  const palette: Palette = clonePalette(MOOD_PALETTES[moodId]);
   let paletteFrom = clonePalette(palette);
-  let paletteTo = TIME_PALETTES[timeId];
+  let paletteTo = MOOD_PALETTES[moodId];
   let paletteProgress = 1;
 
   const world = createShaderWorld(palette);
   const camera = world.camera as PerspectiveCamera;
+  const inkPass = createInkPostPass(renderer, {
+    ink: palette.colors.inkDeep,
+    paper: palette.colors.paper,
+  });
+  inkPass.setSettings(settings);
+
   const controls = new OrbitControls(camera, renderer.domElement);
   const overview = CAMERA_PRESETS[0];
   if (overview) {
@@ -228,7 +239,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
   controls.update();
 
   let cameraMove: CameraMove | null = null;
-  const timeButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-sp-time]')];
+  const moodButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-sp-mood]')];
   const cameraButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-sp-camera]')];
   const rangeInputs = [...root.querySelectorAll<HTMLInputElement>('[data-sp-control]')];
 
@@ -240,22 +251,22 @@ export function mountShaderPreview(root: HTMLElement): () => void {
   };
 
   const updateCaption = (): void => {
-    const time = TIME_PRESETS.find((preset) => preset.id === timeId);
+    const mood = MOOD_PRESETS.find((preset) => preset.id === moodId);
     const cameraPreset = CAMERA_PRESETS.find((preset) => preset.id === cameraId);
-    const timeLabel = time?.label ?? timeId;
+    const moodLabel = mood?.label ?? moodId;
     const cameraLabel = cameraPreset?.label ?? cameraId;
-    timeReadout.textContent = timeLabel;
-    caption.textContent = `${timeLabel} · ${cameraLabel}`;
+    moodReadout.textContent = moodLabel;
+    caption.textContent = `${moodLabel} · ${cameraLabel}`;
   };
 
-  const setTimePreset = (nextId: TimeId): void => {
-    if (nextId === timeId && paletteProgress >= 1) return;
-    timeId = nextId;
+  const setMood = (nextId: MoodId): void => {
+    if (nextId === moodId && paletteProgress >= 1) return;
+    moodId = nextId;
     paletteFrom = clonePalette(palette);
-    paletteTo = TIME_PALETTES[nextId];
+    paletteTo = MOOD_PALETTES[nextId];
     paletteProgress = 0;
-    for (const button of timeButtons) {
-      const active = button.dataset.spTime === nextId;
+    for (const button of moodButtons) {
+      const active = button.dataset.spMood === nextId;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     }
@@ -286,7 +297,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
   const applySliderValue = (key: RangeControl, value: number): void => {
     const definition = RANGE_DEFINITIONS.find((entry) => entry.key === key);
     if (!definition) return;
-    const safeValue = Math.min(definition.max, Math.max(definition.min, value));
+    const safeValue = clampShaderSetting(key, value) ?? definition.defaultValue;
     settings[key] = safeValue;
     const output = root.querySelector<HTMLOutputElement>(`[data-sp-output="${key}"]`);
     if (output) output.textContent = safeValue.toFixed(2);
@@ -295,12 +306,13 @@ export function mountShaderPreview(root: HTMLElement): () => void {
       input.value = String(safeValue);
       updateRangeFill(input);
     }
+    inkPass.setSettings(settings);
   };
 
   for (const input of rangeInputs) updateRangeFill(input);
 
   const resetPreview = (): void => {
-    setTimePreset('morning');
+    setMood('plain');
     for (const definition of RANGE_DEFINITIONS) applySliderValue(definition.key, DEFAULT_SETTINGS[definition.key]);
     controls.autoRotate = false;
     autoRotateInput.checked = false;
@@ -311,7 +323,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
     'click',
     (event) => {
       const target = event.target instanceof Element
-        ? event.target.closest<HTMLElement>('[data-sp-action], [data-sp-time], [data-sp-camera]')
+        ? event.target.closest<HTMLElement>('[data-sp-action], [data-sp-mood], [data-sp-camera]')
         : null;
       if (!target || !root.contains(target)) return;
       const action = target.dataset.spAction;
@@ -331,7 +343,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
         resetPreview();
         return;
       }
-      if (target.dataset.spTime) setTimePreset(target.dataset.spTime as TimeId);
+      if (target.dataset.spMood) setMood(target.dataset.spMood as MoodId);
       else if (target.dataset.spCamera) moveCamera(target.dataset.spCamera as CameraId);
     },
     { signal },
@@ -374,6 +386,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
     renderer.setSize(Math.floor(rect.width), Math.floor(rect.height), false);
     camera.aspect = rect.width / rect.height;
     camera.updateProjectionMatrix();
+    inkPass.setSize(rect.width, rect.height, renderer.getPixelRatio());
   };
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(stage);
@@ -384,6 +397,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
   let elapsed = 0;
   let frameCount = 0;
   let statsStarted = lastTime;
+  renderer.info.autoReset = false;
 
   const tick = (now: number): void => {
     animationFrame = requestAnimationFrame(tick);
@@ -393,10 +407,9 @@ export function mountShaderPreview(root: HTMLElement): () => void {
     elapsed += delta;
 
     if (paletteProgress < 1) {
-      paletteProgress = Math.min(1, paletteProgress + rawDelta / TIME_TRANSITION_SECONDS);
+      paletteProgress = Math.min(1, paletteProgress + rawDelta / MOOD_TRANSITION_SECONDS);
       const eased = paletteProgress * paletteProgress * (3 - 2 * paletteProgress);
       mixPalette(palette, paletteFrom, paletteTo, eased);
-      world.applyPalette(palette);
     }
 
     if (cameraMove) {
@@ -416,7 +429,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
     }
 
     world.update(elapsed, settings);
-    renderer.render(world.scene, camera);
+    inkPass.render(world.scene, camera);
 
     frameCount += 1;
     const statsElapsed = now - statsStarted;
@@ -435,6 +448,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
     cancelAnimationFrame(animationFrame);
     resizeObserver.disconnect();
     controls.dispose();
+    inkPass.dispose();
     world.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
