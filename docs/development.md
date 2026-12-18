@@ -45,6 +45,9 @@ The entry page renders the interactive, landscape-only UI mockup proposed for th
 | `src/styles/mockup.css` | Landscape desktop mockup component styles |
 | `src/styles.css` | Style entry point importing tokens and mockup styles |
 | `src/viewport.js` | Retained empty Three.js viewport setup, checked through JSDoc |
+| `data/literature/hongloumeng/` | Pinned 120-chapter corpus, chapter records, and provenance manifest |
+| `data/schema/` | Proposed narrative catalog schema and empty collection template |
+| `scripts/import-hongloumeng.mjs` | Deterministic importer for the pinned upstream corpus |
 | `vite.config.ts` | Vite build configuration |
 | `tsconfig.json` | TypeScript and JavaScript typechecking configuration |
 | `public/images/ui/` | Generated illustrations and `manifest.json` provenance records |
@@ -52,6 +55,8 @@ The entry page renders the interactive, landscape-only UI mockup proposed for th
 | `public/models/` | Reserved location for runtime model exports served by Vite |
 
 TypeScript also checks the plain JavaScript router and viewport because `tsconfig.json` enables `allowJs` and `checkJs`. Keep new plain JavaScript modules typed with JSDoc rather than disabling those checks.
+
+The pinned literature corpus and schema live under `data/`; the [literature data guide](data-model.md) documents import commands, provenance, and schema boundaries. They are reference data and are not bundled into the UI mockup.
 
 ## Dependencies
 

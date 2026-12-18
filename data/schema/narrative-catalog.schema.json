@@ -1,0 +1,862 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gvg:schema:narrative-catalog:1",
+  "title": "Grand View Garden narrative catalog",
+  "description": "Proposed schema for source-backed characters, relationships, locations, narrative events, and scene links. It stores stable catalog facts, not runtime save data, dialogue scripts, or generated content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "work",
+    "sources",
+    "chapters",
+    "characters",
+    "relationships",
+    "locations",
+    "events",
+    "scenes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "work": {
+      "$ref": "#/$defs/Work"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Source"
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Chapter"
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Character"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Relationship"
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Location"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Event"
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Scene"
+      }
+    }
+  },
+  "$defs": {
+    "WorkId": {
+      "type": "string",
+      "pattern": "^work-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "SourceId": {
+      "type": "string",
+      "pattern": "^source-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "ChapterId": {
+      "type": "string",
+      "pattern": "^chapter-(?:00[1-9]|0[1-9][0-9]|1[01][0-9]|120)$"
+    },
+    "CharacterId": {
+      "type": "string",
+      "pattern": "^character-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "RelationshipId": {
+      "type": "string",
+      "pattern": "^relationship-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "LocationId": {
+      "type": "string",
+      "pattern": "^location-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "EventId": {
+      "type": "string",
+      "pattern": "^event-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "SceneId": {
+      "type": "string",
+      "pattern": "^scene-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "AnchorId": {
+      "type": "string",
+      "pattern": "^anchor-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "SourceRef": {
+      "type": "object",
+      "description": "A reproducible pointer into the imported corpus. Paragraph indexes are one-based within the chapter's paragraphs array.",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "chapterId"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/SourceId"
+        },
+        "chapterId": {
+          "$ref": "#/$defs/ChapterId"
+        },
+        "paragraphStart": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paragraphEnd": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "SourceRefList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      }
+    },
+    "Work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "language"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/WorkId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alternativeTitles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2
+        },
+        "description": {
+          "type": "string"
+        },
+        "authorCredits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AuthorCredit"
+          }
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceId"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "AuthorCredit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "role"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "author",
+            "attributed_author",
+            "editor",
+            "continuation_author",
+            "translator",
+            "other"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "description": "Free-text scope such as a chapter range or explicitly uncertain attribution."
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "license"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/SourceId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "primary_text",
+            "critical_edition",
+            "reference",
+            "other"
+          ]
+        },
+        "edition": {
+          "type": "string"
+        },
+        "script": {
+          "enum": [
+            "Hant",
+            "Hans",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rightsNote": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "upstreamRepository": {
+          "type": "string",
+          "format": "uri"
+        },
+        "upstreamCommit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "localPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modifications": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "Chapter": {
+      "type": "object",
+      "description": "A catalog record for one chapter. The imported prose itself lives in data/literature/.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "number",
+        "title",
+        "sourceId"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ChapterId"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceId": {
+          "$ref": "#/$defs/SourceId"
+        },
+        "textPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "NameVariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "kind"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "courtesy_name",
+            "art_name",
+            "childhood_name",
+            "religious_name",
+            "title",
+            "rank",
+            "nickname",
+            "other"
+          ]
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        }
+      }
+    },
+    "Character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "canonicalName",
+        "nameVariants",
+        "gender",
+        "narrativeRoles",
+        "appearanceChapterIds",
+        "residenceLocationIds",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/CharacterId"
+        },
+        "canonicalName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nameVariants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NameVariant"
+          }
+        },
+        "gender": {
+          "enum": [
+            "female",
+            "male",
+            "other",
+            "unspecified"
+          ]
+        },
+        "narrativeRoles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "central",
+              "major",
+              "supporting",
+              "minor",
+              "mentioned"
+            ]
+          }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "firstAppearanceChapterId": {
+          "$ref": "#/$defs/ChapterId"
+        },
+        "appearanceChapterIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChapterId"
+          }
+        },
+        "residenceLocationIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LocationId"
+          }
+        },
+        "assetKeys": {
+          "type": "array",
+          "description": "Optional stable keys for future portraits, models, or voices. Assets remain outside this catalog.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "Relationship": {
+      "type": "object",
+      "description": "A directed or symmetric edge between two character records. When directed is false, from and to are unordered endpoints.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fromCharacterId",
+        "toCharacterId",
+        "kind",
+        "type",
+        "directed",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/RelationshipId"
+        },
+        "fromCharacterId": {
+          "$ref": "#/$defs/CharacterId"
+        },
+        "toCharacterId": {
+          "$ref": "#/$defs/CharacterId"
+        },
+        "kind": {
+          "enum": [
+            "kinship",
+            "marriage",
+            "service",
+            "friendship",
+            "rivalry",
+            "romantic",
+            "patronage",
+            "other"
+          ]
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Open vocabulary for the specific relation, for example parent_of, spouse_of, or servant_of."
+        },
+        "label": {
+          "type": "string"
+        },
+        "directed": {
+          "type": "boolean"
+        },
+        "validFromEventId": {
+          "$ref": "#/$defs/EventId"
+        },
+        "validToEventId": {
+          "$ref": "#/$defs/EventId"
+        },
+        "confidence": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "disputed"
+          ]
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "Occupancy": {
+      "type": "object",
+      "description": "A character's residence or presence at a location, optionally bounded by events.",
+      "additionalProperties": false,
+      "required": [
+        "characterId",
+        "sourceRefs"
+      ],
+      "properties": {
+        "characterId": {
+          "$ref": "#/$defs/CharacterId"
+        },
+        "role": {
+          "type": "string"
+        },
+        "fromEventId": {
+          "$ref": "#/$defs/EventId"
+        },
+        "toEventId": {
+          "$ref": "#/$defs/EventId"
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "Location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "aliases",
+        "kind",
+        "parentId",
+        "appearanceChapterIds",
+        "occupancies",
+        "sceneIds",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/LocationId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Open vocabulary, for example residence, hall, pavilion, water, path, gate, garden, region, or other."
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocationId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "firstMentionChapterId": {
+          "$ref": "#/$defs/ChapterId"
+        },
+        "appearanceChapterIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChapterId"
+          }
+        },
+        "occupancies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Occupancy"
+          }
+        },
+        "sceneIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SceneId"
+          }
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "ChapterRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromChapterId",
+        "toChapterId"
+      ],
+      "properties": {
+        "fromChapterId": {
+          "$ref": "#/$defs/ChapterId"
+        },
+        "toChapterId": {
+          "$ref": "#/$defs/ChapterId"
+        }
+      }
+    },
+    "StoryTime": {
+      "type": "object",
+      "description": "Narrative time expressed without forcing an unsupported calendar date. Relative ordering uses another event.",
+      "additionalProperties": false,
+      "required": [
+        "precision"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "precision": {
+          "enum": [
+            "day",
+            "season",
+            "year",
+            "era",
+            "relative",
+            "unknown"
+          ]
+        },
+        "relativeToEventId": {
+          "$ref": "#/$defs/EventId"
+        },
+        "relation": {
+          "enum": [
+            "before",
+            "after",
+            "same_time",
+            "overlaps",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "EventLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eventId",
+        "relation"
+      ],
+      "properties": {
+        "eventId": {
+          "$ref": "#/$defs/EventId"
+        },
+        "relation": {
+          "enum": [
+            "causes",
+            "prevents",
+            "foreshadows",
+            "parallel",
+            "other"
+          ]
+        }
+      }
+    },
+    "Event": {
+      "type": "object",
+      "description": "A curated story beat. timelinePosition is its display order in story time; chapterRange is where the text tells it.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "timelinePosition",
+        "storyTime",
+        "chapterRange",
+        "participantCharacterIds",
+        "locationIds",
+        "sourceRefs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string"
+        },
+        "timelinePosition": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "One-based display order in story time. Values are unique within a catalog."
+        },
+        "storyTime": {
+          "$ref": "#/$defs/StoryTime"
+        },
+        "chapterRange": {
+          "$ref": "#/$defs/ChapterRange"
+        },
+        "participantCharacterIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CharacterId"
+          }
+        },
+        "locationIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LocationId"
+          }
+        },
+        "relatedEvents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EventLink"
+          }
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "SceneAnchor": {
+      "type": "object",
+      "description": "A stable point future modes can use for spawning, viewpoints, interaction, triggers, or audio. Coordinates are project-defined until the scene coordinate contract is fixed.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "position"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AnchorId"
+        },
+        "kind": {
+          "enum": [
+            "spawn",
+            "viewpoint",
+            "interaction",
+            "trigger",
+            "audio"
+          ]
+        },
+        "position": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false
+        },
+        "rotationY": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "label": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "Scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "status",
+        "locationIds",
+        "anchors"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/SceneId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "blockout",
+            "in_review",
+            "production",
+            "retired"
+          ]
+        },
+        "locationIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LocationId"
+          }
+        },
+        "assetKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SceneAnchor"
+          }
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

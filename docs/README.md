@@ -15,6 +15,7 @@ This index routes contributors to the project's human-facing guides. Each in-sco
 
 - [UI mockup guide](ui-mockup.md): landscape routes, components, themes, tokens, review controls, and artwork provenance.
 - [Development guide](development.md): local commands, web scaffold, dependencies, verification, and the Blender workflow.
+- [Literature corpus and narrative data model](data-model.md): pinned source, imported text structure, JSON Schema, empty template, and extension boundaries.
 - [Bilingual documentation contract](i18n/README.md): the three-file pairing model, scope, translation rules, and consistency records.
 - [README screenshot manifest](assets/manifest.json): source, author, license, capture viewport, route, theme, byte counts, and checksums for the two documentation captures.
 

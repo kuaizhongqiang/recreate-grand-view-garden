@@ -45,6 +45,9 @@ npm run preview
 | `src/styles/mockup.css` | 横向桌面原型的组件样式 |
 | `src/styles.css` | 导入令牌与原型样式的样式入口 |
 | `src/viewport.js` | 仍保留、通过 JSDoc 接受类型检查的空 Three.js 视口初始化代码 |
+| `data/literature/hongloumeng/` | 固定来源的 120 回语料、回目记录与来源清单 |
+| `data/schema/` | 叙事目录 Schema 提案与空集合模板 |
+| `scripts/import-hongloumeng.mjs` | 针对固定上游语料的确定性导入脚本 |
 | `vite.config.ts` | Vite 构建配置 |
 | `tsconfig.json` | TypeScript 与 JavaScript 类型检查配置 |
 | `public/images/ui/` | 生成的插画与 `manifest.json` 来源记录 |
@@ -52,6 +55,8 @@ npm run preview
 | `public/models/` | 预留的运行时模型导出位置，由 Vite 静态提供 |
 
 `tsconfig.json` 开启了 `allowJs` 与 `checkJs`，因此 TypeScript 也会检查纯 JavaScript 路由器与视口。新增纯 JavaScript 模块时请继续用 JSDoc 标注类型，不要关闭这些检查。
+
+固定来源的文献语料与 Schema 位于 `data/` 下；[文献数据指南](data-model.zh.md)说明导入命令、来源与 Schema 边界。它们属于参考资料，不会打包进 UI 原型。
 
 ## 依赖
 

@@ -15,6 +15,7 @@
 
 - [UI 原型指南](ui-mockup.zh.md)：横向路由、组件、主题、令牌、评审控件与美术来源记录。
 - [开发指南](development.zh.md)：本地命令、Web 脚手架、依赖、验证与 Blender 工作流。
+- [文献语料与叙事数据模型](data-model.zh.md)：固定来源、导入文本结构、JSON Schema、空模板与扩展边界。
 - [双语文档契约](i18n/README.zh.md)：三文件配对模型、范围、翻译规则与一致性记录。
 - [README 截图清单](assets/manifest.json)：两张文档截图的来源、作者、许可证、采集视口、路由、主题、字节数与校验和。
 

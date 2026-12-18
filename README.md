@@ -15,7 +15,7 @@ Grand View Garden is building an explorable 3D interpretation of the novel's gar
 
 ## Current status
 
-> **Current stage: interface prototype.** The project does not yet include a playable 3D garden, an approved planning baseline, a Windows wrapper, a backend, or a published release. Mockup labels, dialogue, and visual values remain review proposals.
+> **Current stage: interface prototype and startup foundations.** The repository now includes a pinned 120-chapter literature corpus and a proposed narrative data model alongside the UI mockup. It does not yet include a playable 3D garden, an approved planning baseline, a Windows wrapper, a backend, or a published release. Mockup labels, dialogue, and visual values remain review proposals.
 
 ## What is in the repository
 
@@ -24,9 +24,10 @@ Grand View Garden is building an explorable 3D interpretation of the novel's gar
 | Interactive prototype | Four hash routes, seven named components, selectable places and hotspots, keyboard dialogue responses, and a landscape desktop layout reviewed at `1280x720`, `1440x900`, and `1920x1080`. |
 | Design system | Two complete themes sharing one semantic token surface, with live token and layer review sheets. |
 | Artwork | Seven original AI-assisted illustrations: three scenes in both themes plus one character portrait, each registered with prompt, model, license, dimensions, and checksum. |
+| Literature data | A 120-chapter traditional-script corpus with checksums, plus a proposed JSON Schema and empty template for narrative data. No character, event, or location records are filled in. |
 | 3D foundation | Vite + TypeScript + JavaScript + CSS + HTML, with Three.js installed and `src/viewport.js` retained. The current mockup does not mount a 3D scene. |
 | Modeling | Blender inspection, modeling, export, and provenance conventions documented for agent-assisted work. No `.blend` sources or `.glb` models have been committed yet. |
-| Planning | Formal planning documents are unfinished. No scene list, architectural layout, script, or final art specification is approved. |
+| Planning | The literature and data-model guide is the first planning input. The overall roadmap, scene list, architectural layout, script, and final art specification remain unapproved. |
 
 ## Quick start
 
@@ -57,6 +58,7 @@ npm run preview
 | `src/` | Vite application code for routing, components, icons, theme tokens, and interactions. See the [web interface guide](src/README.md). |
 | `src/styles/` | Semantic design tokens, complete dark and light theme blocks, and token-driven mockup styles. |
 | `scripts/` | Dependency-free Node.js validators and tests for documentation, policy, and UI integrity. See the [validation guide](scripts/README.md). |
+| `data/` | Pinned literature corpus and the proposed narrative catalog schema. See the [literature data guide](docs/data-model.md). |
 | `public/images/ui/` | Generated illustrations, their provenance manifest, and the [artwork guide](public/images/ui/README.md). |
 | `docs/` | Product, UI, development, and bilingual documentation guides, indexed by the [documentation index](docs/README.md). |
 | `blender/` | Reserved workspace for editable sources and reproducible modeling scripts. See the [Blender guide](blender/README.md). |
