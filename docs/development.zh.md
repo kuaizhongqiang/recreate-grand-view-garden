@@ -2,7 +2,7 @@
 
 [English](development.md) | 中文
 
-本指南介绍最小 Web 脚手架与 Blender 在智能体辅助建模中的角色，不定义场景内容、美术方向或已批准的策划基线。
+本指南介绍当前 Web UI 原型、本地验证与 Blender 在智能体辅助建模中的角色，不定义最终场景内容、最终美术方向或已批准的策划基线。
 
 ## 前置条件
 
@@ -29,33 +29,43 @@ npm run preview
 
 `npm run build` 先运行 TypeScript 检查，再由 Vite 写入 `dist/`。可复现安装从 `npm ci` 开始；只有在有意修改依赖时才运行 `npm install`，并提交更新后的 `package-lock.json`。
 
-## 当前脚手架
+## 当前 Web 界面
 
-页面有意只包含中性占位说明与空的 Three.js 视口。目前没有任何园林、建筑、角色或其他场景素材，中性占位配色也不代表最终美术方向。
+入口页面渲染为 HTML 与 Windows 外壳提案的可交互横向 UI 原型。它包含四条 hash 路由、所需界面组件与完整的明暗两套主题。目前尚无三维园林或建筑场景；`src/viewport.js` 仍保留，但原型不挂载它。原型中的数值、地点名称与对白是评审提案，不是已定稿的设计规格。
 
 | 路径 | 作用 |
 | --- | --- |
-| `index.html` | HTML 外壳与占位说明 |
-| `src/main.ts` | TypeScript 入口 |
-| `src/viewport.js` | 通过 JSDoc 接受类型检查的纯 JavaScript 视口初始化代码 |
-| `src/styles.css` | 中性布局样式 |
+| `index.html` | UI 原型的 HTML 外壳 |
+| `src/main.ts` | TypeScript 入口与原型挂载 |
+| `src/ui/app.ts` | 四路由渲染、评审控件与主题交互 |
+| `src/ui/router.js` | 通过 JSDoc 接受类型检查的纯 JavaScript hash 路由器 |
+| `src/ui/icons.ts` | Lucide 具名图标导入与 SVG 图标渲染器 |
+| `src/ui/content.ts` | 临时的地点、热点、对谈与功能内容 |
+| `src/styles/tokens.css` | 共用设计令牌及完整的明暗两套主题块 |
+| `src/styles/mockup.css` | 横向桌面原型的组件样式 |
+| `src/styles.css` | 导入令牌与原型样式的样式入口 |
+| `src/viewport.js` | 仍保留、通过 JSDoc 接受类型检查的空 Three.js 视口初始化代码 |
 | `vite.config.ts` | Vite 构建配置 |
 | `tsconfig.json` | TypeScript 与 JavaScript 类型检查配置 |
+| `public/images/ui/` | 生成的插画与 `manifest.json` 来源记录 |
 | `blender/` | 预留的可编辑 Blender 源素材位置 |
 | `public/models/` | 预留的运行时模型导出位置，由 Vite 静态提供 |
 
-`tsconfig.json` 开启了 `allowJs` 与 `checkJs`，因此 TypeScript 也会检查纯 JavaScript 文件。新增纯 JavaScript 模块时请继续用 JSDoc 标注类型，不要关闭这些检查。
+`tsconfig.json` 开启了 `allowJs` 与 `checkJs`，因此 TypeScript 也会检查纯 JavaScript 路由器与视口。新增纯 JavaScript 模块时请继续用 JSDoc 标注类型，不要关闭这些检查。
 
 ## 依赖
 
 | 包 | 类型 | 用途 | 许可证 |
 | --- | --- | --- | --- |
-| `three` | 运行时 | 空视口使用的 Three.js 渲染器 | MIT |
+| `three` | 运行时 | 为后续三维场景接入保留的 Three.js 运行时 | MIT |
+| `lucide` | 运行时 | 通过 tree-shaking 具名导入使用的单一来源矢量界面图标 | ISC |
 | `vite` | 开发 | 开发服务器与生产打包 | MIT |
 | `typescript` | 开发 | TypeScript 与 JSDoc 类型检查 | Apache-2.0 |
 | `@types/three` | 开发 | Three.js 的 TypeScript 类型声明 | MIT |
 
 精确解析的版本记录在 `package.json` 与 `package-lock.json` 中。新增依赖时，Pull Request 必须说明明确需求、许可证与维护理由；不要为了小功能引入庞大依赖。
+
+生成的插画是静态 WebP 文件。提示词、模型、生成模式、校验和与许可证记录在 `public/images/ui/manifest.json`；运行时、构建流程与仓库都不包含图片生成客户端或 API 密钥。
 
 ## 验证
 

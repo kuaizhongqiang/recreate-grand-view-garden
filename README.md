@@ -6,8 +6,8 @@ An open-source project recreating the Grand View Garden from *Dream of the Red C
 
 ## Project Status
 
-- Current stage: repository governance, collaboration infrastructure, and a minimal web scaffold are in place. The planning documents are still being written.
-- The scaffold supplies an empty Three.js viewport and a neutral placeholder note. It does not yet contain a playable 3D scene, garden models, an approved planning baseline, or a published release.
+- Current stage: repository governance, collaboration infrastructure, the minimal web scaffold, and the first UI mockup are in place. The planning documents are still being written.
+- The UI mockup is an interactive, landscape-only proposal for HTML and a future Windows shell. It includes four hash routes, the requested interface components, two complete themes, and original generated artwork. It does not yet contain a playable 3D scene, garden models, an approved planning baseline, a Windows wrapper, or a published release.
 - Confirmed web stack: Vite + TypeScript + JavaScript + CSS + HTML.
 - Modeling workflow: Blender is the agent-facing intermediary. No `.blend` sources or exported models have been committed yet.
 - Human-facing documentation uses paired files (`.md`, `.zh.md`, `.i18n.yaml`). Agent-facing files in `AGENTS.md` and `.agents/` are English-only. The project uses the MIT License.
@@ -16,10 +16,10 @@ An open-source project recreating the Grand View Garden from *Dream of the Red C
 
 | Topic | Current convention | Status |
 | --- | --- | --- |
-| Web application | Vite + TypeScript + JavaScript + CSS + HTML | Confirmed stack; minimal scaffold in place |
-| 3D runtime | Three.js | Initial runtime direction; installed and wired to an empty viewport |
+| Web application | Vite + TypeScript + JavaScript + CSS + HTML | Confirmed stack; interactive UI mockup in place |
+| 3D runtime | Three.js | Initial runtime direction; installed, with `src/viewport.js` retained; mockup does not mount it |
 | 3D modeling | Blender as the agent-facing intermediary | Project skill and workflow documented; no assets yet |
-| Art direction | Ink-wash 3D and cel-shaded rendering | Initial direction; not finalized |
+| Art direction | Ink-wash 3D and cel-shaded rendering for scenes; Chinese lacquer-and-ink UI direction for the mockup | 3D direction remains initial; UI mockup is a review proposal |
 | Documentation language | Human docs: `.md` + `.zh.md` + `.i18n.yaml`; agent files: English-only | In effect |
 | Open-source license | MIT | In effect |
 
@@ -32,6 +32,8 @@ The planning documents are not finished. Until a planning baseline is reviewed a
 - [GOVERNANCE.md](GOVERNANCE.md): branch model, review requirements, merge rules, and how to change them.
 - [SECURITY.md](SECURITY.md): how to report security problems privately.
 - [Development guide](docs/development.md): local commands, the web scaffold, dependencies, and the Blender workflow.
+- [UI mockup guide](docs/ui-mockup.md): landscape routes, components, themes, tokens, artwork provenance, and the icon and no-emoji policy.
+- [UI artwork manifest](public/images/ui/manifest.json): generated illustration prompts, model, checksums, and licenses.
 - [Bilingual documentation contract](docs/i18n/README.md): the three-file pairing model, language switchers, structural parity, and consistency records.
 - [Bilingual documentation skill](.agents/skills/bilingual-docs/SKILL.md): a pointer-only entry that routes agents to `AGENTS.md`; it contains no independent rules.
 - [Repository management skill](.agents/skills/repo-management/SKILL.md): a pointer-only entry that routes agents to `AGENTS.md`; it contains no independent rules.
@@ -51,11 +53,11 @@ npm run dev
 
 `npm run build` typechecks and writes production assets to `dist/`; `npm run preview` serves that build. `npm test` runs the validator suite, and `npm run check` runs the TypeScript, bilingual pairing, and repository policy checks. See the [development guide](docs/development.md) for the dependency list and Blender workflow.
 
-The page is intentionally minimal: it contains only a neutral placeholder note and an empty Three.js viewport. No scene content has been implemented.
+The current page renders the landscape UI mockup. Use the top review bar to switch routes, themes, the token sheet, and component layers. The page is not a final game client and does not yet mount the Three.js viewport.
 
 ## Contributing
 
-Before starting, read [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md). If you use an AI coding agent, tell it to read [AGENTS.md](AGENTS.md) first. The `main` branch is protected. Every change goes through a pull request linked to an issue, passes review and automated checks, and enters the trunk as a squash merge.
+Before starting, read [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md). If you use an AI coding agent, tell it to read [AGENTS.md](AGENTS.md) first. Formal project content must not use emoji; interface icons use the locked, ISC-licensed Lucide library. The `main` branch is protected. Every change goes through a pull request linked to an issue, passes review and automated checks, and enters the trunk as a squash merge.
 
 ## License
 

@@ -1,0 +1,322 @@
+/*
+ * Grand View Garden UI design tokens.
+ *
+ * Shared geometry, typography, spacing and motion live in :root. The two
+ * complete semantic themes, "玄夜" (dark) and "晨笺" (light), expose the same
+ * token names so components switch appearance without duplicating markup.
+ * Art palettes are tokens too; the original SVG scenes consume them directly.
+ */
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  /* Typography */
+  --font-brush: "STKaiti", "KaiTi", "Kaiti SC", "FangSong", "Noto Serif SC", serif;
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --font-body: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --font-ui: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", "Consolas", monospace;
+
+  --text-2xs: 0.625rem;
+  --text-micro: 0.6875rem;
+  --text-caption: 0.75rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
+  --text-title-sm: 1.5rem;
+  --text-title-md: 2rem;
+  --text-title-lg: 2.75rem;
+  --text-display: clamp(6.5rem, 11vw, 11.75rem);
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.38;
+  --leading-body: 1.75;
+  --tracking-tight: 0.02em;
+  --tracking-normal: 0.04em;
+  --tracking-wide: 0.12em;
+  --tracking-widest: 0.24em;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Shape and stroke */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+  --bevel-sm: 6px;
+  --bevel-md: 10px;
+  --stroke-1: 1px;
+  --stroke-2: 2px;
+
+  /* Sizing */
+  --size-bar: 58px;
+  --size-hit: 40px;
+  --size-icon-xs: 14px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-icon-xl: 30px;
+  --hud-inset: clamp(1.25rem, 2.25vw, 2.5rem);
+  --panel-width: 21.5rem;
+  --mini-map-width: 15.25rem;
+  --info-width: 39rem;
+  --dialog-width: min(66rem, calc(100% - 6rem));
+
+  /* Layers inside one mockup stage */
+  --z-scene: 0;
+  --z-atmosphere: 1;
+  --z-pin: 10;
+  --z-hud: 20;
+  --z-float: 30;
+  --z-dialog: 40;
+  --z-scrim: 45;
+  --z-sheet: 50;
+
+  /* Motion */
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+  --duration-enter: 800ms;
+  --ease-silk: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Raw ink, paper, gold, cinnabar and jade pigments */
+  --ink-1000: #060706;
+  --ink-950: #0a0c0a;
+  --ink-900: #10130f;
+  --ink-850: #151812;
+  --ink-800: #1c1e17;
+  --ink-700: #2a2b21;
+  --paper-50: #fbf6e8;
+  --paper-100: #f1e8d4;
+  --paper-200: #dfd1b6;
+  --paper-300: #c5b391;
+  --paper-400: #a18d6c;
+  --paper-500: #77664f;
+  --gold-100: #f6e4b6;
+  --gold-200: #e6cc96;
+  --gold-300: #d3b47d;
+  --gold-400: #b69056;
+  --gold-500: #937044;
+  --gold-600: #715430;
+  --gold-700: #513b20;
+  --cinnabar-300: #db8d77;
+  --cinnabar-400: #c36854;
+  --cinnabar-500: #a34536;
+  --cinnabar-600: #833025;
+  --cinnabar-700: #62221b;
+  --jade-200: #c0d2c8;
+  --jade-300: #9bb7ab;
+  --jade-400: #7d9e90;
+  --jade-500: #567a6e;
+  --jade-600: #3b5d53;
+  --jade-700: #28433c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-canvas: #090b09;
+  --surface-scene: #0a0d0a;
+  --surface-panel: rgba(13, 15, 12, 0.84);
+  --surface-panel-solid: #12150f;
+  --surface-raised: rgba(26, 28, 20, 0.88);
+  --surface-inset: rgba(3, 5, 4, 0.42);
+  --surface-hover: rgba(218, 192, 136, 0.09);
+  --surface-selected: rgba(209, 177, 113, 0.16);
+  --topbar-bg: #0b0d0a;
+  --topbar-border: rgba(202, 171, 112, 0.22);
+  --topbar-active-bg: linear-gradient(180deg, rgba(207, 174, 105, 0.03), rgba(207, 174, 105, 0.13));
+  --text-primary: #f2e8d3;
+  --text-secondary: #c9bca2;
+  --text-muted: #998d78;
+  --text-inverse: #1a130a;
+  --text-accent: #e3c68e;
+  --accent-primary: #d2b27a;
+  --accent-bright: #f3dfb5;
+  --accent-muted: #947b55;
+  --accent-cinnabar: #c46955;
+  --accent-jade: #86a89a;
+  --line-subtle: rgba(212, 185, 134, 0.2);
+  --line-strong: rgba(220, 190, 132, 0.46);
+  --line-glow: rgba(244, 216, 162, 0.78);
+  --line-cinnabar: rgba(197, 102, 82, 0.62);
+  --gradient-gold-text: linear-gradient(180deg, #fff3d2 0%, #e0c58f 42%, #a57d48 100%);
+  --gradient-panel: linear-gradient(145deg, rgba(28, 28, 20, 0.93) 0%, rgba(12, 14, 11, 0.9) 58%, rgba(18, 16, 12, 0.93) 100%);
+  --gradient-panel-strong: linear-gradient(145deg, rgba(24, 24, 17, 0.98) 0%, rgba(10, 12, 9, 0.98) 100%);
+  --gradient-button: linear-gradient(135deg, #ebd19a 0%, #bf955b 100%);
+  --gradient-button-hover: linear-gradient(135deg, #f7e2b4 0%, #d0a86d 100%);
+  --gradient-vignette: radial-gradient(ellipse at center, transparent 42%, rgba(3, 5, 4, 0.44) 100%);
+  --gradient-top-scrim: linear-gradient(180deg, rgba(4, 6, 5, 0.72) 0%, rgba(4, 6, 5, 0.3) 55%, transparent 100%);
+  --gradient-bottom-scrim: linear-gradient(0deg, rgba(3, 5, 4, 0.76) 0%, rgba(3, 5, 4, 0.24) 48%, transparent 100%);
+  --shadow-panel: 0 1.2rem 3.5rem rgba(0, 0, 0, 0.48), 0 0.15rem 0.5rem rgba(0, 0, 0, 0.28);
+  --shadow-panel-soft: 0 0.75rem 2rem rgba(0, 0, 0, 0.36);
+  --shadow-dialog: 0 2rem 5rem rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  --shadow-button: 0 0.5rem 1.6rem rgba(0, 0, 0, 0.36);
+  --shadow-ornament: 0 0 1rem rgba(225, 190, 122, 0.25);
+  --focus-ring: #f8e5ba;
+  --overlay-scrim: rgba(4, 6, 5, 0.62);
+  --selection-bg: rgba(208, 170, 105, 0.34);
+  --scrollbar-thumb: rgba(209, 183, 137, 0.34);
+  --seal-bg: linear-gradient(145deg, #a44837, #74281f);
+  --seal-text: #f8e7cb;
+  --button-text: #1c140b;
+  --icon-contrast: #f6e7cb;
+  --card-glow: rgba(224, 190, 126, 0.12);
+
+  --art-sky-0: #070b0b;
+  --art-sky-1: #101714;
+  --art-sky-2: #1a1a12;
+  --art-celestial-core: #efdcab;
+  --art-celestial-edge: #a8854e;
+  --art-celestial-halo: #c6a46c;
+  --art-cloud: #d2bf94;
+  --art-far: #18231e;
+  --art-mid: #0f1714;
+  --art-near: #070a09;
+  --art-ridge: #aa9266;
+  --art-line: #ceb17a;
+  --art-mist: #d2bf96;
+  --art-roof-top: #1d1a13;
+  --art-roof-bottom: #090a08;
+  --art-wall: #1b1811;
+  --art-pillar: #59442b;
+  --art-window: #d3a05a;
+  --art-window-glow: #e2b46e;
+  --art-branch: #080b09;
+  --art-foliage: #18251f;
+  --art-foliage-light: #4c6659;
+  --art-bamboo-0: #0b1411;
+  --art-bamboo-1: #1a2d24;
+  --art-bamboo-2: #426253;
+  --art-lantern: #e8ac5c;
+  --art-water: #182a25;
+  --art-water-line: #69867a;
+
+  --map-ground-0: #252c20;
+  --map-ground-1: #171d16;
+  --map-ground-2: #0c100d;
+  --map-water: #1b322d;
+  --map-water-line: #6f9084;
+  --map-land: #252d21;
+  --map-land-line: #928967;
+  --map-path: #c8b583;
+  --map-tree: #2d4235;
+  --map-tree-light: #597362;
+  --map-ridge: #485043;
+  --map-building: #5b452f;
+  --map-roof: #a3804b;
+  --map-accent: #d8b880;
+  --map-mist: #c5b993;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --surface-canvas: #dfd5c1;
+  --surface-scene: #e8dfcc;
+  --surface-panel: rgba(250, 244, 230, 0.9);
+  --surface-panel-solid: #f0e6d0;
+  --surface-raised: rgba(255, 251, 242, 0.9);
+  --surface-inset: rgba(83, 64, 39, 0.06);
+  --surface-hover: rgba(105, 76, 39, 0.08);
+  --surface-selected: rgba(139, 94, 38, 0.13);
+  --topbar-bg: #f1e8d6;
+  --topbar-border: rgba(91, 66, 36, 0.22);
+  --topbar-active-bg: linear-gradient(180deg, rgba(121, 78, 31, 0.02), rgba(121, 78, 31, 0.1));
+  --text-primary: #241c13;
+  --text-secondary: #544534;
+  --text-muted: #746552;
+  --text-inverse: #fff6e7;
+  --text-accent: #775023;
+  --accent-primary: #7d592d;
+  --accent-bright: #9e6f31;
+  --accent-muted: #9b8869;
+  --accent-cinnabar: #9d3d30;
+  --accent-jade: #3f6b5f;
+  --line-subtle: rgba(101, 75, 40, 0.2);
+  --line-strong: rgba(95, 68, 32, 0.42);
+  --line-glow: rgba(126, 85, 34, 0.62);
+  --line-cinnabar: rgba(145, 52, 40, 0.55);
+  --gradient-gold-text: linear-gradient(180deg, #4d3419 0%, #805b2b 52%, #3e2a15 100%);
+  --gradient-panel: linear-gradient(145deg, rgba(255, 250, 238, 0.96) 0%, rgba(240, 229, 208, 0.94) 60%, rgba(248, 240, 225, 0.96) 100%);
+  --gradient-panel-strong: linear-gradient(145deg, rgba(253, 248, 236, 0.99) 0%, rgba(238, 227, 205, 0.99) 100%);
+  --gradient-button: linear-gradient(135deg, #a94735 0%, #7b2a21 100%);
+  --gradient-button-hover: linear-gradient(135deg, #bd5946 0%, #8e3529 100%);
+  --gradient-vignette: radial-gradient(ellipse at center, transparent 48%, rgba(68, 51, 30, 0.22) 100%);
+  --gradient-top-scrim: linear-gradient(180deg, rgba(242, 233, 216, 0.84) 0%, rgba(242, 233, 216, 0.34) 58%, transparent 100%);
+  --gradient-bottom-scrim: linear-gradient(0deg, rgba(228, 217, 196, 0.76) 0%, rgba(228, 217, 196, 0.22) 52%, transparent 100%);
+  --shadow-panel: 0 1.2rem 2.8rem rgba(63, 45, 24, 0.18), 0 0.15rem 0.5rem rgba(63, 45, 24, 0.09);
+  --shadow-panel-soft: 0 0.75rem 1.8rem rgba(63, 45, 24, 0.13);
+  --shadow-dialog: 0 2rem 5rem rgba(54, 38, 19, 0.28), 0 0 0 1px rgba(84, 59, 29, 0.12);
+  --shadow-button: 0 0.5rem 1.4rem rgba(74, 45, 22, 0.2);
+  --shadow-ornament: 0 0 1rem rgba(121, 78, 31, 0.14);
+  --focus-ring: #833a29;
+  --overlay-scrim: rgba(51, 39, 24, 0.38);
+  --selection-bg: rgba(165, 93, 56, 0.22);
+  --scrollbar-thumb: rgba(101, 75, 40, 0.3);
+  --seal-bg: linear-gradient(145deg, #ad4938, #802e23);
+  --seal-text: #fff2dd;
+  --button-text: #fff6e7;
+  --icon-contrast: #3e2d1d;
+  --card-glow: rgba(126, 85, 34, 0.1);
+
+  --art-sky-0: #f1eadc;
+  --art-sky-1: #e4dbc8;
+  --art-sky-2: #cbcdbb;
+  --art-celestial-core: #fff5d8;
+  --art-celestial-edge: #dac083;
+  --art-celestial-halo: #c8aa6d;
+  --art-cloud: #f8f1e2;
+  --art-far: #a8b0a0;
+  --art-mid: #7e8a7a;
+  --art-near: #4b5b4e;
+  --art-ridge: #6f6b58;
+  --art-line: #635237;
+  --art-mist: #f6efdf;
+  --art-roof-top: #39352c;
+  --art-roof-bottom: #24211b;
+  --art-wall: #534a3b;
+  --art-pillar: #6c563a;
+  --art-window: #bd8646;
+  --art-window-glow: #f0cb89;
+  --art-branch: #2c3027;
+  --art-foliage: #506252;
+  --art-foliage-light: #788e7b;
+  --art-bamboo-0: #34463a;
+  --art-bamboo-1: #536a5a;
+  --art-bamboo-2: #7d9281;
+  --art-lantern: #b56e35;
+  --art-water: #a8bcb3;
+  --art-water-line: #718e83;
+
+  --map-ground-0: #ece3d0;
+  --map-ground-1: #ddd4c0;
+  --map-ground-2: #b9b7a2;
+  --map-water: #9fb7af;
+  --map-water-line: #68867d;
+  --map-land: #d0c6aa;
+  --map-land-line: #847051;
+  --map-path: #856b46;
+  --map-tree: #687e6b;
+  --map-tree-light: #8b9c85;
+  --map-ridge: #8c8b76;
+  --map-building: #705a3e;
+  --map-roof: #43372a;
+  --map-accent: #8c3428;
+  --map-mist: #f6efdf;
+}

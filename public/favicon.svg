@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="大观园">
+  <path d="M6 4h52v42L42 60H6Z" fill="#8f3529"/>
+  <path d="M10 8h44v35L39 56H10Z" fill="none" stroke="#edcf9f" stroke-width="1.6" opacity=".74"/>
+  <text x="32" y="43" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-size="37" fill="#f8e7cb">观</text>
+</svg>

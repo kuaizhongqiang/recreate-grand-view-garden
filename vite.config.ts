@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   build: {
-    // Three.js accounts for most of the baseline viewport bundle.
+    // Three.js returns as the largest runtime chunk when 3D scenes are mounted.
     chunkSizeWarningLimit: 600,
   },
 });

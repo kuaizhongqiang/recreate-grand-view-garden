@@ -10,6 +10,7 @@ Thank you for helping the Grand View Garden project build solid repository found
 - Respect the current stage: the planning documents are not finished, and unapproved ideas stay proposals.
 - Do your own basic checks before submitting; review is shared quality control, not a substitute for author due diligence.
 - Never expose secrets, personal data, or undisclosed security details in public issues, PRs, commits, or logs.
+- Follow the project conventions: formal content must not use emoji, and interface icons come from a free, licensed vector library (currently Lucide, ISC).
 
 ## Local Setup
 
@@ -35,7 +36,7 @@ npm test
 npm run check
 ```
 
-`npm run check` runs the TypeScript check, bilingual documentation check, and repository policy check. To check one rule family only, run `npm run check:docs` or `npm run check:repo`; run `npm run typecheck` for TypeScript alone. The current page contains only a neutral placeholder note and an empty Three.js viewport. See the [development guide](docs/development.md) for the file layout, dependencies, and Blender workflow.
+`npm run check` runs the TypeScript check, bilingual documentation check, and repository policy check. To check one rule family only, run `npm run check:docs` or `npm run check:repo`; run `npm run typecheck` for TypeScript alone. The current page renders the landscape UI mockup. See the [UI mockup guide](docs/ui-mockup.md) for routes, components, themes, tokens, and artwork provenance, and the [development guide](docs/development.md) for the file layout, dependencies, and Blender workflow.
 
 ## Change Workflow
 
@@ -55,7 +56,7 @@ Commit messages and the final PR title follow Conventional Commits:
 ```
 
 - `type` is `docs`, `feat`, `fix`, `chore`, `ci`, `test`, `refactor`, or `revert`.
-- `scope` is optional; current scopes include `repo`, `docs`, `skills`, `ci`, `web`, and `blender`, with future scopes added per module.
+- `scope` is optional; current scopes include `repo`, `docs`, `skills`, `ci`, `web`, `ui`, and `blender`, with future scopes added per module.
 - The summary states the outcome clearly and may be written in Chinese or English. Mark breaking changes with `!` and explain migration in the body.
 
 The repository uses squash merging only, so the PR title becomes the final commit subject and must be clear and follow this format.
@@ -70,7 +71,7 @@ After both language sides agree, run `npm run i18n:record -- <source.md>`, then 
 
 ## Assets and Licensing
 
-Submit only original, public-domain, clearly MIT-compatible, or otherwise properly licensed content. Every new asset must record its source, author, license, and modifications in the PR; once an asset manifest exists, it must also be registered there. Never submit textures, fonts, music, scanned models, film stills, or extracted game assets of unknown origin. Blender source files and exports are assets: record their source, author, license, modifications, and the Blender version used. Before adding a dependency, explain its necessity, license, and maintenance status; avoid large dependencies for small features.
+Submit only original, public-domain, clearly MIT-compatible, or otherwise properly licensed content. Every new asset must record its source, author, license, and modifications in the PR; once an asset manifest exists, it must also be registered there. Generated UI artwork must include its prompt, model, generation mode, license, dimensions, and checksum in `public/images/ui/manifest.json`. Never submit textures, fonts, music, scanned models, film stills, or extracted game assets of unknown origin. Blender source files and exports are assets: record their source, author, license, modifications, and the Blender version used. Before adding a dependency, explain its necessity, license, and maintenance status; avoid large dependencies for small features.
 
 ## Review and Merge
 
