@@ -1,166 +1,315 @@
-# AGENTS.md：智能体协作指南 / Agent Collaboration Guide
+# AGENTS.md
 
-> 本文件适用于在本仓库工作的人类协作者与 AI 智能体，是仓库级工作约束。
-> This file applies to human collaborators and AI agents working in this repository. It defines repository-wide working rules.
+This is the single agent handbook for `kuaizhongqiang/recreate-grand-view-garden`. Read it completely before acting. Instructions for agents live only in this file. Every other agent-facing file, including each `.agents/skills/*/SKILL.md`, is a pointer to a section here and must not add rules, examples, checklists, references, or procedures.
 
-## 先读这些 / Read First
+## Project context
 
-**中文**
+- The project is an open-source recreation of the Grand View Garden from *Dream of the Red Chamber* as 3D scenes.
+- Initial technology direction: Three.js. Initial art direction: ink-wash 3D and cel-shaded rendering. Both are directions, not implemented features.
+- Current stage: repository governance and collaboration infrastructure are in place; formal planning documents are not finished. Do not present unconfirmed roadmaps, scene lists, architectural layouts, character designs, numbers, or art specifications as settled decisions.
+- Repository: `kuaizhongqiang/recreate-grand-view-garden`; visibility: public; default branch: `main`; license: MIT.
+- Human-facing entry points are [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [SECURITY.md](SECURITY.md), and [README.md](README.md). Their Chinese counterparts use the `.zh.md` suffix. Read the relevant human-facing rules before changing repository process or gates.
 
-1. 开始工作前阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [GOVERNANCE.md](GOVERNANCE.md)，了解完整流程与合并门禁。
-2. 涉及文档新建、修改、翻译或评审时，阅读 [双语文档技能](.agents/skills/bilingual-docs/SKILL.md) 及其[术语表](.agents/skills/bilingual-docs/references/glossary.md)。
-3. 涉及 Issue 分类、PR 创建或审查、合并、收尾或规则集检查时，阅读 [仓库管理技能](.agents/skills/repo-management/SKILL.md) 及其参考清单。
-4. 若文档、脚本与 GitHub 实际生效的设置不一致，停止有风险的操作并指出差异；不要猜测门禁状态。
+## Precedence and the single-manual rule
 
-**English**
+1. A direct user instruction overrides repository guidance.
+2. Live GitHub settings decide what is actually enforced. `GOVERNANCE.md` describes the human process; this file describes how an agent must operate inside it.
+3. If files, scripts, or docs disagree with live GitHub settings, stop any write action that depends on the disputed rule, explain the difference, and do not guess or silently weaken a gate.
+4. All concrete agent guidance belongs in this file. Put a new or changed rule here, never in a skill stub. `.agents/` may contain only `skills/<name>/SKILL.md` pointer files. Reference folders, notes, checklists, and helper Markdown under `.agents/` are forbidden. The repository-policy check enforces these rules.
+5. Other agent-facing material must be English-only. In this file, quoted markers such as `**中文**` and fenced examples may contain Chinese characters; English prose is required everywhere else. No nested `AGENTS.md` or alternate agent manuals are allowed.
 
-1. Before starting, read [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md) for the complete workflow and merge gates.
-2. When creating, editing, translating, or reviewing documentation, read the [bilingual documentation skill](.agents/skills/bilingual-docs/SKILL.md) and its [glossary](.agents/skills/bilingual-docs/references/glossary.md).
-3. When triaging issues, creating or reviewing pull requests, merging, closing out work, or inspecting rulesets, read the [repository management skill](.agents/skills/repo-management/SKILL.md) and its reference checklists.
-4. If the documentation or scripts disagree with the settings actually active on GitHub, stop risky operations and report the difference. Never guess the gate status.
+## Non-negotiable rules
 
-## 项目事实 / Project Facts
+1. **Keep human documentation paired.** Human-facing docs are maintained as English `.md`, Chinese `.zh.md`, and a `.i18n.yaml` consistency record. Never update only one language side and never hand-edit hash values. Fenced code must match byte-for-byte. See [Bilingual documentation](#bilingual-documentation).
+2. **Respect agent-only files.** `AGENTS.md` is the only agent manual. Skill files are pointers only. Do not expand them into local procedures or add a second manual.
+3. **Change `main` only through a pull request.** Never push directly to protected `main`, force-push, delete `main`, bypass failed or pending checks, fabricate a review, or change a required check to make your own change pass.
+4. **Obtain authorization for side effects.** Read-only queries are always allowed. Creating or editing issues and PRs, posting comments, changing labels or assignees, submitting reviews, merging, deleting branches, rerunning workflows, and changing repository settings are external mutations. A direct user request to make and land a repository change authorizes the normal issue, branch, PR, check, and merge path for that change. Ruleset or settings changes, administrator bypass, closing unrelated items, and destructive cleanup still require explicit authorization unless the sole-maintainer merge rule below applies.
+5. **Never impersonate a reviewer.** Agents may inspect a diff and report review findings or post authorized comments, but they must never submit an approving review on a human's behalf. Only an authorized human reviewer can approve.
+6. **Label unfinished planning as unfinished.** Write new ideas as proposals or open questions, with assumptions, impact, and unresolved decisions. Do not turn drafts into approved scope, numbers, building plans, or art specifications.
+7. **Keep assets and dependencies traceable.** Add only original, public-domain, properly licensed, or MIT-compatible content; record source, author, license, and modifications. Never commit assets extracted from games, films, scans, fonts, textures, or other works without permission. Explain any new dependency before adding it.
+8. **Never commit sensitive data.** No keys, tokens, private contact details, user data, or internal addresses. Report leaks privately as described in [SECURITY.md](SECURITY.md).
+9. **Fix gate failures at the root cause.** Never delete tests, weaken validators, rename required checks, or use an administrator bypass to hide a failure. Add a failing case when fixing a validator or workflow bug.
+10. **Preserve repository facts.** Do not claim a version, release, check result, ruleset state, or review exists unless you have read the live state or the relevant source.
 
-**中文**
+## Working loop
 
-- 项目目标：以三维场景重现《红楼梦》中的大观园，面向公众开放源代码。
-- 初步技术方向：使用 Three.js 构建三维场景。
-- 初步美术方向：水墨三维与三渲二。
-- 当前阶段：仓库治理与协作基础设施已经先行搭建，策划文档尚未完成。
-- 仓库事实以当前文件与 GitHub 设置为准；未经确认的路线图、场景清单、角色设定、技术方案不得写成既定事实。
+1. Inspect `git status`, the current branch, recent commits, and the relevant files before editing. Never discard another person's uncommitted changes.
+2. For repository work, search existing issues first. If none fits, create a focused issue with bilingual summary, scope, and acceptance criteria using the matching `.github/ISSUE_TEMPLATE/` conventions and existing labels.
+3. Branch from the latest `main` as `<type>/<issue>-<slug>`, using `docs`, `feat`, `fix`, `chore`, `ci`, `test`, or `refactor` as `type` and lowercase kebab-case for the slug.
+4. Make a focused change. Update both language files and re-record their consistency records when human documentation changes. Update tests that prove the new behavior and the rejected failure path.
+5. Run local checks: `npm test`, `npm run check`, and after a pair edit `npm run i18n:record -- <source.md>` followed by `npm run check:docs`. Report only commands actually executed.
+6. Commit with Conventional Commits, for example `docs(repo): adopt paired bilingual documentation`. Use the same format for the PR title.
+7. Push the branch and open a PR with both Chinese and English summaries, `Closes #<number>`, real verification evidence, and the documentation, asset, and bypass checklists from the PR template. Keep it Draft while work is incomplete.
+8. Address review discussions, push fixes, and re-request review. Merge only when the gates in [Repository management](#repository-management) and the applicable authorization are satisfied.
+9. After merge, verify the merged state, linked issue, branch cleanup, and the `Repository Gate` run on `main`.
 
-**English**
+## Bilingual documentation
 
-- Project goal: recreate the Grand View Garden from *Dream of the Red Chamber* as 3D scenes in an open-source project.
-- Initial technology direction: Three.js for the 3D scenes.
-- Initial art direction: ink-wash 3D and cel-shaded rendering.
-- Current stage: repository governance and collaboration infrastructure come first; the planning documents are not yet complete.
-- Repository facts come from the current files and live GitHub settings. Unconfirmed roadmaps, scene lists, character designs, and technical plans must not be written as settled decisions.
+This section is the agent-facing operating standard for human documentation. The same contract is summarized for contributors in [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/i18n/README.md](docs/i18n/README.md). The design follows the three-file pairing model used by [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/i18n/README.md).
 
-## 不可协商的规则 / Non-Negotiable Rules
+### Scope and exclusions
 
-**中文**
+In-scope human documentation:
 
-1. **文档中英对照。** 每个 Markdown 文档都必须遵循双语文档技能中的结构：双语标题，每个二级标题下有非空的 `**中文**` 与 `**English**` 块；中英文必须同步更新，不能留下待翻译占位。`LICENSE` 中的标准英文法律文本是唯一例外，不得改写。
-2. **变更必须经过 Pull Request。** 不直接向受保护的 `main` 推送，不强推，不删除受保护分支，不绕过自动检查，不伪造审核。智能体只有在用户明确要求时才可合并、关闭 Issue/PR、修改标签或规则集。
-3. **策划未定稿就明确标注。** 新想法写成提案或开放问题，说明假设、影响和待决事项；不得把草案伪装成已批准的范围、数值、建筑布局或美术规格。
-4. **素材与依赖必须可追溯。** 只加入许可证兼容的原创、公有领域或已获授权的内容；记录来源、作者、许可证和修改。禁止加入未获授权的游戏、影视、扫描模型、字体、贴图或文本。
-5. **不得提交敏感信息。** 不写入密钥、令牌、私密联系方式、用户数据或内部地址；发现泄露时按 [SECURITY.md](SECURITY.md) 私下报告。
-6. **门禁失败先修根因。** 不通过删除测试、放宽校验、改名绕过必需检查或使用管理员旁路来掩盖失败。
+- root `README.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, and `SECURITY.md`;
+- every future `.md` document under `docs/`.
 
-**English**
+Out of scope and never paired as three-file units:
 
-1. **Paired Chinese–English documentation.** Every Markdown document must follow the bilingual documentation skill: a bilingual title and, under every H2, non-empty `**中文**` and `**English**` blocks. Update both languages together; never leave translation placeholders. The canonical English legal text in `LICENSE` is the only exception and must not be rewritten.
-2. **Every change goes through a pull request.** Never push directly to protected `main`, force-push, delete a protected branch, bypass automated checks, or fabricate a review. Agents may merge, close an issue or PR, change labels, or change rulesets only when the user explicitly asks.
-3. **Label unfinished plans as unfinished.** Write new ideas as proposals or open questions, with assumptions, impact, and decisions still pending. Never present drafts as approved scope, numbers, architectural layouts, or art specifications.
-4. **Assets and dependencies must be traceable.** Add only original, public-domain, or properly licensed content; record source, author, license, and modifications. Never add unauthorized assets from games, films, scanned models, fonts, textures, or texts.
-5. **Never commit sensitive information.** No keys, tokens, private contact details, user data, or internal addresses. Report a leak privately as described in [SECURITY.md](SECURITY.md).
-6. **Fix failed gates at the root cause.** Never hide a failure by deleting tests, weakening checks, renaming required checks, or using an administrator bypass.
+- `AGENTS.md` and every file under `.agents/` (English-only agent material);
+- single-file GitHub UI templates under `.github/` such as `PULL_REQUEST_TEMPLATE.md` and issue forms; they may carry inline bilingual prompts because GitHub consumes one file, but they are not part of the documentation pairing corpus;
+- `LICENSE` (canonical English legal text; do not rewrite or translate it as a substitute);
+- generated, vendored, or dependency directories.
 
-## 工作流程 / Workflow
+The pairing check rejects stray `.zh.md` or `.i18n.yaml` files outside this scope and pairs that are missing any of their three files.
 
-**中文**
+### The three-file pair
 
-1. 先搜索现有 Issue；没有合适条目时，用 `.github/ISSUE_TEMPLATE/` 中的表单新建。
-2. 从最新 `main` 创建短生命周期分支，命名为 `<type>/<issue>-<slug>`，例如 `docs/12-bilingual-glossary`。
-3. 提交信息与 PR 标题使用 Conventional Commits，例如 `docs(governance): clarify the review gate`。
-4. 在本地运行 `npm test` 与 `npm run check`；如修改了校验器或工作流，还要验证对应失败场景。
-5. 按 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md) 创建 PR，关联 Issue，提供中英文摘要、验证证据、文档与素材检查结果。
-6. 回应审查意见，解决全部讨论线程。合并由维护者或被明确授权的智能体执行，只使用压缩合并；详细条件见 [GOVERNANCE.md](GOVERNANCE.md)。
+A pair consists of three sibling files derived from the English source path `foo.md`:
 
-**English**
+- `foo.md` - English document;
+- `foo.zh.md` - Simplified Chinese counterpart;
+- `foo.i18n.yaml` - consistency record holding section hashes.
 
-1. Search existing issues first; if none fits, open one using a form under `.github/ISSUE_TEMPLATE/`.
-2. Create a short-lived branch from the latest `main` named `<type>/<issue>-<slug>`, for example `docs/12-bilingual-glossary`.
-3. Use Conventional Commits for commit messages and the PR title, for example `docs(governance): clarify the review gate`.
-4. Run `npm test` and `npm run check` locally. If you changed validators or workflows, also verify the corresponding failure cases.
-5. Open a pull request using the [PR template](.github/PULL_REQUEST_TEMPLATE.md), link the issue, and provide Chinese and English summaries, verification evidence, and documentation and asset checks.
-6. Address review comments and resolve every discussion thread. A maintainer or an explicitly authorized agent merges with squash only; see [GOVERNANCE.md](GOVERNANCE.md) for the full conditions.
+Both language files have equal authority. Either language may be edited first, but one change must update both sides and the record together. Human-facing prose is never stored as adjacent `**中文**` and `**English**` blocks inside one file.
 
-## 双语写作 / Bilingual Writing
+Put the language switcher immediately after the single H1, before any other paragraph:
 
-**中文**
+- English source: `English | [中文](README.zh.md)` (replace `README.zh.md` with the matching Chinese filename);
+- Chinese counterpart: `[English](README.md) | 中文` (replace `README.md` with the matching English filename).
 
-每个二级标题下都按下面的结构组织；其中 `**中文**` 与 `**English**` 必须各自独占一行，且内容不能为空：
+Make the switcher exactly one line and link only the sibling file. It is the only link excluded from structural link comparison.
 
-```md
-## 标题 / Heading
+### Structural parity
 
-**中文**
+The English and Chinese files must mirror each other in:
 
-中文正文。
+- heading hierarchy: same heading levels in the same order; heading text is translated;
+- fenced code blocks: identical order, info string, and byte-for-byte content;
+- tables: identical count, row counts, and column counts;
+- lists: identical nesting depth, marker kind, ordered-list start, and item count;
+- inline code: commands, paths, flags, identifiers, numbers, and API names stay verbatim;
+- links: same semantic targets and identical query/fragment suffixes. A relative link to another in-scope document uses `.md` on the English side and `.zh.md` on the Chinese side. Links to files outside the pairing corpus, external URLs, and images keep the same target on both sides.
 
-**English**
+For same-page anchors, either avoid cross-section links or add matching explicit HTML anchors in both files; translated heading slugs are not assumed to match. Current documents avoid in-document anchor links.
 
-English text.
+### Consistency record and commands
+
+`foo.i18n.yaml` is generated, not hand-authored. Each entry covers one heading section, keyed by the slash-separated English heading-slug path (the repeated path receives `~2`, `~3`, and so on). Each value stores the first 16 hexadecimal characters of a SHA-256 hash of the English section blocks and of the Chinese section blocks. Fenced code blocks are excluded because structure parity already requires them to be identical. Blank lines are not hashed.
+
+After updating both language files:
+
+```text
+npm run i18n:record -- README.md
+npm run check:docs
 ```
 
-中文是完整表达，英文是等价表达，不做逐字硬译。命令、文件路径、链接目标、数字与门禁名称必须完全一致。章节标题也必须是双语。代码块中的示例不会被执行检查脚本当作结构；表格、列表和引用可以正常使用。
+`npm run i18n:record -- <source>` accepts the English `.md`, Chinese `.zh.md`, `.i18n.yaml`, or bare stem and rewrites that pair's record. `npm run i18n:record -- --all` records every complete pair. Never re-record before bringing the other language side into agreement. A green check means the two sides were confirmed at the recorded contents and have matching structure; it does not prove translation quality. Semantic fidelity, natural language, terminology, and review remain human responsibilities.
 
-**English**
+### Writing and translation rules
 
-Organize every H2 section as shown below. `**中文**` and `**English**` must each appear on their own line, and neither block may be empty:
+- Chinese and English carry the same facts, scope, conditions, risks, examples, and uncertainty. Do not add or silently drop a clause on one side. If the two sides disagree about substance, fix the wrong side and update both.
+- Translate meaning into natural technical prose; do not produce a word-for-word gloss. Keep the author's register and keep one idea per paragraph.
+- Keep commands, paths, identifiers, labels, numbers, link targets, and inline code unchanged. Do not translate `AGENTS.md`, `.zh.md`, `main`, `squash`, `bilingual-docs`, or `repository-policy`.
+- Use Chinese full-width punctuation in Chinese prose and half-width punctuation in English. Put one half-width space between Chinese text and Latin words or numbers. Use Chinese enumeration commas for parallel Chinese lists. Refer to the reader as `你`, not `您`.
+- Use `提案` or `建议` for proposals and `尚未确认` for unconfirmed decisions. English must preserve the same qualification with words such as "proposal", "recommended", or "unconfirmed".
+- Do not leave placeholders, comments asking for later translation, or missing counterparts. Keep a PR in Draft until both sides and the record are complete.
+- Use the following terminology consistently. The Chinese column is shown in inline code to keep this handbook's prose English-only.
+
+| English | Chinese | Rule |
+| --- | --- | --- |
+| *Dream of the Red Chamber* | `《红楼梦》` | Novel title; do not invent an abbreviation. |
+| Grand View Garden | `大观园` | Proper name; never "Great View Park". |
+| Three.js | `Three.js` | Preserve capitalization and punctuation. |
+| ink-wash 3D | `水墨三维` | Art direction; not "ink 3D". |
+| cel-shaded rendering | `三渲二` | Also called toon shading; never "three render two". |
+| planning documents | `策划文档` | Avoid the ambiguous shorthand "plan". |
+| initial direction | `初步方向` | Not yet finalized. |
+| proposal | `提案` | Not an approved decision. |
+| pull request (PR) | `拉取请求（PR）` | Keep `PR` in code-formatted labels and commands. |
+| issue | `Issue` or `议题` | Preserve `issue` in commands and labels. |
+| merge gates | `合并门禁` | Conditions that must pass before merging. |
+| required status checks | `必需状态检查` | Keep check names unchanged. |
+| ruleset | `规则集` | GitHub feature named `main-protection` here. |
+| code owner | `代码所有者` | Designated in `.github/CODEOWNERS`. |
+| maintainer | `维护者` | Responsible for the repository. |
+| squash merge | `压缩合并` | The only allowed merge method. |
+| asset / provenance | `素材 / 来源记录` | Source, author, license, modifications. |
+| bilingual pair | `双语对照文件组` | `.md`, `.zh.md`, and `.i18n.yaml`. |
+| consistency record | `一致性记录` | The `.i18n.yaml` file. |
+
+### Minimal pair example
+
+The English side:
 
 ```md
-## 标题 / Heading
+# Sample Guide
 
-**中文**
+English | [中文](sample.zh.md)
 
-中文正文。
+Read the [contributing guide](CONTRIBUTING.md).
 
-**English**
+## Usage
 
-English text.
+Run `npm test`.
 ```
 
-Chinese and English must carry equivalent meaning, not a word-for-word gloss. Commands, file paths, link targets, numbers, and gate names must match exactly. Section headings must also be bilingual. Examples inside fenced code blocks are ignored by the structural checker; tables, lists, and blockquotes work normally.
+The Chinese side:
 
-## 目录职责 / Directory Ownership
+```md
+# 示例指南
 
-**中文**
+[English](sample.md) | 中文
 
-| 路径 | 职责 |
-| --- | --- |
-| `AGENTS.md`、`README.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md` | 面向协作者与智能体的双语入口和规则 |
-| `.agents/skills/` | 可复用的项目技能与参考资料 |
-| `.github/` | PR/Issue 模板、CODEOWNERS、工作流与依赖更新配置 |
-| `scripts/` | 零第三方依赖的门禁校验器及测试 |
-| `.github/CODEOWNERS`、`.github/workflows/`、`GOVERNANCE.md` | 必须经过代码所有者审核的高影响区域 |
+请阅读[参与贡献指南](CONTRIBUTING.zh.md)。
 
-**English**
+## 用法
 
-| Path | Responsibility |
-| --- | --- |
-| `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md` | Bilingual entry points and rules for collaborators and agents |
-| `.agents/skills/` | Reusable project skills and reference material |
-| `.github/` | PR and issue templates, CODEOWNERS, workflows, and dependency update configuration |
-| `scripts/` | Gate validators and tests with no third-party dependencies |
-| `.github/CODEOWNERS`, `.github/workflows/`, `GOVERNANCE.md` | High-impact areas that require code owner review |
+运行 `npm test`。
+```
 
-## 完成标准 / Definition of Done
+After both files are consistent, `npm run i18n:record -- docs/sample.md` creates the record. Do not copy this example into a skill file.
 
-**中文**
+### Common failures to fix
 
-- 改动范围与关联 Issue 一致，没有夹带无关重构。
-- 文档和模板保持中英对照；术语与[术语表](.agents/skills/bilingual-docs/references/glossary.md)一致。
-- `npm test` 与 `npm run check` 均通过；修复缺陷时补充能复现问题的测试。
-- 新增素材、依赖或工作流时，已检查许可证、来源、权限与供应链风险。
-- PR 已关联 Issue、填写双语摘要、解决审查讨论，并满足 [GOVERNANCE.md](GOVERNANCE.md) 的全部合并条件。
+- **Missing Chinese file or record:** create all three siblings, then record and check.
+- **Out-of-sync section:** edit the corresponding Chinese/English section so both sides agree, then re-record; do not edit hash digits.
+- **Wrong switcher:** put the exact switcher as the first paragraph after the single H1; the link must name the sibling file.
+- **Wrong link locale:** English links to in-scope docs end in `.md`; Chinese links end in `.zh.md`. Switcher links are the only exception.
+- **Structure drift:** match heading depths, fenced code content, table dimensions, list shape, and link targets.
+- **Malformed or noncanonical record:** run `npm run i18n:record -- <source>` and then `npm run check:docs`. Never weaken the validator.
+- **Stray language files:** documents outside the stated scope must not have `.zh.md` or `.i18n.yaml` siblings.
 
-**English**
+## Repository management
 
-- The change matches its linked issue and contains no unrelated refactoring.
-- Documentation and templates remain bilingual, using the terminology in the [glossary](.agents/skills/bilingual-docs/references/glossary.md).
-- `npm test` and `npm run check` pass. Bug fixes add a test that reproduces the problem.
-- New assets, dependencies, or workflows have been reviewed for license, provenance, permissions, and supply-chain risk.
-- The PR links an issue, includes bilingual summaries, resolves review threads, and satisfies every merge condition in [GOVERNANCE.md](GOVERNANCE.md).
+This section owns concrete Issue, PR, review, merge, closeout, and settings procedures for agents. Human-facing policy lives in [GOVERNANCE.md](GOVERNANCE.md), but agents follow the operational rules below.
 
-## 需要帮助时 / When in Doubt
+### Repository facts and live sources
 
-**中文**
+- Repository: `kuaizhongqiang/recreate-grand-view-garden`; public; default and protected branch `main`.
+- Required CI checks: `bilingual-docs` and `repository-policy`, both GitHub Actions jobs from [`.github/workflows/repository-gate.yml`](.github/workflows/repository-gate.yml), pinned to full commit SHAs. The workflow uses only `contents: read`.
+- Ruleset: `main-protection`. Required approvals: 1 from someone other than the author; code-owner review required; last-push approval required; stale approvals dismissed on push; all review threads must be resolved; strict up-to-date base required; only squash merge allowed; linear history required; non-fast-forward pushes and deletion of `main` blocked. Administrator bypass is limited to pull requests.
+- Required labels: `type: bug`, `type: feature`, `type: docs`, `type: chore`, `type: question`; `status: needs-triage`, `status: accepted`, `status: blocked`, `status: waiting-for-author`; `area: repository`, `area: docs`, `area: threejs`, `area: art`, `area: planning`.
+- Repository settings: merge commits and rebase merging disabled; squash merging, auto-merge, branch update, and delete-branch-on-merge enabled. Actions allow only selected GitHub-owned actions and require full SHA pinning. Default `GITHUB_TOKEN` permissions are read-only and it cannot approve PR reviews. Private vulnerability reporting is enabled.
 
-优先选择更小的改动、更清楚的证据和更明确的待决问题。不要把“暂时没写”“尚未确认”“需要评审”改成看似确定的陈述。涉及安全、许可证或权限的疑问，先停止相关操作，再通过 Issue 或私下安全报告提出。
+Read live state before making any claim about a gate, review, or settings state:
 
-**English**
+```text
+gh auth status
+gh repo view kuaizhongqiang/recreate-grand-view-garden --json nameWithOwner,visibility,defaultBranchRef,hasIssuesEnabled,hasWikiEnabled
+gh issue list --repo kuaizhongqiang/recreate-grand-view-garden --state open --limit 50
+gh pr list --repo kuaizhongqiang/recreate-grand-view-garden --state open --limit 50
+gh pr view <N> --repo kuaizhongqiang/recreate-grand-view-garden --json url,title,isDraft,baseRefName,headRefName,mergeable,mergeStateStatus,reviewDecision,reviews,statusCheckRollup
+gh pr checks <N> --repo kuaizhongqiang/recreate-grand-view-garden --required
+gh pr diff <N> --repo kuaizhongqiang/recreate-grand-view-garden
+gh run list --repo kuaizhongqiang/recreate-grand-view-garden --branch main --limit 5
+```
 
-Prefer a smaller change, clearer evidence, and an explicit open question. Do not turn “not written yet,” “unconfirmed,” or “needs review” into statements that sound settled. If security, licensing, or permissions are unclear, pause the relevant action and raise it through an issue or a private security report.
+### Issue management
+
+1. Search before creating: `gh issue list --repo kuaizhongqiang/recreate-grand-view-garden --state all --search "<keywords>" --limit 50`.
+2. Check whether the report contains the problem, expected result, reproduction or context, scope, and environment/evidence needed to proceed. If key details are missing, get user approval before adding `status: waiting-for-author` and asking for them.
+3. New issues arrive with a `type:*` label and `status: needs-triage`. After triage, add `status: accepted` and remove `status: needs-triage`; use `status: blocked` and state the dependency when blocked; remove the blocking status when it clears. Apply or remove labels only with authorization.
+4. Close an issue only when completion, duplication, or a not-planned decision has been verified. State the evidence. Do not close early while its PR is still open. Security reports go through the private vulnerability flow in [SECURITY.md](SECURITY.md), not a public issue.
+5. Do not promise milestones or dates for the user. Triage decisions, scope changes, and priority calls need explicit user confirmation.
+
+Useful issue commands after authorization:
+
+```text
+gh issue view <N> --repo kuaizhongqiang/recreate-grand-view-garden --comments
+gh issue edit <N> --repo kuaizhongqiang/recreate-grand-view-garden --add-label "status: accepted" --remove-label "status: needs-triage"
+gh issue edit <N> --repo kuaizhongqiang/recreate-grand-view-garden --add-label "status: blocked"
+gh issue comment <N> --repo kuaizhongqiang/recreate-grand-view-garden --body-file <file>
+gh issue close <N> --repo kuaizhongqiang/recreate-grand-view-garden --reason completed --comment "Verified and merged in <PR link>."
+```
+
+### Pull requests and review
+
+Before opening a PR, confirm the branch is not `main`, is based on the latest `main`, has passing `npm test` and `npm run check`, and includes test evidence for changed validators. Complete the PR template: both Chinese and English summaries, `Closes #<number>`, change type, real commands and results, paired-doc record confirmation, asset/license notes, and any bypass note. Keep unfinished work Draft.
+
+Useful commands after authorization:
+
+```text
+gh pr create --repo kuaizhongqiang/recreate-grand-view-garden --base main --head <branch> --title "<conventional title>" --body-file <file> --draft
+gh pr ready <N> --repo kuaizhongqiang/recreate-grand-view-garden
+gh pr edit <N> --repo kuaizhongqiang/recreate-grand-view-garden --body-file <file>
+gh pr update-branch <N> --repo kuaizhongqiang/recreate-grand-view-garden
+gh pr review <N> --repo kuaizhongqiang/recreate-grand-view-garden --comment --body-file <file>
+gh pr review <N> --repo kuaizhongqiang/recreate-grand-view-garden --request-changes --body-file <file>
+```
+
+Review procedure:
+
+1. Read the linked issue, then the full diff rather than only the last commit. Confirm scope and check for unrelated refactoring, secrets, and unlicensed assets.
+2. Check correctness, boundary conditions, new failure-path tests, bilingual structure and hashes, semantic translation fidelity, links, terminology, workflow permissions, and supply-chain impact. Do not treat a green hash check as proof that the translation is good.
+3. Report blocking issues with Request changes, or general notes as comments. Only an authorized human reviewer may submit an approval; agents must not call `gh pr review --approve` or claim to have approved.
+4. After fixes, recheck the new head. A new push dismisses stale approvals and requires fresh review; last-push approval is required. Resolve a discussion thread only after the concern is fixed or explicitly answered.
+5. Never lower review standards because of time pressure or because a bypass is available.
+
+### Merge gates and sole-maintainer merge
+
+Before merging, read fresh state and confirm all of the following:
+
+- the PR is not Draft, targets `main`, matches the linked issue and reviewed scope, and includes both summaries and verification evidence;
+- `gh pr checks <N> --required` shows both `bilingual-docs` and `repository-policy` passing on the latest head commit;
+- `reviewDecision` is `APPROVED` with at least one non-author approval and code-owner approval, and the most recent reviewable push is approved;
+- all review threads are resolved; `mergeStateStatus` is `CLEAN` (never merge `BLOCKED`, `BEHIND`, `DIRTY`, or while checks are pending);
+- the branch is up to date with `main`; update it, wait for fresh checks, and obtain fresh approvals if needed;
+- the user authorized landing the change and no other blocker remains.
+
+Normal merge when another reviewer is available:
+
+```text
+gh pr merge <N> --repo kuaizhongqiang/recreate-grand-view-garden --squash --delete-branch
+```
+
+**Sole-maintainer PR-only bypass.** This repository currently has one maintainer (`@kuaizhongqiang`), so GitHub cannot provide the required non-author approval on the maintainer's own PR. A direct user request to change this repository authorizes the normal PR path for that change, including merging it with the documented PR-only administrator bypass after every automated check passes and all other requirements are met. Use:
+
+```text
+gh pr merge <N> --repo kuaizhongqiang/recreate-grand-view-garden --squash --delete-branch --admin
+```
+
+Before using `--admin`, verify that the only unsatisfied gate is the unavailable non-author approval or last-push approval. Never use it when any required check failed, is pending, or is missing; with unresolved threads or a stale base; for unrelated PRs; or after the user declines the bypass. Record the sole-maintainer reason, the user request, the passing check names, and that no checks or discussions were bypassed in the PR body. When another reviewer is available, obtain normal approval instead. Never use bypass access to push directly to `main`.
+
+If an infrastructure failure occurs, read logs first and rerun only a confirmed transient failure; fix code, docs, or configuration failures at the root cause with a new commit.
+
+### Post-merge closeout
+
+1. Verify the PR state is `MERGED` with a clear Conventional Commits title, linked issue closed automatically, and the head branch deleted. "Closed" is not "merged".
+2. If the linked issue did not close, close it only after confirming the change is on `main`, citing the merge commit and explaining why.
+3. Update local `main` with `git switch main`, `git pull --ff-only origin main`, then delete the merged local working branch and prune deleted remote-tracking refs.
+4. Confirm the `Repository Gate` workflow on `main` succeeds. Do not call the work complete while the main run is failing or pending.
+5. If the PR-only bypass was used, ensure the PR body records it and any promised follow-up exists. If documentation and live settings differ, open a separate issue.
+6. Report to the user: actual PR/issue links, merge commit, check results, whether bypass was used and why, and remaining blockers.
+
+### Ruleset and permission audits
+
+Audit live settings through the API; never infer them from repository files:
+
+```text
+gh api repos/kuaizhongqiang/recreate-grand-view-garden/rulesets
+gh api repos/kuaizhongqiang/recreate-grand-view-garden/rulesets/<ruleset-id>
+gh api repos/kuaizhongqiang/recreate-grand-view-garden --jq '{visibility,allow_squash_merge,allow_merge_commit,allow_rebase_merge,allow_auto_merge,delete_branch_on_merge,allow_update_branch}'
+gh api repos/kuaizhongqiang/recreate-grand-view-garden/actions/permissions
+gh api repos/kuaizhongqiang/recreate-grand-view-garden/actions/permissions/workflow
+```
+
+Changing rulesets, merge settings, permissions, or security features is high impact. Obtain explicit user authorization, explain the effect and rollback, update governance documentation in the same PR, apply the setting, reread the live result, and report what is actually active. If GitHub rejects a setting, report that instead of claiming success. Never relax gates so a PR can pass.
+
+### Security handling
+
+Do not publish unfixed vulnerability details or secrets in an issue, PR, comment, commit, or log. Direct reports to the private vulnerability flow in [SECURITY.md](SECURITY.md). Keep Actions pinned to full SHAs, keep workflow permissions minimal, and do not add third-party actions without explicit review and authorization.
+
+## Completion checklist
+
+- [ ] Change matches the linked issue and contains no unrelated edits.
+- [ ] Human docs exist as `.md`, `.zh.md`, and `.i18n.yaml`; both sides are semantically aligned, structurally mirrored, and linked with the correct locales.
+- [ ] Records were regenerated with `npm run i18n:record -- <source>` after both sides changed.
+- [ ] `AGENTS.md` remains the only agent manual; `.agents/` files are English pointer-only stubs with no reference files.
+- [ ] `npm test` and `npm run check` pass; new validator behavior has passing and failing tests.
+- [ ] PR body includes both summaries, linked issue, verification evidence, doc/asset confirmations, and any bypass record.
+- [ ] PR and `main` Repository Gate runs were checked, the merge was verified, and local branches were cleaned up.
+
+## When in doubt
+
+Prefer a smaller change, explicit evidence, and a clearly stated open question. If licensing, security, scope, or permissions are unclear, stop the relevant mutation and ask the user. Never convert an unconfirmed plan or an unverified remote state into a factual claim.

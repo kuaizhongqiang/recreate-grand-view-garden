@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -5,28 +6,37 @@ import { fileURLToPath } from 'node:url';
 export const REPOSITORY_ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 const SKIP_DIRECTORIES = new Set(['.git', 'node_modules', 'dist', 'coverage']);
-const CJK_PATTERN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u;
-const LATIN_WORD_PATTERN = /[A-Za-z]{3,}/;
+const ROOT_BILINGUAL_SOURCES = new Set([
+  'README.md',
+  'CONTRIBUTING.md',
+  'GOVERNANCE.md',
+  'SECURITY.md',
+]);
+const FENCE_OPEN = /^\s{0,3}(`{3,}|~{3,})(.*)$/;
+const HEADING = /^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$/;
+const LIST_ITEM = /^(\s*)([-*+]|\d+[.)])\s+/;
+const KEY_LINE = /^(\/[^\s:#]*):$/;
+const HASH_LINE = /^ {2}(en|zh): ([0-9a-f]{16})$/;
 
 /**
- * Return repository-relative paths of Markdown files in deterministic order.
+ * Enumerate repository files in deterministic order, excluding generated and
+ * dependency directories.
  * @param {string} root
- * @returns {string[]}
+ * @returns {string[]} Repository-relative POSIX paths.
  */
-export function listMarkdownFiles(root) {
+export function listRepositoryFiles(root = REPOSITORY_ROOT) {
   const files = [];
 
   function walk(directory) {
     const entries = fs
       .readdirSync(directory, { withFileTypes: true })
       .sort((left, right) => left.name.localeCompare(right.name));
-
     for (const entry of entries) {
       if (entry.isSymbolicLink()) continue;
       const absolutePath = path.join(directory, entry.name);
       if (entry.isDirectory()) {
         if (!SKIP_DIRECTORIES.has(entry.name)) walk(absolutePath);
-      } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.md')) {
+      } else if (entry.isFile()) {
         files.push(path.relative(root, absolutePath).split(path.sep).join('/'));
       }
     }
@@ -37,197 +47,621 @@ export function listMarkdownFiles(root) {
 }
 
 /**
- * Remove front matter, comments and fenced code from the structural scan.
- * @param {string[]} lines
- * @param {string[]} errors
- * @returns {{ lines: string[], bodyStartLine: number }}
+ * @param {string} root
+ * @returns {string[]}
  */
-function extractBodyLines(sourceLines, errors) {
-  let bodyStart = 0;
-  if (sourceLines[0]?.trim() === '---') {
-    const closingIndex = sourceLines.findIndex(
-      (line, index) => index > 0 && line.trim() === '---',
-    );
-    if (closingIndex === -1) {
-      errors.push('Front matter starts with "---" but is never closed.');
-      return { lines: [], bodyStartLine: 0 };
-    }
-    bodyStart = closingIndex + 1;
-  }
-
-  const cleaned = [];
-  let fence = null;
-  let inComment = false;
-
-  for (let index = bodyStart; index < sourceLines.length; index += 1) {
-    let line = sourceLines[index];
-
-    if (fence) {
-      const closing = line.match(/^\s*(`{3,}|~{3,})\s*$/);
-      if (closing && closing[1][0] === fence.character && closing[1].length >= fence.length) {
-        fence = null;
-      }
-      cleaned.push('');
-      continue;
-    }
-
-    if (inComment) {
-      const commentEnd = line.indexOf('-->');
-      if (commentEnd === -1) {
-        cleaned.push('');
-        continue;
-      }
-      line = line.slice(commentEnd + 3);
-      inComment = false;
-    }
-
-    let dropped = false;
-    while (true) {
-      const opening = line.match(/^\s*(`{3,}|~{3,})/);
-      if (opening) {
-        fence = { character: opening[1][0], length: opening[1].length };
-        cleaned.push('');
-        dropped = true;
-        break;
-      }
-
-      const commentStart = line.indexOf('<!--');
-      if (commentStart === -1) break;
-
-      const commentEnd = line.indexOf('-->', commentStart + 4);
-      if (commentEnd === -1) {
-        line = line.slice(0, commentStart);
-        inComment = true;
-        break;
-      }
-      line = line.slice(0, commentStart) + line.slice(commentEnd + 3);
-    }
-
-    if (!dropped) cleaned.push(line);
-  }
-
-  if (fence) errors.push('A fenced code block is not closed.');
-  if (inComment) errors.push('An HTML comment is not closed.');
-
-  return { lines: cleaned, bodyStartLine: bodyStart };
+export function listMarkdownFiles(root = REPOSITORY_ROOT) {
+  return listRepositoryFiles(root).filter((file) => file.toLowerCase().endsWith('.md'));
 }
 
 /**
- * Validate the paired Chinese-English structure of one Markdown document.
- * @param {string} source
- * @param {string} [file]
- * @returns {string[]} Human-readable errors. Empty means valid.
+ * Human-facing documentation that must merge as a three-file bilingual pair.
+ * Agent instructions and GitHub's single-file UI templates are outside scope.
+ * @param {string} file Repository-relative POSIX path.
+ * @returns {boolean}
  */
-export function validateBilingualMarkdown(source, file = '<memory>') {
-  const errors = [];
-  const normalized = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
-  const sourceLines = normalized.split('\n');
-  const { lines, bodyStartLine } = extractBodyLines(sourceLines, errors);
+export function isInScopeSource(file) {
+  const normalized = file.replaceAll('\\', '/').replace(/^\.\//, '');
+  if (!normalized.endsWith('.md') || normalized.endsWith('.zh.md')) return false;
+  return ROOT_BILINGUAL_SOURCES.has(normalized) || normalized.startsWith('docs/');
+}
 
-  let h1Count = 0;
-  let h1Heading = '';
-  let currentSection = null;
-  let currentLanguage = null;
-  const sections = [];
-  const preamble = [];
+/**
+ * Derive the Chinese counterpart and consistency record for an English source.
+ * @param {string} source
+ * @returns {{ source: string, zh: string, meta: string }}
+ */
+export function translationPairPaths(source) {
+  if (!source.endsWith('.md') || source.endsWith('.zh.md')) {
+    throw new Error(`Expected an English Markdown source path, received ${JSON.stringify(source)}.`);
+  }
+  return {
+    source,
+    zh: source.replace(/\.md$/, '.zh.md'),
+    meta: source.replace(/\.md$/, '.i18n.yaml'),
+  };
+}
+
+export function slugifyHeading(text) {
+  return (
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'section'
+  );
+}
+
+function countTableColumns(line) {
+  let trimmed = line.trim();
+  if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
+  if (trimmed.endsWith('|')) trimmed = trimmed.slice(0, -1);
+  return trimmed.split('|').length;
+}
+
+function isTableSeparator(line) {
+  const cells = line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim());
+  return cells.length > 0 && cells.every((cell) => /^:?-{1,}:?$/.test(cell));
+}
+
+function flushTable(group, tables) {
+  if (group.length >= 2 && isTableSeparator(group[1])) {
+    tables.push(`${group.length}x${countTableColumns(group[0])}`);
+  }
+  group.length = 0;
+}
+
+/**
+ * Parse the Markdown subset used by repository documentation. The pairing
+ * gate owns only the structural fields it checks; prose remains free-form.
+ * @param {string} source
+ */
+export function parseMarkdownDocument(source) {
+  const errors = [];
+  const hadCarriageReturn = source.includes('\r');
+  const normalized = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  if (hadCarriageReturn) errors.push('Use LF line endings.');
+  if (!normalized.endsWith('\n') || normalized.endsWith('\n\n')) {
+    errors.push('End the file with exactly one trailing newline.');
+  }
+
+  const lines = normalized.split('\n');
+  const headings = [];
+  const codeBlocks = [];
+  const tables = [];
+  const lists = [];
+  const links = [];
+  const sections = [{ key: '/', headingDepth: 0, headingText: '', hashLines: [] }];
+  const ancestors = [];
+  const seenKeys = new Map();
+  const tableGroup = [];
+
+  let currentSection = sections[0];
+  let currentFence = null;
+  let h1Line = null;
 
   for (let index = 0; index < lines.length; index += 1) {
-    const raw = lines[index];
-    const trimmed = raw.trim();
-    const lineNumber = bodyStartLine + index + 1;
-    if (!trimmed) continue;
+    const line = lines[index];
+    const lineNumber = index + 1;
 
-    if (/^#\s+/.test(trimmed)) {
-      h1Count += 1;
-      if (h1Count === 1 && !currentSection) {
-        h1Heading = trimmed.replace(/^#\s+/, '').trim();
+    if (currentFence) {
+      const close = line.trim().match(/^(`{3,}|~{3,})$/);
+      if (close && close[1][0] === currentFence.character && close[1].length >= currentFence.length) {
+        codeBlocks.push({
+          info: currentFence.info,
+          content: currentFence.content.join('\n'),
+          line: currentFence.line,
+        });
+        currentFence = null;
       } else {
-        errors.push(`Line ${lineNumber}: only one H1 is allowed and it must precede all H2 sections.`);
+        currentFence.content.push(line);
       }
       continue;
     }
 
-    if (/^##\s+/.test(trimmed)) {
+    const openingFence = line.match(FENCE_OPEN);
+    if (openingFence) {
+      flushTable(tableGroup, tables);
+      currentFence = {
+        character: openingFence[1][0],
+        length: openingFence[1].length,
+        info: openingFence[2].trim(),
+        content: [],
+        line: lineNumber,
+      };
+      continue;
+    }
+
+    if (!line.trim()) {
+      flushTable(tableGroup, tables);
+      continue;
+    }
+
+    if (/[ \t]+$/.test(line)) {
+      errors.push(`Line ${lineNumber}: trailing whitespace is not allowed outside fenced code.`);
+    }
+
+    const heading = line.match(HEADING);
+    if (heading) {
+      flushTable(tableGroup, tables);
+      const depth = heading[1].length;
+      const headingText = heading[2].trim();
+      headings.push(depth);
+      if (depth === 1 && h1Line === null) h1Line = index;
+
+      while (ancestors.length > 0 && ancestors.at(-1).depth >= depth) ancestors.pop();
+      ancestors.push({ depth, slug: slugifyHeading(headingText) });
+      const baseKey = `/${ancestors.map((ancestor) => ancestor.slug).join('/')}`;
+      const occurrences = seenKeys.get(baseKey) ?? 0;
+      seenKeys.set(baseKey, occurrences + 1);
+      const key = occurrences === 0 ? baseKey : `${baseKey}~${occurrences + 1}`;
       currentSection = {
-        heading: trimmed.replace(/^##\s+/, '').trim(),
-        lineNumber,
-        languages: { zh: [], en: [] },
-        seen: new Set(),
+        key,
+        headingDepth: depth,
+        headingText,
+        hashLines: [line.trimEnd()],
       };
       sections.push(currentSection);
-      currentLanguage = null;
       continue;
     }
 
-    const label = trimmed.match(/^\*\*(中文|English)\*\*$/);
-    if (label) {
-      if (!currentSection) {
-        errors.push(`Line ${lineNumber}: language label appears before the first H2 section.`);
+    currentSection.hashLines.push(line.trimEnd());
+
+    const listItem = line.match(LIST_ITEM);
+    if (listItem) {
+      const indentation = Math.floor(listItem[1].replaceAll('\t', '  ').length / 2);
+      const marker = listItem[2];
+      const kind = /^\d/.test(marker) ? `ordered:start=${Number.parseInt(marker, 10)}` : 'bullet';
+      lists.push(`${indentation}:${kind}`);
+    }
+
+    if (line.includes('|')) tableGroup.push(line);
+    else flushTable(tableGroup, tables);
+
+    const withoutInlineCode = line.replace(/(`+)([\s\S]*?)\1/g, '');
+    for (const match of withoutInlineCode.matchAll(/(?<!!)\[[^\]]*\]\(([^)\n]+)\)/g)) {
+      let target = match[1].trim();
+      if (target.startsWith('<') && target.endsWith('>')) {
+        target = target.slice(1, -1);
+      } else {
+        target = target.replace(/\s+["'][^"']*["']$/, '');
+      }
+      links.push({ target, line: lineNumber });
+    }
+  }
+
+  flushTable(tableGroup, tables);
+  if (currentFence) {
+    errors.push(`Line ${currentFence.line}: fenced code block is not closed.`);
+  }
+
+  return { lines, headings, codeBlocks, tables, lists, links, sections, h1Line, errors };
+}
+
+function validateLanguageSwitcher(parsed, sourcePath, side) {
+  const { source, zh } = translationPairPaths(sourcePath);
+  if (parsed.h1Line === null) {
+    return { line: null, errors: ['Add one H1 followed immediately by the language switcher.'] };
+  }
+
+  let index = parsed.h1Line + 1;
+  while (index < parsed.lines.length && parsed.lines[index].trim() === '') index += 1;
+  const expected =
+    side === 'en'
+      ? `English | [中文](${path.posix.basename(zh)})`
+      : `[English](${path.posix.basename(source)}) | 中文`;
+  if (index >= parsed.lines.length || parsed.lines[index].trim() !== expected) {
+    return {
+      line: null,
+      errors: [`Line ${index + 1}: the first paragraph after H1 must be the language switcher "${expected}".`],
+    };
+  }
+  return { line: index + 1, errors: [] };
+}
+
+function normalizeLinkTarget(root, target, sourcePath, side) {
+  const errors = [];
+  const trimmed = target.trim();
+
+  if (trimmed.startsWith('#')) return { normalized: trimmed, errors };
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed) || trimmed.startsWith('//')) {
+    return { normalized: trimmed, errors };
+  }
+
+  const suffixIndex = trimmed.search(/[?#]/);
+  const rawPath = suffixIndex === -1 ? trimmed : trimmed.slice(0, suffixIndex);
+  const suffix = suffixIndex === -1 ? '' : trimmed.slice(suffixIndex);
+  if (!rawPath) return { normalized: trimmed, errors };
+
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(rawPath);
+  } catch {
+    return { normalized: trimmed, errors: [`Link target ${JSON.stringify(trimmed)} has invalid URL encoding.`] };
+  }
+
+  const resolved = decodedPath.startsWith('/')
+    ? path.posix.normalize(decodedPath.slice(1))
+    : path.posix.normalize(path.posix.join(path.posix.dirname(sourcePath), decodedPath));
+  if (resolved === '..' || resolved.startsWith('../')) {
+    return {
+      normalized: trimmed,
+      errors: [`Link target ${JSON.stringify(trimmed)} points outside the repository.`],
+    };
+  }
+
+  let normalizedPath = resolved;
+  if (side === 'en') {
+    if (resolved.endsWith('.zh.md')) {
+      const base = resolved.replace(/\.zh\.md$/, '.md');
+      if (isInScopeSource(base)) {
+        errors.push(
+          `Link target ${JSON.stringify(trimmed)} uses the Chinese locale in an English document; expected ${JSON.stringify(base + suffix)}.`,
+        );
+      } else {
+        errors.push(`Link target ${JSON.stringify(trimmed)} points to a translation outside the paired-document scope.`);
+      }
+    }
+  } else if (resolved.endsWith('.md') && !resolved.endsWith('.zh.md') && isInScopeSource(resolved)) {
+    errors.push(
+      `Link target ${JSON.stringify(trimmed)} uses the English locale in a Chinese document; expected ${JSON.stringify(resolved.replace(/\.md$/, '.zh.md') + suffix)}.`,
+    );
+  } else if (resolved.endsWith('.zh.md')) {
+    const base = resolved.replace(/\.zh\.md$/, '.md');
+    if (isInScopeSource(base)) normalizedPath = base;
+    else errors.push(`Link target ${JSON.stringify(trimmed)} points to a translation outside the paired-document scope.`);
+  }
+
+  if (!fs.existsSync(path.join(root, resolved))) {
+    errors.push(`Link target ${JSON.stringify(trimmed)} does not exist at ${resolved}.`);
+  }
+
+  return { normalized: normalizedPath + suffix, errors };
+}
+
+function analyzeLinks(parsed, root, sourcePath, side, switcherLine) {
+  const targets = [];
+  const errors = [];
+  for (const link of parsed.links) {
+    if (link.line === switcherLine) continue;
+    const result = normalizeLinkTarget(root, link.target, sourcePath, side);
+    for (const message of result.errors) errors.push(`${sourcePath}:${link.line}: ${message}`);
+    targets.push(result.normalized);
+  }
+  return { targets, errors };
+}
+
+function firstStructureDifference(english, chinese) {
+  const maxLength = Math.max(english.length, chinese.length);
+  for (let index = 0; index < maxLength; index += 1) {
+    if (english[index] !== chinese[index]) {
+      return {
+        index: index + 1,
+        english: english[index],
+        chinese: chinese[index],
+      };
+    }
+  }
+  return undefined;
+}
+
+function describeValue(value) {
+  if (value === undefined) return 'nothing';
+  const json = JSON.stringify(value);
+  return json.length > 100 ? `${json.slice(0, 100)}…` : json;
+}
+
+function structureErrors(sourcePath, englishParsed, chineseParsed, englishLinks, chineseLinks) {
+  const fields = [
+    ['heading (depth)', englishParsed.headings, chineseParsed.headings],
+    [
+      'code block',
+      englishParsed.codeBlocks.map((block) => `\`\`\`${block.info}\n${block.content}`),
+      chineseParsed.codeBlocks.map((block) => `\`\`\`${block.info}\n${block.content}`),
+    ],
+    ['table (row x column count)', englishParsed.tables, chineseParsed.tables],
+    ['list (indent, kind, ordered start)', englishParsed.lists, chineseParsed.lists],
+    ['link target', englishLinks, chineseLinks],
+  ];
+  const { zh } = translationPairPaths(sourcePath);
+  const errors = [];
+  for (const [name, english, chinese] of fields) {
+    const difference = firstStructureDifference(english, chinese);
+    if (difference) {
+      errors.push(
+        `${sourcePath} ↔ ${zh}: ${name} #${difference.index} differs: ${describeValue(difference.english)} vs ${describeValue(difference.chinese)}.`,
+      );
+    }
+  }
+  return errors;
+}
+
+/**
+ * Hash each heading section's English and Chinese prose blocks. Fenced code is
+ * excluded because the structure check already requires it to be identical.
+ * @param {string} englishText
+ * @param {string} chineseText
+ * @param {string} sourcePath
+ * @returns {Map<string, { en: string, zh: string }>}
+ */
+export function computePairingRecord(englishText, chineseText, sourcePath = 'README.md') {
+  const english = parseMarkdownDocument(englishText);
+  const chinese = parseMarkdownDocument(chineseText);
+  const parseErrors = [
+    ...english.errors.map((message) => `${sourcePath}: ${message}`),
+    ...chinese.errors.map((message) => `${translationPairPaths(sourcePath).zh}: ${message}`),
+  ];
+  if (parseErrors.length > 0) throw new Error(parseErrors.join(' '));
+  if (english.sections.length !== chinese.sections.length) {
+    throw new Error(
+      `${sourcePath} has ${english.sections.length - 1} heading(s) but ${translationPairPaths(sourcePath).zh} has ${chinese.sections.length - 1}.`,
+    );
+  }
+
+  const record = new Map();
+  for (let index = 0; index < english.sections.length; index += 1) {
+    const englishSection = english.sections[index];
+    const chineseSection = chinese.sections[index];
+    if (englishSection.hashLines.length === 0 && chineseSection.hashLines.length === 0) continue;
+    record.set(englishSection.key, {
+      en: createHash('sha256').update(englishSection.hashLines.join('\n')).digest('hex').slice(0, 16),
+      zh: createHash('sha256').update(chineseSection.hashLines.join('\n')).digest('hex').slice(0, 16),
+    });
+  }
+  return record;
+}
+
+/**
+ * @param {string} content
+ * @returns {Map<string, { en: string, zh: string }> | undefined}
+ */
+export function parsePairingRecord(content) {
+  const lines = content
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .filter((line) => line !== '' && !line.startsWith('#'));
+  const record = new Map();
+  for (let index = 0; index < lines.length; index += 3) {
+    const key = KEY_LINE.exec(lines[index] ?? '')?.[1];
+    const english = HASH_LINE.exec(lines[index + 1] ?? '');
+    const chinese = HASH_LINE.exec(lines[index + 2] ?? '');
+    if (
+      key === undefined ||
+      record.has(key) ||
+      english?.[1] !== 'en' ||
+      chinese?.[1] !== 'zh' ||
+      !english[2] ||
+      !chinese[2]
+    ) {
+      return undefined;
+    }
+    record.set(key, { en: english[2], zh: chinese[2] });
+  }
+  return record;
+}
+
+/**
+ * @param {string} sourcePath
+ * @param {Map<string, { en: string, zh: string }>} record
+ * @returns {string}
+ */
+export function renderPairingRecord(sourcePath, record) {
+  return [
+    `# Bilingual-pair consistency record for ${path.posix.basename(sourcePath)} (see docs/i18n/README.md).`,
+    '# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.',
+    '# After editing either side, bring the other along and re-record with:',
+    `#   npm run i18n:record -- ${sourcePath}`,
+    ...[...record].flatMap(([key, hashes]) => [`${key}:`, `  en: ${hashes.en}`, `  zh: ${hashes.zh}`]),
+    '',
+  ].join('\n');
+}
+
+/**
+ * @param {Map<string, { en: string, zh: string }>} recorded
+ * @param {Map<string, { en: string, zh: string }>} current
+ * @returns {string[]}
+ */
+export function pairingRecordDiff(recorded, current) {
+  const messages = [];
+  for (const [key, hashes] of current) {
+    const confirmed = recorded.get(key);
+    if (!confirmed) {
+      messages.push(`section ${key} has unconfirmed translated content`);
+      continue;
+    }
+    const sides = ['en', 'zh'].filter((side) => confirmed[side] !== hashes[side]);
+    if (sides.length > 0) {
+      messages.push(`section ${key} changed since confirmation (${sides.join(', ')})`);
+    }
+  }
+  for (const key of recorded.keys()) {
+    if (!current.has(key)) messages.push(`section ${key} is recorded but no longer has translated content`);
+  }
+  return messages;
+}
+
+/**
+ * Validate the complete triplet for one in-scope English source.
+ * @param {string} root
+ * @param {string} sourcePath
+ * @returns {string[]}
+ */
+export function validateBilingualPair(root, sourcePath) {
+  const errors = [];
+  const { source, zh, meta } = translationPairPaths(sourcePath);
+  const absolute = (file) => path.join(root, file);
+  const exists = (file) => fs.existsSync(absolute(file)) && fs.statSync(absolute(file)).isFile();
+
+  if (!exists(source)) errors.push(`${source}: English source is missing.`);
+  if (!exists(zh)) {
+    errors.push(`${zh}: missing Chinese counterpart — a pair merges as ${source}, ${zh}, and ${meta}.`);
+  }
+  if (!exists(meta)) {
+    errors.push(`${meta}: missing consistency record — run npm run i18n:record -- ${source} after both sides are ready.`);
+  }
+  if (!exists(source) || !exists(zh) || !exists(meta)) return errors;
+
+  const englishText = fs.readFileSync(absolute(source), 'utf8');
+  const chineseText = fs.readFileSync(absolute(zh), 'utf8');
+  const metaText = fs.readFileSync(absolute(meta), 'utf8');
+  const english = parseMarkdownDocument(englishText);
+  const chinese = parseMarkdownDocument(chineseText);
+  errors.push(...english.errors.map((message) => `${source}: ${message}`));
+  errors.push(...chinese.errors.map((message) => `${zh}: ${message}`));
+
+  const englishSwitcher = validateLanguageSwitcher(english, source, 'en');
+  const chineseSwitcher = validateLanguageSwitcher(chinese, source, 'zh');
+  errors.push(...englishSwitcher.errors.map((message) => `${source}: ${message}`));
+  errors.push(...chineseSwitcher.errors.map((message) => `${zh}: ${message}`));
+
+  const englishLinks = analyzeLinks(english, root, source, 'en', englishSwitcher.line);
+  const chineseLinks = analyzeLinks(chinese, root, zh, 'zh', chineseSwitcher.line);
+  errors.push(...englishLinks.errors, ...chineseLinks.errors);
+  errors.push(...structureErrors(source, english, chinese, englishLinks.targets, chineseLinks.targets));
+
+  const recorded = parsePairingRecord(metaText);
+  if (recorded === undefined) {
+    errors.push(
+      `${meta}: malformed consistency record — expected heading key lines followed by 16-hex "en" and "zh" hashes.`,
+    );
+    return errors;
+  }
+
+  try {
+    const current = computePairingRecord(englishText, chineseText, source);
+    const recordErrors = pairingRecordDiff(recorded, current).map(
+      (message) =>
+        `${meta}: out of sync — ${message}; bring both sides along and re-record with npm run i18n:record -- ${source}.`,
+    );
+    errors.push(...recordErrors);
+    if (recordErrors.length === 0 && renderPairingRecord(source, current) !== metaText) {
+      errors.push(`${meta}: record is not in canonical form — re-record with npm run i18n:record -- ${source}.`);
+    }
+  } catch (error) {
+    errors.push(`${source} ↔ ${zh}: ${error.message}`);
+  }
+
+  return errors;
+}
+
+/**
+ * Discover all in-scope English sources, accounting for repository files.
+ * @param {string} root
+ * @returns {string[]}
+ */
+export function collectInScopeSources(root = REPOSITORY_ROOT) {
+  return listMarkdownFiles(root).filter(isInScopeSource);
+}
+
+/**
+ * Validate every pair and reject stray `.zh.md` or `.i18n.yaml` artifacts.
+ * @param {string} root
+ * @returns {{ sources: string[], errors: string[] }}
+ */
+export function validateBilingualCorpus(root = REPOSITORY_ROOT) {
+  const sources = collectInScopeSources(root);
+  const files = listRepositoryFiles(root);
+  const errors = [];
+  if (sources.length === 0) errors.push('No in-scope bilingual documentation sources were found.');
+
+  for (const source of sources) errors.push(...validateBilingualPair(root, source));
+
+  const artifacts = files.filter((file) => file.endsWith('.zh.md') || file.endsWith('.i18n.yaml'));
+  for (const artifact of artifacts) {
+    const base = artifact.endsWith('.zh.md')
+      ? `${artifact.slice(0, -'.zh.md'.length)}.md`
+      : `${artifact.slice(0, -'.i18n.yaml'.length)}.md`;
+    if (!isInScopeSource(base)) {
+      errors.push(`${artifact}: orphan bilingual artifact outside the paired-document scope.`);
+    } else if (!sources.includes(base)) {
+      errors.push(`${artifact}: counterpart artifact exists but ${base} is missing.`);
+    }
+  }
+
+  return { sources, errors };
+}
+
+/**
+ * Normalize a CLI pair argument (source, Chinese file, record, or bare stem).
+ * @param {string} argument
+ * @returns {string}
+ */
+export function normalizePairArgument(argument) {
+  const normalized = argument.replaceAll('\\', '/').replace(/^\.\//, '');
+  if (normalized.endsWith('.zh.md')) return `${normalized.slice(0, -'.zh.md'.length)}.md`;
+  if (normalized.endsWith('.i18n.yaml')) return `${normalized.slice(0, -'.i18n.yaml'.length)}.md`;
+  if (normalized.endsWith('.md')) return normalized;
+  return `${normalized}.md`;
+}
+
+/**
+ * Re-record one or all complete pairs after both language sides are updated.
+ * @param {string} root
+ * @param {string[]} arguments_
+ * @returns {{ written: string[], unchanged: string[], skipped: string[], errors: string[] }}
+ */
+export function recordPairs(root, arguments_) {
+  const all = arguments_.includes('--all');
+  const named = arguments_.filter((argument) => argument !== '--all');
+  const errors = [];
+  const written = [];
+  const unchanged = [];
+  const skipped = [];
+
+  let sources;
+  if (all) {
+    sources = collectInScopeSources(root);
+  } else if (named.length === 0) {
+    return {
+      written,
+      unchanged,
+      skipped,
+      errors: ['Pass at least one pair path or --all with --write.'],
+    };
+  } else {
+    sources = [...new Set(named.map(normalizePairArgument))];
+  }
+
+  for (const source of sources) {
+    if (!isInScopeSource(source)) {
+      errors.push(`${source}: not an in-scope bilingual documentation source.`);
+      continue;
+    }
+    const { zh, meta } = translationPairPaths(source);
+    const sourceFile = path.join(root, source);
+    const chineseFile = path.join(root, zh);
+    if (!fs.existsSync(sourceFile) || !fs.existsSync(chineseFile)) {
+      if (all) {
+        skipped.push(source);
         continue;
       }
-      currentLanguage = label[1] === '中文' ? 'zh' : 'en';
-      if (currentSection.seen.has(currentLanguage)) {
-        errors.push(`Line ${lineNumber}: duplicate "**${label[1]}**" label in H2 "${currentSection.heading}".`);
-      }
-      currentSection.seen.add(currentLanguage);
+      errors.push(`${source}: cannot record without both ${source} and ${zh}.`);
       continue;
     }
 
-    if (!currentSection) {
-      preamble.push(raw);
-      continue;
-    }
-
-    if (!currentLanguage) {
-      errors.push(
-        `Line ${lineNumber}: content in H2 "${currentSection.heading}" must follow a "**中文**" or "**English**" label.`,
+    try {
+      const record = computePairingRecord(
+        fs.readFileSync(sourceFile, 'utf8'),
+        fs.readFileSync(chineseFile, 'utf8'),
+        source,
       );
-      continue;
-    }
-
-    currentSection.languages[currentLanguage].push(raw);
-  }
-
-  if (h1Count === 0) errors.push('Add one bilingual H1 title.');
-  if (h1Count > 1) errors.push('Only one H1 is allowed.');
-  if (h1Heading) {
-    if (!CJK_PATTERN.test(h1Heading)) errors.push('The H1 title must contain Chinese text.');
-    if (!LATIN_WORD_PATTERN.test(h1Heading)) errors.push('The H1 title must contain English text.');
-  }
-  if (sections.length === 0) errors.push('Add at least one H2 section with paired language blocks.');
-
-  const preambleText = preamble.join('\n').replace(/^\s*>\s?/gm, '').trim();
-  if (
-    preambleText &&
-    (!CJK_PATTERN.test(preambleText) || !LATIN_WORD_PATTERN.test(preambleText))
-  ) {
-    errors.push('The introduction before the first H2 must contain both Chinese and English text.');
-  }
-
-  for (const section of sections) {
-    if (!CJK_PATTERN.test(section.heading) || !LATIN_WORD_PATTERN.test(section.heading)) {
-      errors.push(`Line ${section.lineNumber}: H2 "${section.heading}" must have a bilingual title.`);
-    }
-
-    const zhText = section.languages.zh.join('\n').trim();
-    const enText = section.languages.en.join('\n').trim();
-
-    if (!section.seen.has('zh')) {
-      errors.push(`Line ${section.lineNumber}: H2 "${section.heading}" is missing the "**中文**" block.`);
-    } else if (!zhText) {
-      errors.push(`Line ${section.lineNumber}: the "**中文**" block in H2 "${section.heading}" is empty.`);
-    } else if (!CJK_PATTERN.test(zhText)) {
-      errors.push(`Line ${section.lineNumber}: the "**中文**" block in H2 "${section.heading}" has no Chinese text.`);
-    }
-
-    if (!section.seen.has('en')) {
-      errors.push(`Line ${section.lineNumber}: H2 "${section.heading}" is missing the "**English**" block.`);
-    } else if (!enText) {
-      errors.push(`Line ${section.lineNumber}: the "**English**" block in H2 "${section.heading}" is empty.`);
-    } else if (!LATIN_WORD_PATTERN.test(enText)) {
-      errors.push(`Line ${section.lineNumber}: the "**English**" block in H2 "${section.heading}" has no English text.`);
+      const rendered = renderPairingRecord(source, record);
+      const metaFile = path.join(root, meta);
+      if (fs.existsSync(metaFile) && fs.readFileSync(metaFile, 'utf8') === rendered) {
+        unchanged.push(meta);
+      } else {
+        fs.writeFileSync(metaFile, rendered);
+        written.push(meta);
+      }
+    } catch (error) {
+      errors.push(`${source}: cannot record — ${error.message}`);
     }
   }
 
-  return errors.map((message) => `${file}: ${message}`);
+  return { written, unchanged, skipped, errors };
 }

@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for GOVERNANCE.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- GOVERNANCE.md
+/governance-and-merge-rules:
+  en: 7b8f522b0dd0b803
+  zh: de2c7c698522debc
+/governance-and-merge-rules/governance-principles:
+  en: eceacc1874a24090
+  zh: 6e97e73ce405c21d
+/governance-and-merge-rules/roles:
+  en: 559b43d80914e67c
+  zh: a623654357566082
+/governance-and-merge-rules/branch-model:
+  en: 9135a8beefabaf5f
+  zh: 310b7eeb183ef530
+/governance-and-merge-rules/merge-gates:
+  en: bf526903d43c729b
+  zh: 4b00f8b1e337d191
+/governance-and-merge-rules/administrator-bypass:
+  en: f04c67c15c6ba42a
+  zh: 0daa69bcaab8169a
+/governance-and-merge-rules/review-rules:
+  en: 5ff7e39ea96bc9fd
+  zh: 17cc53e2f04baca5
+/governance-and-merge-rules/issue-management:
+  en: 9c892e31f7612e3f
+  zh: de101cbe06d0c079
+/governance-and-merge-rules/merging-and-releases:
+  en: 55f2b1666313e754
+  zh: 73aedd4624e27d58
+/governance-and-merge-rules/changing-the-rules:
+  en: 4a555b321fad6b4c
+  zh: f509e950d6add498
+/governance-and-merge-rules/security:
+  en: 80e0a48c9b10fccb
+  zh: 599b217518f3fdaa

@@ -1,17 +1,37 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { REPOSITORY_ROOT } from './bilingual-docs.mjs';
+import {
+  REPOSITORY_ROOT,
+  listMarkdownFiles,
+  listRepositoryFiles,
+  parseMarkdownDocument,
+} from './bilingual-docs.mjs';
 
 export { REPOSITORY_ROOT };
 
 export const REQUIRED_CHECKS = ['bilingual-docs', 'repository-policy'];
 export const REQUIRED_SKILLS = ['bilingual-docs', 'repo-management'];
+export const SKILL_ANCHORS = {
+  'bilingual-docs': 'bilingual-documentation',
+  'repo-management': 'repository-management',
+};
 export const REQUIRED_FILES = [
   'README.md',
+  'README.zh.md',
+  'README.i18n.yaml',
   'AGENTS.md',
   'CONTRIBUTING.md',
+  'CONTRIBUTING.zh.md',
+  'CONTRIBUTING.i18n.yaml',
   'GOVERNANCE.md',
+  'GOVERNANCE.zh.md',
+  'GOVERNANCE.i18n.yaml',
   'SECURITY.md',
+  'SECURITY.zh.md',
+  'SECURITY.i18n.yaml',
+  'docs/i18n/README.md',
+  'docs/i18n/README.zh.md',
+  'docs/i18n/README.i18n.yaml',
   'LICENSE',
   '.github/CODEOWNERS',
   '.github/PULL_REQUEST_TEMPLATE.md',
@@ -22,13 +42,12 @@ export const REQUIRED_FILES = [
   '.github/ISSUE_TEMPLATE/question.yml',
   '.github/dependabot.yml',
   '.github/workflows/repository-gate.yml',
-  '.agents/skills/bilingual-docs/references/glossary.md',
-  '.agents/skills/repo-management/references/merge-checklist.md',
-  '.agents/skills/repo-management/references/github-cli.md',
 ];
 
-const CJK_PATTERN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u;
+const HAN_PATTERN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u;
 const LATIN_PATTERN = /[A-Za-z]/;
+const POINTER_SENTENCE = /^Pointer only\. Read the canonical agent handbook: \[[^\]]+\]\(([^)]+)\)\.$/;
+const AGENTS_TARGET = /^\.\.\/\.\.\/\.\.\/AGENTS\.md#([a-z0-9-]+)$/;
 
 /**
  * Parse the limited YAML shape used by agent skill front matter.
@@ -69,6 +88,120 @@ export function parseSkillFrontMatter(source) {
 }
 
 /**
+ * Remove fenced blocks and inline code so English-only prose checks do not
+ * reject quoted bilingual markers or examples.
+ * @param {string} source
+ * @returns {string}
+ */
+function proseOutsideCode(source) {
+  const lines = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
+  const prose = [];
+  let fence = null;
+  for (const line of lines) {
+    if (fence) {
+      const close = line.trim().match(/^(`{3,}|~{3,})$/);
+      if (close && close[1][0] === fence.character && close[1].length >= fence.length) fence = null;
+      continue;
+    }
+    const open = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+    if (open) {
+      fence = { character: open[1][0], length: open[1].length };
+      continue;
+    }
+    prose.push(line.replace(/(`+)([\s\S]*?)\1/g, ' '));
+  }
+  return prose.join('\n');
+}
+
+function readAgentAnchors(source) {
+  const parsed = parseMarkdownDocument(source);
+  return {
+    errors: parsed.errors,
+    anchors: new Set(
+      parsed.sections
+        .filter((section) => section.headingDepth === 2)
+        .map((section) => section.key.split('/').at(-1).replace(/~\d+$/, '')),
+    ),
+  };
+}
+
+/**
+ * Validate that one skill file is metadata plus a single pointer to AGENTS.md.
+ * No rules, checklists, references, or examples are allowed in the body.
+ * @param {string} source
+ * @param {string} skillName
+ * @param {Set<string>} agentAnchors H2 anchors available in AGENTS.md.
+ * @param {string} [file]
+ * @returns {string[]}
+ */
+export function validateSkillPointer(source, skillName, agentAnchors, file = `<${skillName}>`) {
+  const errors = [];
+  const normalized = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const lines = normalized.split('\n');
+  if (lines[0]?.trim() !== '---') {
+    return [`${file}: front matter is required.`];
+  }
+  const closingIndex = lines.findIndex((line, index) => index > 0 && line.trim() === '---');
+  if (closingIndex === -1) {
+    return [`${file}: front matter is not closed.`];
+  }
+
+  if (HAN_PATTERN.test(normalized)) {
+    errors.push(`${file}: agent-facing files must be written in English; remove Chinese text.`);
+  }
+  if (!normalized.endsWith('\n') || normalized.endsWith('\n\n')) {
+    errors.push(`${file}: end the file with exactly one trailing newline.`);
+  }
+
+  const metadata = parseSkillFrontMatter(normalized);
+  if (metadata.name !== skillName) {
+    errors.push(`${file}: front matter name must equal "${skillName}".`);
+  }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(metadata.name ?? '') || metadata.name.length > 64) {
+    errors.push(`${file}: skill name must use lowercase kebab-case and be at most 64 characters.`);
+  }
+  const description = metadata.description ?? '';
+  if (!description || description.length > 1024) {
+    errors.push(`${file}: description is required and must be at most 1024 characters.`);
+  }
+  if (!LATIN_PATTERN.test(description) || !/pointer/i.test(description) || !description.includes('AGENTS.md')) {
+    errors.push(`${file}: description must be English pointer metadata that references AGENTS.md.`);
+  }
+
+  const bodyLines = lines.slice(closingIndex + 1).map((line) => line.trim()).filter(Boolean);
+  if (bodyLines.length !== 2) {
+    errors.push(`${file}: pointer-only skill body must contain exactly two non-empty lines: one H1 and one pointer sentence.`);
+  }
+  if (bodyLines[0] === undefined || !/^#\s+\S/.test(bodyLines[0])) {
+    errors.push(`${file}: the first non-empty body line must be one H1 title.`);
+  }
+  const pointerLine = bodyLines[1] ?? '';
+  const sentence = pointerLine.match(POINTER_SENTENCE);
+  if (!sentence) {
+    errors.push(
+      `${file}: the second non-empty body line must be exactly "Pointer only. Read the canonical agent handbook: [<title>](<target>)."`,
+    );
+  } else {
+    const target = sentence[1];
+    const link = target.match(AGENTS_TARGET);
+    if (!link) {
+      errors.push(`${file}: the pointer must target ../../../AGENTS.md#<section-anchor>.`);
+    } else {
+      const anchor = link[1];
+      if (!agentAnchors.has(anchor)) {
+        errors.push(`${file}: pointer anchor "#${anchor}" does not exist as an H2 in AGENTS.md.`);
+      }
+      const expectedAnchor = SKILL_ANCHORS[skillName];
+      if (expectedAnchor !== undefined && anchor !== expectedAnchor) {
+        errors.push(`${file}: "${skillName}" must point to "#${expectedAnchor}".`);
+      }
+    }
+  }
+
+  return errors;
+}
+
+/**
  * Return the YAML-style top-level job identifiers below `jobs:`.
  * @param {string} workflow
  * @returns {string[]}
@@ -95,7 +228,6 @@ function readWorkflowJobIds(workflow) {
  */
 export function validateRepository(root = REPOSITORY_ROOT) {
   const errors = [];
-
   const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
   const exists = (relativePath) => fs.existsSync(path.join(root, relativePath));
 
@@ -109,11 +241,16 @@ export function validateRepository(root = REPOSITORY_ROOT) {
     try {
       const packageJson = JSON.parse(read('package.json'));
       if (packageJson.license !== 'MIT') errors.push('package.json must declare the MIT license.');
-      if (packageJson.private !== true) errors.push('package.json must stay private to prevent accidental npm publication.');
-      for (const scriptName of ['check', 'check:docs', 'check:repo', 'test']) {
+      if (packageJson.private !== true) {
+        errors.push('package.json must stay private to prevent accidental npm publication.');
+      }
+      for (const scriptName of ['check', 'check:docs', 'check:repo', 'i18n:record', 'test']) {
         if (typeof packageJson.scripts?.[scriptName] !== 'string') {
           errors.push(`package.json is missing the "${scriptName}" script.`);
         }
+      }
+      if (HAN_PATTERN.test(packageJson.description ?? '')) {
+        errors.push('package.json description must be written in English only.');
       }
     } catch (error) {
       errors.push(`package.json is not valid JSON: ${error.message}`);
@@ -171,26 +308,44 @@ export function validateRepository(root = REPOSITORY_ROOT) {
     }
   }
 
-  for (const skillName of REQUIRED_SKILLS) {
-    const relativePath = `.agents/skills/${skillName}/SKILL.md`;
-    if (!exists(relativePath)) {
-      errors.push(`Missing required project skill: ${relativePath}`);
+  let agentAnchors = new Set();
+  if (exists('AGENTS.md')) {
+    const agentsSource = read('AGENTS.md');
+    const readAnchors = readAgentAnchors(agentsSource);
+    agentAnchors = readAnchors.anchors;
+    for (const error of readAnchors.errors) errors.push(`AGENTS.md: ${error}`);
+    if (HAN_PATTERN.test(proseOutsideCode(agentsSource))) {
+      errors.push('AGENTS.md must be written in English; Chinese text is allowed only inside inline code or fenced examples.');
+    }
+    for (const skillName of REQUIRED_SKILLS) {
+      if (!agentAnchors.has(SKILL_ANCHORS[skillName])) {
+        errors.push(`AGENTS.md: missing required H2 section for the "${skillName}" pointer (#${SKILL_ANCHORS[skillName]}).`);
+      }
+    }
+  }
+
+  const markdownFiles = listMarkdownFiles(root);
+  for (const file of markdownFiles) {
+    if (file !== 'AGENTS.md' && path.posix.basename(file) === 'AGENTS.md') {
+      errors.push(`${file}: AGENTS.md must be the only agent manual; remove this nested file.`);
+    }
+  }
+
+  const filesUnderAgents = listRepositoryFiles(root).filter((file) => file.startsWith('.agents/'));
+  for (const file of filesUnderAgents) {
+    const skill = file.match(/^\.agents\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/);
+    if (!skill) {
+      errors.push(
+        `${file}: .agents/ may contain only pointer-only skill stubs at .agents/skills/<name>/SKILL.md; no references or supporting guidance files.`,
+      );
       continue;
     }
-    const source = read(relativePath);
-    const metadata = parseSkillFrontMatter(source);
-    if (metadata.name !== skillName) {
-      errors.push(`${relativePath}: front matter name must equal "${skillName}".`);
-    }
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(metadata.name ?? '') || metadata.name.length > 64) {
-      errors.push(`${relativePath}: skill name must use lowercase kebab-case and be at most 64 characters.`);
-    }
-    const description = metadata.description ?? '';
-    if (!description || description.length > 1024) {
-      errors.push(`${relativePath}: description is required and must be at most 1024 characters.`);
-    }
-    if (!CJK_PATTERN.test(description) || !LATIN_PATTERN.test(description)) {
-      errors.push(`${relativePath}: description must include both Chinese and English text.`);
+    errors.push(...validateSkillPointer(read(file), skill[1], agentAnchors, file));
+  }
+
+  for (const skillName of REQUIRED_SKILLS) {
+    if (!exists(`.agents/skills/${skillName}/SKILL.md`)) {
+      errors.push(`Missing required project skill pointer: .agents/skills/${skillName}/SKILL.md`);
     }
   }
 

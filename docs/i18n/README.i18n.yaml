@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for README.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/i18n/README.md
+/bilingual-documentation:
+  en: ccc7a43b3e5b5ae7
+  zh: efee2c40d0a7c35d
+/bilingual-documentation/the-pairing-contract:
+  en: 739a4201ec42e152
+  zh: 8af64e2c580822cb
+/bilingual-documentation/scope-and-exclusions:
+  en: 4536b985624d7b0a
+  zh: 2bd04798fd56e278
+/bilingual-documentation/updating-a-pair:
+  en: dad213d3991709e5
+  zh: e46c0b67a0fb5a82
+/bilingual-documentation/the-consistency-record:
+  en: 034bd9b9a2651ac2
+  zh: fc7eeaee113cefac
+/bilingual-documentation/translation-quality:
+  en: e84b57d599ad4264
+  zh: f2750c30ceff27e1
+/bilingual-documentation/relationship-to-agent-files:
+  en: 1467352d6af6557f
+  zh: 92dfc17678a1562c

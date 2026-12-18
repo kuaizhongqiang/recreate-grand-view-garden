@@ -1,7 +1,7 @@
-# 默认代码所有者 / Default code owner
+# Default code owner
 * @kuaizhongqiang
 
-# 治理、自动化与项目技能 / Governance, automation, and project skills
+# Governance, automation, and project skills
 /.github/ @kuaizhongqiang
 /.agents/ @kuaizhongqiang
 /GOVERNANCE.md @kuaizhongqiang

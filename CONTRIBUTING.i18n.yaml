@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for CONTRIBUTING.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- CONTRIBUTING.md
+/contributing:
+  en: 604776b163334cd3
+  zh: a4cf10ac298179fc
+/contributing/collaboration-expectations:
+  en: f64de3386c69d787
+  zh: b4b51934a1a5c29c
+/contributing/local-setup:
+  en: 861121c05281fdda
+  zh: 5f2f0f6c9bb35672
+/contributing/change-workflow:
+  en: fa1968fb4630c196
+  zh: 5257ebf04bef1d42
+/contributing/commit-messages:
+  en: a55fa8f48b231c34
+  zh: 69242893e3e6654f
+/contributing/documentation-requirements:
+  en: 992985bf7da5135f
+  zh: 34114c9cc20e8918
+/contributing/assets-and-licensing:
+  en: 9b28e467e4650910
+  zh: 12c9923a6c65bd98
+/contributing/review-and-merge:
+  en: 1b1e71c8f1ea6af1
+  zh: 25c9d6cc5c0236d7
+/contributing/issues-and-security:
+  en: e019099f6f4b7494
+  zh: 70ffd746aacc3ae9
+/contributing/getting-help:
+  en: 2b92b489674ba59e
+  zh: 1e8d392f0fd216e7
