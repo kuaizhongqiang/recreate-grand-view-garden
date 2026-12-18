@@ -29,7 +29,7 @@ test('cel-shaded preview controls declare the six visible controls with defaults
   }
   assert.equal(SHADER_DEFAULT_SETTINGS.shadowStrength, 1);
   assert.equal(SHADER_DEFAULT_SETTINGS.lineWeight, 0.55);
-  assert.equal(SHADER_DEFAULT_SETTINGS.paperGrain, 0.2);
+  assert.equal(SHADER_DEFAULT_SETTINGS.paperGrain, 0.65);
 });
 
 test('shader control values are clamped to their slider bounds', () => {
@@ -42,7 +42,7 @@ test('shader control values are clamped to their slider bounds', () => {
   assert.equal(clampShaderSetting('paperGrain', 1.2), 1.2);
   assert.equal(clampShaderSetting('shadowStrength', Number.NaN), 1);
   assert.equal(clampShaderSetting('lineWeight', Number.NaN), 0.55);
-  assert.equal(clampShaderSetting('paperGrain', Number.POSITIVE_INFINITY), 0.2);
+  assert.equal(clampShaderSetting('paperGrain', Number.POSITIVE_INFINITY), 0.65);
 });
 
 test('unknown shader controls are rejected instead of reaching a uniform', () => {

@@ -10,7 +10,7 @@ export const SHADER_CONTROL_DEFINITIONS = Object.freeze([
   { key: 'clouds', label: '云量', min: 0, max: 1.5, step: 0.05, defaultValue: 0.95 },
   { key: 'shadowStrength', label: '阴影', min: 0, max: 1, step: 0.05, defaultValue: 1 },
   { key: 'lineWeight', label: '墨线', min: 0, max: 1.5, step: 0.05, defaultValue: 0.55 },
-  { key: 'paperGrain', label: '纸纹', min: 0, max: 1.5, step: 0.05, defaultValue: 0.2 },
+  { key: 'paperGrain', label: '纸纹', min: 0, max: 1.5, step: 0.05, defaultValue: 0.65 },
 ]);
 
 /** @type {Readonly<Record<ShaderControlKey, number>>} */
