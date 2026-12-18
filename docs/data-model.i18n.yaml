@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for data-model.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/data-model.md
+/literature-corpus-and-narrative-data-model:
+  en: 63ce9a84751c7339
+  zh: ebca7e7a330d212e
+/literature-corpus-and-narrative-data-model/literature-corpus:
+  en: be745bc022d6eec3
+  zh: b92a79815b128e58
+/literature-corpus-and-narrative-data-model/literature-corpus/import-transformations:
+  en: 745502ee6a6563bf
+  zh: 827420839e6af3bf
+/literature-corpus-and-narrative-data-model/narrative-catalog-schema:
+  en: 756bbc326bd5c46b
+  zh: a36eee9ade07dc0e
+/literature-corpus-and-narrative-data-model/identifiers-and-boundaries:
+  en: d2b0e7b294b05439
+  zh: e234d21b102a4c0c
+/literature-corpus-and-narrative-data-model/validation:
+  en: 11c76f845c410fb1
+  zh: 1fb1bf45ce3bd2ac
