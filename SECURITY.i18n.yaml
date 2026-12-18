@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for SECURITY.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- SECURITY.md
+/security-policy:
+  en: ce6d8dd6d1426df2
+  zh: 4e0c3f5e9e055994
+/security-policy/supported-versions:
+  en: a85949426c141a1f
+  zh: 33eb3503825b6316
+/security-policy/reporting-a-vulnerability:
+  en: 85b83f77c8a8a9b1
+  zh: 05ad69914ebd1da2
+/security-policy/scope:
+  en: 244dd28357be4e1b
+  zh: 1d1f29b088264afd
+/security-policy/disclosure-and-response:
+  en: ef8b8c65fab58423
+  zh: 4bacafd63ff8fbac
+/security-policy/security-practices:
+  en: 65bf3fa7f00ac90e
+  zh: 4c332082e10226f3

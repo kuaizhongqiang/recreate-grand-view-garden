@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for README.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- README.md
+/grand-view-garden:
+  en: d67bd2c250aa7dde
+  zh: 21b9e4b293009b9b
+/grand-view-garden/project-status:
+  en: 1ae606f7ef08f1de
+  zh: d2818e80bf2cd040
+/grand-view-garden/initial-direction:
+  en: 4775bbd499021b53
+  zh: faa88b3ade1b4e0f
+/grand-view-garden/repository-map:
+  en: cab47eeabacc5ef6
+  zh: 36e6814a00e57b41
+/grand-view-garden/local-checks:
+  en: a73d0d1c904a3dc6
+  zh: 5f7c13496d69ba5c
+/grand-view-garden/contributing:
+  en: c60cd481bdfad575
+  zh: 174090e63cb218e3
+/grand-view-garden/license:
+  en: 58d9372272e04645
+  zh: d704cc70022b94a2

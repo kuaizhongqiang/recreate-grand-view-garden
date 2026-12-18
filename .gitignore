@@ -1,21 +1,21 @@
-# Operating system and editor files / 操作系统与编辑器文件
+# Operating system and editor files
 .DS_Store
 Thumbs.db
 desktop.ini
 .idea/
 .vscode/
 
-# Dependencies and build output / 依赖与构建产物
+# Dependencies and build output
 node_modules/
 dist/
 coverage/
 *.tsbuildinfo
 
-# Environment files and secrets / 环境文件与密钥
+# Environment files and secrets
 .env
 .env.*
 !.env.example
 
-# Logs / 日志
+# Logs
 *.log
 npm-debug.log*

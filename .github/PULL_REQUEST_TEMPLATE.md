@@ -77,14 +77,14 @@ npm run check
 
 **中文**
 
-- [ ] 我已同步更新中英文内容，或本次变更不涉及文档。
+- [ ] 我已同步更新英文文件、中文 `.zh.md` 对应文件，并在需要时重新生成 `.i18n.yaml` 记录；或本次变更不涉及文档。
 - [ ] 新素材具有兼容许可证，并已记录来源、作者、许可证与改动；不涉及素材时勾选此项。
 - [ ] 我没有提交密钥、令牌、个人数据或未获授权的第三方内容。
 - [ ] 若变更涉及策划内容，我已明确区分既定事实、提案与未决问题。
 
 **English**
 
-- [ ] I updated both Chinese and English content, or this change does not affect documentation.
+- [ ] I updated the English file, Chinese `.zh.md` counterpart, and regenerated the `.i18n.yaml` record where needed, or this change does not affect documentation.
 - [ ] New assets have compatible licenses and their source, author, license, and modifications are recorded; check this if no assets are involved.
 - [ ] I did not commit secrets, tokens, personal data, or unauthorized third-party content.
 - [ ] If this change touches planning content, I clearly distinguished settled facts, proposals, and open questions.

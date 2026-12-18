@@ -1,147 +1,234 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
-import { validateBilingualMarkdown } from '../bilingual-docs.mjs';
+import {
+  computePairingRecord,
+  isInScopeSource,
+  parsePairingRecord,
+  recordPairs,
+  renderPairingRecord,
+  validateBilingualCorpus,
+  validateBilingualPair,
+} from '../bilingual-docs.mjs';
 
-const VALID_DOCUMENT = [
-  '---',
-  'title: example',
-  '---',
-  '# 示例 / Example',
+const ENGLISH = [
+  '# Sample Guide',
   '',
-  '> 中英对照的说明。',
-  '> A bilingual introduction.',
+  'English | [中文](README.zh.md)',
   '',
-  '## 第一节 / First Section',
+  'An English introduction.',
   '',
-  '**中文**',
+  '## Usage',
   '',
-  '这里是中文内容。',
+  'Read the [agent handbook](AGENTS.md).',
   '',
-  '**English**',
-  '',
-  'This is the English content.',
-  '',
-  '```md',
-  '## 示例 / Fenced example',
-  '**中文**',
+  '```text',
+  'npm test',
   '```',
+  '',
+  '| Gate | Status |',
+  '| --- | --- |',
+  '| Pair | Required |',
+  '',
+  '- first item',
+  '- second item',
+  '',
+  '## Notes',
+  '',
+  '1. first step',
+  '2. second step',
   '',
 ].join('\n');
 
-test('accepts a document with paired language blocks and ignores fenced examples', () => {
-  assert.deepEqual(validateBilingualMarkdown(VALID_DOCUMENT, 'valid.md'), []);
+const CHINESE = [
+  '# 示例指南',
+  '',
+  '[English](README.md) | 中文',
+  '',
+  '一段中文引言。',
+  '',
+  '## 用法',
+  '',
+  '阅读[智能体手册](AGENTS.md)。',
+  '',
+  '```text',
+  'npm test',
+  '```',
+  '',
+  '| 门禁 | 状态 |',
+  '| --- | --- |',
+  '| 文档对 | 必需 |',
+  '',
+  '- 第一项',
+  '- 第二项',
+  '',
+  '## 备注',
+  '',
+  '1. 第一步',
+  '2. 第二步',
+  '',
+].join('\n');
+
+function createFixture(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gvg-i18n-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(root, 'AGENTS.md'), '# Agent handbook\n');
+  return root;
+}
+
+function writePair(root, { english = ENGLISH, chinese = CHINESE, record = true } = {}) {
+  fs.writeFileSync(path.join(root, 'README.md'), english);
+  fs.writeFileSync(path.join(root, 'README.zh.md'), chinese);
+  if (record) {
+    const pairRecord = computePairingRecord(english, chinese, 'README.md');
+    fs.writeFileSync(path.join(root, 'README.i18n.yaml'), renderPairingRecord('README.md', pairRecord));
+  }
+}
+
+function reRecord(root) {
+  return recordPairs(root, ['README.md']);
+}
+
+test('in-scope discovery selects human docs only', () => {
+  assert.equal(isInScopeSource('README.md'), true);
+  assert.equal(isInScopeSource('docs/guide.md'), true);
+  assert.equal(isInScopeSource('docs/guide.zh.md'), false);
+  assert.equal(isInScopeSource('AGENTS.md'), false);
+  assert.equal(isInScopeSource('.agents/skills/bilingual-docs/SKILL.md'), false);
+  assert.equal(isInScopeSource('.github/PULL_REQUEST_TEMPLATE.md'), false);
 });
 
-test('rejects a section that is missing its English block', () => {
-  const document = [
-    '# 示例 / Example',
-    '',
-    '## 第一节 / First Section',
-    '',
-    '**中文**',
-    '',
-    '只有中文。',
-    '',
-  ].join('\n');
-  const errors = validateBilingualMarkdown(document);
-  assert.ok(errors.some((error) => error.includes('missing the "**English**" block')));
+test('accepts a complete pair with mirrored structure and a section-keyed record', (t) => {
+  const root = createFixture(t);
+  writePair(root);
+
+  const pairRecord = computePairingRecord(ENGLISH, CHINESE, 'README.md');
+  assert.deepEqual([...pairRecord.keys()], ['/sample-guide', '/sample-guide/usage', '/sample-guide/notes']);
+  for (const hashes of pairRecord.values()) {
+    assert.match(hashes.en, /^[0-9a-f]{16}$/);
+    assert.match(hashes.zh, /^[0-9a-f]{16}$/);
+  }
+  assert.deepEqual(validateBilingualPair(root, 'README.md'), []);
+
+  const rendered = renderPairingRecord('README.md', pairRecord);
+  const parsed = parsePairingRecord(rendered);
+  assert.deepEqual([...parsed.entries()], [...pairRecord.entries()]);
+  assert.equal(parsePairingRecord('not a record\n'), undefined);
 });
 
-test('rejects an empty English block, including comments-only content', () => {
-  const document = [
-    '# 示例 / Example',
-    '',
-    '## 第一节 / First Section',
-    '',
-    '**中文**',
-    '',
-    '这里是中文。',
-    '',
-    '**English**',
-    '',
-    '<!-- translate me later -->',
-    '',
-  ].join('\n');
-  const errors = validateBilingualMarkdown(document);
-  assert.ok(errors.some((error) => error.includes('"**English**" block') && error.includes('empty')));
+test('requires the English file, Chinese counterpart, and consistency record together', (t) => {
+  const root = createFixture(t);
+  fs.writeFileSync(path.join(root, 'README.md'), ENGLISH);
+  fs.writeFileSync(path.join(root, 'README.i18n.yaml'), '');
+  const errors = validateBilingualPair(root, 'README.md');
+  assert.ok(errors.some((error) => error.includes('missing Chinese counterpart')));
+  assert.ok(errors.some((error) => error.includes('README.zh.md') && error.includes('merges as')));
 });
 
-test('rejects a Chinese-only heading or an English block without English words', () => {
-  const document = [
-    '# 只有中文 / Only English',
-    '',
-    '## 只有中文',
-    '',
-    '**中文**',
-    '',
-    '这里是中文。',
-    '',
-    '**English**',
-    '',
-    '12345',
-    '',
-  ].join('\n');
-  const errors = validateBilingualMarkdown(document);
-  assert.ok(errors.some((error) => error.includes('H2 "只有中文" must have a bilingual title')));
-  assert.ok(errors.some((error) => error.includes('has no English text')));
+test('detects stale prose and refreshes it through recordPairs', (t) => {
+  const root = createFixture(t);
+  writePair(root);
+  const updatedEnglish = ENGLISH.replace('An English introduction.', 'An updated English introduction.');
+  fs.writeFileSync(path.join(root, 'README.md'), updatedEnglish);
+
+  const stale = validateBilingualPair(root, 'README.md');
+  assert.ok(stale.some((error) => error.includes('out of sync') && error.includes('changed since confirmation (en)')));
+  assert.ok(stale.some((error) => error.includes('section /sample-guide changed since confirmation')));
+
+  const result = reRecord(root);
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.written, ['README.i18n.yaml']);
+  assert.deepEqual(validateBilingualPair(root, 'README.md'), []);
 });
 
-test('rejects content placed outside a language block', () => {
-  const document = [
-    '# 示例 / Example',
-    '',
-    '## 第一节 / First Section',
-    '',
-    '这段文字没有被语言标签包裹。',
-    '',
-    '**中文**',
-    '',
-    '这里是中文。',
-    '',
-    '**English**',
-    '',
-    'English content.',
-    '',
-  ].join('\n');
-  const errors = validateBilingualMarkdown(document);
-  assert.ok(errors.some((error) => error.includes('must follow a "**中文**" or "**English**" label')));
+test('rejects a missing or wrong language switcher', (t) => {
+  const root = createFixture(t);
+  writePair(root, { english: ENGLISH.replace('English | [中文](README.zh.md)\n\n', '') });
+  let errors = validateBilingualPair(root, 'README.md');
+  assert.ok(errors.some((error) => error.includes('language switcher')));
+  assert.ok(errors.some((error) => error.includes('"English | [中文](README.zh.md)"')));
+
+  writePair(root, { english: ENGLISH.replace('English | [中文](README.zh.md)', 'English | [中文](CONTRIBUTING.zh.md)') });
+  errors = validateBilingualPair(root, 'README.md');
+  assert.ok(errors.some((error) => error.includes('language switcher')));
 });
 
-test('rejects duplicate labels, unclosed comments, and missing H1 titles', () => {
-  const duplicate = [
-    '# 示例 / Example',
-    '',
-    '## 第一节 / First Section',
-    '',
-    '**中文**',
-    '',
-    '中文一。',
-    '',
-    '**中文**',
-    '',
-    '中文二。',
-    '',
-    '**English**',
-    '',
-    'English content.',
-    '',
-  ].join('\n');
-  assert.ok(validateBilingualMarkdown(duplicate).some((error) => error.includes('duplicate')));
+test('rejects heading, code, table, and list structure drift', async (t) => {
+  const cases = [
+    ['heading (depth)', (chinese) => chinese.replace('## 用法', '### 用法')],
+    ['code block', (chinese) => chinese.replace('npm test', 'npm run test')],
+    ['table (row x column count)', (chinese) => chinese.replace('| 文档对 | 必需 |\n', '')],
+    ['list (indent, kind, ordered start)', (chinese) => chinese.replace('- 第一项', '1. 第一项')],
+  ];
 
-  const unclosed = [
-    '# 示例 / Example',
-    '',
-    '## 第一节 / First Section',
-    '',
-    '**中文**',
-    '',
-    '<!-- 未闭合',
-    '',
-    '**English**',
-    '',
-    'English content.',
-    '',
-  ].join('\n');
-  assert.ok(validateBilingualMarkdown(unclosed).some((error) => error.includes('comment is not closed')));
-  assert.ok(validateBilingualMarkdown('## 标题 / Heading\n').some((error) => error.includes('H1')));
+  for (const [field, mutate] of cases) {
+    await t.test(field, (subtest) => {
+      const root = createFixture(subtest);
+      writePair(root, { chinese: mutate(CHINESE) });
+      const errors = validateBilingualPair(root, 'README.md');
+      assert.ok(errors.some((error) => error.includes(field)), `expected ${field} error, got: ${errors.join('\n')}`);
+    });
+  }
+});
+
+test('enforces locale-correct links to other in-scope documents', (t) => {
+  const root = createFixture(t);
+  const english = ENGLISH.replace('Read the [agent handbook](AGENTS.md).', 'Read the [agent handbook](AGENTS.md) and the [contributor guide](CONTRIBUTING.md).');
+  const chinese = CHINESE.replace('阅读[智能体手册](AGENTS.md)。', '阅读[智能体手册](AGENTS.md)与[贡献指南](CONTRIBUTING.zh.md)。');
+  fs.writeFileSync(path.join(root, 'CONTRIBUTING.md'), '# Contributing\n');
+  fs.writeFileSync(path.join(root, 'CONTRIBUTING.zh.md'), '# 参与贡献\n');
+  writePair(root, { english, chinese });
+  assert.deepEqual(validateBilingualPair(root, 'README.md'), []);
+
+  writePair(root, { english, chinese: chinese.replace('CONTRIBUTING.zh.md', 'CONTRIBUTING.md') });
+  const errors = validateBilingualPair(root, 'README.md');
+  assert.ok(errors.some((error) => error.includes('uses the English locale in a Chinese document')));
+  assert.ok(errors.some((error) => error.includes('expected "CONTRIBUTING.zh.md"')));
+});
+
+test('rejects a semantic link target mismatch even when both targets exist', (t) => {
+  const root = createFixture(t);
+  writePair(root, { chinese: CHINESE.replace('(AGENTS.md)', '(README.zh.md)') });
+  const errors = validateBilingualPair(root, 'README.md');
+  assert.ok(errors.some((error) => error.includes('link target') && error.includes('"AGENTS.md"') && error.includes('"README.md"')));
+});
+
+test('rejects missing local link targets and stray pairing artifacts', (t) => {
+  const root = createFixture(t);
+  writePair(root, { english: ENGLISH.replace('(AGENTS.md)', '(MISSING.md)') });
+  let errors = validateBilingualPair(root, 'README.md');
+  assert.ok(errors.some((error) => error.includes('does not exist at MISSING.md')));
+
+  const cleanRoot = createFixture(t);
+  writePair(cleanRoot);
+  fs.mkdirSync(path.join(cleanRoot, 'notes'), { recursive: true });
+  fs.writeFileSync(path.join(cleanRoot, 'notes', 'stray.zh.md'), '# 孤立\n');
+  errors = validateBilingualCorpus(cleanRoot).errors;
+  assert.ok(errors.some((error) => error.includes('orphan bilingual artifact outside the paired-document scope')));
+});
+
+test('recordPairs --all records complete pairs and skips incomplete ones', (t) => {
+  const root = createFixture(t);
+  writePair(root, { record: false });
+  fs.mkdirSync(path.join(root, 'docs'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'docs', 'unpaired.md'), '# Unpaired\n');
+  const result = recordPairs(root, ['--all']);
+  assert.deepEqual(result.written, ['README.i18n.yaml']);
+  assert.deepEqual(result.skipped, ['docs/unpaired.md']);
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(validateBilingualPair(root, 'README.md'), []);
+});
+
+test('the checked-in documentation corpus satisfies the pairing gate', () => {
+  const result = validateBilingualCorpus();
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual([...result.sources].sort(), [
+    'CONTRIBUTING.md',
+    'GOVERNANCE.md',
+    'README.md',
+    'SECURITY.md',
+    'docs/i18n/README.md',
+  ].sort());
 });

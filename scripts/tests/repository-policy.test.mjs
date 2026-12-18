@@ -6,34 +6,94 @@ import test from 'node:test';
 import {
   parseSkillFrontMatter,
   REPOSITORY_ROOT,
-  REQUIRED_FILES,
+  SKILL_ANCHORS,
   validateRepository,
+  validateSkillPointer,
 } from '../repository-policy.mjs';
+
+const AGENT_ANCHORS = new Set(Object.values(SKILL_ANCHORS));
+const POINTER_SOURCE = fs.readFileSync(
+  path.join(REPOSITORY_ROOT, '.agents/skills/bilingual-docs/SKILL.md'),
+  'utf8',
+);
+
+function copyRepository(t) {
+  const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'gvg-policy-'));
+  fs.cpSync(REPOSITORY_ROOT, temporaryRoot, {
+    recursive: true,
+    filter(source) {
+      const relative = path.relative(REPOSITORY_ROOT, source).split(path.sep).join('/');
+      if (relative === '' || relative === '.git' || relative === 'node_modules') return true;
+      return !relative.startsWith('.git/') && !relative.startsWith('node_modules/');
+    },
+  });
+  t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
+  return temporaryRoot;
+}
 
 test('the checked-in repository satisfies its own policy', () => {
   assert.deepEqual(validateRepository(REPOSITORY_ROOT), []);
 });
 
-test('a missing required governance file is reported', () => {
-  const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'gvg-policy-'));
-  try {
-    for (const relativePath of REQUIRED_FILES) {
-      if (relativePath === '.github/CODEOWNERS') continue;
-      const source = path.join(REPOSITORY_ROOT, relativePath);
-      const destination = path.join(temporaryRoot, relativePath);
-      fs.mkdirSync(path.dirname(destination), { recursive: true });
-      fs.copyFileSync(source, destination);
-    }
-    for (const relativePath of ['package.json', '.agents/skills/bilingual-docs/SKILL.md']) {
-      const destination = path.join(temporaryRoot, relativePath);
-      fs.mkdirSync(path.dirname(destination), { recursive: true });
-      fs.copyFileSync(path.join(REPOSITORY_ROOT, relativePath), destination);
-    }
-    const errors = validateRepository(temporaryRoot);
-    assert.ok(errors.includes('Missing required repository file: .github/CODEOWNERS'));
-  } finally {
-    fs.rmSync(temporaryRoot, { recursive: true, force: true });
-  }
+test('a missing required governance file is reported', (t) => {
+  const root = copyRepository(t);
+  fs.rmSync(path.join(root, '.github/CODEOWNERS'));
+  assert.ok(validateRepository(root).includes('Missing required repository file: .github/CODEOWNERS'));
+});
+
+test('AGENTS.md rejects Chinese prose but allows Chinese inside inline code and fenced examples', (t) => {
+  const root = copyRepository(t);
+  fs.appendFileSync(path.join(root, 'AGENTS.md'), '\n这是一条未放在代码中的中文指令。\n');
+  const errors = validateRepository(root);
+  assert.ok(errors.some((error) => error.includes('AGENTS.md must be written in English')));
+
+  const untouched = copyRepository(t);
+  fs.appendFileSync(path.join(untouched, 'AGENTS.md'), '\nUse `**中文**` as the literal marker in paired-document examples.\n');
+  assert.deepEqual(validateRepository(untouched), []);
+});
+
+test('a nested AGENTS.md and extra files under .agents are rejected', (t) => {
+  const root = copyRepository(t);
+  fs.writeFileSync(path.join(root, 'docs', 'AGENTS.md'), '# Another manual\n');
+  let errors = validateRepository(root);
+  assert.ok(errors.some((error) => error.includes('AGENTS.md must be the only agent manual')));
+
+  const extraFileRoot = copyRepository(t);
+  fs.mkdirSync(path.join(extraFileRoot, '.agents/skills/bilingual-docs/references'), { recursive: true });
+  fs.writeFileSync(
+    path.join(extraFileRoot, '.agents/skills/bilingual-docs/references/glossary.md'),
+    '# Extra guidance\n',
+  );
+  errors = validateRepository(extraFileRoot);
+  assert.ok(errors.some((error) => error.includes('may contain only pointer-only skill stubs')));
+});
+
+test('skill pointers are valid complete pointers', () => {
+  assert.deepEqual(validateSkillPointer(POINTER_SOURCE, 'bilingual-docs', AGENT_ANCHORS), []);
+});
+
+test('a skill pointer rejects extra instructions, a wrong target anchor, and Chinese text', () => {
+  const extra = `${POINTER_SOURCE.trimEnd()}\n\nRun npm test before every commit.\n`;
+  let errors = validateSkillPointer(extra, 'bilingual-docs', AGENT_ANCHORS);
+  assert.ok(errors.some((error) => error.includes('exactly two non-empty lines')));
+
+  const wrongAnchor = POINTER_SOURCE.replace('#bilingual-documentation', '#repository-management');
+  errors = validateSkillPointer(wrongAnchor, 'bilingual-docs', AGENT_ANCHORS);
+  assert.ok(errors.some((error) => error.includes('must point to "#bilingual-documentation"')));
+
+  const chinese = POINTER_SOURCE.replace('# Bilingual documentation', '# 双语文档');
+  errors = validateSkillPointer(chinese, 'bilingual-docs', AGENT_ANCHORS);
+  assert.ok(errors.some((error) => error.includes('must be written in English')));
+});
+
+test('package metadata must keep its description English-only', (t) => {
+  const root = copyRepository(t);
+  const packagePath = path.join(root, 'package.json');
+  const packageJson = JSON.parse(fs.readFileSync(packagePath, 'utf8'));
+  packageJson.description = '以 Three.js 复刻大观园。';
+  fs.writeFileSync(packagePath, `${JSON.stringify(packageJson, null, 2)}\n`);
+  const errors = validateRepository(root);
+  assert.ok(errors.some((error) => error.includes('package.json description must be written in English only')));
 });
 
 test('parses folded and plain skill front matter', () => {
@@ -41,13 +101,16 @@ test('parses folded and plain skill front matter', () => {
     '---',
     'name: sample-skill',
     'description: >-',
-    '  中文说明',
-    '  and English description.',
+    '  Pointer-only skill.',
+    '  Read AGENTS.md for the canonical instructions.',
     'license: MIT',
     '---',
-    '# Body',
+    '# Pointer',
   ].join('\n'));
   assert.equal(metadata.name, 'sample-skill');
-  assert.equal(metadata.description, '中文说明 and English description.');
+  assert.equal(
+    metadata.description,
+    'Pointer-only skill. Read AGENTS.md for the canonical instructions.',
+  );
   assert.equal(metadata.license, 'MIT');
 });
