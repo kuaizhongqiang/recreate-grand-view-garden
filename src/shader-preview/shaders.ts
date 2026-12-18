@@ -512,6 +512,8 @@ uniform float uLineWeight;
 uniform float uPaperGrain;
 uniform vec3 uInk;
 uniform vec3 uPaper;
+uniform mat4 uInverseProjection;
+uniform mat4 uCameraMatrixWorld;
 varying vec2 vUv;
 
 ${NOISE_GLSL}
@@ -561,7 +563,22 @@ void main() {
   inkAmount *= mix(0.72, 0.95, wobble);
 
   vec3 color = texture2D(tColor, vUv).rgb;
-  vec2 paperPosition = gl_FragCoord.xy / max(1.0, uPixelRatio);
+  float rawDepth = texture2D(tDepth, vUv).x;
+  vec2 ndc = vUv * 2.0 - 1.0;
+  vec4 viewPosition = uInverseProjection * vec4(ndc, rawDepth * 2.0 - 1.0, 1.0);
+  viewPosition /= viewPosition.w;
+  vec3 worldPosition = (uCameraMatrixWorld * viewPosition).xyz;
+  vec4 skyView = uInverseProjection * vec4(ndc, 1.0, 1.0);
+  vec3 worldDirection = normalize(mat3(uCameraMatrixWorld) * (skyView.xyz / skyView.w));
+  // Paper is attached to the scene, never to the screen: opaque surfaces use
+  // their world position reconstructed from depth, and the sky uses a stable
+  // projection of the world-space view ray. Both keep grain locked to the
+  // scene through orbit, zoom and pan.
+  vec2 paperPosition = rawDepth > 0.99999
+    ? (worldDirection.xz / (0.65 + max(worldDirection.y, 0.0))) * 430.0
+    : worldPosition.xz * 42.0 + vec2(worldPosition.y * 13.0, -worldPosition.y * 9.0);
+  float footprint = max(length(dFdx(paperPosition)), length(dFdy(paperPosition)));
+  float fineFade = clamp(1.75 - footprint * 0.8, 0.0, 1.0);
   float paperAmount = clamp(uPaperGrain, 0.0, 1.5);
 
   // Hand-made paper: fine tooth, pulp flecks, a broad cloud of pulp density
@@ -581,8 +598,8 @@ void main() {
   float strands = smoothstep(0.85, 0.96, ridgeA) + smoothstep(0.87, 0.97, ridgeB);
   float fleck = smoothstep(0.74, 0.84, pulp) * (1.0 - smoothstep(0.88, 0.96, pulp));
 
-  float grain = (tooth - 0.5) * 0.50
-    + (pulp - 0.5) * 0.22
+  float grain = (tooth - 0.5) * 0.50 * fineFade
+    + (pulp - 0.5) * 0.22 * fineFade * fineFade
     + (cloud - 0.5) * 1.40
     + (fibreA - 0.5) * 0.55
     + (fibreB - 0.5) * 0.40;
@@ -591,7 +608,7 @@ void main() {
   color *= 1.0 - fleck * paperAmount * 0.06;
   color = mix(color, uInk, clamp(inkAmount, 0.0, 0.95));
   // Let the tooth interrupt the ink slightly so lines also feel printed.
-  color *= 1.0 + (tooth - 0.5) * paperAmount * 0.035;
+  color *= 1.0 + (tooth - 0.5) * paperAmount * 0.035 * fineFade;
 
   gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}

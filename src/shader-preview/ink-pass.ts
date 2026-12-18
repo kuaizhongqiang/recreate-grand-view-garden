@@ -1,6 +1,7 @@
 import {
   DepthTexture,
   LinearFilter,
+  Matrix4,
   Mesh,
   NearestFilter,
   NoBlending,
@@ -36,8 +37,9 @@ export interface InkPostPalette {
 
 /**
  * Renders the cel-tone scene to an off-screen target, then draws restrained
- * ink-coloured outlines and a faint paper grain to the canvas. The depth
- * texture keeps silhouettes crisp even where nearby colour values are close.
+ * ink-coloured outlines and a layered paper grain to the canvas. The depth
+ * texture keeps silhouettes crisp and is lifted back to world space so the
+ * paper grain sticks to the scene rather than to the screen.
  */
 export function createInkPostPass(renderer: WebGLRenderer, palette: InkPostPalette): InkPostPass {
   const depthTexture = new DepthTexture(1, 1, UnsignedIntType);
@@ -72,6 +74,8 @@ export function createInkPostPass(renderer: WebGLRenderer, palette: InkPostPalet
       uPaperGrain: { value: 1 },
       uInk: { value: palette.ink },
       uPaper: { value: palette.paper },
+      uInverseProjection: { value: new Matrix4() },
+      uCameraMatrixWorld: { value: new Matrix4() },
     },
     depthTest: false,
     depthWrite: false,
@@ -92,6 +96,10 @@ export function createInkPostPass(renderer: WebGLRenderer, palette: InkPostPalet
       renderer.setRenderTarget(target);
       renderer.render(scene, camera);
       renderer.setRenderTarget(null);
+      // The main render refreshes camera.matrixWorld; pass the same camera to
+      // the composite so depth can be lifted back to world space for paper.
+      material.uniforms.uInverseProjection.value.copy(camera.projectionMatrixInverse);
+      material.uniforms.uCameraMatrixWorld.value.copy(camera.matrixWorld);
       renderer.render(postScene, postCamera);
     },
     setSize(width, height, pixelRatio) {
