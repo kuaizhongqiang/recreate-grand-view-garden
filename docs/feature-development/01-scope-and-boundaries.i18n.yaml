@@ -1,0 +1,25 @@
+# Bilingual-pair consistency record for 01-scope-and-boundaries.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/feature-development/01-scope-and-boundaries.md
+/functional-scope-and-extension-boundaries:
+  en: ed0cc4e0b8c2972b
+  zh: b57156a65339e759
+/functional-scope-and-extension-boundaries/goal-and-product-assumptions:
+  en: 70a891276c0c4169
+  zh: 1b087f0d00fbac3b
+/functional-scope-and-extension-boundaries/what-feature-development-owns:
+  en: f0ab719be8617508
+  zh: e062814c35081543
+/functional-scope-and-extension-boundaries/boundaries-of-stage-1:
+  en: d44d0175bedf6fcb
+  zh: 22a914a28c401c35
+/functional-scope-and-extension-boundaries/extension-boundaries-for-later-directions:
+  en: 63128d1409cafc24
+  zh: 10c84b7a804f36e9
+/functional-scope-and-extension-boundaries/adjacent-workstreams-and-handoffs:
+  en: 8c6fbba7f8a9b83e
+  zh: e6ffe0a75d7f8682
+/functional-scope-and-extension-boundaries/overall-proof-that-stage-1-is-complete:
+  en: da0b7cc34697c015
+  zh: 4378912b5a22fc5e

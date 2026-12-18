@@ -20,6 +20,17 @@
 - [双语文档契约](i18n/README.zh.md)：三文件配对模型、范围、翻译规则与一致性记录。
 - [README 截图清单](assets/manifest.json)：两张文档截图的来源、作者、许可证、采集视口、路由、主题、字节数与校验和。
 
+## 功能开发策划（阶段 1）
+
+以下提案文档组是「开发功能」工作流的策划基线，当前只覆盖阶段 1「漫游 + 简单交互」；后续方向只保留扩展边界。
+
+- [功能开发策划总纲](feature-development/README.zh.md)：状态、范围、文档地图与 GitHub 跟踪。
+- [范围与扩展边界](feature-development/01-scope-and-boundaries.zh.md)：阶段 1 功能开发负责什么、不做什么，以及给后续方向留下的边界。
+- [功能架构](feature-development/02-architecture.zh.md)：分层、运行流程、模块、设计规则与扩展点。
+- [阶段 1 功能规格](feature-development/03-stage1-functional-specs.zh.md)：Must 需求、验收信号与参考验收脚本。
+- [数据与内容契约](feature-development/04-content-contracts.zh.md)：单一真源、标识、内容词汇、坐标、设置与校验。
+- [质量、交付与决策](feature-development/05-quality-delivery-decisions.zh.md)：质量基线、验证、完成定义、里程碑、工作包、风险与待决策问题。
+
 ## 目录指南
 
 | 路径 | 本地指南 |

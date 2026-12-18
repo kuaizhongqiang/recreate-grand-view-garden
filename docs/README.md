@@ -20,6 +20,17 @@ This index routes contributors to the project's human-facing guides. Each in-sco
 - [Bilingual documentation contract](i18n/README.md): the three-file pairing model, scope, translation rules, and consistency records.
 - [README screenshot manifest](assets/manifest.json): source, author, license, capture viewport, route, theme, byte counts, and checksums for the two documentation captures.
 
+## Feature development planning (stage 1)
+
+The following proposal-only suite is the planning baseline for the "feature development" workstream. It currently covers only stage 1, roaming and simple interactions; later directions keep extension boundaries only.
+
+- [Feature development planning overview](feature-development/README.md): status, scope, document map, and GitHub tracking.
+- [Scope and extension boundaries](feature-development/01-scope-and-boundaries.md): what feature development owns in stage 1, non-goals, and boundaries for later directions.
+- [Functional architecture](feature-development/02-architecture.md): layers, runtime flow, modules, design rules, and extension points.
+- [Stage 1 functional specification](feature-development/03-stage1-functional-specs.md): Must requirements, acceptance signals, and the reference acceptance script.
+- [Data and content contracts](feature-development/04-content-contracts.md): sources of truth, identifiers, content vocabulary, coordinates, settings, and validation.
+- [Quality, delivery and decisions](feature-development/05-quality-delivery-decisions.md): quality baseline, verification, definition of done, milestones, work packages, risks, and open decisions.
+
 ## Directory guides
 
 | Path | Local guide |

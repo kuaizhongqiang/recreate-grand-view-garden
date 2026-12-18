@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 05-quality-delivery-decisions.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/feature-development/05-quality-delivery-decisions.md
+/quality-delivery-and-decisions:
+  en: 6ba5956fba122c73
+  zh: 902f52b127d08667
+/quality-delivery-and-decisions/quality-baseline-proposal:
+  en: e41203df7cfbd19f
+  zh: bf627fe057ae1ab3
+/quality-delivery-and-decisions/verification-layers-and-evidence:
+  en: e84e646cd7f6bfdc
+  zh: 2775e550d4bf6166
+/quality-delivery-and-decisions/definition-of-done:
+  en: 53e4530374e98158
+  zh: 2a6ade86406da049
+/quality-delivery-and-decisions/milestones:
+  en: 35f7fe6e642df75d
+  zh: 6ab8c577c4128bdc
+/quality-delivery-and-decisions/stage-1-work-packages-proposal:
+  en: c3a431962d47f81d
+  zh: 523b2acd088493b1
+/quality-delivery-and-decisions/risk-register:
+  en: 0107729f22e5ff2d
+  zh: c208d467aa46eac3
+/quality-delivery-and-decisions/open-decisions:
+  en: 91c98678c25d5db3
+  zh: 0e7c3f09fbec22d6
