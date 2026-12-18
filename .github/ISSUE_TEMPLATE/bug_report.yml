@@ -1,0 +1,49 @@
+name: "缺陷报告 / Bug report"
+description: "报告仓库工具、文档门禁、模板或工作流中的可复现问题。 / Report a reproducible problem in repository tooling, documentation gates, templates, or workflows."
+title: "[Bug]: "
+labels:
+  - "type: bug"
+  - "status: needs-triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你帮助改进仓库基础设施。请先搜索现有 Issue，并用中文或英文提供可复现的信息。
+
+        Thanks for helping improve the repository foundation. Search existing issues first, then provide reproducible details in Chinese or English.
+  - type: textarea
+    id: summary
+    attributes:
+      label: "问题摘要 / Summary"
+      description: "实际发生了什么，与你期望的结果有什么差别？ / What happened, and how does it differ from what you expected?"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "复现步骤 / Steps to reproduce"
+      description: "提供最小、可重复的步骤或命令。 / Provide minimal, repeatable steps or commands."
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "期望结果 / Expected result"
+      description: "你认为正确的结果是什么，依据是什么？ / What should happen, and what supports that expectation?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "环境与证据 / Environment and evidence"
+      description: "版本、操作系统、相关文件或工作流，以及已脱敏的日志。 / Versions, OS, affected files or workflows, and redacted logs."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "提交前检查 / Before submitting"
+      options:
+        - label: "我已搜索现有 Issue，未发现重复。 / I searched existing issues and found no duplicate."
+          required: true
+        - label: "此报告不包含密钥、个人数据或其他敏感信息。 / This report contains no secrets, personal data, or other sensitive information."
+          required: true

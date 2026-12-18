@@ -1,0 +1,16 @@
+{
+  "name": "recreate-grand-view-garden",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Open-source Three.js recreation of Grand View Garden from Dream of the Red Chamber, with ink-wash 3D and cel-shaded art direction. | 以 Three.js 复刻《红楼梦》大观园，采用水墨三维与三渲二美术风格的开放项目。",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node scripts/check-bilingual-docs.mjs && node scripts/check-repository-policy.mjs",
+    "check:docs": "node scripts/check-bilingual-docs.mjs",
+    "check:repo": "node scripts/check-repository-policy.mjs",
+    "test": "node --test"
+  }
+}

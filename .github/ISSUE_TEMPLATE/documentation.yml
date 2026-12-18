@@ -1,0 +1,42 @@
+name: "文档问题 / Documentation issue"
+description: "报告说明错误、翻译缺失、术语不一致或结构问题。 / Report incorrect guidance, missing translation, inconsistent terminology, or structural problems."
+title: "[Docs]: "
+labels:
+  - "type: docs"
+  - "status: needs-triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        仓库文档必须中英对照。若你发现两种语言含义不一致，请尽量同时引用两边的内容。
+
+        Repository documentation must be paired Chinese-English. When the two languages disagree, quote both versions where possible.
+  - type: input
+    id: location
+    attributes:
+      label: "文档位置 / Document location"
+      description: "文件路径、章节标题或链接。 / File path, section heading, or link."
+      placeholder: "README.md → 本地校验 / Local Checks"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "问题 / Problem"
+      description: "哪里不清楚、不准确或中英文不一致？ / What is unclear, inaccurate, or inconsistent between Chinese and English?"
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "建议修改 / Suggested change"
+      description: "如方便，请同时给出中文和英文的建议文本。 / If possible, provide suggested text in both Chinese and English."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "提交前检查 / Before submitting"
+      options:
+        - label: "我已搜索现有 Issue，未发现重复。 / I searched existing issues and found no duplicate."
+          required: true
+        - label: "此问题不涉及未修复漏洞或敏感信息。 / This issue does not involve an unfixed vulnerability or sensitive information."
+          required: true
