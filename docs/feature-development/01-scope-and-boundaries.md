@@ -2,22 +2,37 @@
 
 English | [中文](01-scope-and-boundaries.zh.md)
 
-This document defines the responsibilities, delivery scope and non-goals of feature development in stage 1, "roaming and simple interactions." It also records the minimum extension boundaries needed by other directions. Detailed requirements and acceptance are in the [stage 1 functional specification](03-stage1-functional-specs.md).
+This document defines the responsibilities, delivery scope and non-goals of feature development in stage 1, "roaming and simple interactions." It also records the minimum extension boundaries needed by other directions. This revision updates the scope for the first roaming journey the user confirmed. Detailed requirements and acceptance are in the [stage 1 functional specification](03-stage1-functional-specs.md).
 
 ## Goal and product assumptions
 
-The stage 1 user outcome: enter a loadable 3D Grand View Garden scene, walk, turn the view, observe the surroundings, approach an interactable object to get a prompt, complete an inspection or a simple conversation, then pause and leave; loading and failure both give clear feedback.
+The stage 1 user outcome: open the app to a loading page, choose Roaming on the Start page and enter the Grand View Garden main scene; enter a courtyard or room sub-scene by walking into a door or clicking the road list; click characters for simple dialogue and objects for descriptions; walk into a door to return to the main scene; pause and end the visit back to the Start page. Loading and failure both give clear feedback.
 
-Current assumptions, not yet validated by user research: a visitor first wants to "walk into the garden," not to be shown a pile of menus; interaction prompts must be understandable and must not interrupt roaming; mistakes or load failures must be recoverable. These assumptions guide priority and are not established user conclusions.
+Current assumptions, not yet validated by user research: the Start page should make the Roaming entry clear; interaction prompts must be understandable and must not interrupt roaming; mistakes or load failures must be recoverable. These assumptions guide priority and are not established user conclusions.
+
+## Confirmed first roaming journey
+
+1. After entering the app, show the loading page first.
+2. When loading finishes, show the Start page with multiple entry buttons such as Roaming, RPG and Animation; only Roaming is usable now, and the other buttons are clearly disabled or state that they are not yet available.
+3. Clicking Roaming enters the Grand View Garden main scene (the "big map"), where WASD moves the player.
+4. In the main scene, walking into a doorway trigger area ("door collision") enters a courtyard sub-scene such as Yihong Courtyard or Xiaoxiang Lodge.
+5. The roaming UI has a road list; clicking an entry enters the matching courtyard or interior sub-scene directly.
+6. In a courtyard/room sub-scene (the "small map"), WASD movement works and clicking a character opens dialogue; dialogue can be simple for now and does not wait for the final script.
+7. A sub-scene can contain multiple characters, for example Lin Daiyu and Zijuan in Xiaoxiang Lodge.
+8. Walking into a doorway trigger area ("door collision") in a sub-scene returns to the Grand View Garden main scene.
+9. Each sub-scene can contain clickable objects, for example ornaments in Grandmother Jia's room; clicking them shows a description.
+
+The user's "big map" and "small map" are recorded in this set as the "Grand View Garden main scene" and "courtyard/room sub-scene"; "small map" is not the HUD mini-map. Example names describe the target experience; the complete first-batch list and counts are still to be confirmed in FD-D01.
 
 ## What feature development owns
 
 | Area | What stage 1 must cover |
 | --- | --- |
-| Scene and content loading | Read a validated content package and scene data, load 3D assets, manage scene switching and disposal; provide loading states, error messages and retry |
-| First-person roaming | Keyboard movement and mouse view; collision inside walkable areas, sliding along walls, recovery from going out of bounds; stop moving when keys are released or focus is lost |
-| Simple interactions | Select one interaction focus by view and distance and show a prompt; inspect objects, advance simple dialogue and switch between scenes |
-| Interface and input | Interaction prompt, information panel, dialogue panel, pause and help; only one input context at a time; keyboard-operable UI with visible focus |
+| Entry and Start page | Show the loading page and then the Start page with multiple entries such as Roaming, RPG and Animation; only Roaming is enterable and the other entries are clearly unavailable or not yet available; ending a visit returns to the Start page |
+| Scene and content loading | Read validated content packages and scene data, load 3D assets, manage switching, returns and disposal between the Grand View Garden main scene and courtyard/room sub-scenes; provide loading states, error messages and retry |
+| First-person roaming | WASD movement and mouse view in the main scene and sub-scenes; collision inside walkable areas, sliding along walls, recovery from going out of bounds; stop moving when keys are released or focus is lost |
+| Simple interactions | In courtyard/room sub-scenes, target characters and objects with a mouse click or keyboard focus; clicking a character opens simple dialogue and clicking an object shows a description; enter and leave main and sub-scenes through doors or road list clicks |
+| Interface and input | Loading page, Start page button states, road list, interaction prompt, information panel, dialogue panel, pause and help; only one input context at a time; keyboard-operable UI with visible focus |
 | Basic settings and local state | Adjust mouse sensitivity, pause and resume, restore defaults; settings stay in the browser locally; provide a reset or restore entry |
 | Quality and verification | Repeatable automated tests and manual acceptance; target environment and performance baseline; readable feedback for no WebGL, missing assets, corrupted local settings and other failure paths |
 
@@ -25,10 +40,11 @@ Current assumptions, not yet validated by user research: a visitor first wants t
 
 **In scope:**
 
-- One scene that can load by itself, plus basic switching and resource cleanup between at least two scenes; express spawn points, interaction bindings and walkable areas in a content package.
-- First-person walking, turning the view and basic collision; seamless large maps or complex terrain systems are not required.
-- A small set of interaction actions represented by inspect, simple dialogue and scene switching; action types stay bounded, validatable and extensible, without requiring a general scripting language.
-- Blockout scenes and sample content made to verify the features; they must be clearly marked as test-only and never treated as a settled location list or art specification.
+- Loading page → Start page (multiple entries such as Roaming, RPG and Animation; only Roaming is usable now) → Grand View Garden main scene; enter courtyard/room sub-scenes through doorway trigger areas or the road list and return through doors, forming a repeatable roaming loop.
+- The Grand View Garden main scene and at least one courtyard/room sub-scene; both support first-person walking with WASD, view rotation and basic collision; seamless large maps or complex terrain systems are not required.
+- In a courtyard/room sub-scene, clicking a character opens simple or placeholder dialogue (one sub-scene may contain multiple interactable characters), and clicking an object shows a description; no waiting for the final script, no conditional branches or quest effects.
+- Doorway trigger areas and road list entries share one validatable travel boundary; action types stay bounded and extensible, without requiring a general scripting language.
+- Blockout and temporary sample content used for verification must be clearly marked test-only; Yihong Courtyard, Xiaoxiang Lodge, Lin Daiyu, Zijuan and the ornaments in Grandmother Jia's room are first-batch examples, not a final complete list or art specification.
 
 **Outside stage 1 (unless separately reviewed):**
 
@@ -36,7 +52,7 @@ Current assumptions, not yet validated by user research: a visitor first wants t
 - Shot sequences, cutscenes, acting drivers, video capture and export.
 - Multiplayer, accounts, cloud saves, leaderboards, communities, user-generated content, content moderation and other online capabilities.
 - Crowds and autonomous NPC behaviour, complex physics, climbing, swimming, jumping, vehicles and other means of movement.
-- Final scene and character content, final art and rendering direction, literature review conclusions, complete script prose.
+- Final art and rendering direction, literature review conclusions, complete script prose and the final content list; stage 1 uses simple dialogue and blockout or temporary examples to verify the flow.
 - Mobile and touch-first adaptation, a native Windows shell, full accessibility certification; these need separate decisions and acceptance. Stage 1 still implements the basic accessibility in the quality document.
 - User analytics or telemetry; if later needed, decide separately and review privacy.
 
@@ -62,6 +78,6 @@ Stage 1 blockout still needs minimum placeholder records such as Scene, Anchor a
 
 ## Overall proof that stage 1 is complete
 
-- In the confirmed reference environment, the acceptance script can be completed from opening the page through ending the visit and re-entering; every stage 1 Must requirement and quality baseline has evidence.
+- In the confirmed reference environment, the acceptance script can be completed from the loading page and Start page into the main scene and a courtyard/room sub-scene, then back, ending the visit and re-entering; every stage 1 Must requirement and quality baseline has evidence.
 - A blockout content package proves the core loop; swapping in another conforming content package does not require runtime code changes.
 - No later-direction features are implemented; extension boundaries and open decisions are recorded and proposals are not presented as approved scope.

@@ -3,17 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- docs/feature-development/01-scope-and-boundaries.md
 /functional-scope-and-extension-boundaries:
-  en: ed0cc4e0b8c2972b
-  zh: b57156a65339e759
+  en: dcbe6c6ad68611e1
+  zh: 19c1a5abdbfc884a
 /functional-scope-and-extension-boundaries/goal-and-product-assumptions:
-  en: 70a891276c0c4169
-  zh: 1b087f0d00fbac3b
+  en: 12f39cf66fb7c2c9
+  zh: 56c2b0957d60ac83
+/functional-scope-and-extension-boundaries/confirmed-first-roaming-journey:
+  en: d5ecd5e29fbe95f6
+  zh: e9490d5c4fdd6125
 /functional-scope-and-extension-boundaries/what-feature-development-owns:
-  en: f0ab719be8617508
-  zh: e062814c35081543
+  en: a7128dd8628147e4
+  zh: e75dd62bf4d43ede
 /functional-scope-and-extension-boundaries/boundaries-of-stage-1:
-  en: d44d0175bedf6fcb
-  zh: 22a914a28c401c35
+  en: e52dd474e97d1890
+  zh: 991b58dc325279ec
 /functional-scope-and-extension-boundaries/extension-boundaries-for-later-directions:
   en: 63128d1409cafc24
   zh: 10c84b7a804f36e9
@@ -21,5 +24,5 @@
   en: 8c6fbba7f8a9b83e
   zh: e6ffe0a75d7f8682
 /functional-scope-and-extension-boundaries/overall-proof-that-stage-1-is-complete:
-  en: da0b7cc34697c015
-  zh: 4378912b5a22fc5e
+  en: 7da7873e1fe52a16
+  zh: d987e15ecb4de0ef

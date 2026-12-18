@@ -11,6 +11,8 @@ This documentation set is the planning proposal for main task 2, "feature develo
 - The product is a 3D web recreation of Grand View Garden from *Dream of the Red Chamber*: first build the scene, then extend the experience in stages on the same scene base.
 - The directions named by the user are roaming and simple interactions, simple RPG quests, animation and video production, and an open Red Chamber world. This round clarified that **only stage 1, "roaming and simple interactions," is planned now**; the other directions get extension space only.
 - Earlier discussions recorded that the first roaming version uses first-person walking; neither the demonstration area nor the final art is locked by feature development, so simple planes and boxes will prove the interactions first; the web comes first, and Windows packaging will be evaluated only after the web works.
+- The first roaming journey confirmed by the user this round: loading page → Start page (multiple entries such as Roaming, RPG and Animation; only Roaming is usable now) → roaming the Grand View Garden main scene with WASD → entering a courtyard/room sub-scene by walking into a door or clicking the road list → clicking characters for simple dialogue and objects for descriptions → walking into a door to return to the main scene.
+- First-batch examples include Yihong Courtyard, Xiaoxiang Lodge (with Lin Daiyu and Zijuan) and ornaments in Grandmother Jia's room; they are first-batch content examples, not the final complete list. Dialogue may use simple or placeholder text for now without waiting for the final script.
 - Repository facts: the Vite + TypeScript + JavaScript + CSS + HTML and Three.js scaffold, UI prototype, shader preview, 120-chapter literature corpus and empty narrative schema exist. There is no playable garden and no formal planning baseline yet.
 
 ## What this documentation answers
@@ -50,4 +52,4 @@ This documentation set is the planning proposal for main task 2, "feature develo
 
 - Repository delivery and review process: [contributing](../../CONTRIBUTING.md) and [governance](../../GOVERNANCE.md).
 - Planning-document index: [documentation index](../README.md).
-- GitHub tracking: [documentation issue #28](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/28) and [stage 1 milestone-level tracking issue #29](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/29) (proposal, pending review).
+- GitHub tracking: [stage 1 milestone-level tracking issue #29](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/29) (proposal, pending review) and [this roaming-journey documentation revision issue #31](https://github.com/kuaizhongqiang/recreate-grand-view-garden/issues/31).

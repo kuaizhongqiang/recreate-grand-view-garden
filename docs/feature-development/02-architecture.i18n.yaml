@@ -12,17 +12,20 @@
   en: 7e7b810b5679043e
   zh: 60c5bba4ab561a2d
 /functional-architecture-and-extension-points/main-runtime-flow:
-  en: 0a446d4ff6137f46
-  zh: 59ffcf498c953ab2
+  en: 21a1eb9c6e5ce320
+  zh: 85d9a0360b3172c7
 /functional-architecture-and-extension-points/key-modules-working-names:
-  en: 0cf2078dbdf86041
-  zh: 9423b37c7e37dbf1
+  en: 9087f4c1ba220db3
+  zh: 98c7c71a5c9c6441
 /functional-architecture-and-extension-points/key-design-rules:
   en: 7aa4595fdb7860dc
   zh: f49ea838a52c0e8e
 /functional-architecture-and-extension-points/key-design-rules/separate-scenes-session-and-persistent-state:
   en: e5f481b2742bbea8
   zh: cc424ff21270175a
+/functional-architecture-and-extension-points/key-design-rules/entry-doorways-and-road-list:
+  en: 46f98aead27ac367
+  zh: f8707b436761b8e7
 /functional-architecture-and-extension-points/key-design-rules/one-input-context-at-a-time:
   en: a376808749102586
   zh: 7a2fdd94696a162c
