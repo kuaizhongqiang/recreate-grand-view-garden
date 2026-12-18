@@ -103,7 +103,7 @@ function previewMarkup(): string {
     </header>
     <div class="shader-intro">
       <p class="shader-intro__kicker">小场景 · 02</p>
-      <p class="shader-intro__copy">三渲二为骨，水墨为韵。<br />分阶明暗、清晰投影，辅以一笔淡墨。</p>
+      <p class="shader-intro__copy">三渲二为骨，水墨为韵。<br />分阶明暗、柔和投影，辅以一笔淡墨。</p>
     </div>
     <aside class="shader-panel" data-shader-panel aria-label="三渲二预览调试面板">
       <header class="shader-panel__head">

@@ -22,7 +22,7 @@ Grand View Garden is building an explorable 3D interpretation of the novel's gar
 | Area | Available today |
 | --- | --- |
 | Interactive prototype | Four hash routes, seven named components, selectable places and hotspots, keyboard dialogue responses, and a landscape desktop layout reviewed at `1280x720`, `1440x900`, and `1920x1080`. |
-| Shader preview | A provisional cel-shaded WebGL study at `?preview=shader`, led by three-tone colour blocks and crisp directional cast and received shadows, with a blue-to-warm sky, flat two-tone ridges, a waterside pavilion, bamboo, a lotus pond, rocks and stepping stones, three palettes, camera presets, and live wind, wave, cloud, shadow, ink-line and paper controls. |
+| Shader preview | A provisional cel-shaded WebGL study at `?preview=shader`, led by three-tone colour blocks and soft-filtered directional cast and received shadows, with a blue-to-warm sky, flat two-tone ridges, a waterside pavilion, bamboo, a lotus pond, rocks and stepping stones, three palettes, camera presets, and live wind, wave, cloud, shadow, ink-line and paper controls. |
 | Design system | Two complete themes sharing one semantic token surface, with live token and layer review sheets. |
 | Artwork | Seven original AI-assisted illustrations: three scenes in both themes plus one character portrait, each registered with prompt, model, license, dimensions, and checksum. |
 | Literature data | A 120-chapter traditional-script corpus with checksums, plus a proposed JSON Schema and empty template for narrative data. No character, event, or location records are filled in. |
