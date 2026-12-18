@@ -2,65 +2,83 @@
 
 [English](README.md) | 中文
 
-以 Three.js 复刻《红楼梦》大观园的开放源代码项目，探索水墨三维与三渲二的美术表达。Web 应用采用 Vite、TypeScript、JavaScript、CSS 与 HTML，Blender 是面向智能体的建模中间平台。
+**一个开放源代码、面向浏览器的《红楼梦》大观园重塑项目。**
 
-## 项目状态
+大观园正在现代 Web 技术栈上构建一座可探索的 3D 园林。当前仓库提供可交互的横向桌面界面原型，为项目确立视觉语言、信息架构与工程标准。
 
-- 当前阶段：仓库治理、协作基础设施、最小 Web 脚手架与首个 UI 原型已就位，策划文档仍在编写中。
-- UI 原型是面向 HTML 与未来 Windows 外壳的可交互横向桌面提案。它包含四条 hash 路由、所需界面组件、两套完整主题与原创生成美术，尚不包含可游玩的 3D 场景、园林模型、已批准的策划基线、Windows 外壳或已发布版本。
-- 已确定的 Web 技术栈：Vite + TypeScript + JavaScript + CSS + HTML。
-- 建模工作流：Blender 是面向智能体的中间平台，目前尚未提交 `.blend` 源文件或导出模型。
-- 面向人类的文档采用三文件双语对照（`.md`、`.zh.md`、`.i18n.yaml`）；面向智能体的 `AGENTS.md` 与 `.agents/` 文件使用纯英文。许可证为 MIT。
+## 界面预览
 
-## 技术方向
+| 玄夜主题：卷首 | 晨笺主题：游园图 |
+| --- | --- |
+| ![玄夜主题的大观园卷首界面](docs/assets/start-dark.webp) | ![晨笺主题的交互式游园图](docs/assets/mainMap-light.webp) |
+| 原创主视觉、篆印字体与主要入口。 | 评审提案中的地点标记、情境指引、方位小图与功能栏。 |
 
-| 主题 | 当前约定 | 状态 |
-| --- | --- | --- |
-| Web 应用 | Vite + TypeScript + JavaScript + CSS + HTML | 已确定的技术栈；可交互 UI 原型已就位 |
-| 三维运行时 | Three.js | 初步运行时方向；已安装并保留 `src/viewport.js`，原型不挂载它 |
-| 三维建模 | Blender 作为面向智能体的中间平台 | 项目技能与工作流已文档化；尚无素材 |
-| 美术风格 | 场景采用水墨三维、三渲二；原型采用中式漆艺与水墨 UI 方向 | 三维方向仍为初步方向；UI 原型为待评审提案 |
-| 文档语言 | 人类文档：`.md` + `.zh.md` + `.i18n.yaml`；智能体文件：纯英文 | 已生效 |
-| 开源许可证 | MIT | 已生效 |
+## 当前状态
 
-策划文档尚未完成。在正式策划案评审通过前，不应把构想、讨论或草案描述为已经确定的设计规格。
+> **当前阶段：界面原型。** 项目尚不包含可游玩的 3D 园林、已批准的策划基线、Windows 外壳、后端或已发布版本。原型中的地点标签、对白与视觉数值仍是评审提案。
 
-## 仓库导航
+## 仓库现有内容
 
-- [AGENTS.md](AGENTS.md)：唯一的 AI 智能体手册（纯英文，供智能体使用）。
-- [CONTRIBUTING.md](CONTRIBUTING.zh.md)：如何提出问题、提交修改并通过门禁。
-- [GOVERNANCE.md](GOVERNANCE.zh.md)：分支模型、审核要求、合并规则与规则变更流程。
-- [SECURITY.md](SECURITY.zh.md)：如何私下报告安全问题。
-- [开发指南](docs/development.zh.md)：本地命令、Web 脚手架、依赖与 Blender 工作流。
-- [UI 原型指南](docs/ui-mockup.zh.md)：横向路由、组件、主题、令牌、美术来源记录，以及图标与 no-emoji 纪律。
-- [UI 美术清单](public/images/ui/manifest.json)：生成插画的提示词、模型、校验和与许可证。
-- [双语文档契约](docs/i18n/README.zh.md)：三文件配对模型、语言切换、结构镜像与一致性记录。
-- [双语文档技能](.agents/skills/bilingual-docs/SKILL.md)：纯指针入口，把智能体指向 `AGENTS.md` 的对应章节，不含独立规则。
-- [仓库管理技能](.agents/skills/repo-management/SKILL.md)：纯指针入口，把智能体指向 `AGENTS.md` 的对应章节，不含独立规则。
-- [Blender 建模技能](.agents/skills/blender-modeling/SKILL.md)：纯指针入口，指向 `AGENTS.md` 中的 Blender 建模规则。
-- [仓库门禁工作流](.github/workflows/repository-gate.yml)：在 PR 与 `main` 上自动运行双语配对、策略、测试与构建检查。
-- [PR 模板](.github/PULL_REQUEST_TEMPLATE.md) 与 [Issue 表单](.github/ISSUE_TEMPLATE/config.yml)：让每次协作都带上必要的上下文。
-- [MIT 许可证](LICENSE)：项目适用的法律条款。
+| 领域 | 当前可用内容 |
+| --- | --- |
+| 交互原型 | 四条 hash 路由、七个具名组件、可选地点与风物热点、键盘对白回应，以及已在 `1280x720`、`1440x900` 与 `1920x1080` 下审查的横向桌面布局。 |
+| 设计系统 | 两套完整主题共享同一语义令牌集，并提供实时令牌面板与图层面板。 |
+| 美术素材 | 七张原创 AI 辅助插画，包含明暗两套主题的三组场景与一张人物肖像；每张图均记录提示词、模型、许可证、尺寸与校验和。 |
+| 3D 基础 | Vite + TypeScript + JavaScript + CSS + HTML，已安装 Three.js 并保留 `src/viewport.js`。当前原型不挂载 3D 场景。 |
+| 建模 | 已记录 Blender 检查、建模、导出与来源记录约定，供智能体辅助工作使用。目前尚未提交 `.blend` 源文件或 `.glb` 模型。 |
+| 策划 | 正式策划文档尚未完成。场景清单、建筑布局、剧本与最终美术规范均未获批。 |
 
-## 本地开发
+## 快速开始
 
-需要 Node.js 22.12 或更高版本。安装锁定依赖并启动 Vite 开发服务器：
+需要 Node.js 22.12 或更高版本、npm 与 Git。克隆仓库并启动开发服务器：
 
 ```text
+git clone https://github.com/kuaizhongqiang/recreate-grand-view-garden.git
+cd recreate-grand-view-garden
 npm ci
 npm run dev
 ```
 
-`npm run build` 会先做类型检查，再把生产资源写入 `dist/`；`npm run preview` 用于预览该构建。`npm test` 运行校验器测试，`npm run check` 运行 TypeScript、双语配对与仓库策略检查。依赖列表与 Blender 工作流见[开发指南](docs/development.zh.md)。
+在横向桌面视口打开 Vite 打印的本地地址。使用顶部评审条切换路由、`玄夜` / `晨笺` 主题、令牌面板与图层；`?theme=light#/mainMap` 是便捷的直接评审链接。
 
-当前页面渲染横向 UI 原型。使用顶部评审条可切换路由、主题、令牌面板与组件图层。该页面不是最终游戏客户端，也尚未挂载 Three.js 视口。
+运行本地验证：
+
+```text
+npm test
+npm run check
+npm run build
+npm run preview
+```
+
+## 仓库地图
+
+| 路径 | 职责 |
+| --- | --- |
+| `src/` | 路由、组件、图标、主题令牌与交互的 Vite 应用代码。见 [Web 界面指南](src/README.zh.md)。 |
+| `src/styles/` | 语义设计令牌、完整的明暗主题块，以及由令牌驱动的原型样式。 |
+| `scripts/` | 无额外依赖的 Node.js 校验器与测试，覆盖文档、策略与 UI 完整性。见 [校验工具指南](scripts/README.zh.md)。 |
+| `public/images/ui/` | 生成插画、来源记录清单与 [美术素材指南](public/images/ui/README.zh.md)。 |
+| `docs/` | 产品、UI、开发与双语文档指南，入口见[文档索引](docs/README.zh.md)。 |
+| `blender/` | 为可编辑源文件与可复现建模脚本预留的工作区。见 [Blender 指南](blender/README.zh.md)。 |
+| `public/models/` | 经评审并由 Vite 提供的模型导出运行时预留位置；当前只有占位文件。 |
+| `.github/` | Repository Gate 工作流、拉取请求模板、Issue 表单、代码所有者与 Dependabot 配置。 |
+
+## 工程标准
+
+可信的开源项目不止于精致的界面。本仓库把视觉质量、许可证合规与可复现性都落实为可测试的要求：
+
+- **可复现构建。** Node.js 要求声明在 `package.json` 中，依赖锁定于 `package-lock.json`，所有安装从 `npm ci` 开始。
+- **必需的评审门禁。** 每个拉取请求都会运行 `bilingual-docs` 与 `repository-policy`；策略任务会安装锁定依赖、运行测试、构建应用并执行完整检查。`main` 受保护，且只接受压缩合并。
+- **令牌驱动的视觉系统。** 两套主题暴露相同的语义令牌，引用的令牌必须有定义，组件样式不得直接引入颜色字面量。
+- **可追溯的素材与依赖。** 项目采用 MIT 许可证与 ISC 许可的 Lucide 图标，将工作流 Action 固定到完整提交 SHA，并在 [UI 美术清单](public/images/ui/manifest.json)与 [README 截图清单](docs/assets/manifest.json)中记录素材、提示词、尺寸与校验和。
+- **服务人类与智能体的文档。** 人类指南同时维护英文、中文与自动生成的一致性记录。AI 智能体先阅读 [AGENTS.md](AGENTS.md)，再按所修改的路径加载目录级手册。
 
 ## 参与贡献
 
-开始之前，请阅读 [CONTRIBUTING.md](CONTRIBUTING.zh.md) 和 [GOVERNANCE.md](GOVERNANCE.zh.md)。如果使用 AI 编程代理，请让它先阅读 [AGENTS.md](AGENTS.md)。正式项目内容不得使用 emoji；界面图标使用锁定且采用 ISC 许可证的 Lucide 库。`main` 分支受保护，所有变更都通过关联 Issue 的 Pull Request 提交，并经过审核与自动检查后以压缩合并方式进入主分支。
+提交变更前，请阅读 [CONTRIBUTING.md](CONTRIBUTING.zh.md) 与 [GOVERNANCE.md](GOVERNANCE.zh.md)。如果使用 AI 编程代理，请先让它阅读 [AGENTS.md](AGENTS.md)，以便加载适用的本地手册。正式项目内容不得包含 emoji；界面图标使用锁定且采用 ISC 许可证的 Lucide 库。安全问题的私下报告方式见 [SECURITY.md](SECURITY.zh.md)。
 
 ## 许可证
 
-本项目以 [MIT 许可证](LICENSE) 发布，版权所有者为 `kuaizhongqiang`。`LICENSE` 保留标准英文法律文本，不翻译、不改写；若其他说明与 `LICENSE` 不一致，以 `LICENSE` 为准。
+本项目以 [MIT 许可证](LICENSE)发布，版权所有者为 `kuaizhongqiang`。`LICENSE` 保留标准英文法律文本，不翻译、不改写；若其他说明与其不一致，以 `LICENSE` 为准。第三方声明与素材来源记录保存在相应清单与指南中。
 
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

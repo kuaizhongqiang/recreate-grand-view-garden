@@ -1,29 +1,31 @@
 # AGENTS.md
 
-This is the single agent handbook for `kuaizhongqiang/recreate-grand-view-garden`. Read it completely before acting. Instructions for agents live only in this file. Every other agent-facing file, including each `.agents/skills/*/SKILL.md`, is a pointer to a section here and must not add rules, examples, checklists, references, or procedures.
+This is the root agent handbook for `kuaizhongqiang/recreate-grand-view-garden`. Read it completely before acting, then read the local handbook for every area you touch. The root handbook owns project context, precedence, non-negotiable rules, the working loop, and repository management. Directory-level handbooks hold the concrete operating rules for their areas.
 
 ## Project context
 
 - The project is an open-source recreation of the Grand View Garden from *Dream of the Red Chamber* as 3D scenes.
-- Confirmed web stack: Vite + TypeScript + JavaScript + CSS + HTML. The current entry renders an interactive, landscape-only UI mockup rather than the earlier empty Three.js viewport.
-- Blender is the agent-facing intermediary for 3D modeling. The `blender-modeling` project skill and its handbook section are in place, but no `.blend` sources, exported models, or garden scenes have been implemented.
+- Confirmed web stack: Vite + TypeScript + JavaScript + CSS + HTML. The current entry renders an interactive, landscape-only UI mockup rather than an earlier Three.js viewport.
+- Blender is the agent-facing intermediary for 3D modeling. The `blender-modeling` project skill and its handbook are in place, but no `.blend` sources, exported models, or garden scenes have been implemented.
 - Three.js remains the initial 3D runtime direction and is installed in the scaffold. Initial 3D art direction remains ink-wash 3D and cel-shaded rendering; the UI mockup uses an original Chinese lacquer, ink and mineral-colour direction as a design proposal for review. Neither the mockup nor its placeholder copy finalizes scene content, localization, or the full art specification.
 - Current stage: repository governance, collaboration infrastructure, the minimal web scaffold, and the first UI mockup are in place; formal planning documents are not finished. Do not present unconfirmed roadmaps, scene lists, architectural layouts, character designs, numbers, or art specifications as settled decisions.
 - Repository: `kuaizhongqiang/recreate-grand-view-garden`; visibility: public; default branch: `main`; license: MIT.
 - Human-facing entry points are [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [SECURITY.md](SECURITY.md), and [README.md](README.md). Their Chinese counterparts use the `.zh.md` suffix. Read the relevant human-facing rules before changing repository process or gates.
 
-## Precedence and the single-manual rule
+## Precedence and handbook layers
 
 1. A direct user instruction overrides repository guidance.
-2. Live GitHub settings decide what is actually enforced. `GOVERNANCE.md` describes the human process; this file describes how an agent must operate inside it.
+2. Live GitHub settings decide what is actually enforced. `GOVERNANCE.md` describes the human process; agent handbooks describe how an agent must operate inside it.
 3. If files, scripts, or docs disagree with live GitHub settings, stop any write action that depends on the disputed rule, explain the difference, and do not guess or silently weaken a gate.
-4. All concrete agent guidance belongs in this file. Put a new or changed rule here, never in a skill stub. `.agents/` may contain only `skills/<name>/SKILL.md` pointer files. Reference folders, notes, checklists, and helper Markdown under `.agents/` are forbidden. The repository-policy check enforces these rules.
-5. Other agent-facing material must be English-only. In this file, quoted markers such as `**中文**` and fenced examples may contain Chinese characters; English prose is required everywhere else. No nested `AGENTS.md` or alternate agent manuals are allowed.
+4. The root handbook is the baseline for all work. A directory-level `AGENTS.md` adds concrete rules for its path and takes precedence for local practice, but it must not relax a root non-negotiable. If local guidance appears to conflict with a global rule, stop and resolve the conflict explicitly before editing.
+5. Keep rules near the work they govern. Put shared rules in the root handbook; put path-specific detail in the nearest applicable directory-level handbook. Do not duplicate a rule across handbooks unless a short routing summary is needed.
+6. Other agent-facing material must be English-only. In handbooks, quoted markers such as `**中文**` and fenced examples may contain Chinese characters; English prose is required everywhere else.
+7. `.agents/` may contain only pointer-only `skills/<name>/SKILL.md` stubs. Stubs may point to any handbook in the repository but must not add rules, examples, checklists, references, or procedures.
 
 ## Non-negotiable rules
 
-1. **Keep human documentation paired.** Human-facing docs are maintained as English `.md`, Chinese `.zh.md`, and a `.i18n.yaml` consistency record. Never update only one language side and never hand-edit hash values. Fenced code must match byte-for-byte. See [Bilingual documentation](#bilingual-documentation).
-2. **Respect agent-only files.** `AGENTS.md` is the only agent manual. Skill files are pointers only. Do not expand them into local procedures or add a second manual.
+1. **Keep human documentation paired.** Human-facing docs are maintained as English `.md`, Chinese `.zh.md`, and a `.i18n.yaml` consistency record. This covers the root governance documents, every `README.md` at any directory depth, and every Markdown document under `docs/`. Never update only one language side and never hand-edit hash values. Fenced code must match byte-for-byte. Follow [docs/AGENTS.md](docs/AGENTS.md#bilingual-documentation).
+2. **Respect handbook layers.** Root and directory-level `AGENTS.md` files are the agent manuals. Skill files are pointers only. Do not expand a skill into local procedures or place rules in `.agents/`. Do not add an `AGENTS.md` under `.agents/`.
 3. **Change `main` only through a pull request.** Never push directly to protected `main`, force-push, delete `main`, bypass failed or pending checks, fabricate a review, or change a required check to make your own change pass.
 4. **Obtain authorization for side effects.** Read-only queries are always allowed. Creating or editing issues and PRs, posting comments, changing labels or assignees, submitting reviews, merging, deleting branches, rerunning workflows, and changing repository settings are external mutations. A direct user request to make and land a repository change authorizes the normal issue, branch, PR, check, and merge path for that change. Ruleset or settings changes, administrator bypass, closing unrelated items, and destructive cleanup still require explicit authorization unless the sole-maintainer merge rule below applies.
 5. **Never impersonate a reviewer.** Agents may inspect a diff and report review findings or post authorized comments, but they must never submit an approving review on a human's behalf. Only an authorized human reviewer can approve.
@@ -39,220 +41,24 @@ This is the single agent handbook for `kuaizhongqiang/recreate-grand-view-garden
 1. Inspect `git status`, the current branch, recent commits, and the relevant files before editing. Never discard another person's uncommitted changes.
 2. For repository work, search existing issues first. If none fits, create a focused issue with bilingual summary, scope, and acceptance criteria using the matching `.github/ISSUE_TEMPLATE/` conventions and existing labels.
 3. Branch from the latest `main` as `<type>/<issue>-<slug>`, using `docs`, `feat`, `fix`, `chore`, `ci`, `test`, or `refactor` as `type` and lowercase kebab-case for the slug.
-4. Make a focused change. Update both language files and re-record their consistency records when human documentation changes. Update tests that prove the new behavior and the rejected failure path.
+4. Read the local handbooks for every path you will change. Make a focused change and update both language files and their consistency records when human documentation changes. Update tests that prove the new behavior and the rejected failure path.
 5. Run local checks: `npm test`, `npm run check`, and after a pair edit `npm run i18n:record -- <source.md>` followed by `npm run check:docs`. Report only commands actually executed.
 6. Commit with Conventional Commits, for example `docs(repo): adopt paired bilingual documentation`. Use the same format for the PR title.
 7. Push the branch and open a PR with both Chinese and English summaries, `Closes #<number>`, real verification evidence, and the documentation, asset, and bypass checklists from the PR template. Keep it Draft while work is incomplete.
 8. Address review discussions, push fixes, and re-request review. Merge only when the gates in [Repository management](#repository-management) and the applicable authorization are satisfied.
 9. After merge, verify the merged state, linked issue, branch cleanup, and the `Repository Gate` run on `main`.
 
-## Web scaffold
+## Local handbooks
 
-The user-selected implementation stack is Vite + TypeScript + JavaScript + CSS + HTML. Three.js remains the initial 3D runtime direction; the current entry displays the interactive UI mockup while `src/viewport.js` stays available for later 3D scene integration.
+| Path | Scope |
+| --- | --- |
+| [docs/AGENTS.md](docs/AGENTS.md) | Bilingual pairing contract, documentation scope, translation rules, and consistency records. |
+| [src/AGENTS.md](src/AGENTS.md) | Web scaffold, token-driven themes, routes, components, icons, and UI verification. |
+| [scripts/AGENTS.md](scripts/AGENTS.md) | Validator responsibilities, failure-path tests, and policy-tooling changes. |
+| [blender/AGENTS.md](blender/AGENTS.md) | Blender inspection, modeling, export handoff, and asset provenance. |
+| [public/images/ui/AGENTS.md](public/images/ui/AGENTS.md) | Generated illustration provenance, manifest entries, and artwork rights. |
 
-- `index.html` is the document shell for the UI mockup.
-- `src/main.ts` is the TypeScript entry point. It imports the stylesheets and mounts `src/ui/app.ts`.
-- `src/viewport.js` is plain JavaScript with JSDoc types. It mounts an empty Three.js scene, camera, and renderer and is intentionally retained for later scene integration. Do not remove it from typechecking: `tsconfig.json` keeps `allowJs` and `checkJs` enabled.
-- `src/styles.css` imports `src/styles/tokens.css` (the shared design tokens and complete `dark` / `light` theme blocks) and `src/styles/mockup.css` (the landscape desktop mockup layout).
-- `src/ui/app.ts` renders the hash-routed prototype and review controls; `src/ui/router.js`, `src/ui/icons.ts`, and `src/ui/content.ts` hold routing, Lucide icon rendering, and provisional mockup copy.
-- `public/images/ui/` holds the reviewed generated illustrations and their provenance manifest. `public/images/ui/manifest.json` records source, prompts, model, license, checksums, and dark/light variant relationships.
-- `vite.config.ts` configures the build; `tsconfig.json` configures TypeScript and JavaScript checking.
-- `blender/` is reserved for editable Blender sources; `public/models/` is reserved for runtime model exports served by Vite. Both currently contain only placeholders.
-
-Use the locked dependency graph and these commands:
-
-```text
-npm ci
-npm run dev
-npm run build
-npm run typecheck
-npm run preview
-npm test
-npm run check
-```
-
-`npm ci` requires Node.js 22.12.0 or newer and installs from `package-lock.json`. Run `npm install` only when intentionally changing dependencies, then commit the updated lockfile. `three` and `lucide` are runtime dependencies; `vite`, `typescript`, and `@types/three` are development dependencies. Explain the need, license, maintenance status, and bundle or security impact of any dependency change in its pull request.
-
-`npm run build` typechecks before Vite writes `dist/`. `npm run check` typechecks and runs the documentation and policy validators. Do not add 3D scene geometry, deployment configuration, or final localization without a scoped request. Keep mockup copy explicitly provisional. The `repository-policy` job in CI must install locked dependencies and verify the production build.
-
-## UI mockup
-
-The first UI mockup is a landscape-only proposal for both the HTML and Windows application shells. Portrait/mobile layout is out of scope until the user asks for it. Treat the values in `src/styles/tokens.css`, the place labels, and the dialogue lines as reviewable mockup proposals, not a finished planning baseline.
-
-### Themes, tokens, and routes
-
-- The interface has two complete themes sharing one semantic token surface: `dark` (`玄夜`) and `light` (`晨笺`). Switching the theme must restyle scenes, surfaces, text, icons, borders, controls, and illustrations together. The choice is stored in local storage; `?theme=dark` or `?theme=light` may override it for review.
-- Edit colours, type, spacing, motion, layer order, and illustration palettes in `src/styles/tokens.css`. Components consume tokens and must not introduce raw hex or `rgb()` colours. Tests assert that both theme blocks expose the same tokens and that every referenced token is defined.
-- The prototype review chrome contains four canonical hash routes: `#/start`, `#/mainMap`, `#/insideMap`, and `#/dialogMap`; the kebab-case aliases are accepted by the router. Its review-only controls (`玄夜` / `晨笺`, `令牌`, `图层`) sit outside the in-world HUD and must not be treated as production UI.
-- The mockup exposes `start`, `main`, `tipsPanel`, `personDialog`, `infoFloat`, `functionFloat`, and `miniMapFloat` through `data-component` attributes. Keep these identifiers when extending the prototype.
-- Review guidance, detailed route behaviour, component scope, and open questions live in `docs/ui-mockup.md` with its paired Chinese counterpart.
-
-### Artwork and iconography
-
-- Illustrations under `public/images/ui/` are original AI-assisted project artwork. Each committed image must be registered in `public/images/ui/manifest.json` with its model, prompt, generation mode, variant reference, license, dimensions, byte count, and checksum. Do not add unlicensed game screenshots, film stills, fonts, logos, or actor likeness references.
-- The user selected a Chinese visual direction and the *Black Myth: Wukong* UI as a mood reference. Borrow only broad qualities such as dark lacquer, restrained antique gold, brush-led typography, and composed negative space. Build original frames, ornament, layouts, and art; do not copy game UI assets or imitate a specific screen.
-- Use Lucide icons via named imports from `lucide`; keep the icon library's ISC license and locked version traceable. No emoji are allowed in formal project text or interfaces, including fallback or state indicators.
-- Persist only non-sensitive presentation preferences such as the mockup theme. Never put credentials or service keys in the repository, prompts, screenshots, or client code.
-
-## Blender modeling
-
-Blender is the agent-facing intermediary for 3D modeling. Editable sources belong under `blender/`; reviewed runtime exports belong under `public/models/`. Use glTF 2.0 binary (`.glb`) as the default web handoff format unless the user approves another format. These locations and the default format are scaffold conventions, not an approved asset list, scene design, or art specification. No model content is requested yet: do not add demonstration or test assets to the repository just to exercise this skill.
-
-### Tooling, inspection, and safety
-
-- In DeepSeek Harness, live Blender access uses the `mcp__blender__*` tools together with `blender_status` and `blender_launch`. Check the supervisor status and `mcp__blender__get_addon_status` before attempting edits. If the add-on socket is closed, the MCP tools cannot modify Blender; report the blocker or launch only when the modeling task authorizes it. A local Blender executable responding to `--version` does not mean the live bridge is connected.
-- Start read-only. Use `mcp__blender__get_scene_info` for file, object, transform, material, mesh, and rig facts, and `mcp__blender__look` to inspect the viewport or rendered views. Establish the open file and visual baseline before changing anything.
-- `mcp__blender__execute_blender_code` runs `bpy` in the live Blender process with the host user's permissions. Work in small named steps, print the facts you need, and never run unreviewed destructive code. Do not overwrite an unrelated or unsaved scene, close the application, or write outside the authorized asset paths. If the open scene is not the intended target, stop and ask before replacing it.
-- `mcp__blender__generate_3d` and `mcp__blender__generate_gaussian_world` can consume user credits. Use either only with explicit approval for that generator and task; never use them as a setup shortcut. `mcp__blender__search_assets` and `mcp__blender__import_asset` require a license and provenance review before any imported asset is committed.
-- A local `blender --background` invocation may be used for non-interactive diagnostics or to test an export script when live MCP access is unavailable. It does not replace visual inspection of the actual model. Do not edit the user's open scene through a second process.
-
-### Modeling and verification loop
-
-1. Read the linked issue, set concrete acceptance checks, and state unverified assumptions such as unknown dimensions. Do not invent approved architectural measurements, character anatomy, scene lists, or art specifications.
-2. After inspection, make one scoped change at a time. Prefer named collections, objects, and materials over anonymous scene clutter. Refresh the view layer before reading transforms or dimensions. Use document-supported proportions or explicitly label scale as unverified.
-3. After each meaningful change, re-read scene data and inspect rendered views from relevant angles with `mcp__blender__look`. Check silhouette, proportions, floating or interpenetrating parts, camera framing, and lighting. A successful script call or non-empty mesh count is not proof that the model looks correct.
-4. Save the editable source inside the repository as `blender/<asset>/<asset>.blend`. When geometry or revisions are produced through scripts, keep the reproducible `.py` source alongside it and record any manual steps. Use `.blend` as the source of truth, not an export or screenshot.
-5. For a scoped asset handoff, export only the reviewed model with Blender's glTF 2.0 exporter to `public/models/<asset>.glb`. Query operator properties and render-engine identifiers instead of assuming them across Blender versions. Confirm the operator returns `FINISHED`, the export exists and is non-empty, and a clean re-import preserves the intended object names, extents, and materials. Inspect the exported result before calling it web-ready.
-6. Record provenance in the pull request or the asset manifest once one exists: source `.blend`, scripts, exported files, author, license (project content is MIT unless a compatible source says otherwise), modifications, Blender version, and verification evidence. Never commit unlicensed third-party assets or generated downloads.
-
-The complete human-facing summary is in [docs/development.md](docs/development.md). This section is the only agent-facing source of Blender procedure; the project skill is a pointer to it.
-
-## Bilingual documentation
-
-This section is the agent-facing operating standard for human documentation. The same contract is summarized for contributors in [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/i18n/README.md](docs/i18n/README.md). The design follows the three-file pairing model used by [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/i18n/README.md).
-
-### Scope and exclusions
-
-In-scope human documentation:
-
-- root `README.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, and `SECURITY.md`;
-- every future `.md` document under `docs/`.
-
-Out of scope and never paired as three-file units:
-
-- `AGENTS.md` and every file under `.agents/` (English-only agent material);
-- single-file GitHub UI templates under `.github/` such as `PULL_REQUEST_TEMPLATE.md` and issue forms; they may carry inline bilingual prompts because GitHub consumes one file, but they are not part of the documentation pairing corpus;
-- `LICENSE` (canonical English legal text; do not rewrite or translate it as a substitute);
-- generated, vendored, or dependency directories.
-
-The pairing check rejects stray `.zh.md` or `.i18n.yaml` files outside this scope and pairs that are missing any of their three files.
-
-### The three-file pair
-
-A pair consists of three sibling files derived from the English source path `foo.md`:
-
-- `foo.md` - English document;
-- `foo.zh.md` - Simplified Chinese counterpart;
-- `foo.i18n.yaml` - consistency record holding section hashes.
-
-Both language files have equal authority. Either language may be edited first, but one change must update both sides and the record together. Human-facing prose is never stored as adjacent `**中文**` and `**English**` blocks inside one file.
-
-Put the language switcher immediately after the single H1, before any other paragraph:
-
-- English source: `English | [中文](README.zh.md)` (replace `README.zh.md` with the matching Chinese filename);
-- Chinese counterpart: `[English](README.md) | 中文` (replace `README.md` with the matching English filename).
-
-Make the switcher exactly one line and link only the sibling file. It is the only link excluded from structural link comparison.
-
-### Structural parity
-
-The English and Chinese files must mirror each other in:
-
-- heading hierarchy: same heading levels in the same order; heading text is translated;
-- fenced code blocks: identical order, info string, and byte-for-byte content;
-- tables: identical count, row counts, and column counts;
-- lists: identical nesting depth, marker kind, ordered-list start, and item count;
-- inline code: commands, paths, flags, identifiers, numbers, and API names stay verbatim;
-- links: same semantic targets and identical query/fragment suffixes. A relative link to another in-scope document uses `.md` on the English side and `.zh.md` on the Chinese side. Links to files outside the pairing corpus, external URLs, and images keep the same target on both sides.
-
-For same-page anchors, either avoid cross-section links or add matching explicit HTML anchors in both files; translated heading slugs are not assumed to match. Current documents avoid in-document anchor links.
-
-### Consistency record and commands
-
-`foo.i18n.yaml` is generated, not hand-authored. Each entry covers one heading section, keyed by the slash-separated English heading-slug path (the repeated path receives `~2`, `~3`, and so on). Each value stores the first 16 hexadecimal characters of a SHA-256 hash of the English section blocks and of the Chinese section blocks. Fenced code blocks are excluded because structure parity already requires them to be identical. Blank lines are not hashed.
-
-After updating both language files:
-
-```text
-npm run i18n:record -- README.md
-npm run check:docs
-```
-
-`npm run i18n:record -- <source>` accepts the English `.md`, Chinese `.zh.md`, `.i18n.yaml`, or bare stem and rewrites that pair's record. `npm run i18n:record -- --all` records every complete pair. Never re-record before bringing the other language side into agreement. A green check means the two sides were confirmed at the recorded contents and have matching structure; it does not prove translation quality. Semantic fidelity, natural language, terminology, and review remain human responsibilities.
-
-### Writing and translation rules
-
-- Chinese and English carry the same facts, scope, conditions, risks, examples, and uncertainty. Do not add or silently drop a clause on one side. If the two sides disagree about substance, fix the wrong side and update both.
-- Translate meaning into natural technical prose; do not produce a word-for-word gloss. Keep the author's register and keep one idea per paragraph.
-- Keep commands, paths, identifiers, labels, numbers, link targets, and inline code unchanged. Do not translate `AGENTS.md`, `.zh.md`, `main`, `squash`, `bilingual-docs`, or `repository-policy`.
-- Use Chinese full-width punctuation in Chinese prose and half-width punctuation in English. Put one half-width space between Chinese text and Latin words or numbers. Use Chinese enumeration commas for parallel Chinese lists. Refer to the reader as `你`, not `您`.
-- Use `提案` or `建议` for proposals and `尚未确认` for unconfirmed decisions. English must preserve the same qualification with words such as "proposal", "recommended", or "unconfirmed".
-- Do not leave placeholders, comments asking for later translation, or missing counterparts. Keep a PR in Draft until both sides and the record are complete.
-- Use the following terminology consistently. The Chinese column is shown in inline code to keep this handbook's prose English-only.
-
-| English | Chinese | Rule |
-| --- | --- | --- |
-| *Dream of the Red Chamber* | `《红楼梦》` | Novel title; do not invent an abbreviation. |
-| Grand View Garden | `大观园` | Proper name; never "Great View Park". |
-| Three.js | `Three.js` | Preserve capitalization and punctuation. |
-| ink-wash 3D | `水墨三维` | Art direction; not "ink 3D". |
-| cel-shaded rendering | `三渲二` | Also called toon shading; never "three render two". |
-| planning documents | `策划文档` | Avoid the ambiguous shorthand "plan". |
-| initial direction | `初步方向` | Not yet finalized. |
-| proposal | `提案` | Not an approved decision. |
-| pull request (PR) | `拉取请求（PR）` | Keep `PR` in code-formatted labels and commands. |
-| issue | `Issue` or `议题` | Preserve `issue` in commands and labels. |
-| merge gates | `合并门禁` | Conditions that must pass before merging. |
-| required status checks | `必需状态检查` | Keep check names unchanged. |
-| ruleset | `规则集` | GitHub feature named `main-protection` here. |
-| code owner | `代码所有者` | Designated in `.github/CODEOWNERS`. |
-| maintainer | `维护者` | Responsible for the repository. |
-| squash merge | `压缩合并` | The only allowed merge method. |
-| asset / provenance | `素材 / 来源记录` | Source, author, license, modifications. |
-| bilingual pair | `双语对照文件组` | `.md`, `.zh.md`, and `.i18n.yaml`. |
-| consistency record | `一致性记录` | The `.i18n.yaml` file. |
-
-### Minimal pair example
-
-The English side:
-
-```md
-# Sample Guide
-
-English | [中文](sample.zh.md)
-
-Read the [contributing guide](CONTRIBUTING.md).
-
-## Usage
-
-Run `npm test`.
-```
-
-The Chinese side:
-
-```md
-# 示例指南
-
-[English](sample.md) | 中文
-
-请阅读[参与贡献指南](CONTRIBUTING.zh.md)。
-
-## 用法
-
-运行 `npm test`。
-```
-
-After both files are consistent, `npm run i18n:record -- docs/sample.md` creates the record. Do not copy this example into a skill file.
-
-### Common failures to fix
-
-- **Missing Chinese file or record:** create all three siblings, then record and check.
-- **Out-of-sync section:** edit the corresponding Chinese/English section so both sides agree, then re-record; do not edit hash digits.
-- **Wrong switcher:** put the exact switcher as the first paragraph after the single H1; the link must name the sibling file.
-- **Wrong link locale:** English links to in-scope docs end in `.md`; Chinese links end in `.zh.md`. Switcher links are the only exception.
-- **Structure drift:** match heading depths, fenced code content, table dimensions, list shape, and link targets.
-- **Malformed or noncanonical record:** run `npm run i18n:record -- <source>` and then `npm run check:docs`. Never weaken the validator.
-- **Stray language files:** documents outside the stated scope must not have `.zh.md` or `.i18n.yaml` siblings.
+Each scoped path also has a human-facing `README.md` triplet. Use the directory-level handbooks for implementation detail and return to this file for project-wide rules.
 
 ## Repository management
 
@@ -377,12 +183,13 @@ Do not publish unfixed vulnerability details or secrets in an issue, PR, comment
 ## Completion checklist
 
 - [ ] Change matches the linked issue and contains no unrelated edits.
+- [ ] The root handbook and every applicable directory-level handbook were read and followed.
 - [ ] Human docs exist as `.md`, `.zh.md`, and `.i18n.yaml`; both sides are semantically aligned, structurally mirrored, and linked with the correct locales.
 - [ ] Records were regenerated with `npm run i18n:record -- <source>` after both sides changed.
-- [ ] `AGENTS.md` remains the only agent manual; `.agents/` files are English pointer-only stubs with no reference files.
-- [ ] The pointer-only `blender-modeling` skill resolves to the `Blender modeling` section; web scaffold files and required package dependencies remain present.
+- [ ] New shared rules live in the root handbook; path-specific rules live in the nearest directory-level handbook; `.agents/` files remain pointer-only stubs with no reference files.
+- [ ] Every skill pointer resolves to an existing `AGENTS.md` H2 section, and web scaffold files and required package dependencies remain present.
 - [ ] `npm test`, `npm run check`, and `npm run build` pass; new validator behavior has passing and failing tests.
-- [ ] Formal project text contains no emoji, interface icons use Lucide, and new illustrations are registered in the UI image manifest with provenance.
+- [ ] Formal project text contains no emoji, interface icons use Lucide, and new artwork or documentation captures are registered with provenance and checksums.
 - [ ] PR body includes both summaries, linked issue, verification evidence, doc/asset confirmations, and any bypass record.
 - [ ] PR and `main` Repository Gate runs were checked, the merge was verified, and local branches were cleaned up.
 

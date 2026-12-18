@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for README.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- blender/README.md
+/blender-workspace:
+  en: 5d3fffdf534beda8
+  zh: 24de5e486cb34a84
+/blender-workspace/layout:
+  en: e4a76cf5386edee9
+  zh: 80761d086dcd30f7
+/blender-workspace/workflow-at-a-glance:
+  en: 894c58b2d141b11d
+  zh: 0a0a08e1013f74c3
+/blender-workspace/asset-requirements:
+  en: db2625baf2054f1d
+  zh: cbf08f782bd4619c
+/blender-workspace/related-guides:
+  en: 4fd3b156daddeb16
+  zh: 8ea7355294f85ccd

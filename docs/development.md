@@ -79,8 +79,8 @@ npm run build
 
 ## Blender modeling workflow
 
-Blender is the agent-facing intermediary for 3D modeling. The repository skill entry [`.agents/skills/blender-modeling/SKILL.md`](../.agents/skills/blender-modeling/SKILL.md) is a pointer to the complete [Blender modeling rules](../AGENTS.md#blender-modeling) in `AGENTS.md`.
+Blender is the agent-facing intermediary for 3D modeling. The repository skill entry [`.agents/skills/blender-modeling/SKILL.md`](../.agents/skills/blender-modeling/SKILL.md) is a pointer to the directory-level [blender/AGENTS.md](../blender/AGENTS.md), which contains the complete [Blender modeling rules](../blender/AGENTS.md#blender-modeling). The human-facing workspace overview is [blender/README.md](../blender/README.md).
 
 The working convention is to keep editable `.blend` sources and any reproducible modeling scripts under `blender/`, then publish reviewed runtime exports as glTF 2.0 binary (`.glb`) under `public/models/`. This is a scaffold convention, not an approved asset list or final art specification.
 
-Before changing a model, inspect the live scene and take a visual baseline. Make scoped edits in Blender, check geometry and framing with scene data and rendered views, save the source, and verify the exported model before reporting completion. Live agent sessions use the `mcp__blender__*` tools when available; paid generators require explicit approval. The core rules live in [AGENTS.md](../AGENTS.md#blender-modeling), not in the pointer skill. Do not commit test models or scene content as part of scaffold maintenance.
+Before changing a model, inspect the live scene and take a visual baseline. Make scoped edits in Blender, check geometry and framing with scene data and rendered views, save the source, and verify the exported model before reporting completion. Live agent sessions use the `mcp__blender__*` tools when available; paid generators require explicit approval. The core rules live in [blender/AGENTS.md](../blender/AGENTS.md#blender-modeling), not in the pointer skill. Do not commit test models or scene content as part of scaffold maintenance.

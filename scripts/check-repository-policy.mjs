@@ -9,6 +9,6 @@ if (failures.length > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    'Repository policy check passed: governance files, UI mockup, icon policy, illustration manifest, license, and workflow pins are valid.',
+    'Repository policy check passed: governance files, layered agent handbooks, skill pointers, UI mockup, icon policy, illustration manifest, license, and workflow pins are valid.',
   );
 }

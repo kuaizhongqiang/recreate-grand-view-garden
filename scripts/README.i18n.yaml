@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for README.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- scripts/README.md
+/validation-and-policy-tooling:
+  en: 3689a36b84702bad
+  zh: 1aa24e7db92e932b
+/validation-and-policy-tooling/scripts:
+  en: 52c6a3d26e244ce6
+  zh: 8fd3d74ff7d4c648
+/validation-and-policy-tooling/commands:
+  en: 0bf509ca9182e0b8
+  zh: c083653a3563e30b
+/validation-and-policy-tooling/what-is-checked:
+  en: e31f434e257675c9
+  zh: 9b58586a75486d21
+/validation-and-policy-tooling/changing-checks:
+  en: 250bd952292b4bfb
+  zh: 9e539e8a3d0179d3
+/validation-and-policy-tooling/related-guides:
+  en: b712ee50fba6fe46
+  zh: 853222ade892d125

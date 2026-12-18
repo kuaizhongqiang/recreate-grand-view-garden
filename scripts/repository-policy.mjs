@@ -11,11 +11,14 @@ export { REPOSITORY_ROOT };
 
 export const REQUIRED_CHECKS = ['bilingual-docs', 'repository-policy'];
 export const REQUIRED_SKILLS = ['bilingual-docs', 'repo-management', 'blender-modeling'];
-export const SKILL_ANCHORS = {
-  'bilingual-docs': 'bilingual-documentation',
-  'repo-management': 'repository-management',
-  'blender-modeling': 'blender-modeling',
+export const SKILL_TARGETS = {
+  'bilingual-docs': { file: 'docs/AGENTS.md', anchor: 'bilingual-documentation' },
+  'repo-management': { file: 'AGENTS.md', anchor: 'repository-management' },
+  'blender-modeling': { file: 'blender/AGENTS.md', anchor: 'blender-modeling' },
 };
+export const SKILL_ANCHORS = Object.fromEntries(
+  Object.entries(SKILL_TARGETS).map(([skillName, target]) => [skillName, target.anchor]),
+);
 export const REQUIRED_WEB_FILES = [
   'index.html',
   'vite.config.ts',
@@ -57,6 +60,17 @@ export const REQUIRED_FILES = [
   'README.zh.md',
   'README.i18n.yaml',
   'AGENTS.md',
+  'docs/AGENTS.md',
+  'src/AGENTS.md',
+  'scripts/AGENTS.md',
+  'blender/AGENTS.md',
+  'public/images/ui/AGENTS.md',
+  'docs/README.md',
+  'docs/assets/manifest.json',
+  'src/README.md',
+  'scripts/README.md',
+  'blender/README.md',
+  'public/images/ui/README.md',
   'CONTRIBUTING.md',
   'CONTRIBUTING.zh.md',
   'CONTRIBUTING.i18n.yaml',
@@ -84,7 +98,6 @@ export const REQUIRED_FILES = [
 const HAN_PATTERN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u;
 const LATIN_PATTERN = /[A-Za-z]/;
 const POINTER_SENTENCE = /^Pointer only\. Read the canonical agent handbook: \[[^\]]+\]\(([^)]+)\)\.$/;
-const AGENTS_TARGET = /^\.\.\/\.\.\/\.\.\/AGENTS\.md#([a-z0-9-]+)$/;
 const EMOJI_TEXT_EXTENSIONS = new Set([
   '.md',
   '.ts',
@@ -168,7 +181,7 @@ function proseOutsideCode(source) {
   return prose.join('\n');
 }
 
-function readAgentAnchors(source) {
+function readHandbookAnchors(source) {
   const parsed = parseMarkdownDocument(source);
   return {
     errors: parsed.errors,
@@ -178,6 +191,39 @@ function readAgentAnchors(source) {
         .map((section) => section.key.split('/').at(-1).replace(/~\d+$/, '')),
     ),
   };
+}
+
+/**
+ * Read the root and directory-level AGENTS.md handbooks and their H2 anchors.
+ * Handbooks are English-only, but may exist at any repository depth outside
+ * `.agents/`, which remains reserved for pointer-only skill stubs.
+ * @param {string} [root]
+ * @returns {{ handbooks: Map<string, Set<string>>, errors: string[] }}
+ */
+export function collectAgentHandbooks(root = REPOSITORY_ROOT) {
+  const handbooks = new Map();
+  const errors = [];
+  for (const file of listMarkdownFiles(root)) {
+    if (path.posix.basename(file) !== 'AGENTS.md') continue;
+    const source = fs.readFileSync(path.join(root, file), 'utf8');
+    const { errors: parseErrors, anchors } = readHandbookAnchors(source);
+    for (const error of parseErrors) errors.push(`${file}: ${error}`);
+    const firstLine = source
+      .replace(/^\uFEFF/, '')
+      .replace(/\r\n?/g, '\n')
+      .split('\n')
+      .find((line) => line.trim());
+    if (!firstLine || !/^#\s+\S/.test(firstLine)) {
+      errors.push(`${file}: begin the handbook with one H1 title.`);
+    }
+    if (HAN_PATTERN.test(proseOutsideCode(source))) {
+      errors.push(
+        `${file} must be written in English; Chinese text is allowed only inside inline code or fenced examples.`,
+      );
+    }
+    handbooks.set(file, anchors);
+  }
+  return { handbooks, errors };
 }
 
 /**
@@ -208,15 +254,15 @@ export function validateNoEmoji(root = REPOSITORY_ROOT) {
 }
 
 /**
- * Validate that one skill file is metadata plus a single pointer to AGENTS.md.
+ * Validate that one skill file is metadata plus one pointer to an AGENTS.md handbook.
  * No rules, checklists, references, or examples are allowed in the body.
  * @param {string} source
  * @param {string} skillName
- * @param {Set<string>} agentAnchors H2 anchors available in AGENTS.md.
+ * @param {Map<string, Set<string>>} handbooks Available AGENTS.md paths and H2 anchors.
  * @param {string} [file]
  * @returns {string[]}
  */
-export function validateSkillPointer(source, skillName, agentAnchors, file = `<${skillName}>`) {
+export function validateSkillPointer(source, skillName, handbooks, file = `<${skillName}>`) {
   const errors = [];
   const normalized = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const lines = normalized.split('\n');
@@ -265,17 +311,25 @@ export function validateSkillPointer(source, skillName, agentAnchors, file = `<$
     );
   } else {
     const target = sentence[1];
-    const link = target.match(AGENTS_TARGET);
+    const link = target.match(/^([^#]+)#([a-z0-9-]+)$/);
     if (!link) {
-      errors.push(`${file}: the pointer must target ../../../AGENTS.md#<section-anchor>.`);
+      errors.push(`${file}: the pointer must target a relative path to AGENTS.md followed by #<section-anchor>.`);
     } else {
-      const anchor = link[1];
-      if (!agentAnchors.has(anchor)) {
-        errors.push(`${file}: pointer anchor "#${anchor}" does not exist as an H2 in AGENTS.md.`);
+      const [, targetPath, anchor] = link;
+      const skillFile = `.agents/skills/${skillName}/SKILL.md`;
+      const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(skillFile), targetPath));
+      const expected = SKILL_TARGETS[skillName];
+      if (targetPath.startsWith('/') || resolved === '..' || resolved.startsWith('../')) {
+        errors.push(`${file}: the pointer target must stay inside the repository.`);
+      } else if (path.posix.basename(resolved) !== 'AGENTS.md') {
+        errors.push(`${file}: the pointer must target an AGENTS.md handbook.`);
+      } else if (!handbooks.has(resolved)) {
+        errors.push(`${file}: pointer target "${resolved}" is not an existing AGENTS.md handbook.`);
+      } else if (!handbooks.get(resolved).has(anchor)) {
+        errors.push(`${file}: pointer anchor "#${anchor}" does not exist as an H2 in ${resolved}.`);
       }
-      const expectedAnchor = SKILL_ANCHORS[skillName];
-      if (expectedAnchor !== undefined && anchor !== expectedAnchor) {
-        errors.push(`${file}: "${skillName}" must point to "#${expectedAnchor}".`);
+      if (expected !== undefined && (resolved !== expected.file || anchor !== expected.anchor)) {
+        errors.push(`${file}: "${skillName}" must point to "${expected.file}#${expected.anchor}".`);
       }
     }
   }
@@ -438,26 +492,16 @@ export function validateRepository(root = REPOSITORY_ROOT) {
     }
   }
 
-  let agentAnchors = new Set();
-  if (exists('AGENTS.md')) {
-    const agentsSource = read('AGENTS.md');
-    const readAnchors = readAgentAnchors(agentsSource);
-    agentAnchors = readAnchors.anchors;
-    for (const error of readAnchors.errors) errors.push(`AGENTS.md: ${error}`);
-    if (HAN_PATTERN.test(proseOutsideCode(agentsSource))) {
-      errors.push('AGENTS.md must be written in English; Chinese text is allowed only inside inline code or fenced examples.');
-    }
-    for (const skillName of REQUIRED_SKILLS) {
-      if (!agentAnchors.has(SKILL_ANCHORS[skillName])) {
-        errors.push(`AGENTS.md: missing required H2 section for the "${skillName}" pointer (#${SKILL_ANCHORS[skillName]}).`);
-      }
-    }
-  }
-
-  const markdownFiles = listMarkdownFiles(root);
-  for (const file of markdownFiles) {
-    if (file !== 'AGENTS.md' && path.posix.basename(file) === 'AGENTS.md') {
-      errors.push(`${file}: AGENTS.md must be the only agent manual; remove this nested file.`);
+  const { handbooks, errors: handbookErrors } = collectAgentHandbooks(root);
+  errors.push(...handbookErrors);
+  for (const skillName of REQUIRED_SKILLS) {
+    const expected = SKILL_TARGETS[skillName];
+    if (!handbooks.has(expected.file)) {
+      errors.push(`Missing scoped agent handbook for the "${skillName}" pointer: ${expected.file}`);
+    } else if (!handbooks.get(expected.file).has(expected.anchor)) {
+      errors.push(
+        `${expected.file}: missing required H2 section for the "${skillName}" pointer (#${expected.anchor}).`,
+      );
     }
   }
 
@@ -470,7 +514,7 @@ export function validateRepository(root = REPOSITORY_ROOT) {
       );
       continue;
     }
-    errors.push(...validateSkillPointer(read(file), skill[1], agentAnchors, file));
+    errors.push(...validateSkillPointer(read(file), skill[1], handbooks, file));
   }
 
   for (const skillName of REQUIRED_SKILLS) {

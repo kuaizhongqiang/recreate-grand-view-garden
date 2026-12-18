@@ -79,8 +79,8 @@ npm run build
 
 ## Blender 建模工作流
 
-Blender 是面向智能体的三维建模中间平台。仓库技能入口 [`.agents/skills/blender-modeling/SKILL.md`](../.agents/skills/blender-modeling/SKILL.md) 是指针，指向 `AGENTS.md` 中完整的 [Blender 建模规则](../AGENTS.md#blender-modeling)。
+Blender 是面向智能体的三维建模中间平台。仓库技能入口 [`.agents/skills/blender-modeling/SKILL.md`](../.agents/skills/blender-modeling/SKILL.md) 是指针，指向目录级 [blender/AGENTS.md](../blender/AGENTS.md) 中完整的 [Blender 建模规则](../blender/AGENTS.md#blender-modeling)。面向人类的工作区概览见 [blender/README.md](../blender/README.zh.md)。
 
 当前约定是：把可编辑的 `.blend` 源文件与可复现的建模脚本保存在 `blender/` 下，再把经过检查的运行时导出文件以 glTF 2.0 二进制（`.glb`）格式放在 `public/models/` 下。这只是脚手架约定，不是已批准的素材清单或最终美术规格。
 
-修改模型前，先检查实时场景并记录视觉基线。在 Blender 中做范围明确的编辑，用场景数据与渲染视图核对几何和取景，保存源文件，并在报告完成前验证导出的模型。实时智能体会话在工具可用时使用 `mcp__blender__*`；付费生成器需要明确批准。核心规则位于 [AGENTS.md](../AGENTS.md#blender-modeling)，不在纯指针技能中。脚手架维护不应提交测试模型或场景内容。
+修改模型前，先检查实时场景并记录视觉基线。在 Blender 中做范围明确的编辑，用场景数据与渲染视图核对几何和取景，保存源文件，并在报告完成前验证导出的模型。实时智能体会话在工具可用时使用 `mcp__blender__*`；付费生成器需要明确批准。核心规则位于 [blender/AGENTS.md](../blender/AGENTS.md#blender-modeling)，不在纯指针技能中。脚手架维护不应提交测试模型或场景内容。
