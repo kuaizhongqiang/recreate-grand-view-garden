@@ -4,11 +4,12 @@ This directory-level handbook owns implementation rules for the web application.
 
 ## Web scaffold
 
-The user-selected implementation stack is Vite + TypeScript + JavaScript + CSS + HTML. Three.js remains the initial 3D runtime direction; the current entry displays the interactive UI mockup while `src/viewport.js` stays available for later 3D scene integration.
+The user-selected implementation stack is Vite + TypeScript + JavaScript + CSS + HTML. Three.js remains the initial 3D runtime direction; the default entry displays the interactive UI mockup, and `?preview=shader` lazy-loads the standalone provisional shader preview under `src/shader-preview/`. `src/viewport.js` stays available for later production scene integration.
 
 - `index.html` is the document shell for the UI mockup.
-- `src/main.ts` is the TypeScript entry point. It imports the stylesheets and mounts `src/ui/app.ts`.
+- `src/main.ts` is the TypeScript entry point. It imports the stylesheets and either mounts the mockup from `src/ui/app.ts` or lazy-loads the shader preview.
 - `src/viewport.js` is plain JavaScript with JSDoc types. It mounts an empty Three.js scene, camera, and renderer and is intentionally retained for later scene integration. Do not remove it from typechecking: `tsconfig.json` keeps `allowJs` and `checkJs` enabled.
+- `src/shader-preview/` contains the standalone Three.js preview selected by `?preview=shader`: the request helper, time palettes, GLSL shaders, procedural world, debug UI, and preview styles.
 - `src/styles.css` imports `src/styles/tokens.css` (the shared design tokens and complete `dark` / `light` theme blocks) and `src/styles/mockup.css` (the landscape desktop mockup layout).
 - `src/ui/app.ts` renders the hash-routed prototype and review controls; `src/ui/router.js`, `src/ui/icons.ts`, and `src/ui/content.ts` hold routing, Lucide icon rendering, and provisional mockup copy.
 - `vite.config.ts` configures the build; `tsconfig.json` configures TypeScript and JavaScript checking.
@@ -29,7 +30,7 @@ npm run check
 
 `npm ci` requires Node.js 22.12.0 or newer and installs from `package-lock.json`. Run `npm install` only when intentionally changing dependencies, then commit the updated lockfile. `three` and `lucide` are runtime dependencies; `vite`, `typescript`, and `@types/three` are development dependencies. Explain the need, license, maintenance status, and bundle or security impact of any dependency change in its pull request.
 
-`npm run build` typechecks before Vite writes `dist/`. `npm run check` typechecks and runs the documentation and policy validators. Do not add 3D scene geometry, deployment configuration, or final localization without a scoped request. Keep mockup copy explicitly provisional. The `repository-policy` job in CI must install locked dependencies and verify the production build.
+`npm run build` typechecks before Vite writes `dist/`. `npm run check` typechecks and runs the documentation and policy validators. Do not expand 3D scene geometry beyond the scoped `src/shader-preview/` blockout, or add deployment configuration or final localization, without a scoped request. Keep preview and mockup content explicitly provisional. The `repository-policy` job in CI must install locked dependencies and verify the production build.
 
 ## UI mockup
 
@@ -50,6 +51,14 @@ The first UI mockup is a landscape-only proposal for both the HTML and Windows a
 - No emoji are allowed in formal project text or interfaces, including fallback or state indicators. The repository-policy validator rejects emoji in project text.
 - Persist only non-sensitive presentation preferences such as the mockup theme. Never put credentials or service keys in the repository, prompts, screenshots, or client code.
 - Keep new web or UI claims grounded in code and tests. The mockup is not a playable 3D client, a Windows wrapper, or a final art specification until a scoped change and review say otherwise.
+
+### Shader preview
+
+- `?preview=shader` is selected only by `src/shader-preview/request.js`; it is not another hash route. Do not add it to the four-route router or alter the mockup route contracts.
+- `src/shader-preview/` is a provisional procedural blockout for shader review. It is not production scene content or final art direction.
+- `src/main.ts` must lazy-load the preview so the default mockup does not include the Three.js chunk. Import Three.js members by name so tree-shaking stays effective.
+- Keep the preview's shared palette colors, wind and water shaders, resize handling, resource disposal, and token-driven CSS intact. Do not add external models or textures without provenance and a scoped request.
+- Update `docs/shader-preview.md`, its Chinese counterpart, and the preview test when the query rule, controls, scene elements, or verification scope change.
 
 ## Verification
 

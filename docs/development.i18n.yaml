@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- docs/development.md
 /development:
-  en: df6e590cac09dcdd
-  zh: 0aaf75da3e2f421d
+  en: 5f9949c6bce3844b
+  zh: 1cd56cb5cacdafb7
 /development/prerequisites:
   en: 7bb441bba4aacada
   zh: 12ecb338ff0a9ba8
@@ -12,11 +12,11 @@
   en: aee4acac5bdd6b2e
   zh: c933d6a891b88627
 /development/current-web-ui:
-  en: 507e29c92e722bf5
-  zh: 64646b40e0cbf057
+  en: ce7516c8f4fc4e6b
+  zh: 85b859ba79af805c
 /development/dependencies:
-  en: ddf8acdcb5e5e57b
-  zh: 09b709a00456e9eb
+  en: 7eb0784156fc747f
+  zh: 6ca89f05c7a66664
 /development/verification:
   en: 296dcfd37c8401ac
   zh: 39250e285cdea9e8

@@ -127,7 +127,10 @@ test('every design token referenced by interface source is defined', () => {
     ...walkSource('src').filter((file) => /\.(css|ts|js)$/.test(file)),
   ];
   const missing = [];
-  const defined = new Set([...tokensCss.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((match) => match[1]));
+  const defined = new Set();
+  for (const file of walkSource('src').filter((entry) => entry.endsWith('.css'))) {
+    for (const match of read(file).matchAll(/(--[a-z0-9-]+)\s*:/g)) defined.add(match[1]);
+  }
   for (const file of sources) {
     const text = read(file);
     const referenced = new Set();
@@ -140,7 +143,7 @@ test('every design token referenced by interface source is defined', () => {
 });
 
 test('component styling stays token-driven and does not reintroduce raw colours', () => {
-  for (const file of ['src/styles/mockup.css', 'src/ui/app.ts', 'index.html']) {
+  for (const file of ['src/styles/mockup.css', 'src/shader-preview/preview.css', 'src/ui/app.ts', 'index.html']) {
     assert.equal(read(file).match(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i), null, file);
   }
 });

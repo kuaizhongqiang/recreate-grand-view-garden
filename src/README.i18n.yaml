@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- src/README.md
 /web-interface:
-  en: 9c5b19bcc24b710b
-  zh: 97359a1bf0c54761
+  en: 3ba8d6328fe174b7
+  zh: 2e9743de12cf8562
 /web-interface/file-map:
-  en: ab6f1de86fb7c369
-  zh: ececcb194576d072
+  en: 0f4dc7bba27be60d
+  zh: 13bd7441e8c6fbbd
 /web-interface/themes-routes-and-components:
-  en: b9ef02fdadd4395f
-  zh: e4dab9efc3ed0342
+  en: 542448ff4fd20843
+  zh: df7899e9729262b8
 /web-interface/run-and-verify:
   en: e94101f0e252b719
   zh: 4d70d8541c8c2fb5
@@ -18,5 +18,5 @@
   en: 3fef5c9ab194456d
   zh: d59206d8e32f6844
 /web-interface/related-guides:
-  en: 9851de1d2b28160c
-  zh: 9240572c87d81c08
+  en: 198f6e78bea1e97d
+  zh: 8e7b3c530ac5bd27

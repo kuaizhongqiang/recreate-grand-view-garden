@@ -2,13 +2,14 @@
 
 English | [中文](README.zh.md)
 
-The `src/` tree contains the Vite application that currently renders the interactive, landscape-only UI mockup. It is a reviewable proposal for visual direction, information hierarchy, and interaction patterns, not a playable 3D client, Windows wrapper, or final art specification.
+The `src/` tree contains the Vite application for the interactive, landscape-only UI mockup and the separate provisional shader preview. Both are reviewable proposals for visual direction, information hierarchy, and interaction patterns, not a playable 3D client, Windows wrapper, or final art specification.
 
 ## File map
 
 | Path | Responsibility |
 | --- | --- |
-| `src/main.ts` | TypeScript entry point; imports styles and mounts the mockup. |
+| `src/main.ts` | TypeScript entry point; mounts the mockup or lazy-loads the shader preview for `?preview=shader`. |
+| `src/shader-preview/` | Standalone Three.js preview: query helper, palette, GLSL shaders, procedural world, controls, and token-driven styles. |
 | `src/ui/app.ts` | Four-route renderer, review controls, theme switch, token sheet, and layer sheet. |
 | `src/ui/router.js` | Plain JavaScript hash router with JSDoc types and route aliases. |
 | `src/ui/icons.ts` | Single Lucide icon rendering entry point using named imports. |
@@ -21,6 +22,7 @@ The `src/` tree contains the Vite application that currently renders the interac
 
 - Themes: `dark` (`玄夜`) and `light` (`晨笺`) restyle artwork, surfaces, typography, controls, and states together. The selection persists in local storage and accepts `?theme=dark` or `?theme=light` overrides.
 - Routes: `#/start`, `#/mainMap`, `#/insideMap`, and `#/dialogMap`, with kebab-case aliases and mixed-case tolerance in the router.
+- Preview entry: `?preview=shader` lazy-loads the separate Three.js shader preview; it is not a fifth mockup route, and the four routes above remain unchanged.
 - Components: `start`, `main`, `tipsPanel`, `personDialog`, `infoFloat`, `functionFloat`, and `miniMapFloat`, exposed through `data-component`.
 - Review controls: the top bar switches routes, themes, the token sheet, and component layers. It is prototype tooling, not in-world production UI.
 
@@ -54,5 +56,6 @@ npm run build
 
 - [Root project README](../README.md): product overview, screenshots, quick start, and repository map.
 - [UI mockup guide](../docs/ui-mockup.md): routes, components, themes, review controls, and artwork provenance.
+- [Shader preview guide](../docs/shader-preview.md): preview entry, scene elements, controls, code map, and verification limits.
 - [Development guide](../docs/development.md): prerequisites, dependency table, verification, and Blender workflow.
 - [src/AGENTS.md](AGENTS.md): agent handbook for the web application.

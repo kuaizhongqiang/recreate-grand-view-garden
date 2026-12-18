@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for shader-preview.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/shader-preview.md
+/shader-preview:
+  en: d9210f2c4d283189
+  zh: 8b3ab7ffe155769c
+/shader-preview/entry-and-scope:
+  en: 4f902e36bfbc9354
+  zh: 4e9c4ca9ba6adbf9
+/shader-preview/scene-elements:
+  en: 62200473675f9368
+  zh: b95337f2ed1f1a33
+/shader-preview/controls:
+  en: d957c32f1dfcab28
+  zh: 09a818ce896d05a0
+/shader-preview/code-map:
+  en: 214850fbfe198322
+  zh: 4027fa364be5c6c0
+/shader-preview/verification-and-limits:
+  en: fd8588a28739deb0
+  zh: ec23730e0b71149c
