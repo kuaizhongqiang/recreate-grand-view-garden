@@ -10,6 +10,7 @@
 - 尊重仓库当前阶段：策划文档尚未完成，未经评审的构想只能作为提案。
 - 提交前自行完成基本核查；评审是共同把关，不是替作者补作业。
 - 不在公开 Issue、PR、提交或日志中泄露密钥、个人数据或未公开的安全细节。
+- 遵循项目约定：正式内容不得使用 emoji，界面图标使用免费且带许可证的矢量图标库（当前为 Lucide，ISC）。
 
 ## 本地环境
 
@@ -35,7 +36,7 @@ npm test
 npm run check
 ```
 
-`npm run check` 会运行 TypeScript 检查、双语文档检查与仓库策略检查。只检查一类规则时，可运行 `npm run check:docs` 或 `npm run check:repo`；只做 TypeScript 检查时运行 `npm run typecheck`。当前页面只包含中性占位说明与空的 Three.js 视口。文件结构、依赖与 Blender 工作流见[开发指南](docs/development.zh.md)。
+`npm run check` 会运行 TypeScript 检查、双语文档检查与仓库策略检查。只检查一类规则时，可运行 `npm run check:docs` 或 `npm run check:repo`；只做 TypeScript 检查时运行 `npm run typecheck`。当前页面渲染横向 UI 原型。路由、组件、主题、令牌与美术来源记录见 [UI 原型指南](docs/ui-mockup.zh.md)，文件结构、依赖与 Blender 工作流见[开发指南](docs/development.zh.md)。
 
 ## 提交流程
 
@@ -55,7 +56,7 @@ npm run check
 ```
 
 - `type` 使用 `docs`、`feat`、`fix`、`chore`、`ci`、`test`、`refactor` 或 `revert`。
-- `scope` 可选；当前可使用 `repo`、`docs`、`skills`、`ci`、`web` 与 `blender`，未来按模块补充。
+- `scope` 可选；当前可使用 `repo`、`docs`、`skills`、`ci`、`web`、`ui` 与 `blender`，未来按模块补充。
 - 摘要清楚说明结果，中英文均可；破坏性变更用 `!` 并在正文说明迁移方式。
 
 仓库只启用压缩合并，因此 PR 标题会成为最终提交标题，必须清晰并符合上述格式。
@@ -70,7 +71,7 @@ npm run check
 
 ## 素材与许可
 
-只提交原创、公有领域、明确兼容本仓库 MIT 许可证或已获适当授权的内容。每个新增素材应在对应 PR 中记录来源、作者、许可证和改动；若后续建立素材清单，还必须登记到清单中。禁止提交来源不明的贴图、字体、音乐、扫描模型、影视截图或从其他游戏中提取的资源。Blender 源文件与导出文件也属于素材：请记录其来源、作者、许可证、改动与所用 Blender 版本。新增依赖前说明必要性、许可证与维护情况，不要为了小功能引入庞大依赖。
+只提交原创、公有领域、明确兼容本仓库 MIT 许可证或已获适当授权的内容。每个新增素材应在对应 PR 中记录来源、作者、许可证和改动；若后续建立素材清单，还必须登记到清单中。生成的 UI 美术必须在 `public/images/ui/manifest.json` 中登记提示词、模型、生成模式、许可证、尺寸与校验和。禁止提交来源不明的贴图、字体、音乐、扫描模型、影视截图或从其他游戏中提取的资源。Blender 源文件与导出文件也属于素材：请记录其来源、作者、许可证、改动与所用 Blender 版本。新增依赖前说明必要性、许可证与维护情况，不要为了小功能引入庞大依赖。
 
 ## 审查与合并
 

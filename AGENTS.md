@@ -5,10 +5,10 @@ This is the single agent handbook for `kuaizhongqiang/recreate-grand-view-garden
 ## Project context
 
 - The project is an open-source recreation of the Grand View Garden from *Dream of the Red Chamber* as 3D scenes.
-- Confirmed web stack: Vite + TypeScript + JavaScript + CSS + HTML. The minimal scaffold renders only an empty Three.js viewport and a neutral placeholder note.
+- Confirmed web stack: Vite + TypeScript + JavaScript + CSS + HTML. The current entry renders an interactive, landscape-only UI mockup rather than the earlier empty Three.js viewport.
 - Blender is the agent-facing intermediary for 3D modeling. The `blender-modeling` project skill and its handbook section are in place, but no `.blend` sources, exported models, or garden scenes have been implemented.
-- Three.js remains the initial 3D runtime direction and is installed in the scaffold. Initial art direction remains ink-wash 3D and cel-shaded rendering. Neither the scaffold nor its neutral placeholder colors finalize scene content, UI design, localization, or art direction.
-- Current stage: repository governance, collaboration infrastructure, and the minimal web scaffold are in place; formal planning documents are not finished. Do not present unconfirmed roadmaps, scene lists, architectural layouts, character designs, numbers, or art specifications as settled decisions.
+- Three.js remains the initial 3D runtime direction and is installed in the scaffold. Initial 3D art direction remains ink-wash 3D and cel-shaded rendering; the UI mockup uses an original Chinese lacquer, ink and mineral-colour direction as a design proposal for review. Neither the mockup nor its placeholder copy finalizes scene content, localization, or the full art specification.
+- Current stage: repository governance, collaboration infrastructure, the minimal web scaffold, and the first UI mockup are in place; formal planning documents are not finished. Do not present unconfirmed roadmaps, scene lists, architectural layouts, character designs, numbers, or art specifications as settled decisions.
 - Repository: `kuaizhongqiang/recreate-grand-view-garden`; visibility: public; default branch: `main`; license: MIT.
 - Human-facing entry points are [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [SECURITY.md](SECURITY.md), and [README.md](README.md). Their Chinese counterparts use the `.zh.md` suffix. Read the relevant human-facing rules before changing repository process or gates.
 
@@ -32,6 +32,7 @@ This is the single agent handbook for `kuaizhongqiang/recreate-grand-view-garden
 8. **Never commit sensitive data.** No keys, tokens, private contact details, user data, or internal addresses. Report leaks privately as described in [SECURITY.md](SECURITY.md).
 9. **Fix gate failures at the root cause.** Never delete tests, weaken validators, rename required checks, or use an administrator bypass to hide a failure. Add a failing case when fixing a validator or workflow bug.
 10. **Preserve repository facts.** Do not claim a version, release, check result, ruleset state, or review exists unless you have read the live state or the relevant source.
+11. **Use no emoji and only licensed vector icons.** Formal project content, including UI copy, source code, documentation, tests, issue text, pull request text, commits, and assets, must not contain emoji. Interface icons come from the free, open-source Lucide vector library through its locked `lucide` package (ISC). Do not replace icons with emoji, ad-hoc hand-drawn glyphs, or unlicensed sources. The repository-policy validator rejects emoji in project text.
 
 ## Working loop
 
@@ -47,12 +48,14 @@ This is the single agent handbook for `kuaizhongqiang/recreate-grand-view-garden
 
 ## Web scaffold
 
-The user-selected implementation stack is Vite + TypeScript + JavaScript + CSS + HTML. Three.js remains the initial 3D runtime direction and is wired to the empty scaffold viewport.
+The user-selected implementation stack is Vite + TypeScript + JavaScript + CSS + HTML. Three.js remains the initial 3D runtime direction; the current entry displays the interactive UI mockup while `src/viewport.js` stays available for later 3D scene integration.
 
-- `index.html` is the document shell and placeholder note.
-- `src/main.ts` is the TypeScript entry point. It imports the styles and calls the JavaScript viewport module.
-- `src/viewport.js` is plain JavaScript with JSDoc types. It mounts an empty Three.js scene, camera, and renderer. Do not remove it from typechecking: `tsconfig.json` keeps `allowJs` and `checkJs` enabled.
-- `src/styles.css` contains neutral layout styles only, not an approved visual style.
+- `index.html` is the document shell for the UI mockup.
+- `src/main.ts` is the TypeScript entry point. It imports the stylesheets and mounts `src/ui/app.ts`.
+- `src/viewport.js` is plain JavaScript with JSDoc types. It mounts an empty Three.js scene, camera, and renderer and is intentionally retained for later scene integration. Do not remove it from typechecking: `tsconfig.json` keeps `allowJs` and `checkJs` enabled.
+- `src/styles.css` imports `src/styles/tokens.css` (the shared design tokens and complete `dark` / `light` theme blocks) and `src/styles/mockup.css` (the landscape desktop mockup layout).
+- `src/ui/app.ts` renders the hash-routed prototype and review controls; `src/ui/router.js`, `src/ui/icons.ts`, and `src/ui/content.ts` hold routing, Lucide icon rendering, and provisional mockup copy.
+- `public/images/ui/` holds the reviewed generated illustrations and their provenance manifest. `public/images/ui/manifest.json` records source, prompts, model, license, checksums, and dark/light variant relationships.
 - `vite.config.ts` configures the build; `tsconfig.json` configures TypeScript and JavaScript checking.
 - `blender/` is reserved for editable Blender sources; `public/models/` is reserved for runtime model exports served by Vite. Both currently contain only placeholders.
 
@@ -68,9 +71,28 @@ npm test
 npm run check
 ```
 
-`npm ci` requires Node.js 22.12.0 or newer and installs from `package-lock.json`. Run `npm install` only when intentionally changing dependencies, then commit the updated lockfile. `three` is the runtime dependency; `vite`, `typescript`, and `@types/three` are development dependencies. Explain the need, license, maintenance status, and bundle or security impact of any dependency change in its pull request.
+`npm ci` requires Node.js 22.12.0 or newer and installs from `package-lock.json`. Run `npm install` only when intentionally changing dependencies, then commit the updated lockfile. `three` and `lucide` are runtime dependencies; `vite`, `typescript`, and `@types/three` are development dependencies. Explain the need, license, maintenance status, and bundle or security impact of any dependency change in its pull request.
 
-`npm run build` typechecks before Vite writes `dist/`. `npm run check` typechecks and runs the documentation and policy validators. Do not add scene content, garden geometry, final art styling, deployment configuration, or UI localization to scaffold maintenance without a scoped request. Keep the placeholder neutral and the viewport empty until such work is authorized. The `repository-policy` job in CI must install locked dependencies and verify the production build.
+`npm run build` typechecks before Vite writes `dist/`. `npm run check` typechecks and runs the documentation and policy validators. Do not add 3D scene geometry, deployment configuration, or final localization without a scoped request. Keep mockup copy explicitly provisional. The `repository-policy` job in CI must install locked dependencies and verify the production build.
+
+## UI mockup
+
+The first UI mockup is a landscape-only proposal for both the HTML and Windows application shells. Portrait/mobile layout is out of scope until the user asks for it. Treat the values in `src/styles/tokens.css`, the place labels, and the dialogue lines as reviewable mockup proposals, not a finished planning baseline.
+
+### Themes, tokens, and routes
+
+- The interface has two complete themes sharing one semantic token surface: `dark` (`玄夜`) and `light` (`晨笺`). Switching the theme must restyle scenes, surfaces, text, icons, borders, controls, and illustrations together. The choice is stored in local storage; `?theme=dark` or `?theme=light` may override it for review.
+- Edit colours, type, spacing, motion, layer order, and illustration palettes in `src/styles/tokens.css`. Components consume tokens and must not introduce raw hex or `rgb()` colours. Tests assert that both theme blocks expose the same tokens and that every referenced token is defined.
+- The prototype review chrome contains four canonical hash routes: `#/start`, `#/mainMap`, `#/insideMap`, and `#/dialogMap`; the kebab-case aliases are accepted by the router. Its review-only controls (`玄夜` / `晨笺`, `令牌`, `图层`) sit outside the in-world HUD and must not be treated as production UI.
+- The mockup exposes `start`, `main`, `tipsPanel`, `personDialog`, `infoFloat`, `functionFloat`, and `miniMapFloat` through `data-component` attributes. Keep these identifiers when extending the prototype.
+- Review guidance, detailed route behaviour, component scope, and open questions live in `docs/ui-mockup.md` with its paired Chinese counterpart.
+
+### Artwork and iconography
+
+- Illustrations under `public/images/ui/` are original AI-assisted project artwork. Each committed image must be registered in `public/images/ui/manifest.json` with its model, prompt, generation mode, variant reference, license, dimensions, byte count, and checksum. Do not add unlicensed game screenshots, film stills, fonts, logos, or actor likeness references.
+- The user selected a Chinese visual direction and the *Black Myth: Wukong* UI as a mood reference. Borrow only broad qualities such as dark lacquer, restrained antique gold, brush-led typography, and composed negative space. Build original frames, ornament, layouts, and art; do not copy game UI assets or imitate a specific screen.
+- Use Lucide icons via named imports from `lucide`; keep the icon library's ISC license and locked version traceable. No emoji are allowed in formal project text or interfaces, including fallback or state indicators.
+- Persist only non-sensitive presentation preferences such as the mockup theme. Never put credentials or service keys in the repository, prompts, screenshots, or client code.
 
 ## Blender modeling
 
@@ -360,6 +382,7 @@ Do not publish unfixed vulnerability details or secrets in an issue, PR, comment
 - [ ] `AGENTS.md` remains the only agent manual; `.agents/` files are English pointer-only stubs with no reference files.
 - [ ] The pointer-only `blender-modeling` skill resolves to the `Blender modeling` section; web scaffold files and required package dependencies remain present.
 - [ ] `npm test`, `npm run check`, and `npm run build` pass; new validator behavior has passing and failing tests.
+- [ ] Formal project text contains no emoji, interface icons use Lucide, and new illustrations are registered in the UI image manifest with provenance.
 - [ ] PR body includes both summaries, linked issue, verification evidence, doc/asset confirmations, and any bypass record.
 - [ ] PR and `main` Repository Gate runs were checked, the merge was verified, and local branches were cleaned up.
 

@@ -1,14 +1,14 @@
 import './styles.css';
-import { mountViewport } from './viewport.js';
+import { mountMockup } from './ui/app';
 
-const stage = document.querySelector<HTMLElement>('#stage');
+const app = document.querySelector<HTMLElement>('#app');
 
-if (!stage) {
-  throw new Error('The scaffold stage element (#stage) is missing.');
+if (!app) {
+  throw new Error('The application root (#app) is missing.');
 }
 
-const disposeViewport = mountViewport(stage);
+const disposeMockup = mountMockup(app);
 
 if (import.meta.hot) {
-  import.meta.hot.dispose(() => disposeViewport());
+  import.meta.hot.dispose(() => disposeMockup());
 }

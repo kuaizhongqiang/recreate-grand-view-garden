@@ -2,7 +2,7 @@
 
 English | [中文](development.zh.md)
 
-This guide covers the minimal web scaffold and the role of Blender in agent-assisted modeling. It does not define scene content, art direction, or an approved planning baseline.
+This guide covers the current web UI mockup, local verification, and the role of Blender in agent-assisted modeling. It does not define final scene content, final art direction, or an approved planning baseline.
 
 ## Prerequisites
 
@@ -29,33 +29,43 @@ npm run preview
 
 `npm run build` runs the TypeScript check before Vite writes to `dist/`. Start with `npm ci` for reproducible installs; run `npm install` only when intentionally changing dependencies, and commit the updated `package-lock.json`.
 
-## Current scaffold
+## Current web UI
 
-The page is intentionally limited to a neutral placeholder note and an empty Three.js viewport. There are no garden, architecture, character, or other scene assets, and the neutral placeholder colors are not final art direction.
+The entry page renders the interactive, landscape-only UI mockup proposed for the HTML and Windows shells. It has four hash routes, the requested interface components, and complete dark and light themes. There are no 3D garden or architecture scenes yet; `src/viewport.js` is retained but is not mounted by the mockup. The mockup values, place labels, and dialogue are review proposals, not a settled design specification.
 
 | Path | Role |
 | --- | --- |
-| `index.html` | HTML shell and placeholder note |
-| `src/main.ts` | TypeScript entry point |
-| `src/viewport.js` | Plain JavaScript viewport setup, checked through JSDoc |
-| `src/styles.css` | Neutral layout styles |
+| `index.html` | HTML shell for the UI mockup |
+| `src/main.ts` | TypeScript entry point and mockup mount |
+| `src/ui/app.ts` | Four-route renderer, review controls, and theme interactions |
+| `src/ui/router.js` | Plain JavaScript hash router, checked through JSDoc |
+| `src/ui/icons.ts` | Lucide named icon imports and SVG icon renderer |
+| `src/ui/content.ts` | Provisional place, hotspot, dialogue, and function content |
+| `src/styles/tokens.css` | Shared design tokens and complete dark and light theme blocks |
+| `src/styles/mockup.css` | Landscape desktop mockup component styles |
+| `src/styles.css` | Style entry point importing tokens and mockup styles |
+| `src/viewport.js` | Retained empty Three.js viewport setup, checked through JSDoc |
 | `vite.config.ts` | Vite build configuration |
 | `tsconfig.json` | TypeScript and JavaScript typechecking configuration |
+| `public/images/ui/` | Generated illustrations and `manifest.json` provenance records |
 | `blender/` | Reserved location for editable Blender source assets |
 | `public/models/` | Reserved location for runtime model exports served by Vite |
 
-TypeScript also checks the plain JavaScript file because `tsconfig.json` enables `allowJs` and `checkJs`. Keep new plain JavaScript modules typed with JSDoc rather than disabling those checks.
+TypeScript also checks the plain JavaScript router and viewport because `tsconfig.json` enables `allowJs` and `checkJs`. Keep new plain JavaScript modules typed with JSDoc rather than disabling those checks.
 
 ## Dependencies
 
 | Package | Kind | Purpose | License |
 | --- | --- | --- | --- |
-| `three` | runtime | Three.js renderer for the empty viewport | MIT |
+| `three` | runtime | Three.js runtime retained for later 3D scene integration | MIT |
+| `lucide` | runtime | Single-source vector interface icons through tree-shaken named imports | ISC |
 | `vite` | development | Development server and production bundling | MIT |
 | `typescript` | development | TypeScript and JSDoc typechecking | Apache-2.0 |
 | `@types/three` | development | TypeScript declarations for Three.js | MIT |
 
 Exact resolved versions are recorded in `package.json` and `package-lock.json`. Add a dependency only with a clear need, license, and maintenance rationale in the pull request; do not add a large package for a small feature.
+
+The generated illustrations are static WebP files. Their prompts, model, modes, checksums, and license are recorded in `public/images/ui/manifest.json`; no image-generation client or API key is part of the runtime, build, or repository.
 
 ## Verification
 

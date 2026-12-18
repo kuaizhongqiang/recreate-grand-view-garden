@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- docs/development.md
 /development:
-  en: a9eb516626515e24
-  zh: 75b7b200c9c83173
+  en: df6e590cac09dcdd
+  zh: 0aaf75da3e2f421d
 /development/prerequisites:
   en: 7bb441bba4aacada
   zh: 12ecb338ff0a9ba8
 /development/install-and-run:
   en: aee4acac5bdd6b2e
   zh: c933d6a891b88627
-/development/current-scaffold:
-  en: b99730d88947ffd6
-  zh: 45924a722da2f12a
+/development/current-web-ui:
+  en: cc4341cbd96663cb
+  zh: 80f4df42f1a9bde9
 /development/dependencies:
-  en: 7b76a830fd0806bc
-  zh: 0a5e05c9b3417f46
+  en: ddf8acdcb5e5e57b
+  zh: 09b709a00456e9eb
 /development/verification:
   en: 296dcfd37c8401ac
   zh: 39250e285cdea9e8

@@ -21,9 +21,23 @@ export const REQUIRED_WEB_FILES = [
   'vite.config.ts',
   'tsconfig.json',
   'src/main.ts',
-  'src/viewport.js',
   'src/styles.css',
+  'src/styles/tokens.css',
+  'src/styles/mockup.css',
+  'src/ui/app.ts',
+  'src/ui/content.ts',
+  'src/ui/icons.ts',
+  'src/ui/router.js',
+  'src/viewport.js',
   'package-lock.json',
+  'public/images/ui/start-dark.webp',
+  'public/images/ui/start-light.webp',
+  'public/images/ui/garden-map-dark.webp',
+  'public/images/ui/garden-map-light.webp',
+  'public/images/ui/xiaoxiang-dark.webp',
+  'public/images/ui/xiaoxiang-light.webp',
+  'public/images/ui/daiyu-portrait.webp',
+  'public/images/ui/manifest.json',
 ];
 export const REQUIRED_SCRIPTS = [
   'dev',
@@ -36,7 +50,7 @@ export const REQUIRED_SCRIPTS = [
   'i18n:record',
   'test',
 ];
-export const REQUIRED_RUNTIME_DEPENDENCIES = ['three'];
+export const REQUIRED_RUNTIME_DEPENDENCIES = ['three', 'lucide'];
 export const REQUIRED_DEV_DEPENDENCIES = ['vite', 'typescript', '@types/three'];
 export const REQUIRED_FILES = [
   'README.md',
@@ -71,6 +85,24 @@ const HAN_PATTERN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u;
 const LATIN_PATTERN = /[A-Za-z]/;
 const POINTER_SENTENCE = /^Pointer only\. Read the canonical agent handbook: \[[^\]]+\]\(([^)]+)\)\.$/;
 const AGENTS_TARGET = /^\.\.\/\.\.\/\.\.\/AGENTS\.md#([a-z0-9-]+)$/;
+const EMOJI_TEXT_EXTENSIONS = new Set([
+  '.md',
+  '.ts',
+  '.js',
+  '.mjs',
+  '.cjs',
+  '.css',
+  '.html',
+  '.json',
+  '.yml',
+  '.yaml',
+  '.txt',
+  '.svg',
+]);
+// Default-emoji characters, emoji-selector sequences, flags and keycaps.
+// Plain typographic symbols such as an arrow are not emoji and stay allowed.
+const EMOJI_PATTERN =
+  /(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F|[\u{1F1E6}-\u{1F1FF}]{2}|[#*0-9]\uFE0F?\u20E3)/u;
 
 /**
  * Parse the limited YAML shape used by agent skill front matter.
@@ -146,6 +178,33 @@ function readAgentAnchors(source) {
         .map((section) => section.key.split('/').at(-1).replace(/~\d+$/, '')),
     ),
   };
+}
+
+/**
+ * Formal project text must not use emoji as icons, decoration or copy. The
+ * check covers source, content, docs, configuration, tests and SVG text; binary
+ * illustration files are outside its scope.
+ * @param {string} [root]
+ * @returns {string[]}
+ */
+export function validateNoEmoji(root = REPOSITORY_ROOT) {
+  const errors = [];
+  for (const file of listRepositoryFiles(root)) {
+    const extension = path.posix.extname(file).toLowerCase();
+    if (!EMOJI_TEXT_EXTENSIONS.has(extension)) continue;
+    const source = fs.readFileSync(path.join(root, file), 'utf8').replace(/^\uFEFF/, '');
+    const lines = source.replace(/\r\n?/g, '\n').split('\n');
+    for (const [index, line] of lines.entries()) {
+      const matches = [...line.matchAll(new RegExp(EMOJI_PATTERN.source, 'gu'))];
+      if (matches.length === 0) continue;
+      const codePoints = matches
+        .slice(0, 3)
+        .map((match) => `U+${match[0].codePointAt(0).toString(16).toUpperCase()}`)
+        .join(', ');
+      errors.push(`${file}:${index + 1}: emoji is not allowed in project text (${codePoints}).`);
+    }
+  }
+  return errors;
 }
 
 /**
@@ -285,6 +344,8 @@ export function validateRepository(root = REPOSITORY_ROOT) {
       errors.push(`Missing required web scaffold file: ${relativePath}`);
     }
   }
+
+  errors.push(...validateNoEmoji(root));
 
   if (exists('package.json')) {
     try {

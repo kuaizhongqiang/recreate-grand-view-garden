@@ -7,6 +7,7 @@ import {
   parseSkillFrontMatter,
   REPOSITORY_ROOT,
   SKILL_ANCHORS,
+  validateNoEmoji,
   validateRepository,
   validateSkillPointer,
 } from '../repository-policy.mjs';
@@ -60,6 +61,25 @@ test('a missing web scaffold file or build script is reported', (t) => {
   assert.ok(errors.includes('package.json is missing the "build" script.'));
 });
 
+test('UI mockup entries, illustrations, and tokens are required', (t) => {
+  for (const relativePath of [
+    'src/styles/tokens.css',
+    'src/styles/mockup.css',
+    'src/ui/app.ts',
+    'src/ui/router.js',
+    'public/images/ui/start-dark.webp',
+    'public/images/ui/manifest.json',
+  ]) {
+    const root = copyRepository(t);
+    fs.rmSync(path.join(root, relativePath));
+    const errors = validateRepository(root);
+    assert.ok(
+      errors.includes(`Missing required web scaffold file: ${relativePath}`),
+      `expected missing-file error for ${relativePath}`,
+    );
+  }
+});
+
 test('required runtime and development dependencies cannot be removed', (t) => {
   const root = copyRepository(t);
   const packagePath = path.join(root, 'package.json');
@@ -70,6 +90,29 @@ test('required runtime and development dependencies cannot be removed', (t) => {
   const errors = validateRepository(root);
   assert.ok(errors.includes('package.json must declare the runtime dependency "three".'));
   assert.ok(errors.includes('package.json must declare the development dependency "vite".'));
+});
+
+test('the open-source Lucide icon family is a required runtime dependency', (t) => {
+  const root = copyRepository(t);
+  const packagePath = path.join(root, 'package.json');
+  const packageJson = JSON.parse(fs.readFileSync(packagePath, 'utf8'));
+  delete packageJson.dependencies.lucide;
+  fs.writeFileSync(packagePath, `${JSON.stringify(packageJson, null, 2)}\n`);
+  const errors = validateRepository(root);
+  assert.ok(errors.includes('package.json must declare the runtime dependency "lucide".'));
+});
+
+test('emoji are rejected in project text while ordinary typographic symbols stay allowed', (t) => {
+  const root = copyRepository(t);
+  const emoji = String.fromCodePoint(0x1f3ee);
+  fs.appendFileSync(path.join(root, 'src/ui/content.ts'), `\n// ${emoji}\n`);
+  const errors = validateRepository(root);
+  assert.ok(errors.some((error) => error.includes('src/ui/content.ts') && error.includes('emoji')));
+  assert.ok(validateNoEmoji(root).some((error) => error.includes('src/ui/content.ts')));
+
+  const clean = copyRepository(t);
+  fs.appendFileSync(path.join(clean, 'src/ui/content.ts'), '\n// Arrows and diamonds remain typography: \u2194 \u2192 \u25c6.\n');
+  assert.deepEqual(validateNoEmoji(clean), []);
 });
 
 test('the repository-policy job installs locked dependencies and builds the app', (t) => {
