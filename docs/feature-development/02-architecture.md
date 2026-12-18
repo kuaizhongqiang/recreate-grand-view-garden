@@ -53,7 +53,7 @@ Versioned content packages and reviewed runtime assets
 | Scene runtime | Activate and dispose the Grand View Garden main scene and courtyard/room sub-scenes; bind spawn, return, doorway trigger and road list targets, plus character and object anchors inside courtyard/room sub-scenes | Scene records may gain fields or content types later, but must be versioned and validated |
 | First-person controller | Movement, view, collision and recovery at boundaries | Time is injectable for repeatable tests and future camera takeover |
 | Interaction system | In courtyard/room sub-scenes, hit characters and objects by mouse click or keyboard focus, evaluate doorway trigger areas and execute the inspect, talk and travel actions | Click interactions and doorway triggers share one bounded dispatch exit that later behaviour can extend with validation |
-| Content loading and validation | Parse content packages, check references, report errors, supply blockout samples | New content types arrive as separate data files and validator extensions |
+| Content loading and validation | Parse content packages, check references, report errors and supply the testOnly samples needed by the functional sandbox | New content types arrive as separate data files and validator extensions |
 | Presentation | Loading page, Start page and disabled/not-yet-available button feedback, road list, prompts, information, dialogue, pause, help, settings; keyboard focus and visible state | New panels may be added later, but components must not hard-code a specific plot |
 | Session state and settings | Hold the current interaction context, temporary presentation state and serializable settings | Persisted structure carries schemaVersion; further progress fields may be added later |
 
@@ -110,10 +110,11 @@ Versioned content packages and reviewed runtime assets
 
 ## Relationship to existing repository content
 
-- The existing UI prototype remains a review and design reference; the production entry is separate from prototype routes so prototype URLs do not become final product routes. The exact entry is decided in an implementation work package.
+- The existing UI prototype remains a review and design reference; the stage 1 default application entry is separate from prototype routes so prototype URLs do not become final product routes. That default entry loads the functional sandbox; when production content arrives, switch the default content package without changing the entry. FD-WP-02 owns the implementation.
 - The temporary shader preview is only a rendering experiment; it is neither the stage 1 runtime base nor the final art specification.
 - The runtime references scene, anchor, character and other IDs from the existing narrative catalogue schema; this documentation set does not edit that schema, and new runtime contracts get their own review before implementation.
 - Runtime models follow the repository's Blender to glTF binary convention, with asset paths and references recorded by the content package.
+- Feature development precedes formal 3D level design, so development builds a testOnly functional sandbox from primitive geometry under [functional sandbox design and development](06-dev-sandbox.md). It uses the same world runtime, input, collision, interactions, loading and UI, not a separate demo-only runtime; geometry may come from a development-owned primitive builder, but gameplay code never branches on "is this the sandbox". It does not replace the production glTF asset pipeline: production assets later arrive through the same contract and a regression rerun.
 
 ## Attachment points for later directions
 

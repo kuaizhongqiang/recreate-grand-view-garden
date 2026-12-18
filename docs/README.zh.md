@@ -30,6 +30,7 @@
 - [阶段 1 功能规格](feature-development/03-stage1-functional-specs.zh.md)：Must 需求、验收信号与参考验收脚本。
 - [数据与内容契约](feature-development/04-content-contracts.zh.md)：单一真源、标识、内容词汇、坐标、设置与校验。
 - [质量、交付与决策](feature-development/05-quality-delivery-decisions.zh.md)：质量基线、验证、完成定义、里程碑、工作包、风险与待决策问题。
+- [功能验证环境设计与开发](feature-development/06-dev-sandbox.zh.md)：功能开发先于正式三维地编时使用的自建最小三维环境——定位、场景拓扑、占位内容、搭建方式、验收与边界。
 
 ## 目录指南
 
