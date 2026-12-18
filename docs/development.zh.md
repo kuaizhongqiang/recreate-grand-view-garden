@@ -2,7 +2,7 @@
 
 [English](development.md) | 中文
 
-本指南介绍当前 Web UI 原型、本地验证与 Blender 在智能体辅助建模中的角色，不定义最终场景内容、最终美术方向或已批准的策划基线。
+本指南介绍当前 Web UI 原型、临时 shader 预览、本地验证与 Blender 在智能体辅助建模中的角色，不定义最终场景内容、最终美术方向或已批准的策划基线。
 
 ## 前置条件
 
@@ -31,12 +31,12 @@ npm run preview
 
 ## 当前 Web 界面
 
-入口页面渲染为 HTML 与 Windows 外壳提案的可交互横向 UI 原型。它包含四条 hash 路由、所需界面组件与完整的明暗两套主题。目前尚无三维园林或建筑场景；`src/viewport.js` 仍保留，但原型不挂载它。原型中的数值、地点名称与对白是评审提案，不是已定稿的设计规格。
+默认入口渲染为 HTML 与 Windows 外壳提案的可交互横向 UI 原型，包含四条 hash 路由、所需界面组件与完整的明暗两套主题。加上 `?preview=shader` 会按需加载独立的临时 Three.js shader 预览，其中包含程序化天空、云、地形、植被、简易水榭、摆件与水面。它是用于材质评审的白模，不是可游玩园林或最终场景；`src/viewport.js` 仍保留且未使用。原型中的数值、地点名称与对白是评审提案，不是已定稿的设计规格。
 
 | 路径 | 作用 |
 | --- | --- |
 | `index.html` | UI 原型的 HTML 外壳 |
-| `src/main.ts` | TypeScript 入口与原型挂载 |
+| `src/main.ts` | TypeScript 入口；挂载原型或按需加载 shader 预览 |
 | `src/ui/app.ts` | 四路由渲染、评审控件与主题交互 |
 | `src/ui/router.js` | 通过 JSDoc 接受类型检查的纯 JavaScript hash 路由器 |
 | `src/ui/icons.ts` | Lucide 具名图标导入与 SVG 图标渲染器 |
@@ -45,6 +45,7 @@ npm run preview
 | `src/styles/mockup.css` | 横向桌面原型的组件样式 |
 | `src/styles.css` | 导入令牌与原型样式的样式入口 |
 | `src/viewport.js` | 仍保留、通过 JSDoc 接受类型检查的空 Three.js 视口初始化代码 |
+| `src/shader-preview/` | 独立的 Three.js 预览：查询辅助函数、调色板、GLSL、程序化场景、控件与样式 |
 | `data/literature/hongloumeng/` | 固定来源的 120 回语料、回目记录与来源清单 |
 | `data/schema/` | 叙事目录 Schema 提案与空集合模板 |
 | `scripts/import-hongloumeng.mjs` | 针对固定上游语料的确定性导入脚本 |
@@ -58,11 +59,13 @@ npm run preview
 
 固定来源的文献语料与 Schema 位于 `data/` 下；[文献数据指南](data-model.zh.md)说明导入命令、来源与 Schema 边界。它们属于参考资料，不会打包进 UI 原型。
 
+[Shader 预览指南](shader-preview.zh.md)说明 `?preview=shader`、程序化内容、控件与验证边界。预览按需加载，因此默认原型不会下载 Three.js 场景块。
+
 ## 依赖
 
 | 包 | 类型 | 用途 | 许可证 |
 | --- | --- | --- | --- |
-| `three` | 运行时 | 为后续三维场景接入保留的 Three.js 运行时 | MIT |
+| `three` | 运行时 | 用于临时 shader 预览与后续三维场景接入的 Three.js 运行时 | MIT |
 | `lucide` | 运行时 | 通过 tree-shaking 具名导入使用的单一来源矢量界面图标 | ISC |
 | `vite` | 开发 | 开发服务器与生产打包 | MIT |
 | `typescript` | 开发 | TypeScript 与 JSDoc 类型检查 | Apache-2.0 |

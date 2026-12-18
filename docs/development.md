@@ -2,7 +2,7 @@
 
 English | [中文](development.zh.md)
 
-This guide covers the current web UI mockup, local verification, and the role of Blender in agent-assisted modeling. It does not define final scene content, final art direction, or an approved planning baseline.
+This guide covers the current web UI mockup, the provisional shader preview, local verification, and the role of Blender in agent-assisted modeling. It does not define final scene content, final art direction, or an approved planning baseline.
 
 ## Prerequisites
 
@@ -31,12 +31,12 @@ npm run preview
 
 ## Current web UI
 
-The entry page renders the interactive, landscape-only UI mockup proposed for the HTML and Windows shells. It has four hash routes, the requested interface components, and complete dark and light themes. There are no 3D garden or architecture scenes yet; `src/viewport.js` is retained but is not mounted by the mockup. The mockup values, place labels, and dialogue are review proposals, not a settled design specification.
+The default entry renders the interactive, landscape-only UI mockup proposed for the HTML and Windows shells, with four hash routes, the requested interface components, and complete dark and light themes. Adding `?preview=shader` lazy-loads a separate provisional Three.js shader preview with procedural sky, clouds, terrain, vegetation, a simple pavilion, props, and water. It is a material review blockout, not a playable garden or final scene; `src/viewport.js` remains retained and unused. Mockup values, place labels, and dialogue are review proposals, not a settled design specification.
 
 | Path | Role |
 | --- | --- |
 | `index.html` | HTML shell for the UI mockup |
-| `src/main.ts` | TypeScript entry point and mockup mount |
+| `src/main.ts` | TypeScript entry point; mounts the mockup or lazy-loads the shader preview |
 | `src/ui/app.ts` | Four-route renderer, review controls, and theme interactions |
 | `src/ui/router.js` | Plain JavaScript hash router, checked through JSDoc |
 | `src/ui/icons.ts` | Lucide named icon imports and SVG icon renderer |
@@ -45,6 +45,7 @@ The entry page renders the interactive, landscape-only UI mockup proposed for th
 | `src/styles/mockup.css` | Landscape desktop mockup component styles |
 | `src/styles.css` | Style entry point importing tokens and mockup styles |
 | `src/viewport.js` | Retained empty Three.js viewport setup, checked through JSDoc |
+| `src/shader-preview/` | Standalone Three.js preview: query helper, palettes, GLSL shaders, procedural world, controls, and styles |
 | `data/literature/hongloumeng/` | Pinned 120-chapter corpus, chapter records, and provenance manifest |
 | `data/schema/` | Proposed narrative catalog schema and empty collection template |
 | `scripts/import-hongloumeng.mjs` | Deterministic importer for the pinned upstream corpus |
@@ -58,11 +59,13 @@ TypeScript also checks the plain JavaScript router and viewport because `tsconfi
 
 The pinned literature corpus and schema live under `data/`; the [literature data guide](data-model.md) documents import commands, provenance, and schema boundaries. They are reference data and are not bundled into the UI mockup.
 
+The [shader preview guide](shader-preview.md) describes `?preview=shader`, its procedural contents, controls, and verification limits. The preview is lazy-loaded, so the default mockup does not download the Three.js scene chunk.
+
 ## Dependencies
 
 | Package | Kind | Purpose | License |
 | --- | --- | --- | --- |
-| `three` | runtime | Three.js runtime retained for later 3D scene integration | MIT |
+| `three` | runtime | Three.js runtime for the provisional shader preview and later scene integration | MIT |
 | `lucide` | runtime | Single-source vector interface icons through tree-shaken named imports | ISC |
 | `vite` | development | Development server and production bundling | MIT |
 | `typescript` | development | TypeScript and JSDoc typechecking | Apache-2.0 |

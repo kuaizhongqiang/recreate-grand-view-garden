@@ -250,6 +250,7 @@ test('the checked-in documentation corpus satisfies the pairing gate', () => {
     'docs/data-model.md',
     'docs/development.md',
     'docs/i18n/README.md',
+    'docs/shader-preview.md',
     'docs/ui-mockup.md',
     'public/images/ui/README.md',
     'scripts/README.md',
