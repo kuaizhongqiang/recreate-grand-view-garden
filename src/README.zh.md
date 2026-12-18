@@ -9,7 +9,7 @@
 | 路径 | 职责 |
 | --- | --- |
 | `src/main.ts` | TypeScript 入口；挂载原型，或在 `?preview=shader` 时按需加载 shader 预览。 |
-| `src/shader-preview/` | 独立的 Three.js 预览：查询辅助函数、调色板、墨阶与屏幕空间合成的 GLSL、程序化场景、控件与令牌驱动样式。 |
+| `src/shader-preview/` | 独立的 Three.js 预览：查询辅助函数、调色板、三渲二明暗与阴影贴图 GLSL、屏幕空间合成、程序化场景、控件与令牌驱动样式。 |
 | `src/ui/app.ts` | 四条路由的渲染器、评审控件、主题切换、令牌面板与图层面板。 |
 | `src/ui/router.js` | 带 JSDoc 类型的纯 JavaScript hash 路由与别名处理。 |
 | `src/ui/icons.ts` | 唯一的 Lucide 图标渲染入口，使用具名导入。 |

@@ -27,6 +27,8 @@ import {
 } from 'three';
 import type { ColorKey, Palette } from './palette';
 import {
+  celFragmentShader,
+  celVertexShader,
   cloudFragmentShader,
   cloudVertexShader,
   flatFragmentShader,
@@ -34,8 +36,6 @@ import {
   foliageVertexShader,
   groundFragmentShader,
   groundVertexShader,
-  inkFragmentShader,
-  inkVertexShader,
   ridgeFragmentShader,
   ridgeVertexShader,
   skyFragmentShader,
@@ -45,11 +45,13 @@ import {
   waterFragmentShader,
   waterVertexShader,
 } from './shaders';
+import type { CelShadow } from './cel-shadow';
 
 export interface ShaderSettings {
   wind: number;
   waves: number;
   clouds: number;
+  shadowStrength: number;
   lineWeight: number;
   paperGrain: number;
 }
@@ -288,7 +290,7 @@ function finishBladeGeometry(sink: BladeGeometrySink): BufferGeometry {
   return geometry;
 }
 
-export function createShaderWorld(palette: Palette): ShaderWorld {
+export function createShaderWorld(palette: Palette, shadow: CelShadow): ShaderWorld {
   const scene = new Scene();
   scene.background = palette.colors.paper;
 
@@ -301,7 +303,6 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
   const waveUniform = { value: 0.85 };
   const cloudUniform = { value: 0.95 };
   const sunDirectionUniform = { value: palette.sunDirection };
-  const modelingLight = new Vector3(-0.42, 0.72, 0.55).normalize();
 
   type InkVariant = 'standard' | 'foliage' | 'stalk';
   type ToneSet = readonly [light: ColorKey, mid: ColorKey, dark: ColorKey];
@@ -313,6 +314,7 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     frequency?: number;
     doubleSided?: boolean;
     node?: ColorKey;
+    receiveShadow?: boolean;
   }
 
   const inkCache = new Map<string, ShaderMaterial>();
@@ -324,22 +326,24 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
       ? foliageVertexShader
       : variant === 'stalk'
         ? stalkVertexShader
-        : inkVertexShader;
+        : celVertexShader;
     const fragmentShader = variant === 'foliage'
       ? foliageFragmentShader
       : variant === 'stalk'
         ? stalkFragmentShader
-        : inkFragmentShader;
+        : celFragmentShader;
     const uniforms: Record<string, { value: unknown }> = {
-      uLightDirection: { value: modelingLight },
+      ...shadow.uniforms,
+      uLightDirection: { value: palette.lightDirection },
       uToneLight: { value: palette.colors[tones[0]] },
       uToneMid: { value: palette.colors[tones[1]] },
       uToneDark: { value: palette.colors[tones[2]] },
       uLightCut: { value: options.lightCut ?? 0.56 },
       uDarkCut: { value: options.darkCut ?? 0.08 },
       uToneBias: { value: options.bias ?? 0 },
-      uEdgeRoughness: { value: options.roughness ?? 0.08 },
+      uEdgeRoughness: { value: options.roughness ?? 0.018 },
       uEdgeFrequency: { value: options.frequency ?? 2.6 },
+      uReceiveShadow: { value: options.receiveShadow === false ? 0 : 1 },
     };
     if (variant !== 'standard') {
       uniforms.uTime = timeUniform;
@@ -363,7 +367,7 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     if (cached) return cached;
     const material = new ShaderMaterial({
       name: `flat-${key}`,
-      vertexShader: inkVertexShader,
+      vertexShader: celVertexShader,
       fragmentShader: flatFragmentShader,
       uniforms: {
         uFlatColor: { value: palette.colors[key] },
@@ -519,13 +523,22 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     vertexShader: groundVertexShader,
     fragmentShader: groundFragmentShader,
     uniforms: {
-      uGroundLight: { value: palette.colors.groundLight },
-      uGroundWash: { value: palette.colors.groundMid },
-      uGroundDark: { value: palette.colors.groundDark },
-      uPaper: { value: palette.colors.paper },
+      ...shadow.uniforms,
+      uLightDirection: { value: palette.lightDirection },
+      uToneLight: { value: palette.colors.groundLight },
+      uToneMid: { value: palette.colors.groundMid },
+      uToneDark: { value: palette.colors.groundDark },
+      uGroundPatch: { value: palette.colors.groundPatch },
+      uLightCut: { value: 0.42 },
+      uDarkCut: { value: 0.03 },
+      uToneBias: { value: 0 },
+      uEdgeRoughness: { value: 0.02 },
+      uEdgeFrequency: { value: 1.6 },
+      uReceiveShadow: { value: 1 },
     },
   });
-  scene.add(new Mesh(groundGeometry, groundMaterial));
+  const ground = new Mesh(groundGeometry, groundMaterial);
+  scene.add(ground);
 
   // Water
   const waterGeometry = new PlaneGeometry(21, 15.2);
@@ -536,6 +549,8 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
       vertexShader: waterVertexShader,
       fragmentShader: waterFragmentShader,
       uniforms: {
+        ...shadow.uniforms,
+        uLightDirection: { value: palette.lightDirection },
         uTime: timeUniform,
         uWave: waveUniform,
         uWaterLight: { value: palette.colors.waterLight },
@@ -551,53 +566,53 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
   scene.add(water);
 
   // Pavilion
-  const wallMaterial = ink('wall', ['paper', 'inkMist', 'inkSoft'], {
+  const wallMaterial = ink('wall', ['wallLight', 'wallMid', 'wallDark'], {
     lightCut: 0.47,
     darkCut: 0.05,
     bias: 0.05,
-    roughness: 0.05,
+    roughness: 0.02,
     frequency: 2.1,
   });
-  const roofMaterial = ink('roof', ['inkSoft', 'inkMid', 'inkDeep'], {
+  const roofMaterial = ink('roof', ['roofLight', 'roofMid', 'roofDark'], {
     lightCut: 0.94,
     darkCut: 0.42,
     bias: -0.02,
-    roughness: 0.08,
+    roughness: 0.018,
     frequency: 1.8,
   });
-  const roofRidgeMaterial = ink('roofRidge', ['paperShade', 'inkWash', 'inkSoft'], {
+  const roofRidgeMaterial = ink('roofRidge', ['trimLight', 'trimMid', 'trimDark'], {
     lightCut: 0.58,
     darkCut: 0.05,
     bias: 0.12,
-    roughness: 0.05,
+    roughness: 0.015,
     frequency: 4.0,
   });
-  const timberMaterial = ink('timber', ['cinnabarDeep', 'inkDark', 'inkDeep'], {
+  const timberMaterial = ink('timber', ['timberLight', 'timberMid', 'timberDark'], {
     lightCut: 0.6,
     darkCut: 0.06,
     bias: 0.05,
-    roughness: 0.06,
+    roughness: 0.018,
     frequency: 2.5,
   });
-  const timberDarkMaterial = ink('timberDark', ['inkMid', 'inkDark', 'inkDeep'], {
+  const timberDarkMaterial = ink('timberDark', ['beamLight', 'beamMid', 'beamDark'], {
     lightCut: 0.72,
     darkCut: 0.1,
     bias: -0.05,
-    roughness: 0.05,
+    roughness: 0.015,
     frequency: 3.0,
   });
-  const stoneMaterial = ink('stone', ['paperShade', 'inkWash', 'inkSoft'], {
+  const stoneMaterial = ink('stone', ['stoneLight', 'stoneMid', 'stoneDark'], {
     lightCut: 0.62,
     darkCut: 0.12,
     bias: 0.02,
-    roughness: 0.12,
+    roughness: 0.02,
     frequency: 2.4,
   });
-  const stoneDarkMaterial = ink('stoneDark', ['inkWash', 'inkSoft', 'inkMid'], {
+  const stoneDarkMaterial = ink('stoneDark', ['rockLight', 'rockMid', 'rockDark'], {
     lightCut: 0.66,
     darkCut: 0.11,
     bias: 0.03,
-    roughness: 0.12,
+    roughness: 0.02,
     frequency: 2.4,
   });
 
@@ -794,19 +809,19 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     stalkFlex[index] = stalkGeometry.attributes.position.getY(index);
   }
   stalkGeometry.setAttribute('aFlex', new BufferAttribute(stalkFlex, 1));
-  const stalkMaterial = ink('bambooStalk', ['inkWash', 'inkSoft', 'inkDark'], {
+  const stalkMaterial = ink('bambooStalk', ['bambooLight', 'bambooMid', 'bambooDark'], {
     lightCut: 0.58,
     darkCut: 0.08,
     bias: -0.02,
-    roughness: 0.06,
+    roughness: 0.02,
     frequency: 4.2,
-    node: 'paperShade',
+    node: 'bambooNode',
   }, 'stalk');
-  const leafMaterial = ink('bambooLeaf', ['inkSoft', 'inkMid', 'inkDark'], {
+  const leafMaterial = ink('bambooLeaf', ['leafLight', 'leafMid', 'leafDark'], {
     lightCut: 0.62,
     darkCut: 0.08,
     bias: -0.06,
-    roughness: 0.05,
+    roughness: 0.015,
     frequency: 4.1,
     doubleSided: true,
   }, 'foliage');
@@ -897,11 +912,11 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
       );
     }
   }
-  const grassMaterial = ink('grass', ['inkSoft', 'inkMid', 'inkDark'], {
+  const grassMaterial = ink('grass', ['leafLight', 'leafMid', 'leafDark'], {
     lightCut: 0.63,
     darkCut: 0.08,
     bias: -0.08,
-    roughness: 0.05,
+    roughness: 0.015,
     frequency: 4.2,
     doubleSided: true,
   }, 'foliage');
@@ -920,24 +935,24 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     [-2.4, -2.6, 0.6, 1.1],
     [4.3, -2.4, 0.7, 2.3],
   ];
-  const lotusLeafMaterial = ink('lotusLeaf', ['inkWash', 'inkSoft', 'inkDark'], {
+  const lotusLeafMaterial = ink('lotusLeaf', ['lotusLight', 'lotusMid', 'lotusDark'], {
     lightCut: 0.78,
     darkCut: 0.45,
-    roughness: 0.42,
+    roughness: 0.02,
     frequency: 3.4,
   });
-  const lotusStemMaterial = ink('lotusStem', ['inkSoft', 'inkMid', 'inkDark'], {
+  const lotusStemMaterial = ink('lotusStem', ['leafLight', 'leafMid', 'leafDark'], {
     lightCut: 0.64,
     darkCut: 0.1,
     bias: -0.05,
-    roughness: 0.05,
+    roughness: 0.018,
     frequency: 3.8,
   });
-  const lotusBudMaterial = ink('lotusBud', ['cinnabar', 'cinnabarDeep', 'inkDark'], {
+  const lotusBudMaterial = ink('lotusBud', ['budLight', 'budMid', 'budDark'], {
     lightCut: 0.58,
     darkCut: 0.03,
     bias: 0.04,
-    roughness: 0.05,
+    roughness: 0.015,
     frequency: 4.0,
   });
   padSites.forEach(([x, z, radius, rotation]) => {
@@ -953,11 +968,22 @@ export function createShaderWorld(palette: Palette): ShaderWorld {
     bud.rotation.z = 0.08;
   }
 
+  // Casters join layer 1, which only the key-light shadow camera renders.
+  // Ground, water, sky, clouds and the distant ridge curtains receive or frame
+  // the scene but must not occlude it in the depth map.
+  const nonCasters = new Set<Object3D>([sky, ground, water, ...clouds, farRidge, middleRidge, nearRidge]);
+  scene.traverse((object) => {
+    const mesh = object as Mesh;
+    if (mesh.isMesh && !nonCasters.has(mesh)) mesh.layers.enable(1);
+  });
+
   const update = (time: number, settings: ShaderSettings): void => {
     timeUniform.value = time;
     windUniform.value = settings.wind;
     waveUniform.value = settings.waves;
     cloudUniform.value = settings.clouds;
+    shadow.uniforms.uShadowStrength.value = settings.shadowStrength;
+    shadow.setDirection(palette.lightDirection);
     for (const cloud of clouds) cloud.quaternion.copy(camera.quaternion);
   };
 

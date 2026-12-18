@@ -35,9 +35,9 @@ export interface InkPostPalette {
 }
 
 /**
- * Renders the ink-tone scene to an off-screen target, then draws paper grain and
- * screen-space brush contours to the canvas. The depth texture keeps silhouettes
- * crisp even where nearby ink values are close.
+ * Renders the cel-tone scene to an off-screen target, then draws restrained
+ * ink-coloured outlines and a faint paper grain to the canvas. The depth
+ * texture keeps silhouettes crisp even where nearby colour values are close.
  */
 export function createInkPostPass(renderer: WebGLRenderer, palette: InkPostPalette): InkPostPass {
   const depthTexture = new DepthTexture(1, 1, UnsignedIntType);

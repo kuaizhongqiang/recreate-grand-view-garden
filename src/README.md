@@ -9,7 +9,7 @@ The `src/` tree contains the Vite application for the interactive, landscape-onl
 | Path | Responsibility |
 | --- | --- |
 | `src/main.ts` | TypeScript entry point; mounts the mockup or lazy-loads the shader preview for `?preview=shader`. |
-| `src/shader-preview/` | Standalone Three.js preview: query helper, palettes, ink-tone and screen-space composite GLSL, procedural world, controls, and token-driven styles. |
+| `src/shader-preview/` | Standalone Three.js preview: query helper, palettes, cel-tone and shadow-map GLSL, screen-space composite, procedural world, controls, and token-driven styles. |
 | `src/ui/app.ts` | Four-route renderer, review controls, theme switch, token sheet, and layer sheet. |
 | `src/ui/router.js` | Plain JavaScript hash router with JSDoc types and route aliases. |
 | `src/ui/icons.ts` | Single Lucide icon rendering entry point using named imports. |

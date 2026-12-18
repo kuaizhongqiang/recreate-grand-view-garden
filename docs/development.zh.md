@@ -45,7 +45,7 @@ npm run preview
 | `src/styles/mockup.css` | 横向桌面原型的组件样式 |
 | `src/styles.css` | 导入令牌与原型样式的样式入口 |
 | `src/viewport.js` | 仍保留、通过 JSDoc 接受类型检查的空 Three.js 视口初始化代码 |
-| `src/shader-preview/` | 独立的 Three.js 预览：查询辅助函数、调色板、墨阶与屏幕空间合成的 GLSL、程序化场景、控件与样式 |
+| `src/shader-preview/` | 独立的 Three.js 预览：查询辅助函数、调色板、三渲二明暗与阴影贴图 GLSL、屏幕空间合成、程序化场景、控件与样式 |
 | `data/literature/hongloumeng/` | 固定来源的 120 回语料、回目记录与来源清单 |
 | `data/schema/` | 叙事目录 Schema 提案与空集合模板 |
 | `scripts/import-hongloumeng.mjs` | 针对固定上游语料的确定性导入脚本 |

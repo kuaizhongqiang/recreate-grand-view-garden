@@ -14,7 +14,7 @@ This index routes contributors to the project's human-facing guides. Each in-sco
 ## Design and implementation
 
 - [UI mockup guide](ui-mockup.md): landscape routes, components, themes, tokens, review controls, and artwork provenance.
-- [Shader preview guide](shader-preview.md): the separate `?preview=shader` scene, ink-tone materials, brush contour and paper composite pass, controls, code map, and verification limits.
+- [Shader preview guide](shader-preview.md): the separate `?preview=shader` scene, its three-tone cel materials and directional cast and received shadows, the restrained outline and paper composite pass, controls, code map, and verification limits.
 - [Development guide](development.md): local commands, web scaffold, dependencies, verification, and the Blender workflow.
 - [Literature corpus and narrative data model](data-model.md): pinned source, imported text structure, JSON Schema, empty template, and extension boundaries.
 - [Bilingual documentation contract](i18n/README.md): the three-file pairing model, scope, translation rules, and consistency records.
