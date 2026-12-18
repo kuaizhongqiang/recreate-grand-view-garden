@@ -2,7 +2,7 @@
 
 English | [中文](shader-preview.zh.md)
 
-The shader preview is a standalone, provisional Web scene for reviewing an ink-wash 3D direction and procedural materials before production modeling. This revision follows the selected, more animated and game-like Chinese ink-wash direction: decisive ink-value planes, brush-written contours, paper and negative space, abbreviated forms, and restrained cinnabar accents. It is not the roaming client, a final art specification, or an approved garden plan. All geometry is generated in code from simple primitives and procedural shapes; no external models, textures, or new dependencies are used.
+The shader preview is a standalone, provisional Web scene for reviewing a cel-shaded 3D-to-2D direction and its procedural materials before production modeling. This revision follows the feedback in Issue #20: cel-shaded rendering is the foundation, with ink-wash kept as a small supporting accent. Each material carries three designed colour tones and a stepped light ramp, and a directional shadow map produces crisp cast and received shadow blocks. Thin ink-coloured line art and a faint paper tooth are the remaining ink-wash cues. The preview is not the roaming client, a final art specification, or an approved garden plan. All geometry is generated in code from simple primitives and procedural shapes; no external models, textures, or new dependencies are used.
 
 ## Entry and scope
 
@@ -12,33 +12,34 @@ Start the development server with `npm run dev` and open `?preview=shader` on th
 
 | Element | Implementation | Visible behavior |
 | --- | --- | --- |
-| Sky | Paper-toned dome shader with a restrained ink-wash gradient, a visible sun disc, and a light halo. | Ink mood presets change paper temperature, accent and sun position; scene lighting and fog are not simulated as physical values. |
-| Clouds | Camera-facing transparent planes with thresholded, hard-edged ink-wash shapes and a two-tone underside. | Wind changes drift; cloud amount changes coverage and opacity. |
-| Terrain | Height-shaped plane shaded by two irregular ink-wash bands, dry-brush marks, and a far fade into paper. | The pond basin, pavilion pad, and outer hills use ink tones without the former green pastel palette. |
-| Water | Paper-toned pond with wash bands, a dark far-bank mirror patch, curved ripple strokes, and a dark shoreline band. | Waves change ripple speed and strength; there are no specular or physical water highlights. |
-| Vegetation | Bamboo stalks and leaf blades, sparse grass tufts, six lotus pads, and two buds. | Shared ink-tone materials use a per-vertex flex attribute; wind and time bend the blades and stalks. |
-| Architecture | A waterside pavilion built from boxes, cylinders, a curved roof mesh, railings, gold windows, and cinnabar lanterns. | Two- and three-step ink planes use art-directed lighting; timber, window and lantern colours stay limited. |
-| Mountains | Three concentric ridge curtains with stepped wash gradients fading into paper. | They provide layered distance and negative space without scene fog. |
-| Rocks and path | Deformed low-poly rocks and a reduced stepping-stone path around the east bank. | Shared ink-tone materials; the contour pass describes their silhouettes and interior edges. |
+| Sky | Blue-to-warm gradient dome shader with a flat sun disc and a narrow halo. | Cel mood presets change the sky colours and the decorative sun position. The sun disc is a graphic sky accent; the key-light direction is art-directed separately so shadow shapes stay readable. |
+| Clouds | Camera-facing thresholded planes with crisp two-tone lit tops and cool undersides. | Wind changes drift; cloud amount changes coverage and opacity. |
+| Terrain | Height-shaped plane with broad, hard-edged lit patches and a three-step cel ramp. | The pond basin, pavilion pad and outer hills use the ground colour family; the terrain receives cast shadows from the key light. |
+| Water | Flat cel pond with a light shallow rim, a stepped deep band and a few light ripple strokes. | Waves change ripple speed and stroke visibility and freeze the surface at `0`; the water receives the same crisp shadow blocks as the ground. |
+| Vegetation | Bamboo stalks, leaf blades, sparse grass tufts, six lotus pads and two buds. | Shared three-tone cel materials use the per-vertex flex attribute for wind sway; stalks, leaves and pads render into the shadow map. |
+| Architecture | A waterside pavilion built from boxes, cylinders, a curved roof mesh, railings, gold windows and cinnabar lanterns. | Wall, roof, trim, timber and beam tone families show stepped light and dark faces; roof, pillars, rails and stairs both cast and receive hard-edged shadow shapes. |
+| Mountains | Three concentric ridge curtains with flat two-tone haze and crown bands separated by crisp steps. | They provide layered cel silhouettes and distance without noise washes or scene fog. |
+| Rocks and path | Deformed low-poly rocks and a reduced stepping-stone path around the east bank. | Shared rock and stone families give three-tone faces; the rocks and stones cast and receive shadow blocks. |
 
-All opaque scene surfaces are rendered to an off-screen colour target with a depth texture. A full-screen pass derives contours from perceptual luminance and depth discontinuities, varies their pressure through low-frequency noise and dry-brush breaks, and then adds procedural paper tooth, fibres and wash grain. This is original inline GLSL, not an imported post-processing stack.
+The renderer uses one art-directed directional key light. An orthographic shadow camera renders every opaque caster on layer 1 into a 2048 by 2048 depth map; the sun disc, clouds, ground, water and ridge curtains are excluded from casting. Lit materials combine a stepped normal ramp (dark, mid and light, with only a trace of edge roughness) with the depth-map comparison: an occluded receiver switches to its dark tone, so cast shadows become flat colour blocks with a hard boundary. The 3x3 lookup only resolves the texel edge. The map is refreshed when the key-light direction changes. A `阴影` slider from `0` to `1` blends the shadow contribution from off to full dark-tone blocks. A full-screen pass then adds thin, mostly depth-driven outlines in the deep palette line colour with a small luminance-edge contribution and a low-strength procedural paper tooth; the previous wash gradients, dry-brush hatching and paper-band filter are gone.
 
 ## Controls
 
 | Control | Values | Effect |
 | --- | --- | --- |
-| Ink mood | `清墨`, `浓墨`, `朱砂` | Blends paper and ink palette, accent saturation and sun direction over about 0.85 seconds. |
+| Ink mood | `清墨`, `浓墨`, `朱砂` | Blends the cel colour families, sky, decorative sun and key-light direction over about 0.85 seconds; `浓墨` and `朱砂` use a lower key light for longer shadow shapes. |
 | Camera | `全景`, `近水`, `水榭`, `竹林` | Eases to a preset position and target; dragging, wheel zoom, and right-button panning remain available after arrival. |
 | Wind | `0` to `1.5` | Scales vertex sway in bamboo, grass, and foliage, and cloud drift. |
-| Waves | `0` to `1.8` | Scales water ripple speed and stroke strength. |
+| Waves | `0` to `1.8` | Scales water ripple speed and stroke visibility; `0` freezes the pond surface. |
 | Clouds | `0` to `1.5` | Raises or lowers cloud coverage and opacity. |
-| Ink line | `0` to `1.5` | Scales the contour sampling radius and presence, including dry-brush breaks; `0` suppresses the contour overlay. |
-| Paper grain | `0` to `1.5` | Scales the procedural tooth, fibre and wash grain in the final composite. |
+| Shadow | `0` to `1` | Blends the cast and received shadow-map contribution from off to full flat dark-tone blocks; at `0` only the normal-based cel ramp remains. |
+| Ink line | `0` to `1.5` | Scales the screen-space contour sampling radius and presence; `0` suppresses the contour overlay. |
+| Paper grain | `0` to `1.5` | Scales the faint procedural tooth and fibre modulation in the final composite; the default stays low so cel colours dominate. |
 | Auto orbit | Toggle | Enables OrbitControls auto-rotate around the current target. |
-| Reset | Button | Returns to `清墨`, `全景`, the default sliders, and an empty auto-orbit state. |
-| Render statistics | Footer | Shows frames per second, draw calls, and triangle count for the scene and composite passes. |
+| Reset | Button | Returns to `清墨`, `全景`, the default sliders (including shadow `1`, ink line `0.55` and paper grain `0.2`), and an empty auto-orbit state. |
+| Render statistics | Footer | Shows frames per second, draw calls, and triangle count for the main scene and composite passes. |
 
-The panel header icon collapses the control panel; the floating `渲染参数` button restores it and returns keyboard focus to the collapse control. All controls are native buttons, a checkbox, or range inputs with visible labels and focus rings.
+The panel header icon collapses the control panel; the floating `渲染参数` button restores it and returns keyboard focus to the collapse control. All controls are native buttons, a checkbox, or range inputs with visible labels and focus rings. At viewport heights of 760 px or less the panel uses compact spacing so all six sliders and the actions fit without scrolling.
 
 ## Code map
 
@@ -46,23 +47,24 @@ The panel header icon collapses the control panel; the floating `渲染参数` b
 | --- | --- |
 | `src/main.ts` | Chooses the mockup or lazy-loads the preview from the query rule. |
 | `src/shader-preview/request.js` | Pure query-selection helper covered by a Node test. |
-| `src/shader-preview/palette.ts` | Three ink-mood palettes, shared color objects, and transition mixing for colors and sun direction. |
+| `src/shader-preview/palette.ts` | Three cel-mood presets with light, mid and dark colour families for each material, shared colour objects, key-light directions, and transition mixing. |
 | `src/shader-preview/settings.js` | Shared control ranges, defaults, and clamping helper, covered by Node tests. |
-| `src/shader-preview/shaders.ts` | GLSL for ink-tone materials, wind, sky, clouds, terrain, water, mountain washes, and the screen-space contour and paper composite. |
-| `src/shader-preview/ink-pass.ts` | Off-screen color and depth target, full-screen composite material, sizing, settings, and disposal. |
-| `src/shader-preview/world.ts` | Procedural terrain, water, architecture, vegetation, rocks, path, ridge curtains, material uniforms, and cleanup; no scene light objects or fog. |
-| `src/shader-preview/mount.ts` | Renderer, OrbitControls, ink mood and camera transitions, live controls, post-pass connection, statistics, and cleanup. |
+| `src/shader-preview/shaders.ts` | GLSL for the stepped cel ramp, directional shadow sampling, wind, sky, two-tone clouds, terrain, water, flat cel ridges, and the restrained outline and paper composite. |
+| `src/shader-preview/cel-shadow.ts` | 2048 by 2048 orthographic depth map, key-light camera and matrix, layer-1 caster pass, shared shadow uniforms, and disposal; it re-renders only when the key-light direction changes. |
+| `src/shader-preview/ink-pass.ts` | Off-screen colour and depth target, full-screen composite material, sizing, settings, and disposal. |
+| `src/shader-preview/world.ts` | Procedural terrain, water, architecture, vegetation, rocks, path, ridge curtains, cel material uniforms, caster tagging, wind and shadow updates, and cleanup. |
+| `src/shader-preview/mount.ts` | Renderer, OrbitControls, mood and camera transitions, live controls, shadow and post-pass connection, statistics, and cleanup. |
 | `src/shader-preview/preview.css` | Token-driven preview layout and control styling. |
-| `scripts/tests/shader-preview.test.mjs` | Tests the explicit preview query rule, control defaults and ranges, clamping, and unknown-key rejection. |
+| `scripts/tests/shader-preview.test.mjs` | Tests the explicit preview query rule, six control defaults and ranges, clamping, and unknown-key rejection. |
 | `vite.config.ts` | Sets the build chunk warning threshold for the known lazy Three.js chunk. |
 
 ## Verification and limits
 
-The preview was exercised in a desktop Chromium session driven by Playwright: all three ink moods and four camera views changed state, all five sliders updated their readouts and shader settings, auto-orbit toggled, the panel collapsed and restored focus, reset restored defaults, and canvas dimensions followed viewport changes at `1280x720`, `1440x900`, and `1920x1080`. The default mockup route still loaded normally, and the browser emitted no application errors. The test environment used software WebGL (ANGLE with SwiftShader), so its low FPS readings are not a hardware performance claim.
+`npm test`, `npm run check`, and `npm run build` passed. In a desktop Chromium session driven through the DevTools protocol with software WebGL (ANGLE with SwiftShader), all three cel moods and all four camera presets changed state and were captured at `1440x900`; all six sliders updated their readouts, setting shadow to `0` removed the cast shadow blocks while the normal-based cel ramp remained, and reset restored every default. Auto-orbit toggled on and off, the panel collapsed and restored keyboard focus, and the canvas followed the viewport at `1280x720`, `1440x900` and `1920x1080` with the panel inside the viewport. The browser emitted no application console errors. The test environment used software WebGL, so its low FPS readings are not a hardware performance claim.
 
-The lazy Three.js preview chunk is reported by `npm run build` as about 603 kB minified (about 154 kB gzip) after this revision; the default UI bundle stays separate. `vite.config.ts` raises only the Vite chunk-size warning threshold to 700 kB for this known chunk.
+The lazy Three.js preview chunk is reported by `npm run build` as about 607 kB minified (about 155 kB gzip) after this revision; the default UI bundle stays separate. `vite.config.ts` raises only the Vite chunk-size warning threshold to 700 kB for this known chunk.
 
-The preview includes one purpose-built off-screen composite for contours and paper grain. It is not a general post-processing framework, and the scene still has no real-time shadows, walking controller, collision, audio, or saved state. Ink moods, camera presets, colors, coordinates, and geometry are review aids, not final art direction or garden measurements. The ink-wash cel-shaded direction is selected for this preview; production scene work still needs reviewed assets and a broader art specification.
+The preview keeps one purpose-built off-screen composite for restrained outlines and paper grain plus a single 2048 px directional shadow map. It is not a general post-processing or physically based lighting framework: it has no soft area-light penumbrae, ambient occlusion, walking controller, collision, audio, or saved state. The cached shadow map follows key-light direction only, so wind sway is not re-rendered into cast foliage shadows. Ink lines, paper grain, mood values, camera presets, colours, coordinates, and geometry are review aids, not final art direction or garden measurements. This preview now tests a cel-first direction with ink as an accent; production scene work still needs reviewed assets and a broader art specification.
 
 Run local gates from the repository root:
 

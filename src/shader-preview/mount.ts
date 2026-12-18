@@ -10,6 +10,7 @@ import {
   type Palette,
 } from './palette';
 import { createInkPostPass } from './ink-pass';
+import { createCelShadow } from './cel-shadow';
 import {
   SHADER_CONTROL_DEFINITIONS,
   SHADER_DEFAULT_SETTINGS,
@@ -50,6 +51,7 @@ const RANGE_ICONS: Record<RangeControl, IconName> = {
   wind: 'Wind',
   waves: 'Waves',
   clouds: 'Cloud',
+  shadowStrength: 'Sun',
   lineWeight: 'Feather',
   paperGrain: 'Layers',
 };
@@ -93,7 +95,7 @@ function previewMarkup(): string {
       <div class="shader-brand">
         <span class="shader-brand__seal" aria-hidden="true">观</span>
         <div>
-          <p class="shader-brand__eyebrow">水墨三维 · 三渲二试验</p>
+          <p class="shader-brand__eyebrow">三渲二 · 水墨点染</p>
           <h1 class="shader-brand__title">Shader 预览</h1>
         </div>
       </div>
@@ -101,9 +103,9 @@ function previewMarkup(): string {
     </header>
     <div class="shader-intro">
       <p class="shader-intro__kicker">小场景 · 02</p>
-      <p class="shader-intro__copy">纸底、焦墨、淡墨与一点朱砂。<br />硬边色块、书写笔线与留白。</p>
+      <p class="shader-intro__copy">三渲二为骨，水墨为韵。<br />分阶明暗、清晰投影，辅以一笔淡墨。</p>
     </div>
-    <aside class="shader-panel" data-shader-panel aria-label="水墨三渲二调试面板">
+    <aside class="shader-panel" data-shader-panel aria-label="三渲二预览调试面板">
       <header class="shader-panel__head">
         <div>
           <p class="shader-panel__kicker">${icon('SlidersHorizontal', 14)}<span>实时调试</span></p>
@@ -121,7 +123,7 @@ function previewMarkup(): string {
           <div class="sp-choice-grid" role="group" aria-label="选择镜头视角">${cameraButtons}</div>
         </section>
         <section class="sp-group" aria-labelledby="sp-controls-title">
-          <div class="sp-group__head"><h3 id="sp-controls-title">风物与笔墨</h3><span>实时生效</span></div>
+          <div class="sp-group__head"><h3 id="sp-controls-title">光影与风物</h3><span>实时生效</span></div>
           <div class="sp-ranges">${sliders}</div>
         </section>
         <div class="sp-actions">
@@ -200,7 +202,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = SRGBColorSpace;
-  renderer.domElement.setAttribute('aria-label', '水墨三渲二场景：留白、远山、水榭、荷塘与竹林');
+  renderer.domElement.setAttribute('aria-label', '三渲二场景：分阶光影、水榭、荷塘与竹林');
   stage.append(renderer.domElement);
 
   let moodId: MoodId = 'plain';
@@ -211,10 +213,11 @@ export function mountShaderPreview(root: HTMLElement): () => void {
   let paletteTo = MOOD_PALETTES[moodId];
   let paletteProgress = 1;
 
-  const world = createShaderWorld(palette);
+  const shadow = createCelShadow();
+  const world = createShaderWorld(palette, shadow);
   const camera = world.camera as PerspectiveCamera;
   const inkPass = createInkPostPass(renderer, {
-    ink: palette.colors.inkDeep,
+    ink: palette.colors.inkLine,
     paper: palette.colors.paper,
   });
   inkPass.setSettings(settings);
@@ -429,6 +432,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
     }
 
     world.update(elapsed, settings);
+    shadow.render(renderer, world.scene);
     inkPass.render(world.scene, camera);
 
     frameCount += 1;
@@ -449,6 +453,7 @@ export function mountShaderPreview(root: HTMLElement): () => void {
     resizeObserver.disconnect();
     controls.dispose();
     inkPass.dispose();
+    shadow.dispose();
     world.dispose();
     renderer.dispose();
     renderer.forceContextLoss();

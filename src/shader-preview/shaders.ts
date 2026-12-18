@@ -34,7 +34,42 @@ const OUTPUT_GLSL = /* glsl */ `
 #include <colorspace_fragment>
 `;
 
-const INK_TONE_GLSL = /* glsl */ `
+/**
+ * One orthographic depth map from the art-directed key light. Receiving
+ * materials compare against it with a hard step, so occluded areas become the
+ * material's dark cel tone rather than a soft darkening gradient. The 3x3
+ * lookup only resolves the stair-stepped texel edge.
+ */
+const SHADOW_GLSL = /* glsl */ `
+uniform mat4 uShadowMatrix;
+uniform sampler2D tShadowMap;
+uniform vec2 uShadowTexel;
+uniform float uShadowStrength;
+uniform float uShadowBias;
+uniform float uShadowNormalBias;
+
+float celShadow(vec3 worldPosition, vec3 worldNormal, vec3 lightDirection) {
+  if (uShadowStrength <= 0.001) return 1.0;
+  vec3 offsetPosition = worldPosition + worldNormal * uShadowNormalBias;
+  vec4 shadowPosition = uShadowMatrix * vec4(offsetPosition, 1.0);
+  vec3 coord = shadowPosition.xyz / shadowPosition.w;
+  if (coord.x < 0.0 || coord.x > 1.0 || coord.y < 0.0 || coord.y > 1.0 || coord.z > 1.0) return 1.0;
+  float bias = uShadowBias * (1.2 + (1.0 - abs(dot(worldNormal, lightDirection))));
+  float currentDepth = coord.z - bias;
+  float lit = 0.0;
+  for (int x = -1; x <= 1; x++) {
+    for (int y = -1; y <= 1; y++) {
+      vec2 offset = vec2(float(x), float(y)) * uShadowTexel;
+      float mapDepth = texture2D(tShadowMap, coord.xy + offset).r;
+      lit += step(currentDepth, mapDepth);
+    }
+  }
+  float visibility = lit / 9.0;
+  return mix(1.0, visibility, clamp(uShadowStrength, 0.0, 1.0));
+}
+`;
+
+const CEL_TONE_GLSL = /* glsl */ `
 uniform vec3 uLightDirection;
 uniform vec3 uToneLight;
 uniform vec3 uToneMid;
@@ -44,23 +79,34 @@ uniform float uDarkCut;
 uniform float uToneBias;
 uniform float uEdgeRoughness;
 uniform float uEdgeFrequency;
+uniform float uReceiveShadow;
 
-vec3 inkTone(vec3 interpolatedNormal, vec3 worldPosition) {
+${SHADOW_GLSL}
+
+vec3 celToneWithLight(vec3 interpolatedNormal, vec3 worldPosition, vec3 lightTone) {
   vec3 normal = normalize(interpolatedNormal);
   if (!gl_FrontFacing) normal = -normal;
-  float ndl = dot(normal, normalize(uLightDirection));
+  vec3 lightDir = normalize(uLightDirection);
+  float ndl = dot(normal, lightDir);
   float rough = (valueNoise(
     worldPosition.xz * uEdgeFrequency + vec2(worldPosition.y, -worldPosition.y) * 0.73
   ) - 0.5) * uEdgeRoughness;
   float value = ndl + uToneBias + rough;
-  float lower = smoothstep(uDarkCut - 0.018, uDarkCut + 0.018, value);
-  float upper = smoothstep(uLightCut - 0.018, uLightCut + 0.018, value);
+  float lower = smoothstep(uDarkCut - 0.025, uDarkCut + 0.025, value);
+  float upper = smoothstep(uLightCut - 0.025, uLightCut + 0.025, value);
   vec3 color = mix(uToneDark, uToneMid, lower);
-  return mix(color, uToneLight, upper);
+  color = mix(color, lightTone, upper);
+  float visibility = celShadow(worldPosition, normal, lightDir);
+  color = mix(uToneDark, color, mix(1.0, visibility, uReceiveShadow));
+  return color;
+}
+
+vec3 celTone(vec3 interpolatedNormal, vec3 worldPosition) {
+  return celToneWithLight(interpolatedNormal, worldPosition, uToneLight);
 }
 `;
 
-export const inkVertexShader = /* glsl */ `
+export const celVertexShader = /* glsl */ `
 varying vec3 vWorldPos;
 varying vec3 vWorldNormal;
 
@@ -72,15 +118,15 @@ void main() {
 }
 `;
 
-export const inkFragmentShader = /* glsl */ `
+export const celFragmentShader = /* glsl */ `
 varying vec3 vWorldPos;
 varying vec3 vWorldNormal;
 
 ${NOISE_GLSL}
-${INK_TONE_GLSL}
+${CEL_TONE_GLSL}
 
 void main() {
-  vec3 color = inkTone(vWorldNormal, vWorldPos);
+  vec3 color = celTone(vWorldNormal, vWorldPos);
   gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}
 }
@@ -112,24 +158,16 @@ uniform vec3 uSkyHorizon;
 uniform vec3 uSunDisc;
 varying vec3 vWorldDirection;
 
-${NOISE_GLSL}
-
 void main() {
   vec3 direction = normalize(vWorldDirection);
-  float height = clamp(direction.y, 0.0, 1.0);
-  vec3 color = mix(uSkyHorizon, uSkyTop, pow(height, 0.62));
-
-  float azimuth = atan(direction.z, direction.x);
-  float wash = fbm(vec2(azimuth * 1.5 + 2.0, direction.y * 5.2 + 1.4));
-  float washBand = smoothstep(0.52, 0.57, wash + height * 0.08);
-  color = mix(color, uSkyTop, washBand * 0.16 * smoothstep(0.02, 0.22, height));
+  float skyRamp = pow(clamp(direction.y / 0.31, 0.0, 1.0), 0.62);
+  vec3 color = mix(uSkyHorizon, uSkyTop, skyRamp);
 
   float sunAmount = dot(direction, normalize(uSunDirection));
-  float doorRough = (valueNoise(direction.xz * 31.0 + direction.y * 17.0) - 0.5) * 0.00022;
-  float disc = smoothstep(0.99934, 0.99960, sunAmount + doorRough);
+  float disc = smoothstep(0.99905, 0.99928, sunAmount);
   color = mix(color, uSunDisc, disc);
-  float halo = smoothstep(0.9960, 0.9992, sunAmount) * (1.0 - disc);
-  color = mix(color, uSunDisc, halo * 0.12);
+  float halo = smoothstep(0.9925, 0.9975, sunAmount) * (1.0 - disc);
+  color = mix(color, uSunDisc, halo * 0.10);
 
   gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}
@@ -166,13 +204,13 @@ void main() {
   float bodyDome = 1.0 - length(centered);
   float density = bodyDome * 0.86 + (body - 0.5) * 0.92 + (streak - 0.5) * 0.10;
   float cut = 0.58 - uCloudAmount * 0.12;
-  float alpha = smoothstep(cut, cut + 0.026, density);
+  float alpha = smoothstep(cut, cut + 0.015, density);
   alpha *= smoothstep(0.0, 0.08, vUv.x) * smoothstep(1.0, 0.92, vUv.x);
   alpha *= smoothstep(0.0, 0.14, vUv.y) * smoothstep(1.0, 0.83, vUv.y);
   alpha *= uOpacity * clamp(uCloudAmount + 0.20, 0.0, 1.35);
 
   float shadeField = vUv.y + (body - 0.5) * 0.48 + (streak - 0.5) * 0.08;
-  float litBand = smoothstep(0.30, 0.335, shadeField);
+  float litBand = smoothstep(0.315, 0.335, shadeField);
   vec3 color = mix(uCloudShadow, uCloudLight, litBand);
 
   gl_FragColor = vec4(color, alpha);
@@ -182,41 +220,33 @@ void main() {
 
 export const groundVertexShader = /* glsl */ `
 varying vec3 vWorldPos;
+varying vec3 vWorldNormal;
 
 void main() {
   vec4 world = modelMatrix * vec4(position, 1.0);
   vWorldPos = world.xyz;
+  vWorldNormal = normalize(mat3(viewMatrix) * normalMatrix * normal);
   gl_Position = projectionMatrix * viewMatrix * world;
 }
 `;
 
 export const groundFragmentShader = /* glsl */ `
-uniform vec3 uGroundLight;
-uniform vec3 uGroundWash;
-uniform vec3 uGroundDark;
-uniform vec3 uPaper;
+uniform vec3 uGroundPatch;
 varying vec3 vWorldPos;
+varying vec3 vWorldNormal;
 
 ${NOISE_GLSL}
+${CEL_TONE_GLSL}
 
 void main() {
   vec2 p = vWorldPos.xz;
-  float broad = fbm(p * 0.115 + vec2(3.4, -1.2));
-  float medium = fbm(p * 0.36 + vec2(-4.1, 2.3));
+  float broad = fbm(p * 0.105 + vec2(3.4, -1.2));
+  float medium = fbm(p * 0.31 + vec2(-4.1, 2.3));
   float field = broad * 0.68 + medium * 0.32;
 
-  float washBand = smoothstep(0.46, 0.49, field);
-  float deepBand = smoothstep(0.63, 0.66, field + (medium - 0.5) * 0.05);
-  vec3 color = mix(uGroundLight, uGroundWash, washBand * 0.64);
-  color = mix(color, uGroundDark, deepBand * 0.68);
-
-  float hatch = fbm(vec2(p.x * 0.26 + p.y * 0.07, p.y * 1.8) + vec2(8.2, -3.5));
-  float dryBand = smoothstep(0.56, 0.59, hatch) * (1.0 - smoothstep(0.66, 0.69, hatch));
-  dryBand *= smoothstep(0.34, 0.43, field) * (1.0 - smoothstep(0.58, 0.65, field));
-  color = mix(color, uGroundDark, dryBand * 0.22);
-
-  float distanceFade = smoothstep(25.0, 47.0, distance(p, vec2(0.0, -6.0)));
-  color = mix(color, uPaper, distanceFade * 0.52);
+  float patchMask = smoothstep(0.495, 0.515, field);
+  vec3 lightTone = mix(uToneLight, uGroundPatch, patchMask);
+  vec3 color = celToneWithLight(vWorldNormal, vWorldPos, lightTone);
 
   gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}
@@ -236,6 +266,7 @@ void main() {
 export const waterFragmentShader = /* glsl */ `
 uniform float uTime;
 uniform float uWave;
+uniform vec3 uLightDirection;
 uniform vec3 uWaterLight;
 uniform vec3 uWaterMid;
 uniform vec3 uWaterDark;
@@ -244,6 +275,7 @@ uniform vec2 uPondRadii;
 varying vec3 vWorldPos;
 
 ${NOISE_GLSL}
+${SHADOW_GLSL}
 
 void main() {
   vec2 p = vWorldPos.xz;
@@ -253,31 +285,25 @@ void main() {
   float edge = 0.892 + 0.010 * sin(angle * 7.0 + 0.8);
   if (radius > edge) discard;
 
-  float time = uTime * uWave * 0.78;
-  float wash = fbm(p * 0.30 + vec2(time * 0.022, -time * 0.018));
-  float washBand = smoothstep(0.56, 0.588, wash + (radius - 0.45) * 0.06);
-  vec3 color = mix(uWaterLight, uWaterMid, washBand * 0.72);
+  float time = uTime * uWave;
+  float swell = fbm(p * 0.22 + vec2(time * 0.012, -time * 0.009));
+  float deepBand = smoothstep(0.555, 0.575, swell + (0.5 - radius) * 0.16);
+  vec3 color = mix(uWaterMid, uWaterLight, deepBand * 0.28);
 
-  float farSide = smoothstep(-0.08, -0.72, q.y);
-  float mirror = fbm(vec2(p.x * 0.54 + 2.0, p.y * 0.54 - 3.0));
-  float mirrorBand = smoothstep(0.56, 0.59, mirror + farSide * 0.15);
-  color = mix(color, uWaterDark, mirrorBand * farSide * 0.58);
+  float shore = smoothstep(edge - 0.20, edge - 0.175, radius);
+  color = mix(color, uWaterLight, shore * 0.92);
 
-  float wobble = fbm(vec2(radius * 1.8 - time * 0.06, angle * 1.25 + 2.3));
-  float phase = radius * 4.7 - time * 0.17 + wobble * 0.48 + sin(angle * 3.0) * 0.09;
-  float ring = 1.0 - smoothstep(0.020, 0.055, abs(fract(phase) - 0.5));
-  float strokeBreak = fbm(vec2(angle * 2.2 + 4.0, radius * 1.35 - time * 0.05));
-  ring *= smoothstep(0.43, 0.55, strokeBreak);
-  ring *= smoothstep(0.10, 0.24, radius) * (1.0 - smoothstep(0.68, 0.84, radius));
-  color = mix(color, uWaterDark, ring * 0.68 * mix(0.42, 1.0, clamp(uWave, 0.0, 1.0)));
+  float wobble = fbm(vec2(radius * 1.55 - time * 0.045, angle * 1.15 + 2.3));
+  float phase = radius * 4.6 - time * 0.16 + wobble * 0.34 + sin(angle * 3.0) * 0.07;
+  float arc = abs(fract(phase) - 0.5);
+  float ring = 1.0 - smoothstep(0.026, 0.055, arc);
+  float breaks = smoothstep(0.44, 0.50, fbm(vec2(angle * 2.0 + 4.0, radius * 1.25 - time * 0.035)));
+  ring *= breaks * smoothstep(0.12, 0.26, radius) * (1.0 - smoothstep(0.70, 0.84, radius));
+  ring *= clamp(uWave / 0.85, 0.0, 1.2);
+  color = mix(color, uWaterLight, ring * 0.85);
 
-  float innerWash = fbm(vec2(p.x * 0.9 + time * 0.04, p.y * 0.9 - time * 0.025));
-  float dryFleck = smoothstep(0.64, 0.68, innerWash) * (1.0 - smoothstep(0.74, 0.79, innerWash));
-  dryFleck *= smoothstep(0.20, 0.38, radius) * (1.0 - smoothstep(0.74, 0.86, radius));
-  color = mix(color, uWaterMid, dryFleck * 0.36);
-
-  float shoreBand = smoothstep(edge - 0.026, edge - 0.008, radius);
-  color = mix(color, uWaterDark, shoreBand * 0.62);
+  float visibility = celShadow(vWorldPos, vec3(0.0, 1.0, 0.0), normalize(uLightDirection));
+  color = mix(uWaterDark, color, visibility);
 
   gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}
@@ -313,12 +339,10 @@ varying vec3 vWorldNormal;
 varying float vFlex;
 
 ${NOISE_GLSL}
-${INK_TONE_GLSL}
+${CEL_TONE_GLSL}
 
 void main() {
-  vec3 color = inkTone(vWorldNormal, vWorldPos);
-  float dryTip = smoothstep(0.78, 0.98, vFlex) * (valueNoise(vWorldPos.xz * 3.7 + 2.0) - 0.5) * 0.10;
-  color += dryTip;
+  vec3 color = celTone(vWorldNormal, vWorldPos);
   gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}
 }
@@ -353,10 +377,10 @@ varying vec3 vWorldNormal;
 varying float vFlex;
 
 ${NOISE_GLSL}
-${INK_TONE_GLSL}
+${CEL_TONE_GLSL}
 
 void main() {
-  vec3 color = inkTone(vWorldNormal, vWorldPos);
+  vec3 color = celTone(vWorldNormal, vWorldPos);
   float phase = fract(vWorldPos.y * 1.12);
   float node = min(phase, 1.0 - phase);
   float nodeLine = 1.0 - smoothstep(0.0, 0.045, node);
@@ -385,13 +409,14 @@ ${NOISE_GLSL}
 
 void main() {
   float height = clamp((vWorldPos.y + 3.0) / 23.0, 0.0, 1.0);
-  float wash = fbm(vec2(vWorldPos.x * 0.032 + 1.3, vWorldPos.y * 0.115));
-  float value = height + (wash - 0.5) * 0.14;
-  float lower = smoothstep(0.13, 0.17, value);
-  float upper = smoothstep(0.47, 0.51, value);
-  vec3 middle = mix(uPaper, uRidgeColor, 0.46);
-  vec3 color = mix(uPaper, middle, lower);
-  color = mix(color, uRidgeColor, upper);
+  float dither = (valueNoise(vec2(vWorldPos.x * 0.035 + 1.3, vWorldPos.y * 0.08)) - 0.5) * 0.07;
+  float cut = 0.27 + dither;
+  float band = smoothstep(cut - 0.012, cut + 0.012, height);
+  vec3 haze = mix(uRidgeColor, uPaper, 0.42);
+  vec3 color = mix(haze, uRidgeColor, band);
+  float crownCut = 0.68 + dither * 0.6;
+  float crown = smoothstep(crownCut - 0.010, crownCut + 0.010, height);
+  color = mix(color, mix(uRidgeColor, uPaper, 0.16), crown);
   gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}
 }
@@ -436,49 +461,45 @@ float perceptualTone(vec2 uv) {
 void main() {
   vec2 texel = 1.0 / uResolution;
   float weightNorm = clamp(uLineWeight, 0.0, 1.5) / 1.5;
-  float pressure = fbm(vUv * vec2(uAspect, 1.0) * vec2(5.6, 7.1) + vec2(3.3, 9.2));
-  float brushRadius = max(1.0, uPixelRatio) * mix(0.70, 2.60, weightNorm) * mix(0.72, 1.28, pressure);
-  vec2 brushStep = texel * max(0.55, brushRadius);
+  float wobble = valueNoise(vUv * vec2(uAspect, 1.0) * vec2(7.3, 9.1) + vec2(2.7, 5.1));
+  float lineRadius = max(1.0, uPixelRatio) * mix(0.55, 1.9, weightNorm) * mix(0.82, 1.14, wobble);
+  vec2 stepSize = texel * lineRadius;
+
+  float centerDepth = linearDepth(vUv);
+  float leftDepth = linearDepth(vUv - vec2(stepSize.x, 0.0));
+  float rightDepth = linearDepth(vUv + vec2(stepSize.x, 0.0));
+  float downDepth = linearDepth(vUv - vec2(0.0, stepSize.y));
+  float upDepth = linearDepth(vUv + vec2(0.0, stepSize.y));
+  float depthJump = abs(leftDepth + rightDepth + downDepth + upDepth - 4.0 * centerDepth)
+    / max(centerDepth, 1.0);
+  float depthEdge = smoothstep(0.035, 0.16, depthJump * 1.25);
+
   float centerTone = perceptualTone(vUv);
-  float leftTone = perceptualTone(vUv - vec2(brushStep.x, 0.0));
-  float rightTone = perceptualTone(vUv + vec2(brushStep.x, 0.0));
-  float downTone = perceptualTone(vUv - vec2(0.0, brushStep.y));
-  float upTone = perceptualTone(vUv + vec2(0.0, brushStep.y));
+  float leftTone = perceptualTone(vUv - vec2(stepSize.x, 0.0));
+  float rightTone = perceptualTone(vUv + vec2(stepSize.x, 0.0));
+  float downTone = perceptualTone(vUv - vec2(0.0, stepSize.y));
+  float upTone = perceptualTone(vUv + vec2(0.0, stepSize.y));
   float highTone = max(max(leftTone, rightTone), max(downTone, upTone));
   float lowTone = min(min(leftTone, rightTone), min(downTone, upTone));
   float toneJump = max(highTone - centerTone, centerTone - lowTone);
-  float toneEdge = smoothstep(0.082, 0.26, toneJump);
+  float toneEdge = smoothstep(0.13, 0.32, toneJump);
 
-  float centerDepth = linearDepth(vUv);
-  float leftDepth = linearDepth(vUv - vec2(brushStep.x, 0.0));
-  float rightDepth = linearDepth(vUv + vec2(brushStep.x, 0.0));
-  float downDepth = linearDepth(vUv - vec2(0.0, brushStep.y));
-  float upDepth = linearDepth(vUv + vec2(0.0, brushStep.y));
-  float depthJump = abs(leftDepth + rightDepth + downDepth + upDepth - 4.0 * centerDepth)
-    / max(centerDepth, 1.0);
-  float depthEdge = smoothstep(0.055, 0.23, depthJump * 1.25);
-
-  vec2 paperPosition = gl_FragCoord.xy / max(1.0, uPixelRatio);
-  float brushField = fbm(vUv * vec2(uAspect, 1.0) * vec2(31.0, 43.0) + vec2(4.2, 1.7));
-  float dryBreak = smoothstep(0.30, 0.54, brushField);
-  float tooth = valueNoise(paperPosition * 0.45 + vec2(3.1, 8.4));
-  float fiber = fbm(paperPosition * vec2(0.027, 0.145) + vec2(9.3, 2.4));
-  float wash = fbm(paperPosition * vec2(0.0034, 0.0062) + vec2(1.8, 6.1));
-
-  float edge = max(depthEdge, toneEdge * 0.72);
-  edge *= mix(0.58, 1.0, dryBreak);
-  edge *= 0.84 + tooth * 0.30;
-  float linePresence = smoothstep(0.30, 0.63, edge * mix(0.34, 1.32, weightNorm));
-  float inkAmount = linePresence * mix(0.78, 0.98, dryBreak) * smoothstep(0.0, 0.12, weightNorm);
+  float edge = max(depthEdge, toneEdge * 0.42);
+  float dryBreak = smoothstep(0.25, 0.42, valueNoise(vUv * vec2(uAspect, 1.0) * vec2(41.0, 57.0) + vec2(4.2, 1.7)));
+  edge *= mix(0.82, 1.0, dryBreak);
+  float inkAmount = smoothstep(0.26, 0.62, edge * mix(0.42, 1.25, weightNorm));
+  inkAmount *= smoothstep(0.0, 0.08, weightNorm);
+  inkAmount *= mix(0.72, 0.95, wobble);
 
   vec3 color = texture2D(tColor, vUv).rgb;
-  float grain = (tooth - 0.5) * 0.48 + (fiber - 0.5) * 0.38 + (wash - 0.5) * 0.30;
-  color *= 1.0 + grain * clamp(uPaperGrain, 0.0, 1.5) * 0.15;
-  color = mix(color, uPaper, 0.025 + (0.5 - centerTone) * 0.012);
-  color = mix(color, uInk, inkAmount);
-
-  float vignette = smoothstep(0.58, 1.18, length((vUv - 0.5) * vec2(uAspect * 0.72, 1.0)));
-  color = mix(color, uInk, vignette * 0.035);
+  vec2 paperPosition = gl_FragCoord.xy / max(1.0, uPixelRatio);
+  float tooth = valueNoise(paperPosition * 0.85 + vec2(3.1, 8.4));
+  float fiber = fbm(paperPosition * vec2(0.024, 0.12) + vec2(9.3, 2.4));
+  float grain = (tooth - 0.5) * 0.55 + (fiber - 0.5) * 0.35;
+  float paperAmount = clamp(uPaperGrain, 0.0, 1.5);
+  color *= 1.0 + grain * paperAmount * 0.07;
+  color = mix(color, uPaper, paperAmount * 0.02);
+  color = mix(color, uInk, clamp(inkAmount, 0.0, 0.95));
 
   gl_FragColor = vec4(color, 1.0);
   ${OUTPUT_GLSL}

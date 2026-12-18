@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- docs/shader-preview.md
 /shader-preview:
-  en: ae278a3e27b492cc
-  zh: feb9d76303ed0269
+  en: 98e0a900024c2811
+  zh: 900e0df23cb9f873
 /shader-preview/entry-and-scope:
   en: 4f902e36bfbc9354
-  zh: 4e9c4ca9ba6adbf9
+  zh: bf89d7886e5697f1
 /shader-preview/scene-elements:
-  en: c9c5be74c3121b89
-  zh: b8d5d0819ca49281
+  en: 826ed865351a90cb
+  zh: 4351ad4b7a20ee86
 /shader-preview/controls:
-  en: 79e0d1a9300dd76c
-  zh: 792df6a0ce85ffb5
+  en: a654995e0321b58d
+  zh: a0726c1be37feed2
 /shader-preview/code-map:
-  en: c7eaa22c702eefc2
-  zh: eec01c79d8db97a3
+  en: 519cbe466b5e9cbb
+  zh: e8d263ac6d651093
 /shader-preview/verification-and-limits:
-  en: 2a8152e2b85a7b7c
-  zh: 31024e09ecf6bae2
+  en: d921a32bcb0c7130
+  zh: efb94cfabe89375c

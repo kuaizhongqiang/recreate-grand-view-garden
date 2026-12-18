@@ -1,5 +1,5 @@
 /**
- * @typedef {'wind' | 'waves' | 'clouds' | 'lineWeight' | 'paperGrain'} ShaderControlKey
+ * @typedef {'wind' | 'waves' | 'clouds' | 'shadowStrength' | 'lineWeight' | 'paperGrain'} ShaderControlKey
  * @typedef {{ key: ShaderControlKey, label: string, min: number, max: number, step: number, defaultValue: number }} ShaderControlDefinition
  */
 
@@ -8,8 +8,9 @@ export const SHADER_CONTROL_DEFINITIONS = Object.freeze([
   { key: 'wind', label: '风力', min: 0, max: 1.5, step: 0.05, defaultValue: 0.65 },
   { key: 'waves', label: '水波', min: 0, max: 1.8, step: 0.05, defaultValue: 0.85 },
   { key: 'clouds', label: '云量', min: 0, max: 1.5, step: 0.05, defaultValue: 0.95 },
-  { key: 'lineWeight', label: '墨线', min: 0, max: 1.5, step: 0.05, defaultValue: 0.9 },
-  { key: 'paperGrain', label: '纸纹', min: 0, max: 1.5, step: 0.05, defaultValue: 1 },
+  { key: 'shadowStrength', label: '阴影', min: 0, max: 1, step: 0.05, defaultValue: 1 },
+  { key: 'lineWeight', label: '墨线', min: 0, max: 1.5, step: 0.05, defaultValue: 0.55 },
+  { key: 'paperGrain', label: '纸纹', min: 0, max: 1.5, step: 0.05, defaultValue: 0.2 },
 ]);
 
 /** @type {Readonly<Record<ShaderControlKey, number>>} */
