@@ -10,11 +10,34 @@ import {
 export { REPOSITORY_ROOT };
 
 export const REQUIRED_CHECKS = ['bilingual-docs', 'repository-policy'];
-export const REQUIRED_SKILLS = ['bilingual-docs', 'repo-management'];
+export const REQUIRED_SKILLS = ['bilingual-docs', 'repo-management', 'blender-modeling'];
 export const SKILL_ANCHORS = {
   'bilingual-docs': 'bilingual-documentation',
   'repo-management': 'repository-management',
+  'blender-modeling': 'blender-modeling',
 };
+export const REQUIRED_WEB_FILES = [
+  'index.html',
+  'vite.config.ts',
+  'tsconfig.json',
+  'src/main.ts',
+  'src/viewport.js',
+  'src/styles.css',
+  'package-lock.json',
+];
+export const REQUIRED_SCRIPTS = [
+  'dev',
+  'build',
+  'preview',
+  'typecheck',
+  'check',
+  'check:docs',
+  'check:repo',
+  'i18n:record',
+  'test',
+];
+export const REQUIRED_RUNTIME_DEPENDENCIES = ['three'];
+export const REQUIRED_DEV_DEPENDENCIES = ['vite', 'typescript', '@types/three'];
 export const REQUIRED_FILES = [
   'README.md',
   'README.zh.md',
@@ -222,6 +245,26 @@ function readWorkflowJobIds(workflow) {
 }
 
 /**
+ * Return the lines belonging to one indented job below `jobs:`.
+ * @param {string} workflow
+ * @param {string} jobId
+ * @returns {string}
+ */
+function readWorkflowJob(workflow, jobId) {
+  const lines = workflow.replace(/\r\n?/g, '\n').split('\n');
+  const start = lines.findIndex((line) => new RegExp(`^  ${jobId}:\\s*$`).test(line));
+  if (start === -1) return '';
+  let end = lines.length;
+  for (let index = start + 1; index < lines.length; index += 1) {
+    if (/^(?:\S| {2}[A-Za-z0-9_-]+:\s*$)/.test(lines[index])) {
+      end = index;
+      break;
+    }
+  }
+  return lines.slice(start + 1, end).join('\n');
+}
+
+/**
  * Validate the files that make the repository policy operational.
  * @param {string} [root]
  * @returns {string[]}
@@ -237,6 +280,12 @@ export function validateRepository(root = REPOSITORY_ROOT) {
     }
   }
 
+  for (const relativePath of REQUIRED_WEB_FILES) {
+    if (!exists(relativePath) || fs.statSync(path.join(root, relativePath)).size === 0) {
+      errors.push(`Missing required web scaffold file: ${relativePath}`);
+    }
+  }
+
   if (exists('package.json')) {
     try {
       const packageJson = JSON.parse(read('package.json'));
@@ -244,9 +293,22 @@ export function validateRepository(root = REPOSITORY_ROOT) {
       if (packageJson.private !== true) {
         errors.push('package.json must stay private to prevent accidental npm publication.');
       }
-      for (const scriptName of ['check', 'check:docs', 'check:repo', 'i18n:record', 'test']) {
+      if (typeof packageJson.engines?.node !== 'string') {
+        errors.push('package.json must declare its Node.js engine requirement.');
+      }
+      for (const scriptName of REQUIRED_SCRIPTS) {
         if (typeof packageJson.scripts?.[scriptName] !== 'string') {
           errors.push(`package.json is missing the "${scriptName}" script.`);
+        }
+      }
+      for (const dependency of REQUIRED_RUNTIME_DEPENDENCIES) {
+        if (typeof packageJson.dependencies?.[dependency] !== 'string') {
+          errors.push(`package.json must declare the runtime dependency "${dependency}".`);
+        }
+      }
+      for (const dependency of REQUIRED_DEV_DEPENDENCIES) {
+        if (typeof packageJson.devDependencies?.[dependency] !== 'string') {
+          errors.push(`package.json must declare the development dependency "${dependency}".`);
         }
       }
       if (HAN_PATTERN.test(packageJson.description ?? '')) {
@@ -295,8 +357,15 @@ export function validateRepository(root = REPOSITORY_ROOT) {
     if (!/^permissions:\s*\n\s{2}contents:\s*read\s*$/m.test(workflow)) {
       errors.push('The Repository Gate workflow must declare top-level read-only permissions for contents.');
     }
-    if (!/^\s*run:\s*node --test\s*$/m.test(workflow)) {
-      errors.push('The Repository Gate workflow must run the validator test suite.');
+    const policyJob = readWorkflowJob(workflow, 'repository-policy');
+    if (!/^\s*run:\s*npm ci\s*$/m.test(policyJob)) {
+      errors.push('The repository-policy job must install locked dependencies with "npm ci".');
+    }
+    if (!/^\s*run:\s*node --test\s*$/m.test(policyJob)) {
+      errors.push('The repository-policy job must run the validator test suite.');
+    }
+    if (!/^\s*run:\s*npm run build\s*$/m.test(policyJob)) {
+      errors.push('The repository-policy job must verify the application build with "npm run build".');
     }
 
     for (const match of workflow.matchAll(/^\s*(?:-\s*)?uses:\s*([^\s#]+)/gm)) {

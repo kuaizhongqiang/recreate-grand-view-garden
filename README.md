@@ -2,20 +2,23 @@
 
 English | [中文](README.zh.md)
 
-An open-source project recreating the Grand View Garden from *Dream of the Red Chamber* with Three.js, exploring ink-wash 3D and cel-shaded art direction.
+An open-source project recreating the Grand View Garden from *Dream of the Red Chamber* with Three.js, exploring ink-wash 3D and cel-shaded art direction. The web application runs on Vite with TypeScript, JavaScript, CSS, and HTML; Blender is the agent-facing modeling intermediary.
 
 ## Project Status
 
-- Current stage: preparation and repository foundation work. The planning documents are still being written.
-- Initial direction: build 3D scenes with Three.js, using ink-wash 3D and cel-shaded art direction.
-- This repository does not yet contain a runnable 3D scene, an approved planning baseline, or a published release.
+- Current stage: repository governance, collaboration infrastructure, and a minimal web scaffold are in place. The planning documents are still being written.
+- The scaffold supplies an empty Three.js viewport and a neutral placeholder note. It does not yet contain a playable 3D scene, garden models, an approved planning baseline, or a published release.
+- Confirmed web stack: Vite + TypeScript + JavaScript + CSS + HTML.
+- Modeling workflow: Blender is the agent-facing intermediary. No `.blend` sources or exported models have been committed yet.
 - Human-facing documentation uses paired files (`.md`, `.zh.md`, `.i18n.yaml`). Agent-facing files in `AGENTS.md` and `.agents/` are English-only. The project uses the MIT License.
 
-## Initial Direction
+## Technology Direction
 
 | Topic | Current convention | Status |
 | --- | --- | --- |
-| 3D scenes | Three.js | Initial technology choice; not implemented |
+| Web application | Vite + TypeScript + JavaScript + CSS + HTML | Confirmed stack; minimal scaffold in place |
+| 3D runtime | Three.js | Initial runtime direction; installed and wired to an empty viewport |
+| 3D modeling | Blender as the agent-facing intermediary | Project skill and workflow documented; no assets yet |
 | Art direction | Ink-wash 3D and cel-shaded rendering | Initial direction; not finalized |
 | Documentation language | Human docs: `.md` + `.zh.md` + `.i18n.yaml`; agent files: English-only | In effect |
 | Open-source license | MIT | In effect |
@@ -28,23 +31,27 @@ The planning documents are not finished. Until a planning baseline is reviewed a
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to raise issues, submit changes, and pass the gates.
 - [GOVERNANCE.md](GOVERNANCE.md): branch model, review requirements, merge rules, and how to change them.
 - [SECURITY.md](SECURITY.md): how to report security problems privately.
+- [Development guide](docs/development.md): local commands, the web scaffold, dependencies, and the Blender workflow.
 - [Bilingual documentation contract](docs/i18n/README.md): the three-file pairing model, language switchers, structural parity, and consistency records.
 - [Bilingual documentation skill](.agents/skills/bilingual-docs/SKILL.md): a pointer-only entry that routes agents to `AGENTS.md`; it contains no independent rules.
 - [Repository management skill](.agents/skills/repo-management/SKILL.md): a pointer-only entry that routes agents to `AGENTS.md`; it contains no independent rules.
-- [Repository Gate workflow](.github/workflows/repository-gate.yml): automated bilingual pairing and policy checks on pull requests and `main`.
+- [Blender modeling skill](.agents/skills/blender-modeling/SKILL.md): a pointer-only entry to the Blender modeling rules in `AGENTS.md`.
+- [Repository Gate workflow](.github/workflows/repository-gate.yml): automated bilingual pairing, policy, test, and build checks on pull requests and `main`.
 - [PR template](.github/PULL_REQUEST_TEMPLATE.md) and [issue forms](.github/ISSUE_TEMPLATE/config.yml): context required for every collaboration.
 - [MIT License](LICENSE): the legal terms that apply to this project.
 
-## Local Checks
+## Local Development
 
-The repository currently contains only governance and validation tooling, with no runtime dependencies to install. Node.js 22 or newer is required:
+Node.js 22.12 or newer is required. Install the locked dependencies and start the Vite development server:
 
 ```text
-npm test
-npm run check
+npm ci
+npm run dev
 ```
 
-`npm test` runs the validator test suite. `npm run check` validates the bilingual pairing corpus, the English agent handbook and pointer-only skill rule, and the required repository policy files. After editing a translated document, bring both sides into agreement, run `npm run i18n:record -- <source.md>`, then run the checks again. See the [bilingual documentation contract](docs/i18n/README.md).
+`npm run build` typechecks and writes production assets to `dist/`; `npm run preview` serves that build. `npm test` runs the validator suite, and `npm run check` runs the TypeScript, bilingual pairing, and repository policy checks. See the [development guide](docs/development.md) for the dependency list and Blender workflow.
+
+The page is intentionally minimal: it contains only a neutral placeholder note and an empty Three.js viewport. No scene content has been implemented.
 
 ## Contributing
 

@@ -13,15 +13,29 @@
 
 ## 本地环境
 
-本阶段只需要 Git、GitHub CLI（可选，用于 Issue/PR 操作）与 Node.js 22 或更高版本。校验脚本只使用 Node.js 内置模块，无需安装依赖，也没有可运行的 3D 应用。
+Web 开发需要 Git、Node.js 22.12 或更高版本与 npm。GitHub CLI 用于 Issue 与 Pull Request 操作，属于可选项。只有在制作模型时才需要 Blender；Web 脚手架无需 Blender 即可运行。
 
 ```text
 node --version
+npm ci
+npm run dev
+```
+
+构建或预览生产包：
+
+```text
+npm run build
+npm run preview
+```
+
+运行校验：
+
+```text
 npm test
 npm run check
 ```
 
-如果只需要检查一类规则，可分别运行 `npm run check:docs` 或 `npm run check:repo`。
+`npm run check` 会运行 TypeScript 检查、双语文档检查与仓库策略检查。只检查一类规则时，可运行 `npm run check:docs` 或 `npm run check:repo`；只做 TypeScript 检查时运行 `npm run typecheck`。当前页面只包含中性占位说明与空的 Three.js 视口。文件结构、依赖与 Blender 工作流见[开发指南](docs/development.zh.md)。
 
 ## 提交流程
 
@@ -41,7 +55,7 @@ npm run check
 ```
 
 - `type` 使用 `docs`、`feat`、`fix`、`chore`、`ci`、`test`、`refactor` 或 `revert`。
-- `scope` 可选；当前可使用 `repo`、`docs`、`skills`、`ci`，未来按模块补充。
+- `scope` 可选；当前可使用 `repo`、`docs`、`skills`、`ci`、`web` 与 `blender`，未来按模块补充。
 - 摘要清楚说明结果，中英文均可；破坏性变更用 `!` 并在正文说明迁移方式。
 
 仓库只启用压缩合并，因此 PR 标题会成为最终提交标题，必须清晰并符合上述格式。
@@ -56,7 +70,7 @@ npm run check
 
 ## 素材与许可
 
-只提交原创、公有领域、明确兼容本仓库 MIT 许可证或已获适当授权的内容。每个新增素材应在对应 PR 中记录来源、作者、许可证和改动；若后续建立素材清单，还必须登记到清单中。禁止提交来源不明的贴图、字体、音乐、扫描模型、影视截图或从其他游戏中提取的资源。新增依赖前说明必要性、许可证与维护情况，不要为了小功能引入庞大依赖。
+只提交原创、公有领域、明确兼容本仓库 MIT 许可证或已获适当授权的内容。每个新增素材应在对应 PR 中记录来源、作者、许可证和改动；若后续建立素材清单，还必须登记到清单中。禁止提交来源不明的贴图、字体、音乐、扫描模型、影视截图或从其他游戏中提取的资源。Blender 源文件与导出文件也属于素材：请记录其来源、作者、许可证、改动与所用 Blender 版本。新增依赖前说明必要性、许可证与维护情况，不要为了小功能引入庞大依赖。
 
 ## 审查与合并
 

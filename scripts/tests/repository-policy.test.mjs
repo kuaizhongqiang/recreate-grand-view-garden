@@ -16,6 +16,10 @@ const POINTER_SOURCE = fs.readFileSync(
   path.join(REPOSITORY_ROOT, '.agents/skills/bilingual-docs/SKILL.md'),
   'utf8',
 );
+const BLENDER_POINTER_SOURCE = fs.readFileSync(
+  path.join(REPOSITORY_ROOT, '.agents/skills/blender-modeling/SKILL.md'),
+  'utf8',
+);
 
 function copyRepository(t) {
   const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'gvg-policy-'));
@@ -39,6 +43,50 @@ test('a missing required governance file is reported', (t) => {
   const root = copyRepository(t);
   fs.rmSync(path.join(root, '.github/CODEOWNERS'));
   assert.ok(validateRepository(root).includes('Missing required repository file: .github/CODEOWNERS'));
+});
+
+test('a missing web scaffold file or build script is reported', (t) => {
+  const root = copyRepository(t);
+  fs.rmSync(path.join(root, 'src/viewport.js'));
+  let errors = validateRepository(root);
+  assert.ok(errors.includes('Missing required web scaffold file: src/viewport.js'));
+
+  const scriptRoot = copyRepository(t);
+  const packagePath = path.join(scriptRoot, 'package.json');
+  const packageJson = JSON.parse(fs.readFileSync(packagePath, 'utf8'));
+  delete packageJson.scripts.build;
+  fs.writeFileSync(packagePath, `${JSON.stringify(packageJson, null, 2)}\n`);
+  errors = validateRepository(scriptRoot);
+  assert.ok(errors.includes('package.json is missing the "build" script.'));
+});
+
+test('required runtime and development dependencies cannot be removed', (t) => {
+  const root = copyRepository(t);
+  const packagePath = path.join(root, 'package.json');
+  const packageJson = JSON.parse(fs.readFileSync(packagePath, 'utf8'));
+  delete packageJson.dependencies.three;
+  delete packageJson.devDependencies.vite;
+  fs.writeFileSync(packagePath, `${JSON.stringify(packageJson, null, 2)}\n`);
+  const errors = validateRepository(root);
+  assert.ok(errors.includes('package.json must declare the runtime dependency "three".'));
+  assert.ok(errors.includes('package.json must declare the development dependency "vite".'));
+});
+
+test('the repository-policy job installs locked dependencies and builds the app', (t) => {
+  const root = copyRepository(t);
+  const workflowPath = path.join(root, '.github/workflows/repository-gate.yml');
+  const workflow = fs
+    .readFileSync(workflowPath, 'utf8')
+    .replace('        run: npm ci\n', '')
+    .replace('        run: npm run build\n', '');
+  fs.writeFileSync(workflowPath, workflow);
+  const errors = validateRepository(root);
+  assert.ok(
+    errors.includes('The repository-policy job must install locked dependencies with "npm ci".'),
+  );
+  assert.ok(
+    errors.includes('The repository-policy job must verify the application build with "npm run build".'),
+  );
 });
 
 test('AGENTS.md rejects Chinese prose but allows Chinese inside inline code and fenced examples', (t) => {
@@ -70,6 +118,37 @@ test('a nested AGENTS.md and extra files under .agents are rejected', (t) => {
 
 test('skill pointers are valid complete pointers', () => {
   assert.deepEqual(validateSkillPointer(POINTER_SOURCE, 'bilingual-docs', AGENT_ANCHORS), []);
+  assert.deepEqual(validateSkillPointer(BLENDER_POINTER_SOURCE, 'blender-modeling', AGENT_ANCHORS), []);
+});
+
+test('the Blender skill pointer and its handbook section are required', (t) => {
+  const root = copyRepository(t);
+  fs.rmSync(path.join(root, '.agents/skills/blender-modeling/SKILL.md'));
+  let errors = validateRepository(root);
+  assert.ok(
+    errors.includes('Missing required project skill pointer: .agents/skills/blender-modeling/SKILL.md'),
+  );
+
+  const wrongAnchorRoot = copyRepository(t);
+  fs.writeFileSync(
+    path.join(wrongAnchorRoot, '.agents/skills/blender-modeling/SKILL.md'),
+    BLENDER_POINTER_SOURCE.replace('#blender-modeling', '#repository-management'),
+  );
+  errors = validateRepository(wrongAnchorRoot);
+  assert.ok(errors.some((error) => error.includes('"blender-modeling" must point to "#blender-modeling"')));
+
+  const missingSectionRoot = copyRepository(t);
+  const agentsPath = path.join(missingSectionRoot, 'AGENTS.md');
+  fs.writeFileSync(
+    agentsPath,
+    fs.readFileSync(agentsPath, 'utf8').replace('## Blender modeling', '## Blender authoring'),
+  );
+  errors = validateRepository(missingSectionRoot);
+  assert.ok(
+    errors.some((error) =>
+      error.includes('missing required H2 section for the "blender-modeling" pointer (#blender-modeling)'),
+    ),
+  );
 });
 
 test('a skill pointer rejects extra instructions, a wrong target anchor, and Chinese text', () => {

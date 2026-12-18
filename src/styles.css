@@ -1,0 +1,52 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1c1b18;
+  background: #e9e5dc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+  overflow: hidden;
+}
+
+.scaffold {
+  position: relative;
+}
+
+.scaffold__stage {
+  position: absolute;
+  inset: 0;
+}
+
+.scaffold__stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scaffold__note {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 1.5rem;
+  margin: 0;
+  padding: 0 1rem;
+  color: #504d45;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}

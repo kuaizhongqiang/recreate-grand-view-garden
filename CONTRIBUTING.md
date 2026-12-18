@@ -13,15 +13,29 @@ Thank you for helping the Grand View Garden project build solid repository found
 
 ## Local Setup
 
-At this stage you only need Git, the GitHub CLI (optional, for issue and PR operations), and Node.js 22 or newer. The validators use only Node.js built-in modules, so there are no dependencies to install, and there is no runnable 3D application yet.
+Web development requires Git, Node.js 22.12 or newer, and npm. The GitHub CLI is optional for issue and pull request operations. Blender is needed only when authoring models; the web scaffold runs without it.
 
 ```text
 node --version
+npm ci
+npm run dev
+```
+
+Build or preview the production bundle:
+
+```text
+npm run build
+npm run preview
+```
+
+Run verification:
+
+```text
 npm test
 npm run check
 ```
 
-To check one rule family only, run `npm run check:docs` or `npm run check:repo`.
+`npm run check` runs the TypeScript check, bilingual documentation check, and repository policy check. To check one rule family only, run `npm run check:docs` or `npm run check:repo`; run `npm run typecheck` for TypeScript alone. The current page contains only a neutral placeholder note and an empty Three.js viewport. See the [development guide](docs/development.md) for the file layout, dependencies, and Blender workflow.
 
 ## Change Workflow
 
@@ -41,7 +55,7 @@ Commit messages and the final PR title follow Conventional Commits:
 ```
 
 - `type` is `docs`, `feat`, `fix`, `chore`, `ci`, `test`, `refactor`, or `revert`.
-- `scope` is optional; current scopes include `repo`, `docs`, `skills`, and `ci`, with future scopes added per module.
+- `scope` is optional; current scopes include `repo`, `docs`, `skills`, `ci`, `web`, and `blender`, with future scopes added per module.
 - The summary states the outcome clearly and may be written in Chinese or English. Mark breaking changes with `!` and explain migration in the body.
 
 The repository uses squash merging only, so the PR title becomes the final commit subject and must be clear and follow this format.
@@ -56,7 +70,7 @@ After both language sides agree, run `npm run i18n:record -- <source.md>`, then 
 
 ## Assets and Licensing
 
-Submit only original, public-domain, clearly MIT-compatible, or otherwise properly licensed content. Every new asset must record its source, author, license, and modifications in the PR; once an asset manifest exists, it must also be registered there. Never submit textures, fonts, music, scanned models, film stills, or extracted game assets of unknown origin. Before adding a dependency, explain its necessity, license, and maintenance status; avoid large dependencies for small features.
+Submit only original, public-domain, clearly MIT-compatible, or otherwise properly licensed content. Every new asset must record its source, author, license, and modifications in the PR; once an asset manifest exists, it must also be registered there. Never submit textures, fonts, music, scanned models, film stills, or extracted game assets of unknown origin. Blender source files and exports are assets: record their source, author, license, modifications, and the Blender version used. Before adding a dependency, explain its necessity, license, and maintenance status; avoid large dependencies for small features.
 
 ## Review and Merge
 

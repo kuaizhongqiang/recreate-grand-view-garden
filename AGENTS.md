@@ -5,8 +5,10 @@ This is the single agent handbook for `kuaizhongqiang/recreate-grand-view-garden
 ## Project context
 
 - The project is an open-source recreation of the Grand View Garden from *Dream of the Red Chamber* as 3D scenes.
-- Initial technology direction: Three.js. Initial art direction: ink-wash 3D and cel-shaded rendering. Both are directions, not implemented features.
-- Current stage: repository governance and collaboration infrastructure are in place; formal planning documents are not finished. Do not present unconfirmed roadmaps, scene lists, architectural layouts, character designs, numbers, or art specifications as settled decisions.
+- Confirmed web stack: Vite + TypeScript + JavaScript + CSS + HTML. The minimal scaffold renders only an empty Three.js viewport and a neutral placeholder note.
+- Blender is the agent-facing intermediary for 3D modeling. The `blender-modeling` project skill and its handbook section are in place, but no `.blend` sources, exported models, or garden scenes have been implemented.
+- Three.js remains the initial 3D runtime direction and is installed in the scaffold. Initial art direction remains ink-wash 3D and cel-shaded rendering. Neither the scaffold nor its neutral placeholder colors finalize scene content, UI design, localization, or art direction.
+- Current stage: repository governance, collaboration infrastructure, and the minimal web scaffold are in place; formal planning documents are not finished. Do not present unconfirmed roadmaps, scene lists, architectural layouts, character designs, numbers, or art specifications as settled decisions.
 - Repository: `kuaizhongqiang/recreate-grand-view-garden`; visibility: public; default branch: `main`; license: MIT.
 - Human-facing entry points are [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [SECURITY.md](SECURITY.md), and [README.md](README.md). Their Chinese counterparts use the `.zh.md` suffix. Read the relevant human-facing rules before changing repository process or gates.
 
@@ -42,6 +44,56 @@ This is the single agent handbook for `kuaizhongqiang/recreate-grand-view-garden
 7. Push the branch and open a PR with both Chinese and English summaries, `Closes #<number>`, real verification evidence, and the documentation, asset, and bypass checklists from the PR template. Keep it Draft while work is incomplete.
 8. Address review discussions, push fixes, and re-request review. Merge only when the gates in [Repository management](#repository-management) and the applicable authorization are satisfied.
 9. After merge, verify the merged state, linked issue, branch cleanup, and the `Repository Gate` run on `main`.
+
+## Web scaffold
+
+The user-selected implementation stack is Vite + TypeScript + JavaScript + CSS + HTML. Three.js remains the initial 3D runtime direction and is wired to the empty scaffold viewport.
+
+- `index.html` is the document shell and placeholder note.
+- `src/main.ts` is the TypeScript entry point. It imports the styles and calls the JavaScript viewport module.
+- `src/viewport.js` is plain JavaScript with JSDoc types. It mounts an empty Three.js scene, camera, and renderer. Do not remove it from typechecking: `tsconfig.json` keeps `allowJs` and `checkJs` enabled.
+- `src/styles.css` contains neutral layout styles only, not an approved visual style.
+- `vite.config.ts` configures the build; `tsconfig.json` configures TypeScript and JavaScript checking.
+- `blender/` is reserved for editable Blender sources; `public/models/` is reserved for runtime model exports served by Vite. Both currently contain only placeholders.
+
+Use the locked dependency graph and these commands:
+
+```text
+npm ci
+npm run dev
+npm run build
+npm run typecheck
+npm run preview
+npm test
+npm run check
+```
+
+`npm ci` requires Node.js 22.12.0 or newer and installs from `package-lock.json`. Run `npm install` only when intentionally changing dependencies, then commit the updated lockfile. `three` is the runtime dependency; `vite`, `typescript`, and `@types/three` are development dependencies. Explain the need, license, maintenance status, and bundle or security impact of any dependency change in its pull request.
+
+`npm run build` typechecks before Vite writes `dist/`. `npm run check` typechecks and runs the documentation and policy validators. Do not add scene content, garden geometry, final art styling, deployment configuration, or UI localization to scaffold maintenance without a scoped request. Keep the placeholder neutral and the viewport empty until such work is authorized. The `repository-policy` job in CI must install locked dependencies and verify the production build.
+
+## Blender modeling
+
+Blender is the agent-facing intermediary for 3D modeling. Editable sources belong under `blender/`; reviewed runtime exports belong under `public/models/`. Use glTF 2.0 binary (`.glb`) as the default web handoff format unless the user approves another format. These locations and the default format are scaffold conventions, not an approved asset list, scene design, or art specification. No model content is requested yet: do not add demonstration or test assets to the repository just to exercise this skill.
+
+### Tooling, inspection, and safety
+
+- In DeepSeek Harness, live Blender access uses the `mcp__blender__*` tools together with `blender_status` and `blender_launch`. Check the supervisor status and `mcp__blender__get_addon_status` before attempting edits. If the add-on socket is closed, the MCP tools cannot modify Blender; report the blocker or launch only when the modeling task authorizes it. A local Blender executable responding to `--version` does not mean the live bridge is connected.
+- Start read-only. Use `mcp__blender__get_scene_info` for file, object, transform, material, mesh, and rig facts, and `mcp__blender__look` to inspect the viewport or rendered views. Establish the open file and visual baseline before changing anything.
+- `mcp__blender__execute_blender_code` runs `bpy` in the live Blender process with the host user's permissions. Work in small named steps, print the facts you need, and never run unreviewed destructive code. Do not overwrite an unrelated or unsaved scene, close the application, or write outside the authorized asset paths. If the open scene is not the intended target, stop and ask before replacing it.
+- `mcp__blender__generate_3d` and `mcp__blender__generate_gaussian_world` can consume user credits. Use either only with explicit approval for that generator and task; never use them as a setup shortcut. `mcp__blender__search_assets` and `mcp__blender__import_asset` require a license and provenance review before any imported asset is committed.
+- A local `blender --background` invocation may be used for non-interactive diagnostics or to test an export script when live MCP access is unavailable. It does not replace visual inspection of the actual model. Do not edit the user's open scene through a second process.
+
+### Modeling and verification loop
+
+1. Read the linked issue, set concrete acceptance checks, and state unverified assumptions such as unknown dimensions. Do not invent approved architectural measurements, character anatomy, scene lists, or art specifications.
+2. After inspection, make one scoped change at a time. Prefer named collections, objects, and materials over anonymous scene clutter. Refresh the view layer before reading transforms or dimensions. Use document-supported proportions or explicitly label scale as unverified.
+3. After each meaningful change, re-read scene data and inspect rendered views from relevant angles with `mcp__blender__look`. Check silhouette, proportions, floating or interpenetrating parts, camera framing, and lighting. A successful script call or non-empty mesh count is not proof that the model looks correct.
+4. Save the editable source inside the repository as `blender/<asset>/<asset>.blend`. When geometry or revisions are produced through scripts, keep the reproducible `.py` source alongside it and record any manual steps. Use `.blend` as the source of truth, not an export or screenshot.
+5. For a scoped asset handoff, export only the reviewed model with Blender's glTF 2.0 exporter to `public/models/<asset>.glb`. Query operator properties and render-engine identifiers instead of assuming them across Blender versions. Confirm the operator returns `FINISHED`, the export exists and is non-empty, and a clean re-import preserves the intended object names, extents, and materials. Inspect the exported result before calling it web-ready.
+6. Record provenance in the pull request or the asset manifest once one exists: source `.blend`, scripts, exported files, author, license (project content is MIT unless a compatible source says otherwise), modifications, Blender version, and verification evidence. Never commit unlicensed third-party assets or generated downloads.
+
+The complete human-facing summary is in [docs/development.md](docs/development.md). This section is the only agent-facing source of Blender procedure; the project skill is a pointer to it.
 
 ## Bilingual documentation
 
@@ -306,7 +358,8 @@ Do not publish unfixed vulnerability details or secrets in an issue, PR, comment
 - [ ] Human docs exist as `.md`, `.zh.md`, and `.i18n.yaml`; both sides are semantically aligned, structurally mirrored, and linked with the correct locales.
 - [ ] Records were regenerated with `npm run i18n:record -- <source>` after both sides changed.
 - [ ] `AGENTS.md` remains the only agent manual; `.agents/` files are English pointer-only stubs with no reference files.
-- [ ] `npm test` and `npm run check` pass; new validator behavior has passing and failing tests.
+- [ ] The pointer-only `blender-modeling` skill resolves to the `Blender modeling` section; web scaffold files and required package dependencies remain present.
+- [ ] `npm test`, `npm run check`, and `npm run build` pass; new validator behavior has passing and failing tests.
 - [ ] PR body includes both summaries, linked issue, verification evidence, doc/asset confirmations, and any bypass record.
 - [ ] PR and `main` Repository Gate runs were checked, the merge was verified, and local branches were cleaned up.
 

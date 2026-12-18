@@ -41,7 +41,11 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      - name: Install locked dependencies
+        run: npm ci
       - name: Run validator unit tests
         run: node --test
-      - name: Validate repository policy
-        run: node scripts/check-repository-policy.mjs
+      - name: Build application
+        run: npm run build
+      - name: Check types, documentation, and repository policy
+        run: npm run check
