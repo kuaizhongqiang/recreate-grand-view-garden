@@ -35,10 +35,12 @@ const OUTPUT_GLSL = /* glsl */ `
 `;
 
 /**
- * One orthographic depth map from the art-directed key light. Receiving
- * materials compare against it with a hard step, so occluded areas become the
- * material's dark cel tone rather than a soft darkening gradient. The 3x3
- * lookup only resolves the stair-stepped texel edge.
+ * One 4096 px orthographic depth map from the art-directed key light. Receiving
+ * materials run a PCSS-style soft filter: a rotated golden-spiral blocker
+ * search estimates occluder distance, then a denser penumbra filter widens with
+ * that distance and stays tight at contact. Occluded colour still resolves to
+ * the material dark cel tone, so shadow interiors stay flat colour blocks and
+ * only their boundaries receive the soft penumbra.
  */
 const SHADOW_GLSL = /* glsl */ `
 uniform mat4 uShadowMatrix;
@@ -47,6 +49,15 @@ uniform vec2 uShadowTexel;
 uniform float uShadowStrength;
 uniform float uShadowBias;
 uniform float uShadowNormalBias;
+uniform float uShadowTexelWorld;
+uniform float uShadowDepthRange;
+uniform float uShadowLightSize;
+uniform float uShadowMinRadius;
+uniform float uShadowMaxFilterTexels;
+
+float shadowInterleavedNoise(vec2 pixel) {
+  return fract(52.9829189 * fract(dot(pixel, vec2(0.06711056, 0.00583715))));
+}
 
 float celShadow(vec3 worldPosition, vec3 worldNormal, vec3 lightDirection) {
   if (uShadowStrength <= 0.001) return 1.0;
@@ -54,17 +65,52 @@ float celShadow(vec3 worldPosition, vec3 worldNormal, vec3 lightDirection) {
   vec4 shadowPosition = uShadowMatrix * vec4(offsetPosition, 1.0);
   vec3 coord = shadowPosition.xyz / shadowPosition.w;
   if (coord.x < 0.0 || coord.x > 1.0 || coord.y < 0.0 || coord.y > 1.0 || coord.z > 1.0) return 1.0;
+
   float bias = uShadowBias * (1.2 + (1.0 - abs(dot(worldNormal, lightDirection))));
-  float currentDepth = coord.z - bias;
-  float lit = 0.0;
-  for (int x = -1; x <= 1; x++) {
-    for (int y = -1; y <= 1; y++) {
-      vec2 offset = vec2(float(x), float(y)) * uShadowTexel;
-      float mapDepth = texture2D(tShadowMap, coord.xy + offset).r;
-      lit += step(currentDepth, mapDepth);
+  float receiverDepth = coord.z - bias;
+  float rotation = shadowInterleavedNoise(gl_FragCoord.xy) * 6.2831853;
+  vec2 texelSize = uShadowTexel;
+
+  // Blocker search across the widest penumbra footprint. The sunflower spiral
+  // covers the disk evenly; per-pixel rotation turns it into low-discrepancy
+  // noise instead of a visible pattern.
+  float blockerSum = 0.0;
+  float blockerCount = 0.0;
+  float centerDepth = texture2D(tShadowMap, coord.xy).r;
+  if (centerDepth < receiverDepth) {
+    blockerSum += centerDepth;
+    blockerCount += 1.0;
+  }
+  for (int i = 0; i < 20; i++) {
+    float fraction = (float(i) + 0.5) / 20.0;
+    float radius = sqrt(fraction) * uShadowMaxFilterTexels;
+    float angle = float(i) * 2.39996323 + rotation;
+    vec2 uv = coord.xy + vec2(cos(angle), sin(angle)) * (radius * texelSize);
+    float mapDepth = texture2D(tShadowMap, uv).r;
+    if (mapDepth < receiverDepth) {
+      blockerSum += mapDepth;
+      blockerCount += 1.0;
     }
   }
-  float visibility = lit / 9.0;
+  if (blockerCount < 0.5) return 1.0;
+
+  // Contact-hardening penumbra: a tight base radius plus occluder distance
+  // scaled by the key light's angular size, converted back to shadow texels.
+  float averageBlockerDepth = blockerSum / blockerCount;
+  float blockerDistance = max(receiverDepth - averageBlockerDepth, 0.0) * uShadowDepthRange;
+  float radiusWorld = uShadowMinRadius + blockerDistance * uShadowLightSize;
+  float filterRadius = clamp(radiusWorld / uShadowTexelWorld, 1.0, uShadowMaxFilterTexels);
+
+  float lit = 0.0;
+  for (int i = 0; i < 32; i++) {
+    float fraction = (float(i) + 0.5) / 32.0;
+    float radius = sqrt(fraction) * filterRadius;
+    float angle = float(i) * 2.39996323 + rotation + 1.61803399;
+    vec2 uv = coord.xy + vec2(cos(angle), sin(angle)) * (radius * texelSize);
+    float mapDepth = texture2D(tShadowMap, uv).r;
+    lit += step(receiverDepth, mapDepth);
+  }
+  float visibility = lit / 32.0;
   return mix(1.0, visibility, clamp(uShadowStrength, 0.0, 1.0));
 }
 `;

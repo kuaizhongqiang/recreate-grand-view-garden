@@ -12,11 +12,22 @@ import {
   type WebGLRenderer,
 } from 'three';
 
-export const SHADOW_MAP_SIZE = 2048;
+export const SHADOW_MAP_SIZE = 4096;
 
-const SHADOW_EXTENT = 30;
+const SHADOW_EXTENT = 28;
 const SHADOW_DISTANCE = 55;
+const SHADOW_NEAR = 1;
+const SHADOW_FAR = 110;
+const SHADOW_DEPTH_RANGE = SHADOW_FAR - SHADOW_NEAR;
+const SHADOW_TEXEL_WORLD = (SHADOW_EXTENT * 2) / SHADOW_MAP_SIZE;
 const SHADOW_CENTER = new Vector3(0, 1, -3);
+
+/** Art-directed size of the key light, expressed as the tangent of its angular radius. */
+const SHADOW_LIGHT_SIZE = 0.055;
+/** Minimum penumbra radius in world units so contact edges stay softly resolved. */
+const SHADOW_MIN_RADIUS_WORLD = 0.035;
+/** Cap for both the blocker search and the penumbra filter, in shadow-map texels. */
+const SHADOW_MAX_FILTER_TEXELS = 36;
 
 const BIAS_MATRIX = new Matrix4().set(
   0.5, 0, 0, 0.5,
@@ -32,6 +43,11 @@ export interface CelShadowUniforms {
   uShadowStrength: { value: number };
   uShadowBias: { value: number };
   uShadowNormalBias: { value: number };
+  uShadowTexelWorld: { value: number };
+  uShadowDepthRange: { value: number };
+  uShadowLightSize: { value: number };
+  uShadowMinRadius: { value: number };
+  uShadowMaxFilterTexels: { value: number };
 }
 
 export interface CelShadow {
@@ -43,9 +59,12 @@ export interface CelShadow {
 }
 
 /**
- * A single art-directed key light renders casters on layer 1 into a depth map.
- * Scene materials sample that map inside their stepped toon ramp: one hard
- * shadow block for cast and received shadows, with a small 3x3 edge resolve.
+ * A single art-directed key light renders casters on layer 1 into a 4096 px
+ * orthographic depth map. Scene materials run a PCSS-style filter on that map:
+ * a rotated low-discrepancy blocker search estimates how far the occluder is,
+ * then a dense penumbra filter widens with that distance while staying tight at
+ * contact. Occluded colour still resolves to the material dark tone, so shadow
+ * shapes remain flat cel blocks with soft boundaries.
  */
 export function createCelShadow(): CelShadow {
   const depthTexture = new DepthTexture(SHADOW_MAP_SIZE, SHADOW_MAP_SIZE);
@@ -62,7 +81,14 @@ export function createCelShadow(): CelShadow {
   });
   target.texture.generateMipmaps = false;
 
-  const camera = new OrthographicCamera(-SHADOW_EXTENT, SHADOW_EXTENT, SHADOW_EXTENT, -SHADOW_EXTENT, 1, 120);
+  const camera = new OrthographicCamera(
+    -SHADOW_EXTENT,
+    SHADOW_EXTENT,
+    SHADOW_EXTENT,
+    -SHADOW_EXTENT,
+    SHADOW_NEAR,
+    SHADOW_FAR,
+  );
   camera.layers.set(1);
   camera.matrixAutoUpdate = true;
 
@@ -73,8 +99,13 @@ export function createCelShadow(): CelShadow {
     tShadowMap: { value: depthTexture },
     uShadowTexel: { value: new Vector2(1 / SHADOW_MAP_SIZE, 1 / SHADOW_MAP_SIZE) },
     uShadowStrength: { value: 1 },
-    uShadowBias: { value: 0.0009 },
-    uShadowNormalBias: { value: 0.035 },
+    uShadowBias: { value: 0.00075 },
+    uShadowNormalBias: { value: 0.03 },
+    uShadowTexelWorld: { value: SHADOW_TEXEL_WORLD },
+    uShadowDepthRange: { value: SHADOW_DEPTH_RANGE },
+    uShadowLightSize: { value: SHADOW_LIGHT_SIZE },
+    uShadowMinRadius: { value: SHADOW_MIN_RADIUS_WORLD },
+    uShadowMaxFilterTexels: { value: SHADOW_MAX_FILTER_TEXELS },
   };
 
   const direction = new Vector3();
