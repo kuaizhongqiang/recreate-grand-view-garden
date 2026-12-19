@@ -2,7 +2,7 @@
 
 English | [中文](ui-mockup.zh.md)
 
-The first UI mockup is an interactive, landscape-only prototype of Grand View Garden's interface. It is a proposal for evaluating visual direction, information hierarchy, and interaction patterns, not a final art specification, planning baseline, or production client.
+The first UI mockup is an interactive, landscape-only prototype of Grand View Garden's interface, retained as a reference preview at `?preview=mockup#/start`. It is a proposal for evaluating visual direction, information hierarchy, and interaction patterns, not a final art specification, planning baseline, or production client.
 
 ## Scope
 
@@ -75,7 +75,7 @@ Interface icons come from Lucide `1.94.0` under the ISC License through the lock
 
 ## Local review
 
-Start the development server from the repository root, then open the hash routes in a desktop-width browser:
+Start the development server from the repository root, then open the retained mockup at `http://localhost:5173/?preview=mockup#/start` in a desktop-width browser. Without the preview query the default entry is the Stage 1 functional verification environment.
 
 ```text
 npm ci
@@ -85,7 +85,7 @@ npm run check
 npm run build
 ```
 
-For repeatable screenshots, open `http://localhost:5173/?theme=dark#/mainMap` or change `theme=dark` to `theme=light`. The mockup has been checked at 1280x720, 1440x900, and 1920x1080. It is not a portrait layout and has no Windows wrapper yet.
+For repeatable mockup screenshots, open `http://localhost:5173/?preview=mockup&theme=dark#/mainMap` or change `theme=dark` to `theme=light`. The mockup has been checked at 1280x720, 1440x900, and 1920x1080. It is not a portrait layout and has no Windows wrapper yet.
 
 ## Open questions and non-goals
 

@@ -1,0 +1,1078 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-19",
+  "scope": "Stage 1 functional verification environment (testOnly), FD-M1 vertical slice and FD-M2 completion gates",
+  "environment": {
+    "os": "Microsoft Windows 10 Pro, version 10.0.19045, 64-bit",
+    "cpu": "12th Gen Intel Core i5-12490F, 6 cores, 12 logical processors",
+    "gpu": "NVIDIA GeForce RTX 3060, driver 32.0.16.1062",
+    "memoryGiB": 63.84,
+    "node": "v24.14.0",
+    "browsers": {
+      "edge": "159.0.4402.55",
+      "chrome": "159.0.8154.58"
+    },
+    "viewport": "1920x1080, devicePixelRatio 1",
+    "webgl": "WebGL 2 via ANGLE D3D11 on the NVIDIA GeForce RTX 3060, headless browser new mode"
+  },
+  "build": {
+    "command": "npm run build",
+    "testedAssetHashes": {
+      "entry": "assets/index-DbR46b1b.js",
+      "stage1": "assets/main-DYGwMjbC.js",
+      "three": "assets/three.module-B_TAHMv6.js"
+    },
+    "contentVersion": "0.1.0",
+    "worldId": "world-dev-sandbox",
+    "distFiles": 23,
+    "distBytes": 3659885
+  },
+  "nodeChecks": {
+    "npm test": {
+      "tests": 225,
+      "passed": 225,
+      "failed": 0
+    },
+    "npm run check": "passed",
+    "npm run build": "passed"
+  },
+  "browserAcceptance": {
+    "edge": {
+      "passed": true,
+      "browserVersion": "159.0.4402.55",
+      "steps": 24,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "postReentryMetrics": {
+        "firstOperableMs": 62.09999942779541,
+        "firstRoamMs": 271.29999923706055,
+        "frames": {
+          "count": 112,
+          "lastMs": 16.59999999999991,
+          "avgMs": 16.666071428571428,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 16.800000000000182,
+          "over33": 0
+        },
+        "rendererMemory": {
+          "geometries": 17,
+          "textures": 0
+        },
+        "rendererRender": {
+          "calls": 17,
+          "triangles": 204
+        },
+        "built": {
+          "meshes": 17,
+          "geometries": 17,
+          "materials": 3,
+          "textures": 0
+        },
+        "domNodes": 44,
+        "touch": {
+          "buildCount": 2,
+          "disposeCount": 1
+        }
+      }
+    },
+    "chrome": {
+      "passed": true,
+      "browserVersion": "159.0.8154.58",
+      "steps": 24,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "postReentryMetrics": {
+        "firstOperableMs": 59.10000038146973,
+        "firstRoamMs": 251,
+        "frames": {
+          "count": 111,
+          "lastMs": 16.59999999999991,
+          "avgMs": 16.666666666666668,
+          "p95Ms": 16.800000000000182,
+          "maxMs": 16.800000000000182,
+          "over33": 0
+        },
+        "rendererMemory": {
+          "geometries": 17,
+          "textures": 0
+        },
+        "rendererRender": {
+          "calls": 17,
+          "triangles": 204
+        },
+        "built": {
+          "meshes": 17,
+          "geometries": 17,
+          "materials": 3,
+          "textures": 0
+        },
+        "domNodes": 44,
+        "touch": {
+          "buildCount": 2,
+          "disposeCount": 1
+        }
+      }
+    }
+  },
+  "staticSmoke": {
+    "edge": {
+      "passed": true,
+      "steps": 29,
+      "totalSteps": 29,
+      "bases": [
+        "root",
+        "subpath"
+      ],
+      "indexReferences": [
+        {
+          "value": "./favicon.svg",
+          "exists": true,
+          "bytes": 369
+        },
+        {
+          "value": "./assets/index-DbR46b1b.js",
+          "exists": true,
+          "bytes": 49133
+        },
+        {
+          "value": "./assets/index-eIQcJIrk.css",
+          "exists": true,
+          "bytes": 54572
+        }
+      ],
+      "content": {
+        "path": "content/dev-sandbox/world.json",
+        "exists": true,
+        "bytes": 27331,
+        "validJson": true,
+        "worldId": "world-dev-sandbox",
+        "contentVersion": "0.1.0",
+        "sceneCount": 4,
+        "sceneIds": [
+          "scene-blockout-main",
+          "scene-blockout-yihong",
+          "scene-blockout-xiaoxiang",
+          "scene-blockout-jiamu"
+        ]
+      },
+      "distTotals": {
+        "fileCount": 23,
+        "totalBytes": 3659885,
+        "largestFiles": [
+          {
+            "file": "images/ui/garden-map-dark.webp",
+            "bytes": 627056
+          },
+          {
+            "file": "assets/three.module-B_TAHMv6.js",
+            "bytes": 548624
+          },
+          {
+            "file": "images/ui/garden-map-light.webp",
+            "bytes": 543566
+          },
+          {
+            "file": "images/ui/xiaoxiang-light.webp",
+            "bytes": 471374
+          },
+          {
+            "file": "images/ui/xiaoxiang-dark.webp",
+            "bytes": 386222
+          },
+          {
+            "file": "images/ui/start-dark.webp",
+            "bytes": 292118
+          }
+        ]
+      }
+    },
+    "chrome": {
+      "passed": true,
+      "steps": 29,
+      "totalSteps": 29,
+      "bases": [
+        "root",
+        "subpath"
+      ],
+      "indexReferences": [
+        {
+          "value": "./favicon.svg",
+          "exists": true,
+          "bytes": 369
+        },
+        {
+          "value": "./assets/index-DbR46b1b.js",
+          "exists": true,
+          "bytes": 49133
+        },
+        {
+          "value": "./assets/index-eIQcJIrk.css",
+          "exists": true,
+          "bytes": 54572
+        }
+      ],
+      "content": {
+        "path": "content/dev-sandbox/world.json",
+        "exists": true,
+        "bytes": 27331,
+        "validJson": true,
+        "worldId": "world-dev-sandbox",
+        "contentVersion": "0.1.0",
+        "sceneCount": 4,
+        "sceneIds": [
+          "scene-blockout-main",
+          "scene-blockout-yihong",
+          "scene-blockout-xiaoxiang",
+          "scene-blockout-jiamu"
+        ]
+      },
+      "distTotals": {
+        "fileCount": 23,
+        "totalBytes": 3659885,
+        "largestFiles": [
+          {
+            "file": "images/ui/garden-map-dark.webp",
+            "bytes": 627056
+          },
+          {
+            "file": "assets/three.module-B_TAHMv6.js",
+            "bytes": 548624
+          },
+          {
+            "file": "images/ui/garden-map-light.webp",
+            "bytes": 543566
+          },
+          {
+            "file": "images/ui/xiaoxiang-light.webp",
+            "bytes": 471374
+          },
+          {
+            "file": "images/ui/xiaoxiang-dark.webp",
+            "bytes": 386222
+          },
+          {
+            "file": "images/ui/start-dark.webp",
+            "bytes": 292118
+          }
+        ]
+      }
+    }
+  },
+  "performanceBaseline": {
+    "edge": {
+      "passed": true,
+      "assertions": 30,
+      "browserVersion": "159.0.4402.55",
+      "rendererBackend": {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "startupSummary": {
+        "firstOperableMs": {
+          "count": 3,
+          "min": 68.2,
+          "median": 69,
+          "max": 69.2
+        },
+        "firstRoamMs": {
+          "count": 3,
+          "min": 271.1,
+          "median": 274.7,
+          "max": 285.1
+        },
+        "wallGotoToStartMs": {
+          "count": 3,
+          "min": 98.99,
+          "median": 98.99,
+          "max": 100.34
+        },
+        "wallClickToRoamMs": {
+          "count": 3,
+          "min": 192.81,
+          "median": 195.63,
+          "max": 211.18
+        },
+        "wallTotalMs": {
+          "count": 3,
+          "min": 291.8,
+          "median": 295.97,
+          "max": 310.17
+        },
+        "firstRoamMinusFirstOperableMs": {
+          "count": 3,
+          "min": 202.1,
+          "median": 206.5,
+          "max": 215.9
+        }
+      },
+      "frames": {
+        "window": {
+          "avgFps": 59.999,
+          "p95Fps": 59.524,
+          "worstFrameFps": 59.524,
+          "avgMs": 16.6669,
+          "p95Ms": 16.8,
+          "maxMs": 16.8,
+          "lastMs": 16.7,
+          "holdMs": 4017.41,
+          "framesBefore": {
+            "count": 31,
+            "lastMs": 16.7,
+            "avgMs": 16.671,
+            "p95Ms": 16.8,
+            "maxMs": 16.8,
+            "over33": 0
+          },
+          "framesAfter": {
+            "count": 275,
+            "lastMs": 16.7,
+            "avgMs": 16.6669,
+            "p95Ms": 16.8,
+            "maxMs": 16.8,
+            "over33": 0
+          },
+          "deltaFrames": 244,
+          "deltaOver33": 0,
+          "over33PctOfDelta": 0,
+          "over33PctOfWindow": 0,
+          "targets": {
+            "avg60Fps": {
+              "criterion": "avgMs <= 16.67 (60 FPS target within two-decimal millisecond measurement precision; exact boundary is 16.6667 ms)",
+              "metric": "avgFps",
+              "value": 59.999,
+              "avgMs": 16.6669,
+              "passed": true,
+              "exactBoundaryPassed": false
+            },
+            "p95AtLeast30Fps": {
+              "criterion": "p95Ms <= 33.33 (p95Fps >= 30; 95 percent of sampled frames within the 30 FPS frame budget; exact boundary 33.3333 ms)",
+              "metric": "p95Ms",
+              "value": 16.8,
+              "passed": true,
+              "exactBoundaryPassed": true
+            },
+            "worstFrameAtLeast30Fps": {
+              "criterion": "maxMs <= 33.33 (1000 / maxMs >= 30; no sampled frame slower than the 30 FPS budget; exact boundary 33.3333 ms)",
+              "metric": "worstFrameFps",
+              "value": 59.524,
+              "maxMs": 16.8,
+              "passed": true,
+              "exactBoundaryPassed": true
+            },
+            "avgHardFloor30Fps": {
+              "criterion": "avgFps >= 30 (avgMs <= 33.33); the only FPS-related hard assertion in this baseline script",
+              "metric": "avgFps",
+              "value": 59.999,
+              "passed": true
+            }
+          },
+          "definitions": {
+            "avgFps": "1000 / metrics.frames.avgMs taken from the post-hold getMetrics snapshot",
+            "p95Fps": "1000 / metrics.frames.p95Ms",
+            "worstFrameFps": "1000 / metrics.frames.maxMs",
+            "over33PctOfDelta": "delta of cumulative frames.over33 across the hold divided by delta of cumulative frames.count; a frame is over33 when slower than 33 ms",
+            "sampleWindow": "avgMs/p95Ms/maxMs come from the app rolling raw frame-sample window in getMetrics(); the post-hold snapshot also contains the 500 ms settle before W was pressed. count and over33 are cumulative session counters.",
+            "targetsPolicy": "The 60 FPS target, the p95 <= 33.33 ms target and the worst-frame >= 30 FPS target are reported as outcomes, not hard assertions. Only avgFps >= 30 is a hard assertion. A target passes at the displayed two-decimal millisecond precision (avgMs <= 16.67, p95Ms <= 33.33, maxMs <= 33.33); exactBoundaryPassed records the same test at the unrounded 1000/60 and 1000/30 boundaries."
+          }
+        },
+        "deltaFrames": 244,
+        "deltaOver33": 0,
+        "holdMs": 4017.41
+      },
+      "sceneSwitch": {
+        "samples": [
+          {
+            "label": "first-after-entering-main",
+            "via": "road-list-xiaoxiang",
+            "from": "scene-blockout-main",
+            "to": "scene-blockout-xiaoxiang",
+            "wallClickToRoamMs": 195.19,
+            "reached": true,
+            "stateSceneId": "scene-blockout-xiaoxiang",
+            "statePhase": "roaming",
+            "player": {
+              "x": 0,
+              "z": 2.3,
+              "yaw": 0,
+              "pitch": 0
+            }
+          },
+          {
+            "label": "after-warm-return",
+            "via": "road-list-xiaoxiang",
+            "from": "scene-blockout-main",
+            "to": "scene-blockout-xiaoxiang",
+            "wallClickToRoamMs": 288.65,
+            "reached": true,
+            "stateSceneId": "scene-blockout-xiaoxiang",
+            "statePhase": "roaming",
+            "player": {
+              "x": 0,
+              "z": 2.3,
+              "yaw": 0,
+              "pitch": 0
+            }
+          }
+        ],
+        "returnTravel": {
+          "via": "debug.travel",
+          "from": "scene-blockout-xiaoxiang",
+          "to": "scene-blockout-main",
+          "anchorId": "anchor-blockout-main-xiaoxiang-return",
+          "wallMs": 149.92,
+          "returned": true,
+          "reached": true,
+          "stateSceneId": "scene-blockout-main",
+          "statePhase": "roaming",
+          "player": {
+            "x": 0,
+            "z": -8.4,
+            "yaw": 3.141592653589793,
+            "pitch": 0
+          }
+        },
+        "definitions": {
+          "wallClickToRoamMs": "Node performance.now() from immediately before the Playwright click on [data-road-id=\"roadlist-xiaoxiang\"] until getState reports phase roaming with sceneId scene-blockout-xiaoxiang and the roaming screen is visible. Includes pointer dispatch/actionability wait and 10 ms polling.",
+          "returnTravel": "debug.travel(scene-blockout-main, anchor-blockout-main-xiaoxiang-return) wall time; used only to return to main for the warm second road-list click."
+        }
+      },
+      "memorySamplingMethod": "Each cycle awaits debug.travel to the Xiaoxiang entry anchor, waits for 2 requestAnimationFrame ticks so the subscene is rendered, awaits debug.travel back to the main spawn anchor (anchor-main-spawn), then waits for 2 requestAnimationFrame ticks before reading getState/getMetrics. renderer.info.memory.geometries is WebGL-upload state, so sampling immediately after await travel would read bindings disposed from the old scene before the new one is rendered. Returning to the main spawn view keeps the rendered scene identical to the 17-geometry baseline. built.stats is the immediate owned-resource count.",
+      "memory": {
+        "cycles": 20,
+        "sampleCycles": [
+          0,
+          1,
+          5,
+          10,
+          15,
+          20
+        ],
+        "geometries": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "textures": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "buildCount": [
+          1,
+          3,
+          11,
+          21,
+          31,
+          41
+        ],
+        "disposeCount": [
+          0,
+          2,
+          10,
+          20,
+          30,
+          40
+        ],
+        "jsEventListeners": [
+          44,
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        "domNodes": [
+          43,
+          43,
+          43,
+          43,
+          43,
+          43
+        ],
+        "cdpNodes": [
+          94,
+          91,
+          91,
+          91,
+          91,
+          91
+        ],
+        "heapUsedBytes": [
+          4210520,
+          4290308,
+          4503324,
+          4557952,
+          4613848,
+          4661700
+        ],
+        "heapDeltaBytes": 451180,
+        "heapDeltaPct": 10.72,
+        "violationCount": 0
+      }
+    },
+    "chrome": {
+      "passed": true,
+      "assertions": 30,
+      "browserVersion": "159.0.8154.58",
+      "rendererBackend": {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "startupSummary": {
+        "firstOperableMs": {
+          "count": 3,
+          "min": 70.5,
+          "median": 77,
+          "max": 80.4
+        },
+        "firstRoamMs": {
+          "count": 3,
+          "min": 275.3,
+          "median": 282.5,
+          "max": 286.7
+        },
+        "wallGotoToStartMs": {
+          "count": 3,
+          "min": 99.75,
+          "median": 105.97,
+          "max": 111.79
+        },
+        "wallClickToRoamMs": {
+          "count": 3,
+          "min": 189.24,
+          "median": 199.3,
+          "max": 202.62
+        },
+        "wallTotalMs": {
+          "count": 3,
+          "min": 299.05,
+          "median": 301.03,
+          "max": 308.6
+        },
+        "firstRoamMinusFirstOperableMs": {
+          "count": 3,
+          "min": 204.8,
+          "median": 205.5,
+          "max": 206.3
+        }
+      },
+      "frames": {
+        "window": {
+          "avgFps": 59.998,
+          "p95Fps": 59.524,
+          "worstFrameFps": 59.172,
+          "avgMs": 16.6672,
+          "p95Ms": 16.8,
+          "maxMs": 16.9,
+          "lastMs": 16.6,
+          "holdMs": 4008.9,
+          "framesBefore": {
+            "count": 31,
+            "lastMs": 16.6,
+            "avgMs": 16.6677,
+            "p95Ms": 16.8,
+            "maxMs": 16.8,
+            "over33": 0
+          },
+          "framesAfter": {
+            "count": 274,
+            "lastMs": 16.6,
+            "avgMs": 16.6672,
+            "p95Ms": 16.8,
+            "maxMs": 16.9,
+            "over33": 0
+          },
+          "deltaFrames": 243,
+          "deltaOver33": 0,
+          "over33PctOfDelta": 0,
+          "over33PctOfWindow": 0,
+          "targets": {
+            "avg60Fps": {
+              "criterion": "avgMs <= 16.67 (60 FPS target within two-decimal millisecond measurement precision; exact boundary is 16.6667 ms)",
+              "metric": "avgFps",
+              "value": 59.998,
+              "avgMs": 16.6672,
+              "passed": true,
+              "exactBoundaryPassed": false
+            },
+            "p95AtLeast30Fps": {
+              "criterion": "p95Ms <= 33.33 (p95Fps >= 30; 95 percent of sampled frames within the 30 FPS frame budget; exact boundary 33.3333 ms)",
+              "metric": "p95Ms",
+              "value": 16.8,
+              "passed": true,
+              "exactBoundaryPassed": true
+            },
+            "worstFrameAtLeast30Fps": {
+              "criterion": "maxMs <= 33.33 (1000 / maxMs >= 30; no sampled frame slower than the 30 FPS budget; exact boundary 33.3333 ms)",
+              "metric": "worstFrameFps",
+              "value": 59.172,
+              "maxMs": 16.9,
+              "passed": true,
+              "exactBoundaryPassed": true
+            },
+            "avgHardFloor30Fps": {
+              "criterion": "avgFps >= 30 (avgMs <= 33.33); the only FPS-related hard assertion in this baseline script",
+              "metric": "avgFps",
+              "value": 59.998,
+              "passed": true
+            }
+          },
+          "definitions": {
+            "avgFps": "1000 / metrics.frames.avgMs taken from the post-hold getMetrics snapshot",
+            "p95Fps": "1000 / metrics.frames.p95Ms",
+            "worstFrameFps": "1000 / metrics.frames.maxMs",
+            "over33PctOfDelta": "delta of cumulative frames.over33 across the hold divided by delta of cumulative frames.count; a frame is over33 when slower than 33 ms",
+            "sampleWindow": "avgMs/p95Ms/maxMs come from the app rolling raw frame-sample window in getMetrics(); the post-hold snapshot also contains the 500 ms settle before W was pressed. count and over33 are cumulative session counters.",
+            "targetsPolicy": "The 60 FPS target, the p95 <= 33.33 ms target and the worst-frame >= 30 FPS target are reported as outcomes, not hard assertions. Only avgFps >= 30 is a hard assertion. A target passes at the displayed two-decimal millisecond precision (avgMs <= 16.67, p95Ms <= 33.33, maxMs <= 33.33); exactBoundaryPassed records the same test at the unrounded 1000/60 and 1000/30 boundaries."
+          }
+        },
+        "deltaFrames": 243,
+        "deltaOver33": 0,
+        "holdMs": 4008.9
+      },
+      "sceneSwitch": {
+        "samples": [
+          {
+            "label": "first-after-entering-main",
+            "via": "road-list-xiaoxiang",
+            "from": "scene-blockout-main",
+            "to": "scene-blockout-xiaoxiang",
+            "wallClickToRoamMs": 183.69,
+            "reached": true,
+            "stateSceneId": "scene-blockout-xiaoxiang",
+            "statePhase": "roaming",
+            "player": {
+              "x": 0,
+              "z": 2.3,
+              "yaw": 0,
+              "pitch": 0
+            }
+          },
+          {
+            "label": "after-warm-return",
+            "via": "road-list-xiaoxiang",
+            "from": "scene-blockout-main",
+            "to": "scene-blockout-xiaoxiang",
+            "wallClickToRoamMs": 284.28,
+            "reached": true,
+            "stateSceneId": "scene-blockout-xiaoxiang",
+            "statePhase": "roaming",
+            "player": {
+              "x": 0,
+              "z": 2.3,
+              "yaw": 0,
+              "pitch": 0
+            }
+          }
+        ],
+        "returnTravel": {
+          "via": "debug.travel",
+          "from": "scene-blockout-xiaoxiang",
+          "to": "scene-blockout-main",
+          "anchorId": "anchor-blockout-main-xiaoxiang-return",
+          "wallMs": 143.11,
+          "returned": true,
+          "reached": true,
+          "stateSceneId": "scene-blockout-main",
+          "statePhase": "roaming",
+          "player": {
+            "x": 0,
+            "z": -8.4,
+            "yaw": 3.141592653589793,
+            "pitch": 0
+          }
+        },
+        "definitions": {
+          "wallClickToRoamMs": "Node performance.now() from immediately before the Playwright click on [data-road-id=\"roadlist-xiaoxiang\"] until getState reports phase roaming with sceneId scene-blockout-xiaoxiang and the roaming screen is visible. Includes pointer dispatch/actionability wait and 10 ms polling.",
+          "returnTravel": "debug.travel(scene-blockout-main, anchor-blockout-main-xiaoxiang-return) wall time; used only to return to main for the warm second road-list click."
+        }
+      },
+      "memorySamplingMethod": "Each cycle awaits debug.travel to the Xiaoxiang entry anchor, waits for 2 requestAnimationFrame ticks so the subscene is rendered, awaits debug.travel back to the main spawn anchor (anchor-main-spawn), then waits for 2 requestAnimationFrame ticks before reading getState/getMetrics. renderer.info.memory.geometries is WebGL-upload state, so sampling immediately after await travel would read bindings disposed from the old scene before the new one is rendered. Returning to the main spawn view keeps the rendered scene identical to the 17-geometry baseline. built.stats is the immediate owned-resource count.",
+      "memory": {
+        "cycles": 20,
+        "sampleCycles": [
+          0,
+          1,
+          5,
+          10,
+          15,
+          20
+        ],
+        "geometries": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "textures": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "buildCount": [
+          1,
+          3,
+          11,
+          21,
+          31,
+          41
+        ],
+        "disposeCount": [
+          0,
+          2,
+          10,
+          20,
+          30,
+          40
+        ],
+        "jsEventListeners": [
+          44,
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        "domNodes": [
+          43,
+          43,
+          43,
+          43,
+          43,
+          43
+        ],
+        "cdpNodes": [
+          94,
+          91,
+          91,
+          91,
+          91,
+          91
+        ],
+        "heapUsedBytes": [
+          4144880,
+          4287204,
+          4717840,
+          4772468,
+          4828364,
+          4876216
+        ],
+        "heapDeltaBytes": 731336,
+        "heapDeltaPct": 17.64,
+        "violationCount": 0
+      }
+    }
+  },
+  "reliability": {
+    "edge": {
+      "passed": true,
+      "scenarios": [
+        {
+          "name": "deployment-subpath",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "missing-content-recovery",
+          "status": "passed",
+          "steps": 3
+        },
+        {
+          "name": "travel-failure-recovery",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "rapid-repeated-travel",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "input-stop-losses",
+          "status": "passed",
+          "steps": 3
+        },
+        {
+          "name": "storage-failure-modes",
+          "status": "passed",
+          "steps": 7
+        },
+        {
+          "name": "webgl-unavailable",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "memory-listener-resource-trend",
+          "status": "passed",
+          "steps": 4
+        }
+      ],
+      "summary": {
+        "passed": true,
+        "scenarios": {
+          "total": 8,
+          "passed": 8,
+          "failed": 0
+        },
+        "steps": {
+          "passed": 25,
+          "failed": 0
+        },
+        "failedScenarios": []
+      },
+      "webglDisabledArgs": [
+        "--disable-webgl",
+        "--disable-webgl2"
+      ],
+      "limitations": []
+    },
+    "chrome": {
+      "passed": true,
+      "scenarios": [
+        {
+          "name": "deployment-subpath",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "missing-content-recovery",
+          "status": "passed",
+          "steps": 3
+        },
+        {
+          "name": "travel-failure-recovery",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "rapid-repeated-travel",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "input-stop-losses",
+          "status": "passed",
+          "steps": 3
+        },
+        {
+          "name": "storage-failure-modes",
+          "status": "passed",
+          "steps": 7
+        },
+        {
+          "name": "webgl-unavailable",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "memory-listener-resource-trend",
+          "status": "passed",
+          "steps": 4
+        }
+      ],
+      "summary": {
+        "passed": true,
+        "scenarios": {
+          "total": 8,
+          "passed": 8,
+          "failed": 0
+        },
+        "steps": {
+          "passed": 25,
+          "failed": 0
+        },
+        "failedScenarios": []
+      },
+      "webglDisabledArgs": [
+        "--disable-webgl",
+        "--disable-webgl2"
+      ],
+      "limitations": []
+    }
+  },
+  "accessibility": {
+    "edge": {
+      "passed": true,
+      "scenarios": [
+        {
+          "name": "start-and-main-keyboard",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "pause-help-settings-keyboard",
+          "status": "passed",
+          "steps": 4
+        },
+        {
+          "name": "dialogue-keyboard-complete",
+          "status": "passed",
+          "steps": 3
+        },
+        {
+          "name": "dialogue-keyboard-escape",
+          "status": "passed",
+          "steps": 1
+        },
+        {
+          "name": "info-keyboard",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "semantics-and-live-regions",
+          "status": "passed",
+          "steps": 3
+        },
+        {
+          "name": "reduced-motion",
+          "status": "passed",
+          "steps": 3
+        },
+        {
+          "name": "layout-1280x720",
+          "status": "passed",
+          "steps": 6
+        },
+        {
+          "name": "layout-1440x900",
+          "status": "passed",
+          "steps": 6
+        },
+        {
+          "name": "layout-1920x1080",
+          "status": "passed",
+          "steps": 6
+        }
+      ],
+      "summary": {
+        "passed": true,
+        "scenarios": {
+          "total": 10,
+          "passed": 10,
+          "failed": 0
+        },
+        "steps": {
+          "passed": 36,
+          "failed": 0
+        },
+        "failedScenarios": []
+      },
+      "layout": {
+        "1280x720": "passed",
+        "1440x900": "passed",
+        "1920x1080": "passed"
+      },
+      "limitations": []
+    },
+    "chrome": {
+      "passed": true,
+      "scenarios": [
+        {
+          "name": "start-and-main-keyboard",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "pause-help-settings-keyboard",
+          "status": "passed",
+          "steps": 4
+        },
+        {
+          "name": "dialogue-keyboard-complete",
+          "status": "passed",
+          "steps": 3
+        },
+        {
+          "name": "dialogue-keyboard-escape",
+          "status": "passed",
+          "steps": 1
+        },
+        {
+          "name": "info-keyboard",
+          "status": "passed",
+          "steps": 2
+        },
+        {
+          "name": "semantics-and-live-regions",
+          "status": "passed",
+          "steps": 3
+        },
+        {
+          "name": "reduced-motion",
+          "status": "passed",
+          "steps": 3
+        },
+        {
+          "name": "layout-1280x720",
+          "status": "passed",
+          "steps": 6
+        },
+        {
+          "name": "layout-1440x900",
+          "status": "passed",
+          "steps": 6
+        },
+        {
+          "name": "layout-1920x1080",
+          "status": "passed",
+          "steps": 6
+        }
+      ],
+      "summary": {
+        "passed": true,
+        "scenarios": {
+          "total": 10,
+          "passed": 10,
+          "failed": 0
+        },
+        "steps": {
+          "passed": 36,
+          "failed": 0
+        },
+        "failedScenarios": []
+      },
+      "layout": {
+        "1280x720": "passed",
+        "1440x900": "passed",
+        "1920x1080": "passed"
+      },
+      "limitations": []
+    }
+  },
+  "negativeControl": {
+    "command": "GVG_E2E_NEGATIVE=1 node scripts/e2e/stage1-e2e.mjs --browser=edge",
+    "exitCode": 1,
+    "error": "AssertionError [ERR_ASSERTION]: negative control step: sentinel text intentionally absent",
+    "location": "scripts/e2e/stage1-e2e.mjs:159",
+    "artifact": "test-results/stage1-e2e-negative-control.txt"
+  },
+  "evidenceLimits": [
+    "Performance numbers describe this Windows desktop, hardware-backed headless Chrome/Edge at 1920x1080 on the functional sandbox only; they are not a production-scene performance promise.",
+    "Average FPS is within 0.002 FPS of 60; the exact 1000/60 boundary flag is false for the measured rAF interval due timer quantization, while p95/worst-frame stay near 59.5 FPS and the hard 30 FPS floor passes.",
+    "Post-GC JS heap shows a small increasing trend over 20 round trips (+451180 bytes Edge, +731336 bytes Chrome); DOM nodes, JS event listeners, renderer geometry/texture counts and built/disposed balance show no accumulating resource leak.",
+    "No mobile, touch, Firefox, Safari, screen-reader matrix or full WCAG certification was in scope. Formal art, content, script, production models and Stage 2-4 were not implemented or accepted here."
+  ]
+}

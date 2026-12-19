@@ -14,7 +14,7 @@ Thank you for helping the Grand View Garden project build solid repository found
 
 ## Local Setup
 
-Web development requires Git, Node.js 22.12 or newer, and npm. The GitHub CLI is optional for issue and pull request operations. Blender is needed only when authoring models; the web scaffold runs without it.
+Web development requires Git, Node.js 22.12 or newer, and npm. The optional browser verification suites also need a locally installed desktop Microsoft Edge or Google Chrome on Windows; Playwright Core is a dev-only dependency and does not download a browser. The GitHub CLI is optional for issue and pull request operations. Blender is needed only when authoring models; the web scaffold runs without it.
 
 ```text
 node --version
@@ -36,7 +36,9 @@ npm test
 npm run check
 ```
 
-`npm run check` runs the TypeScript check, bilingual documentation check, and repository policy check. To check one rule family only, run `npm run check:docs` or `npm run check:repo`; run `npm run typecheck` for TypeScript alone. The current page renders the landscape UI mockup. See the [UI mockup guide](docs/ui-mockup.md) for routes, components, themes, tokens, and artwork provenance, and the [development guide](docs/development.md) for the file layout, dependencies, and Blender workflow.
+`npm run check` runs the TypeScript check, bilingual documentation check, and repository policy check. To check one rule family only, run `npm run check:docs` or `npm run check:repo`; run `npm run typecheck` for TypeScript alone. The default entry runs the Stage 1 first-person functional verification environment; `?preview=mockup#/start` retains the UI mockup, and `?preview=shader` retains the shader preview. See the [web interface guide](src/README.md) for the Stage 1 module map and previews, the [UI mockup guide](docs/ui-mockup.md) for routes, components, themes, tokens, and artwork provenance, and the [development guide](docs/development.md) for the file layout, dependencies, browser verification, and Blender workflow.
+
+The Stage 1 browser verification suites are local checks and are not part of required CI. They require an installed desktop Edge or Chrome; run `npm run test:e2e`, `npm run test:reliability`, `npm run test:a11y`, `npm run test:smoke`, or `npm run test:perf`. See the [validation and browser tooling guide](scripts/README.md) for prerequisites, options, and artifacts.
 
 ## Change Workflow
 

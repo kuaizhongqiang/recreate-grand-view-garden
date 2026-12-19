@@ -3,23 +3,29 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- docs/development.md
 /development:
-  en: 5f9949c6bce3844b
-  zh: 1cd56cb5cacdafb7
+  en: 7038e1f488e10c02
+  zh: 5a4b2e4726d56245
 /development/prerequisites:
-  en: 7bb441bba4aacada
-  zh: 12ecb338ff0a9ba8
+  en: 631fddac16afaab3
+  zh: 3957d3c1453f1e3c
 /development/install-and-run:
-  en: aee4acac5bdd6b2e
-  zh: c933d6a891b88627
-/development/current-web-ui:
-  en: dde6346ec90fe8fd
-  zh: ef696f76b7d23043
+  en: 712ace168b8dd420
+  zh: cf5817ac9396de7f
+/development/current-web-entry-and-previews:
+  en: 611145412e3a7e9f
+  zh: f4cedf4c0117375f
 /development/dependencies:
-  en: 7eb0784156fc747f
-  zh: 6ca89f05c7a66664
+  en: c4b70ef6059e7a35
+  zh: 7d1d94d0c74805da
 /development/verification:
-  en: 296dcfd37c8401ac
-  zh: 39250e285cdea9e8
+  en: a37cfdda809b953e
+  zh: f60ac94a5d9d15ad
+/development/verification/browser-verification-suites:
+  en: 00b34225b83aaf55
+  zh: 471621d3a114b29a
+/development/current-limits:
+  en: 79db07593ead4471
+  zh: 72ef2dfc6506f5aa
 /development/blender-modeling-workflow:
   en: c73145f4407d0fe8
   zh: 3692406ed7126562

@@ -2,21 +2,24 @@
 # One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- scripts/README.md
-/validation-and-policy-tooling:
-  en: 3689a36b84702bad
-  zh: 1aa24e7db92e932b
-/validation-and-policy-tooling/scripts:
-  en: 52c6a3d26e244ce6
-  zh: 8fd3d74ff7d4c648
-/validation-and-policy-tooling/commands:
-  en: 0bf509ca9182e0b8
-  zh: c083653a3563e30b
-/validation-and-policy-tooling/what-is-checked:
-  en: e31f434e257675c9
-  zh: 9b58586a75486d21
-/validation-and-policy-tooling/changing-checks:
-  en: 250bd952292b4bfb
-  zh: 9e539e8a3d0179d3
-/validation-and-policy-tooling/related-guides:
-  en: b712ee50fba6fe46
-  zh: 853222ade892d125
+/validation-policy-and-browser-verification-tooling:
+  en: 9f2918ed2795911c
+  zh: fb865f26c73b0146
+/validation-policy-and-browser-verification-tooling/scripts:
+  en: cedb35f3fed1b733
+  zh: db6776877710fc90
+/validation-policy-and-browser-verification-tooling/commands:
+  en: e61962025871ee99
+  zh: 356d9e7fd9a1b497
+/validation-policy-and-browser-verification-tooling/browser-verification:
+  en: b4f58e6c88498ad9
+  zh: 01adff40894f0d40
+/validation-policy-and-browser-verification-tooling/what-is-checked:
+  en: b0fc78406b07a91b
+  zh: 6ff444078e2ac9e0
+/validation-policy-and-browser-verification-tooling/changing-checks:
+  en: dfe115bcf3ac3f30
+  zh: 32aeb2175d71f32c
+/validation-policy-and-browser-verification-tooling/related-guides:
+  en: d19324f4da3e2bf9
+  zh: babaaf1c1c75ccba

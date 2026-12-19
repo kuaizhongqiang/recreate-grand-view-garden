@@ -84,6 +84,16 @@ test('UI mockup entries, illustrations, and tokens are required', (t) => {
     'src/styles/mockup.css',
     'src/ui/app.ts',
     'src/ui/router.js',
+    'src/stage1/main.ts',
+    'src/stage1/app/controller.ts',
+    'src/stage1/content/validate.ts',
+    'src/stage1/content/loader.ts',
+    'src/stage1/world/blockout.ts',
+    'src/stage1/input/input.ts',
+    'src/stage1/settings/settings.ts',
+    'src/stage1/ui/view.ts',
+    'src/stage1/ui/stage1.css',
+    'public/content/dev-sandbox/world.json',
     'public/images/ui/start-dark.webp',
     'public/images/ui/manifest.json',
   ]) {
@@ -107,6 +117,31 @@ test('required runtime and development dependencies cannot be removed', (t) => {
   const errors = validateRepository(root);
   assert.ok(errors.includes('package.json must declare the runtime dependency "three".'));
   assert.ok(errors.includes('package.json must declare the development dependency "vite".'));
+
+  const browserRoot = copyRepository(t);
+  const browserPackagePath = path.join(browserRoot, 'package.json');
+  const browserPackage = JSON.parse(fs.readFileSync(browserPackagePath, 'utf8'));
+  delete browserPackage.devDependencies['playwright-core'];
+  fs.writeFileSync(browserPackagePath, `${JSON.stringify(browserPackage, null, 2)}\n`);
+  assert.ok(
+    validateRepository(browserRoot).includes(
+      'package.json must declare the development dependency "playwright-core".',
+    ),
+  );
+});
+
+test('Stage 1 acceptance scripts are required policy entry points', (t) => {
+  for (const scriptName of ['test:e2e', 'test:reliability', 'test:a11y', 'test:smoke', 'test:perf']) {
+    const root = copyRepository(t);
+    const packagePath = path.join(root, 'package.json');
+    const packageJson = JSON.parse(fs.readFileSync(packagePath, 'utf8'));
+    delete packageJson.scripts[scriptName];
+    fs.writeFileSync(packagePath, `${JSON.stringify(packageJson, null, 2)}\n`);
+    assert.ok(
+      validateRepository(root).includes(`package.json is missing the "${scriptName}" script.`),
+      `expected missing-script error for ${scriptName}`,
+    );
+  }
 });
 
 test('the open-source Lucide icon family is a required runtime dependency', (t) => {

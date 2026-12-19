@@ -17,7 +17,12 @@
     "check:docs": "node scripts/check-bilingual-docs.mjs",
     "check:repo": "node scripts/check-repository-policy.mjs",
     "i18n:record": "node scripts/check-bilingual-docs.mjs --write",
-    "test": "node --test"
+    "test": "node --test",
+    "test:e2e": "npm run build && node scripts/e2e/stage1-e2e.mjs",
+    "test:reliability": "npm run build && node scripts/e2e/stage1-reliability.mjs",
+    "test:a11y": "npm run build && node scripts/e2e/stage1-accessibility.mjs",
+    "test:smoke": "npm run build && node scripts/e2e/static-smoke.mjs",
+    "test:perf": "npm run build && node scripts/e2e/stage1-perf.mjs"
   },
   "dependencies": {
     "lucide": "^1.94.0",
@@ -25,6 +30,7 @@
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
+    "playwright-core": "^1.66.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.4"
   }

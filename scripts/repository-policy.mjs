@@ -41,6 +41,19 @@ export const REQUIRED_WEB_FILES = [
   'public/images/ui/xiaoxiang-light.webp',
   'public/images/ui/daiyu-portrait.webp',
   'public/images/ui/manifest.json',
+  'src/stage1/main.ts',
+  'src/stage1/app/controller.ts',
+  'src/stage1/content/types.ts',
+  'src/stage1/content/validate.ts',
+  'src/stage1/content/loader.ts',
+  'src/stage1/world/collision.ts',
+  'src/stage1/world/blockout.ts',
+  'src/stage1/world/interaction.ts',
+  'src/stage1/input/input.ts',
+  'src/stage1/settings/settings.ts',
+  'src/stage1/ui/view.ts',
+  'src/stage1/ui/stage1.css',
+  'public/content/dev-sandbox/world.json',
 ];
 export const REQUIRED_SCRIPTS = [
   'dev',
@@ -52,9 +65,14 @@ export const REQUIRED_SCRIPTS = [
   'check:repo',
   'i18n:record',
   'test',
+  'test:e2e',
+  'test:reliability',
+  'test:a11y',
+  'test:smoke',
+  'test:perf',
 ];
 export const REQUIRED_RUNTIME_DEPENDENCIES = ['three', 'lucide'];
-export const REQUIRED_DEV_DEPENDENCIES = ['vite', 'typescript', '@types/three'];
+export const REQUIRED_DEV_DEPENDENCIES = ['vite', 'typescript', '@types/three', 'playwright-core'];
 export const REQUIRED_FILES = [
   'README.md',
   'README.zh.md',

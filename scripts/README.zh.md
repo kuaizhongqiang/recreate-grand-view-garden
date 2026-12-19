@@ -1,8 +1,8 @@
-# 校验与策略工具
+# 校验、策略与浏览器验证工具
 
 [English](README.md) | 中文
 
-`scripts/` 目录包含无额外依赖的 Node.js 校验器与测试，用于保持文档、治理规则和 UI 素材一致。它们通过 npm 在本地运行，也运行在必需的 Repository Gate 任务中。
+`scripts/` 目录包含无额外依赖的 Node.js 校验器与测试，用于保持文档、治理规则、UI 素材与阶段 1 内容契约一致；同时包含验证构建后阶段 1 环境的本地浏览器套件。校验器及其 Node 测试通过 npm 在本地运行，也运行在必需的 Repository Gate 任务中；浏览器套件属于本地检查，不纳入必需 CI。
 
 ## 脚本
 
@@ -12,7 +12,16 @@
 | `scripts/check-bilingual-docs.mjs` | 检查、列出并记录双语文件组的命令行入口。 |
 | `scripts/repository-policy.mjs` | 校验必需文件、锁定依赖、工作流固定版本、emoji 禁令、分层智能体手册、技能指针与 UI 素材。 |
 | `scripts/check-repository-policy.mjs` | 仓库策略检查的命令行入口。 |
-| `scripts/tests/` | 双语文档、仓库策略、UI 令牌与美术元数据，以及文档截图的 Node 测试套件。 |
+| `scripts/tests/` | 双语文档、仓库策略、UI 令牌与美术元数据、文档截图，以及阶段 1 内容、输入、世界、设置、UI 与集成行为的 Node 测试套件。 |
+| `scripts/e2e/stage1-e2e.mjs` | 从默认入口走的阶段 1 主浏览器验收流程：加载、Start、漫游、门洞与路线列表切换、占位对白与查看、设置、暂停、返回与结束旅程。 |
+| `scripts/e2e/stage1-reliability.mjs` | 本地可靠性套件：内容与切换失败、重试、重复切换与输入清理、损坏或不可用的设置存储、WebGL 失败与内存趋势。 |
+| `scripts/e2e/stage1-accessibility.mjs` | 本地键盘与可访问性套件：焦点顺序与恢复、对话框语义、减少动效、可访问名称与状态，以及 `1280x720`、`1440x900` 与 `1920x1080` 下的布局检查。 |
+| `scripts/e2e/static-smoke.mjs` | 域名根路径与 `/garden` 子路径下的构建冒烟：相对资源与内容 URL、阶段 1 入口，以及保留的原型与 Shader 预览。 |
+| `scripts/e2e/stage1-perf.mjs` | 硬件 WebGL 性能基线：`1920x1080` 下的启动采样、帧时间、场景切换时间，以及内存与资源趋势。 |
+| `scripts/e2e/static-server.mjs` | 用于 `dist/` 的无额外依赖本地静态服务器，可选挂在 URL 前缀下；由冒烟与阶段 1 套件共用。 |
+| `scripts/e2e/browser.mjs` | 共享的已安装桌面 Edge 或 Chrome 启动器，支持 `GVG_BROWSER_PATH` 覆盖与显式软件 WebGL 选项。 |
+| `scripts/e2e/checks.mjs` | 可靠性/可访问性共享套件：CLI 解析、场景执行、诊断、JSON 报告与失败截图。 |
+| `scripts/e2e/stage1-captures.mjs` | 可选的文档截图辅助脚本，用于已登记的阶段 1 截图及其素材清单条目；它不是验证套件。 |
 
 ## 命令
 
@@ -27,7 +36,23 @@ npm run i18n:record -- README.md
 npm run build
 ```
 
-`npm test` 运行所有 Node 测试，包括针对当前仓库的策略与语料断言。`npm run check` 合并执行 TypeScript、双语文档与仓库策略检查。`npm run i18n:record -- <source.md>` 只会在双语文件都更新后重新生成指定文件组的一致性记录。
+`npm test` 运行所有 Node 测试，包括针对当前仓库的策略与语料断言，以及阶段 1 的单元与契约测试套件。`npm run check` 合并执行 TypeScript、双语文档与仓库策略检查。`npm run i18n:record -- <source.md>` 只会在双语文件都更新后重新生成指定文件组的一致性记录。必需 CI 在 `repository-policy` 中运行锁定安装、`node --test`、生产构建与完整检查，并在 `bilingual-docs` 中运行文档检查。
+
+## 浏览器验证
+
+以下命令会先构建 `dist/`，再针对本地提供的构建产物运行对应套件：
+
+```text
+npm run test:e2e
+npm run test:reliability
+npm run test:a11y
+npm run test:smoke
+npm run test:perf
+```
+
+前置条件为 Node.js 22.12 或更高版本，以及 Windows 上已安装的桌面版 Microsoft Edge 或 Google Chrome。`playwright-core` 是随 Playwright 维护、采用 Apache-2.0 的仅开发依赖；它通过已安装浏览器的可执行文件路径驱动它，不下载浏览器，不向运行时或产物加入代码，也不收集遥测。默认使用 Edge：例如向 `npm run test:e2e` 传入 `-- --browser=chrome` 可选择 Chrome，也可通过 `GVG_BROWSER_PATH` 指定其他已安装的可执行文件。`stage1-perf.mjs` 还接受 `--samples=1` 至 `--samples=10`。
+
+默认使用硬件 WebGL。设置 `GVG_E2E_SOFTWARE=1` 可为非性能检查显式启用软件 WebGL；性能基线拒绝在软件模式下运行，因为其数值必须来自硬件渲染器。报告、截图与 HTML 失败快照写入被 git 忽略的 `test-results/`，不得提交。浏览器套件属于本地检查，不纳入必需 CI；CI 只运行 Node 检查与构建。
 
 ## 检查内容
 
@@ -35,12 +60,17 @@ npm run build
 - 分层手册：任意深度的 `AGENTS.md` 都必须是合规英文正文，中文只能出现在行内代码或围栏示例中。`.agents/` 只能包含纯指针技能存根，其目标必须解析到现有手册的 H2。
 - 仓库策略：必需文件、MIT 元数据、依赖与构建脚本、工作流 Action 的固定提交 SHA、工作流只读权限与 no-emoji 规则必须保持有效。
 - UI 完整性：测试校验路由定义、主题令牌对等、令牌使用、素材清单校验和、提示词来源记录与主题变体。
+- 阶段 1 契约与逻辑：Node 套件校验内容包及其跨记录对齐、输入上下文与移动映射、碰撞与越界恢复、设置默认值与恢复、UI 视图模型与集成路径。
+- 浏览器套件：本地 Playwright Core 运行覆盖阶段 1 主验收流程、失败与恢复路径、键盘可访问性、阶段 1 及保留预览在域名根路径与 `/garden` 子路径下的静态构建冒烟，以及加载、帧时间与内存基线。
 
 ## 修改检查
 
 - 每项新的校验器行为都要同时添加通过用例与失败用例。
 - 从根本原因修复失败门禁；不得为了通过而删除测试、弱化校验器或针对某个路径屏蔽错误。
 - 测试必须隔离在临时目录或仓库副本中，绝不修改工作区。
+- 保持浏览器套件只在本地运行：不得提交 `test-results/` 产物、下载或提交浏览器、修改应用内容、调用真实服务或使用凭证。
+- 优先等待状态或 DOM 条件而非固定休眠；默认使用硬件 WebGL，软件 WebGL 必须显式启用；性能套件保持仅限硬件。
+- 复用 `scripts/e2e/` 中的共享套件代码；报告名称、选项或前置条件变化时，在同一次变更中更新这些指南。
 - 规则契约变化时，在同一次变更中更新[文档契约](../docs/AGENTS.md)与贡献者指南。
 
 ## 相关指南
@@ -48,4 +78,5 @@ npm run build
 - [参与贡献指南](../CONTRIBUTING.zh.md)：变更流程、提交格式与审核预期。
 - [双语文档契约](../docs/i18n/README.zh.md)：完整的三文件配对规则。
 - [开发指南](../docs/development.zh.md)：本地配置、依赖与验证。
+- [Web 界面指南](../src/README.zh.md)：阶段 1 默认入口、模块地图、保留预览与本地测试命令。
 - [scripts/AGENTS.md](AGENTS.md)：校验器维护的智能体规则。

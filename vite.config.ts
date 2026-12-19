@@ -1,9 +1,13 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  // Emit relative asset and content URLs so the same static build works at
+  // the domain root and beneath a configurable deployment subpath.
+  base: './',
   build: {
-    // The preview scene is lazy-loaded and intentionally keeps Three.js in one
-    // roughly 606 kB minified chunk (~154 kB gzip); the UI mockup stays separate.
-    chunkSizeWarningLimit: 700,
+    // The stage 1 runtime and the lazy-loaded shader preview each keep Three.js
+    // in a separate reviewable chunk. The limit records the measured bundle size
+    // without changing the runtime dependency graph.
+    chunkSizeWarningLimit: 900,
   },
 });

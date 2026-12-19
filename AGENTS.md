@@ -5,10 +5,11 @@ This is the root agent handbook for `kuaizhongqiang/recreate-grand-view-garden`.
 ## Project context
 
 - The project is an open-source recreation of the Grand View Garden from *Dream of the Red Chamber* as 3D scenes.
-- Confirmed web stack: Vite + TypeScript + JavaScript + CSS + HTML. The default entry renders an interactive, landscape-only UI mockup; `?preview=shader` lazy-loads a separate provisional Three.js shader preview.
+- Confirmed web stack: Vite + TypeScript + JavaScript + CSS + HTML. The default entry mounts the Stage 1 first-person functional verification environment with Three.js, primitive geometry, and `testOnly` placeholder content. `?preview=mockup#/start` retains the interactive, landscape-only UI mockup, and `?preview=shader` lazy-loads a separate provisional Three.js shader preview.
 - Blender is the agent-facing intermediary for 3D modeling. The `blender-modeling` project skill and its handbook are in place, but no `.blend` sources, exported models, or production garden scenes have been implemented.
-- Three.js remains the initial 3D runtime direction and is installed in the scaffold. The shader preview is a provisional procedural material study; initial 3D art direction remains ink-wash 3D and cel-shaded rendering. The UI mockup uses an original Chinese lacquer, ink and mineral-colour direction as a design proposal for review. Neither the mockup nor its placeholder copy finalizes scene content, localization, or the full art specification.
-- Current stage: repository governance, collaboration infrastructure, the minimal web scaffold, the first UI mockup, a pinned literature corpus with a proposed narrative data model, and a provisional shader preview are in place; formal planning documents are not finished. Do not present unconfirmed roadmaps, scene lists, architectural layouts, character designs, numbers, or art specifications as settled decisions.
+- Three.js is the 3D runtime for the Stage 1 functional verification environment and the provisional shader preview. The shader preview is a procedural material study; initial 3D art direction remains ink-wash 3D and cel-shaded rendering. The retained UI mockup uses an original Chinese lacquer, ink and mineral-colour direction as a design proposal for review. Stage 1 geometry, labels, dialogue, and props are `testOnly` placeholders marked `功能验证环境 · 非正式内容`; neither they nor the mockup finalize scene content, localization, level design, script, or the full art specification.
+- Current stage: repository governance, collaboration infrastructure, the minimal web scaffold, the first UI mockup, a pinned literature corpus with a proposed narrative data model, and a provisional shader preview are in place. The default entry now runs the Stage 1 first-person functional verification environment: loading, Start, a main sandbox, three sub-scenes, movement and collision, doorway and road-list travel, placeholder dialogue and inspection, pause, help, settings, retry and error states, and settings persistence. The Stage 1 planning set is under `docs/feature-development/`; formal art, level design, script, and production content have not started, and the overall roadmap and final planning decisions remain open. Do not present unconfirmed roadmaps, scene lists, architectural layouts, character designs, numbers, or art specifications as settled decisions.
+- Automated verification includes Node unit and contract tests and local browser suites for Stage 1 acceptance, reliability, accessibility, static-build smoke, and performance. The browser suites use the dev-only Playwright Core dependency with a locally installed desktop Edge or Chrome, write to gitignored `test-results/`, and are not part of required CI.
 - Repository: `kuaizhongqiang/recreate-grand-view-garden`; visibility: public; default branch: `main`; license: MIT.
 - Human-facing entry points are [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [SECURITY.md](SECURITY.md), and [README.md](README.md). Their Chinese counterparts use the `.zh.md` suffix. Read the relevant human-facing rules before changing repository process or gates.
 
@@ -53,12 +54,14 @@ This is the root agent handbook for `kuaizhongqiang/recreate-grand-view-garden`.
 | Path | Scope |
 | --- | --- |
 | [docs/AGENTS.md](docs/AGENTS.md) | Bilingual pairing contract, documentation scope, translation rules, and consistency records. |
-| [src/AGENTS.md](src/AGENTS.md) | Web scaffold, token-driven themes, routes, components, icons, and UI verification. |
-| [scripts/AGENTS.md](scripts/AGENTS.md) | Validator responsibilities, failure-path tests, and policy-tooling changes. |
+| [src/AGENTS.md](src/AGENTS.md) | Stage 1 runtime, web scaffold, token-driven themes, routes, components, icons, and web verification. |
+| [scripts/AGENTS.md](scripts/AGENTS.md) | Validator responsibilities, browser verification harnesses, failure-path tests, and policy-tooling changes. |
 | [blender/AGENTS.md](blender/AGENTS.md) | Blender inspection, modeling, export handoff, and asset provenance. |
 | [public/images/ui/AGENTS.md](public/images/ui/AGENTS.md) | Generated illustration provenance, manifest entries, and artwork rights. |
 
 Each scoped path also has a human-facing `README.md` triplet. Use the directory-level handbooks for implementation detail and return to this file for project-wide rules.
+
+Stage 1 implementation lives under `src/stage1/`, with its `testOnly` content package at `public/content/dev-sandbox/world.json`; the `src/AGENTS.md` handbook covers both. Browser verification harnesses live under `scripts/e2e/`.
 
 ## Repository management
 

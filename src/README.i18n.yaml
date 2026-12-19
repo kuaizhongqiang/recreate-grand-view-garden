@@ -3,20 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- src/README.md
 /web-interface:
-  en: 3ba8d6328fe174b7
-  zh: 2e9743de12cf8562
+  en: 0e03f82ba9999423
+  zh: 8de8296875ba9bb0
 /web-interface/file-map:
-  en: d594be325d310fa7
-  zh: a4125c07be15543b
-/web-interface/themes-routes-and-components:
-  en: 542448ff4fd20843
-  zh: df7899e9729262b8
+  en: 27714b9d1d85ecdc
+  zh: b0f32b1d3e4be25a
+/web-interface/stage-1-flow-and-module-boundaries:
+  en: cf10df0aed95b8f0
+  zh: 57f9533121d1ed94
+/web-interface/retained-ui-mockup-themes-routes-and-components:
+  en: abd74e551fe3e477
+  zh: 2349d2556152b0f7
 /web-interface/run-and-verify:
-  en: e94101f0e252b719
-  zh: 4d70d8541c8c2fb5
+  en: 21b861152fc538cd
+  zh: 63cc46886885195d
 /web-interface/local-rules:
-  en: 3fef5c9ab194456d
-  zh: d59206d8e32f6844
+  en: 4bababfd8b4e285d
+  zh: 7002a4dfbd501d91
 /web-interface/related-guides:
-  en: 198f6e78bea1e97d
-  zh: 8e7b3c530ac5bd27
+  en: de358ca2081273c6
+  zh: 13ab2bcb1ba7af48
