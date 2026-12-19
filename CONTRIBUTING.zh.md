@@ -14,7 +14,7 @@
 
 ## 本地环境
 
-Web 开发需要 Git、Node.js 22.12 或更高版本与 npm。GitHub CLI 用于 Issue 与 Pull Request 操作，属于可选项。只有在制作模型时才需要 Blender；Web 脚手架无需 Blender 即可运行。
+Web 开发需要 Git、Node.js 22.12 或更高版本与 npm。可选的浏览器验证套件还需要 Windows 上已安装的桌面版 Microsoft Edge 或 Google Chrome；Playwright Core 是仅用于开发的依赖，不会下载浏览器。GitHub CLI 用于 Issue 与 Pull Request 操作，属于可选项。只有在制作模型时才需要 Blender；Web 脚手架无需 Blender 即可运行。
 
 ```text
 node --version
@@ -36,7 +36,9 @@ npm test
 npm run check
 ```
 
-`npm run check` 会运行 TypeScript 检查、双语文档检查与仓库策略检查。只检查一类规则时，可运行 `npm run check:docs` 或 `npm run check:repo`；只做 TypeScript 检查时运行 `npm run typecheck`。当前页面渲染横向 UI 原型。路由、组件、主题、令牌与美术来源记录见 [UI 原型指南](docs/ui-mockup.zh.md)，文件结构、依赖与 Blender 工作流见[开发指南](docs/development.zh.md)。
+`npm run check` 会运行 TypeScript 检查、双语文档检查与仓库策略检查。只检查一类规则时，可运行 `npm run check:docs` 或 `npm run check:repo`；只做 TypeScript 检查时运行 `npm run typecheck`。默认入口运行阶段 1 第一人称功能验证环境；`?preview=mockup#/start` 保留 UI 原型，`?preview=shader` 保留 Shader 预览。阶段 1 模块地图与预览见 [Web 界面指南](src/README.zh.md)，路由、组件、主题、令牌与美术来源记录见 [UI 原型指南](docs/ui-mockup.zh.md)，文件结构、依赖、浏览器验证与 Blender 工作流见[开发指南](docs/development.zh.md)。
+
+阶段 1 的浏览器验证套件属于本地检查，不纳入必需 CI。它们需要本机已安装桌面 Edge 或 Chrome；可运行 `npm run test:e2e`、`npm run test:reliability`、`npm run test:a11y`、`npm run test:smoke` 或 `npm run test:perf`。前置条件、选项与产物见[校验与浏览器工具指南](scripts/README.zh.md)。
 
 ## 提交流程
 

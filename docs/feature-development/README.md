@@ -6,6 +6,8 @@ This documentation set is the planning proposal for main task 2, "feature develo
 
 > Status: proposal, pending review. Unless marked "confirmed," the thresholds, structures, identifiers and recommendations in this set are proposals for review, not approved implementation scope or a schedule.
 
+> Implementation status: the Stage 1 `testOnly` first-person functional verification environment is implemented as the default web entry, with loading, Start, a main sandbox, three sub-scenes, movement and collision, doorway and road-list travel, placeholder dialogue and inspection, pause, help, settings, and retry/error states. It is covered by Node unit and contract tests and local browser acceptance, reliability, accessibility, static-smoke, and performance harnesses (`npm test`, `npm run test:e2e`, `npm run test:reliability`, `npm run test:a11y`, `npm run test:smoke`, `npm run test:perf`). Formal art, level design, script, and production content have not started; Stage 2-4 remain extension boundaries only with no implementation. This factual note does not approve the proposals below.
+
 ## Confirmed direction and current scope
 
 - The product is a 3D web recreation of Grand View Garden from *Dream of the Red Chamber*: first build the scene, then extend the experience in stages on the same scene base.
@@ -14,7 +16,7 @@ This documentation set is the planning proposal for main task 2, "feature develo
 - The first roaming journey confirmed by the user this round: loading page → Start page (multiple entries such as Roaming, RPG and Animation; only Roaming is usable now) → roaming the Grand View Garden main scene with WASD → entering a courtyard/room sub-scene by walking into a door or clicking the road list → clicking characters for simple dialogue and objects for descriptions → walking into a door to return to the main scene.
 - First-batch examples include Yihong Courtyard, Xiaoxiang Lodge (with Lin Daiyu and Zijuan) and ornaments in Grandmother Jia's room; they are first-batch content examples, not the final complete list. Dialogue may use simple or placeholder text for now without waiting for the final script.
 - The user further confirmed that **feature development precedes 3D level design**: feature development needs and owns a minimal 3D "functional sandbox" that uses a few primitive shapes and placeholder content so the journeys above can actually run, be demonstrated and be accepted before production models and level design arrive. Its design and development are in [functional sandbox design and development](06-dev-sandbox.md).
-- Repository facts: the Vite + TypeScript + JavaScript + CSS + HTML and Three.js scaffold, UI prototype, shader preview, 120-chapter literature corpus and empty narrative schema exist. There is no playable garden and no formal planning baseline yet.
+- Repository facts: the Vite + TypeScript + JavaScript + CSS + HTML and Three.js scaffold, UI prototype, shader preview, 120-chapter literature corpus and empty narrative schema exist. The Stage 1 `testOnly` functional verification environment is now implemented as the default entry and covered by local test and browser evidence; formal art, level design, script, and production content have not started, Stage 2-4 remain extension boundaries only, and the overall roadmap and final planning decisions remain unapproved.
 
 ## What this documentation answers
 

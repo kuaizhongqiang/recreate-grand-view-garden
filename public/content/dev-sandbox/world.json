@@ -1,0 +1,1206 @@
+{
+  "schemaVersion": 1,
+  "worldId": "world-dev-sandbox",
+  "contentVersion": "0.1.0",
+  "title": "大观园功能验证环境",
+  "testOnly": true,
+  "entrySceneId": "scene-blockout-main",
+  "entryAnchorId": "anchor-main-spawn",
+  "coordinates": {
+    "units": "meters",
+    "up": "y",
+    "handedness": "right"
+  },
+  "scenes": [
+    {
+      "id": "scene-blockout-main",
+      "title": "大观园主场景（功能验证）",
+      "kind": "main",
+      "parentSceneId": null,
+      "anchors": [
+        {
+          "id": "anchor-main-spawn",
+          "kind": "spawn",
+          "position": [
+            0,
+            0,
+            8.5
+          ],
+          "rotationY": 0,
+          "label": "主场景入口"
+        },
+        {
+          "id": "anchor-blockout-main-yihong-door",
+          "kind": "door",
+          "position": [
+            -9,
+            0,
+            -10.8
+          ],
+          "rotationY": 0,
+          "radius": 0.9,
+          "label": "怡红院"
+        },
+        {
+          "id": "anchor-blockout-main-xiaoxiang-door",
+          "kind": "door",
+          "position": [
+            0,
+            0,
+            -10.8
+          ],
+          "rotationY": 0,
+          "radius": 0.9,
+          "label": "潇湘馆"
+        },
+        {
+          "id": "anchor-blockout-main-jiamu-door",
+          "kind": "door",
+          "position": [
+            9,
+            0,
+            -10.8
+          ],
+          "rotationY": 0,
+          "radius": 0.9,
+          "label": "贾母屋子"
+        },
+        {
+          "id": "anchor-blockout-main-yihong-return",
+          "kind": "arrival",
+          "position": [
+            -9,
+            0,
+            -8.4
+          ],
+          "rotationY": 3.141592653589793,
+          "label": "大观园"
+        },
+        {
+          "id": "anchor-blockout-main-xiaoxiang-return",
+          "kind": "arrival",
+          "position": [
+            0,
+            0,
+            -8.4
+          ],
+          "rotationY": 3.141592653589793,
+          "label": "大观园"
+        },
+        {
+          "id": "anchor-blockout-main-jiamu-return",
+          "kind": "arrival",
+          "position": [
+            9,
+            0,
+            -8.4
+          ],
+          "rotationY": 3.141592653589793,
+          "label": "大观园"
+        }
+      ],
+      "layout": [
+        {
+          "id": "prim-main-ground",
+          "type": "ground",
+          "position": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            32,
+            0.2,
+            24
+          ]
+        },
+        {
+          "id": "prim-main-wall-north-west",
+          "type": "wall",
+          "position": [
+            -13.2,
+            1.35,
+            -11.8
+          ],
+          "size": [
+            5.6,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-main-wall-north-center-west",
+          "type": "wall",
+          "position": [
+            -4.5,
+            1.35,
+            -11.8
+          ],
+          "size": [
+            6.2,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-main-wall-north-center-east",
+          "type": "wall",
+          "position": [
+            4.5,
+            1.35,
+            -11.8
+          ],
+          "size": [
+            6.2,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-main-wall-north-east",
+          "type": "wall",
+          "position": [
+            13.2,
+            1.35,
+            -11.8
+          ],
+          "size": [
+            5.6,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-main-wall-south",
+          "type": "wall",
+          "position": [
+            0,
+            1.35,
+            11.8
+          ],
+          "size": [
+            32,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-main-wall-west",
+          "type": "wall",
+          "position": [
+            -15.8,
+            1.35,
+            0
+          ],
+          "size": [
+            0.4,
+            2.7,
+            23.2
+          ]
+        },
+        {
+          "id": "prim-main-wall-east",
+          "type": "wall",
+          "position": [
+            15.8,
+            1.35,
+            0
+          ],
+          "size": [
+            0.4,
+            2.7,
+            23.2
+          ]
+        },
+        {
+          "id": "prim-main-doorframe-yihong",
+          "type": "doorFrame",
+          "position": [
+            -9,
+            1.35,
+            -11.8
+          ],
+          "size": [
+            2.8,
+            2.7,
+            0.4
+          ],
+          "openingWidth": 2.2,
+          "openingHeight": 2.3
+        },
+        {
+          "id": "prim-main-doorframe-xiaoxiang",
+          "type": "doorFrame",
+          "position": [
+            0,
+            1.35,
+            -11.8
+          ],
+          "size": [
+            2.8,
+            2.7,
+            0.4
+          ],
+          "openingWidth": 2.2,
+          "openingHeight": 2.3
+        },
+        {
+          "id": "prim-main-doorframe-jiamu",
+          "type": "doorFrame",
+          "position": [
+            9,
+            1.35,
+            -11.8
+          ],
+          "size": [
+            2.8,
+            2.7,
+            0.4
+          ],
+          "openingWidth": 2.2,
+          "openingHeight": 2.3
+        }
+      ]
+    },
+    {
+      "id": "scene-blockout-yihong",
+      "title": "怡红院验证场景",
+      "kind": "subscene",
+      "parentSceneId": "scene-blockout-main",
+      "anchors": [
+        {
+          "id": "anchor-blockout-yihong-entry",
+          "kind": "arrival",
+          "position": [
+            0,
+            0,
+            0.8
+          ],
+          "rotationY": 0,
+          "label": "怡红院"
+        },
+        {
+          "id": "anchor-blockout-yihong-door",
+          "kind": "door",
+          "position": [
+            0,
+            0,
+            2.1
+          ],
+          "rotationY": 3.141592653589793,
+          "radius": 0.8,
+          "label": "返回大观园"
+        }
+      ],
+      "layout": [
+        {
+          "id": "prim-yihong-ground",
+          "type": "ground",
+          "position": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            8,
+            0.2,
+            6
+          ]
+        },
+        {
+          "id": "prim-yihong-wall-north",
+          "type": "wall",
+          "position": [
+            0,
+            1.35,
+            -2.8
+          ],
+          "size": [
+            8,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-yihong-wall-south-west",
+          "type": "wall",
+          "position": [
+            -2.7,
+            1.35,
+            2.8
+          ],
+          "size": [
+            2.6,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-yihong-wall-south-east",
+          "type": "wall",
+          "position": [
+            2.7,
+            1.35,
+            2.8
+          ],
+          "size": [
+            2.6,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-yihong-wall-west",
+          "type": "wall",
+          "position": [
+            -3.8,
+            1.35,
+            0
+          ],
+          "size": [
+            0.4,
+            2.7,
+            5.2
+          ]
+        },
+        {
+          "id": "prim-yihong-wall-east",
+          "type": "wall",
+          "position": [
+            3.8,
+            1.35,
+            0
+          ],
+          "size": [
+            0.4,
+            2.7,
+            5.2
+          ]
+        },
+        {
+          "id": "prim-yihong-doorframe",
+          "type": "doorFrame",
+          "position": [
+            0,
+            1.35,
+            2.8
+          ],
+          "size": [
+            2.8,
+            2.7,
+            0.4
+          ],
+          "openingWidth": 2.2,
+          "openingHeight": 2.3
+        }
+      ]
+    },
+    {
+      "id": "scene-blockout-xiaoxiang",
+      "title": "潇湘馆验证场景",
+      "kind": "subscene",
+      "parentSceneId": "scene-blockout-main",
+      "anchors": [
+        {
+          "id": "anchor-blockout-xiaoxiang-entry",
+          "kind": "arrival",
+          "position": [
+            0,
+            0,
+            2.3
+          ],
+          "rotationY": 0,
+          "label": "潇湘馆"
+        },
+        {
+          "id": "anchor-blockout-xiaoxiang-door",
+          "kind": "door",
+          "position": [
+            0,
+            0,
+            3.6
+          ],
+          "rotationY": 3.141592653589793,
+          "radius": 0.8,
+          "label": "返回大观园"
+        },
+        {
+          "id": "anchor-blockout-xiaoxiang-daiyu-approach",
+          "kind": "interaction",
+          "position": [
+            -2.3,
+            0,
+            0.5
+          ],
+          "rotationY": 0,
+          "label": "林黛玉"
+        },
+        {
+          "id": "anchor-blockout-xiaoxiang-zijuan-approach",
+          "kind": "interaction",
+          "position": [
+            2.2,
+            0,
+            0.1
+          ],
+          "rotationY": 0,
+          "label": "紫鹃"
+        }
+      ],
+      "layout": [
+        {
+          "id": "prim-xiaoxiang-ground",
+          "type": "ground",
+          "position": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            12,
+            0.2,
+            9
+          ]
+        },
+        {
+          "id": "prim-xiaoxiang-wall-north",
+          "type": "wall",
+          "position": [
+            0,
+            1.35,
+            -4.3
+          ],
+          "size": [
+            12,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-xiaoxiang-wall-south-west",
+          "type": "wall",
+          "position": [
+            -3.6999999999999997,
+            1.35,
+            4.3
+          ],
+          "size": [
+            4.6,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-xiaoxiang-wall-south-east",
+          "type": "wall",
+          "position": [
+            3.6999999999999997,
+            1.35,
+            4.3
+          ],
+          "size": [
+            4.6,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-xiaoxiang-wall-west",
+          "type": "wall",
+          "position": [
+            -5.8,
+            1.35,
+            0
+          ],
+          "size": [
+            0.4,
+            2.7,
+            8.2
+          ]
+        },
+        {
+          "id": "prim-xiaoxiang-wall-east",
+          "type": "wall",
+          "position": [
+            5.8,
+            1.35,
+            0
+          ],
+          "size": [
+            0.4,
+            2.7,
+            8.2
+          ]
+        },
+        {
+          "id": "prim-xiaoxiang-doorframe",
+          "type": "doorFrame",
+          "position": [
+            0,
+            1.35,
+            4.3
+          ],
+          "size": [
+            2.8,
+            2.7,
+            0.4
+          ],
+          "openingWidth": 2.2,
+          "openingHeight": 2.3
+        },
+        {
+          "id": "prim-xiaoxiang-daiyu",
+          "type": "capsule",
+          "position": [
+            -2.3,
+            0.9,
+            -0.4
+          ],
+          "radius": 0.42,
+          "height": 1.8
+        },
+        {
+          "id": "prim-xiaoxiang-zijuan",
+          "type": "capsule",
+          "position": [
+            2.2,
+            0.9,
+            -0.8
+          ],
+          "radius": 0.42,
+          "height": 1.8
+        }
+      ]
+    },
+    {
+      "id": "scene-blockout-jiamu",
+      "title": "贾母屋子验证场景",
+      "kind": "subscene",
+      "parentSceneId": "scene-blockout-main",
+      "anchors": [
+        {
+          "id": "anchor-blockout-jiamu-entry",
+          "kind": "arrival",
+          "position": [
+            0,
+            0,
+            0.8
+          ],
+          "rotationY": 0,
+          "label": "贾母屋子"
+        },
+        {
+          "id": "anchor-blockout-jiamu-door",
+          "kind": "door",
+          "position": [
+            0,
+            0,
+            2.1
+          ],
+          "rotationY": 3.141592653589793,
+          "radius": 0.8,
+          "label": "返回大观园"
+        },
+        {
+          "id": "anchor-blockout-jiamu-vase-approach",
+          "kind": "interaction",
+          "position": [
+            -1.6,
+            0,
+            -0.3
+          ],
+          "rotationY": 0,
+          "label": "瓶形摆件"
+        },
+        {
+          "id": "anchor-blockout-jiamu-box-approach",
+          "kind": "interaction",
+          "position": [
+            1.6,
+            0,
+            -0.3
+          ],
+          "rotationY": 0,
+          "label": "盒形摆件"
+        }
+      ],
+      "layout": [
+        {
+          "id": "prim-jiamu-ground",
+          "type": "ground",
+          "position": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            8,
+            0.2,
+            6
+          ]
+        },
+        {
+          "id": "prim-jiamu-wall-north",
+          "type": "wall",
+          "position": [
+            0,
+            1.35,
+            -2.8
+          ],
+          "size": [
+            8,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-jiamu-wall-south-west",
+          "type": "wall",
+          "position": [
+            -2.7,
+            1.35,
+            2.8
+          ],
+          "size": [
+            2.6,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-jiamu-wall-south-east",
+          "type": "wall",
+          "position": [
+            2.7,
+            1.35,
+            2.8
+          ],
+          "size": [
+            2.6,
+            2.7,
+            0.4
+          ]
+        },
+        {
+          "id": "prim-jiamu-wall-west",
+          "type": "wall",
+          "position": [
+            -3.8,
+            1.35,
+            0
+          ],
+          "size": [
+            0.4,
+            2.7,
+            5.2
+          ]
+        },
+        {
+          "id": "prim-jiamu-wall-east",
+          "type": "wall",
+          "position": [
+            3.8,
+            1.35,
+            0
+          ],
+          "size": [
+            0.4,
+            2.7,
+            5.2
+          ]
+        },
+        {
+          "id": "prim-jiamu-doorframe",
+          "type": "doorFrame",
+          "position": [
+            0,
+            1.35,
+            2.8
+          ],
+          "size": [
+            2.8,
+            2.7,
+            0.4
+          ],
+          "openingWidth": 2.2,
+          "openingHeight": 2.3
+        },
+        {
+          "id": "prim-jiamu-pedestal-vase",
+          "type": "pedestal",
+          "position": [
+            -1.6,
+            0.45,
+            -1.2
+          ],
+          "size": [
+            0.7,
+            0.9,
+            0.7
+          ]
+        },
+        {
+          "id": "prim-jiamu-pedestal-box",
+          "type": "pedestal",
+          "position": [
+            1.6,
+            0.45,
+            -1.2
+          ],
+          "size": [
+            0.7,
+            0.9,
+            0.7
+          ]
+        },
+        {
+          "id": "prim-jiamu-vase",
+          "type": "cylinder",
+          "position": [
+            -1.6,
+            1.2,
+            -1.2
+          ],
+          "radius": 0.2,
+          "height": 0.6
+        },
+        {
+          "id": "prim-jiamu-box",
+          "type": "box",
+          "position": [
+            1.6,
+            1.125,
+            -1.2
+          ],
+          "size": [
+            0.45,
+            0.45,
+            0.45
+          ]
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "interaction-blockout-main-yihong-travel",
+      "sceneId": "scene-blockout-main",
+      "anchorId": "anchor-blockout-main-yihong-door",
+      "action": "travel",
+      "trigger": "enter-zone",
+      "targetId": "scene-blockout-yihong",
+      "targetAnchorId": "anchor-blockout-yihong-entry",
+      "prompt": "进入怡红院"
+    },
+    {
+      "id": "interaction-blockout-main-xiaoxiang-travel",
+      "sceneId": "scene-blockout-main",
+      "anchorId": "anchor-blockout-main-xiaoxiang-door",
+      "action": "travel",
+      "trigger": "enter-zone",
+      "targetId": "scene-blockout-xiaoxiang",
+      "targetAnchorId": "anchor-blockout-xiaoxiang-entry",
+      "prompt": "进入潇湘馆"
+    },
+    {
+      "id": "interaction-blockout-main-jiamu-travel",
+      "sceneId": "scene-blockout-main",
+      "anchorId": "anchor-blockout-main-jiamu-door",
+      "action": "travel",
+      "trigger": "enter-zone",
+      "targetId": "scene-blockout-jiamu",
+      "targetAnchorId": "anchor-blockout-jiamu-entry",
+      "prompt": "进入贾母屋子"
+    },
+    {
+      "id": "interaction-blockout-yihong-return",
+      "sceneId": "scene-blockout-yihong",
+      "anchorId": "anchor-blockout-yihong-door",
+      "action": "travel",
+      "trigger": "enter-zone",
+      "targetId": "scene-blockout-main",
+      "targetAnchorId": "anchor-blockout-main-yihong-return",
+      "prompt": "返回大观园"
+    },
+    {
+      "id": "interaction-blockout-xiaoxiang-return",
+      "sceneId": "scene-blockout-xiaoxiang",
+      "anchorId": "anchor-blockout-xiaoxiang-door",
+      "action": "travel",
+      "trigger": "enter-zone",
+      "targetId": "scene-blockout-main",
+      "targetAnchorId": "anchor-blockout-main-xiaoxiang-return",
+      "prompt": "返回大观园"
+    },
+    {
+      "id": "interaction-blockout-jiamu-return",
+      "sceneId": "scene-blockout-jiamu",
+      "anchorId": "anchor-blockout-jiamu-door",
+      "action": "travel",
+      "trigger": "enter-zone",
+      "targetId": "scene-blockout-main",
+      "targetAnchorId": "anchor-blockout-main-jiamu-return",
+      "prompt": "返回大观园"
+    },
+    {
+      "id": "interaction-blockout-xiaoxiang-daiyu-talk",
+      "sceneId": "scene-blockout-xiaoxiang",
+      "anchorId": "anchor-blockout-xiaoxiang-daiyu-approach",
+      "action": "talk",
+      "trigger": "click",
+      "targetId": "dialogue-blockout-daiyu",
+      "targetPrimitiveId": "prim-xiaoxiang-daiyu",
+      "maxDistance": 3.2,
+      "prompt": "与林黛玉交谈"
+    },
+    {
+      "id": "interaction-blockout-xiaoxiang-zijuan-talk",
+      "sceneId": "scene-blockout-xiaoxiang",
+      "anchorId": "anchor-blockout-xiaoxiang-zijuan-approach",
+      "action": "talk",
+      "trigger": "click",
+      "targetId": "dialogue-blockout-zijuan",
+      "targetPrimitiveId": "prim-xiaoxiang-zijuan",
+      "maxDistance": 3.2,
+      "prompt": "与紫鹃交谈"
+    },
+    {
+      "id": "interaction-blockout-jiamu-vase-inspect",
+      "sceneId": "scene-blockout-jiamu",
+      "anchorId": "anchor-blockout-jiamu-vase-approach",
+      "action": "inspect",
+      "trigger": "click",
+      "targetId": "info-blockout-jiamu-vase",
+      "targetPrimitiveId": "prim-jiamu-vase",
+      "maxDistance": 3.2,
+      "prompt": "查看瓶形摆件"
+    },
+    {
+      "id": "interaction-blockout-jiamu-box-inspect",
+      "sceneId": "scene-blockout-jiamu",
+      "anchorId": "anchor-blockout-jiamu-box-approach",
+      "action": "inspect",
+      "trigger": "click",
+      "targetId": "info-blockout-jiamu-box",
+      "targetPrimitiveId": "prim-jiamu-box",
+      "maxDistance": 3.2,
+      "prompt": "查看盒形摆件"
+    }
+  ],
+  "infos": [
+    {
+      "id": "info-blockout-jiamu-vase",
+      "title": "占位摆件：瓶形陈设",
+      "body": "占位说明：这是贾母屋子验证场景中的瓶形占位体，仅用于验证物品检视面板，不是正式器物名称、形制或文献考据。",
+      "testOnly": true
+    },
+    {
+      "id": "info-blockout-jiamu-box",
+      "title": "占位摆件：盒形陈设",
+      "body": "占位说明：这是贾母屋子验证场景中的盒形占位体，仅用于验证物品检视面板，不是正式器物名称、形制或文献考据。",
+      "testOnly": true
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dialogue-blockout-daiyu",
+      "speakerCharacterId": "character-blockout-daiyu",
+      "lines": [
+        "占位对白：林黛玉的角色台词尚未定稿，这里只用于验证对话界面。",
+        "占位对白：潇湘馆的陈设与台词都是功能验证环境的临时占位。",
+        "占位对白：正式人物塑造与剧本请以审校后的内容为准。"
+      ],
+      "testOnly": true
+    },
+    {
+      "id": "dialogue-blockout-zijuan",
+      "speakerCharacterId": "character-blockout-zijuan",
+      "lines": [
+        "占位对白：紫鹃的角色台词尚未定稿，这里只用于验证对话界面。",
+        "占位对白：同一场景中的两个人物应能各自打开独立的对话。",
+        "占位对白：正式人物塑造与剧本请以审校后的内容为准。"
+      ],
+      "testOnly": true
+    }
+  ],
+  "roadList": [
+    {
+      "id": "roadlist-yihong",
+      "label": "怡红院",
+      "targetSceneId": "scene-blockout-yihong",
+      "targetAnchorId": "anchor-blockout-yihong-entry",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "roadlist-xiaoxiang",
+      "label": "潇湘馆",
+      "targetSceneId": "scene-blockout-xiaoxiang",
+      "targetAnchorId": "anchor-blockout-xiaoxiang-entry",
+      "enabled": true,
+      "order": 2
+    },
+    {
+      "id": "roadlist-jiamu",
+      "label": "贾母屋子",
+      "targetSceneId": "scene-blockout-jiamu",
+      "targetAnchorId": "anchor-blockout-jiamu-entry",
+      "enabled": true,
+      "order": 3
+    }
+  ],
+  "fixtures": {
+    "id": "fixtures-dev-sandbox",
+    "testOnly": true,
+    "characters": [
+      {
+        "id": "character-blockout-daiyu",
+        "canonicalName": "林黛玉",
+        "testOnly": true
+      },
+      {
+        "id": "character-blockout-zijuan",
+        "canonicalName": "紫鹃",
+        "testOnly": true
+      }
+    ],
+    "scenes": [
+      {
+        "id": "scene-blockout-main",
+        "name": "大观园主场景（功能验证）",
+        "status": "blockout",
+        "testOnly": true
+      },
+      {
+        "id": "scene-blockout-yihong",
+        "name": "怡红院验证场景",
+        "status": "blockout",
+        "testOnly": true
+      },
+      {
+        "id": "scene-blockout-xiaoxiang",
+        "name": "潇湘馆验证场景",
+        "status": "blockout",
+        "testOnly": true
+      },
+      {
+        "id": "scene-blockout-jiamu",
+        "name": "贾母屋子验证场景",
+        "status": "blockout",
+        "testOnly": true
+      }
+    ],
+    "anchors": [
+      {
+        "id": "anchor-main-spawn",
+        "sceneId": "scene-blockout-main",
+        "kind": "spawn",
+        "position": [
+          0,
+          0,
+          8.5
+        ],
+        "rotationY": 0,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-main-yihong-door",
+        "sceneId": "scene-blockout-main",
+        "kind": "door",
+        "position": [
+          -9,
+          0,
+          -10.8
+        ],
+        "rotationY": 0,
+        "radius": 0.9,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-main-xiaoxiang-door",
+        "sceneId": "scene-blockout-main",
+        "kind": "door",
+        "position": [
+          0,
+          0,
+          -10.8
+        ],
+        "rotationY": 0,
+        "radius": 0.9,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-main-jiamu-door",
+        "sceneId": "scene-blockout-main",
+        "kind": "door",
+        "position": [
+          9,
+          0,
+          -10.8
+        ],
+        "rotationY": 0,
+        "radius": 0.9,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-main-yihong-return",
+        "sceneId": "scene-blockout-main",
+        "kind": "arrival",
+        "position": [
+          -9,
+          0,
+          -8.4
+        ],
+        "rotationY": 3.141592653589793,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-main-xiaoxiang-return",
+        "sceneId": "scene-blockout-main",
+        "kind": "arrival",
+        "position": [
+          0,
+          0,
+          -8.4
+        ],
+        "rotationY": 3.141592653589793,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-main-jiamu-return",
+        "sceneId": "scene-blockout-main",
+        "kind": "arrival",
+        "position": [
+          9,
+          0,
+          -8.4
+        ],
+        "rotationY": 3.141592653589793,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-yihong-entry",
+        "sceneId": "scene-blockout-yihong",
+        "kind": "arrival",
+        "position": [
+          0,
+          0,
+          0.8
+        ],
+        "rotationY": 0,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-yihong-door",
+        "sceneId": "scene-blockout-yihong",
+        "kind": "door",
+        "position": [
+          0,
+          0,
+          2.1
+        ],
+        "rotationY": 3.141592653589793,
+        "radius": 0.8,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-xiaoxiang-entry",
+        "sceneId": "scene-blockout-xiaoxiang",
+        "kind": "arrival",
+        "position": [
+          0,
+          0,
+          2.3
+        ],
+        "rotationY": 0,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-xiaoxiang-door",
+        "sceneId": "scene-blockout-xiaoxiang",
+        "kind": "door",
+        "position": [
+          0,
+          0,
+          3.6
+        ],
+        "rotationY": 3.141592653589793,
+        "radius": 0.8,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-xiaoxiang-daiyu-approach",
+        "sceneId": "scene-blockout-xiaoxiang",
+        "kind": "interaction",
+        "position": [
+          -2.3,
+          0,
+          0.5
+        ],
+        "rotationY": 0,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-xiaoxiang-zijuan-approach",
+        "sceneId": "scene-blockout-xiaoxiang",
+        "kind": "interaction",
+        "position": [
+          2.2,
+          0,
+          0.1
+        ],
+        "rotationY": 0,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-jiamu-entry",
+        "sceneId": "scene-blockout-jiamu",
+        "kind": "arrival",
+        "position": [
+          0,
+          0,
+          0.8
+        ],
+        "rotationY": 0,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-jiamu-door",
+        "sceneId": "scene-blockout-jiamu",
+        "kind": "door",
+        "position": [
+          0,
+          0,
+          2.1
+        ],
+        "rotationY": 3.141592653589793,
+        "radius": 0.8,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-jiamu-vase-approach",
+        "sceneId": "scene-blockout-jiamu",
+        "kind": "interaction",
+        "position": [
+          -1.6,
+          0,
+          -0.3
+        ],
+        "rotationY": 0,
+        "testOnly": true
+      },
+      {
+        "id": "anchor-blockout-jiamu-box-approach",
+        "sceneId": "scene-blockout-jiamu",
+        "kind": "interaction",
+        "position": [
+          1.6,
+          0,
+          -0.3
+        ],
+        "rotationY": 0,
+        "testOnly": true
+      }
+    ]
+  }
+}

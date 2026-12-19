@@ -6,7 +6,7 @@ The shader preview is a standalone, provisional Web scene for reviewing a cel-sh
 
 ## Entry and scope
 
-Start the development server with `npm run dev` and open `?preview=shader` on the printed URL, for example `http://localhost:5173/?preview=shader`. The selection rule lives in `src/shader-preview/request.js`; `src/main.ts` lazy-loads the preview module when the query is present and otherwise mounts the existing UI mockup. The preview is not a fifth hash route, and the four mockup routes stay unchanged. The production build exposes the same query through `npm run preview`.
+Start the development server with `npm run dev` and open `?preview=shader` on the printed URL, for example `http://localhost:5173/?preview=shader`. The selection rule lives in `src/shader-preview/request.js`; `src/main.ts` lazy-loads the preview module when the query is present. Without that query the default entry mounts the Stage 1 functional verification environment, and `?preview=mockup#/start` retains the UI mockup. The preview is not a fifth mockup hash route, and the four mockup routes stay unchanged. The production build exposes the same query through `npm run preview`.
 
 ## Scene elements
 
@@ -45,7 +45,7 @@ The panel header icon collapses the control panel; the floating `渲染参数` b
 
 | Path | Role |
 | --- | --- |
-| `src/main.ts` | Chooses the mockup or lazy-loads the preview from the query rule. |
+| `src/main.ts` | Routes the default Stage 1 entry and preview queries, and lazy-loads this preview for `?preview=shader`. |
 | `src/shader-preview/request.js` | Pure query-selection helper covered by a Node test. |
 | `src/shader-preview/palette.ts` | Three cel-mood presets with light, mid and dark colour families for each material, shared colour objects, key-light directions, and transition mixing. |
 | `src/shader-preview/settings.js` | Shared control ranges, defaults, and clamping helper, covered by Node tests. |
@@ -62,7 +62,7 @@ The panel header icon collapses the control panel; the floating `渲染参数` b
 
 `npm test`, `npm run check`, and `npm run build` passed. In a desktop Chromium session driven through the DevTools protocol with software WebGL (ANGLE with SwiftShader), all three cel moods and all four camera presets changed state and were captured at `1440x900`; all six sliders updated their readouts, setting shadow to `0` removed the cast shadow shapes while the normal-based cel ramp remained, and reset restored every default. At the default `纸纹` value of `0.65`, native-resolution captures showed the fine tooth, mottling and fibre strands, and setting `纸纹` to `0` removed the paper layers while the large-scale wash and soft shadows stayed (default versus paper-off frames differed by a mean absolute pixel difference of 3.080; shadow-off frames differed by 2.546). The world-anchored paper was also checked in two auto-orbit frames and guarded by a regression test that keeps surface samples on depth-reconstructed world positions and sky samples on world directions rather than `gl_FragCoord`. Auto-orbit toggled on and off, the panel collapsed and restored keyboard focus, and the canvas followed the viewport at `1280x720`, `1440x900` and `1920x1080` with the panel inside the viewport. The browser emitted no application console errors. The test environment used software WebGL, so its low FPS readings are not a hardware performance claim.
 
-The lazy Three.js preview chunk is reported by `npm run build` as about 613 kB minified (about 157 kB gzip) after this revision; the default UI bundle stays separate. `vite.config.ts` raises only the Vite chunk-size warning threshold to 700 kB for this known chunk.
+At the time of that review, `npm run build` reported the lazy Three.js preview chunk as about 613 kB minified (about 157 kB gzip); the mockup bundle stayed separate. `vite.config.ts` raised only the Vite chunk-size warning threshold for that known chunk.
 
 The preview keeps one purpose-built off-screen composite for restrained outlines and the world-anchored layered handmade-paper finish, plus a single 4096 px directional shadow map with a PCSS-style soft filter. It is not a general post-processing or physically based lighting framework: the penumbra, the large-scale wash field and the world-anchored paper finish are art-directed procedural layers rather than calibrated light or scanned paper, and there is no ambient occlusion, walking controller, collision, audio, or saved state. The cached shadow map follows key-light direction only, so wind sway is not re-rendered into cast foliage shadows. Ink lines, paper grain, mood values, camera presets, colours, coordinates, and geometry are review aids, not final art direction or garden measurements. This preview now tests a cel-first direction with ink as an accent; production scene work still needs reviewed assets and a broader art specification.
 

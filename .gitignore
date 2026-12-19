@@ -9,6 +9,7 @@ desktop.ini
 node_modules/
 dist/
 coverage/
+test-results/
 *.tsbuildinfo
 
 # Environment files and secrets

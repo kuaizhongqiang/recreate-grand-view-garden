@@ -143,7 +143,14 @@ test('every design token referenced by interface source is defined', () => {
 });
 
 test('component styling stays token-driven and does not reintroduce raw colours', () => {
-  for (const file of ['src/styles/mockup.css', 'src/shader-preview/preview.css', 'src/ui/app.ts', 'index.html']) {
+  for (const file of [
+    'src/styles/mockup.css',
+    'src/shader-preview/preview.css',
+    'src/stage1/ui/stage1.css',
+    'src/stage1/ui/view.ts',
+    'src/ui/app.ts',
+    'index.html',
+  ]) {
     assert.equal(read(file).match(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i), null, file);
   }
 });

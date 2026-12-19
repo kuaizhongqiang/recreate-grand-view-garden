@@ -18,9 +18,19 @@ async function boot(): Promise<void> {
     return;
   }
 
-  const disposeMockup = mountMockup(app as HTMLElement);
+  const preview = new URLSearchParams(window.location.search).get('preview')?.trim().toLowerCase();
+  if (preview === 'mockup') {
+    const disposeMockup = mountMockup(app as HTMLElement);
+    if (import.meta.hot) {
+      import.meta.hot.dispose(() => disposeMockup());
+    }
+    return;
+  }
+
+  const { mountStage1App } = await import('./stage1/main');
+  const disposeStage1 = await mountStage1App(app as HTMLElement);
   if (import.meta.hot) {
-    import.meta.hot.dispose(() => disposeMockup());
+    import.meta.hot.dispose(() => disposeStage1());
   }
 }
 

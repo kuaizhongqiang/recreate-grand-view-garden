@@ -2,7 +2,7 @@
 
 [English](ui-mockup.md) | 中文
 
-首个 UI mockup 是大观园界面的可交互横向桌面原型。它用于评审视觉方向、信息层级与交互方式，是提案，不是最终美术规格、策划基线或生产客户端。
+首个 UI mockup 是大观园界面的可交互横向桌面原型，作为参考预览保留在 `?preview=mockup#/start`。它用于评审视觉方向、信息层级与交互方式，是提案，不是最终美术规格、策划基线或生产客户端。
 
 ## 范围
 
@@ -75,7 +75,7 @@
 
 ## 本地评审
 
-在仓库根目录启动开发服务器，再用桌面宽度的浏览器打开各 hash 路由：
+在仓库根目录启动开发服务器，再用桌面宽度的浏览器打开位于 `http://localhost:5173/?preview=mockup#/start` 的保留原型。没有该预览查询参数时，默认入口是阶段 1 功能验证环境。
 
 ```text
 npm ci
@@ -85,7 +85,7 @@ npm run check
 npm run build
 ```
 
-需要可复现截图时，打开 `http://localhost:5173/?theme=dark#/mainMap`，或把 `theme=dark` 改成 `theme=light`。原型已在 1280x720、1440x900 与 1920x1080 下检查。它不是竖屏布局，也尚未包含 Windows 外壳。
+需要可复现的原型截图时，打开 `http://localhost:5173/?preview=mockup&theme=dark#/mainMap`，或把 `theme=dark` 改成 `theme=light`。原型已在 1280x720、1440x900 与 1920x1080 下检查。它不是竖屏布局，也尚未包含 Windows 外壳。
 
 ## 未决问题与非目标
 

@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- docs/ui-mockup.md
 /ui-mockup:
-  en: 8c023543cc7bd902
-  zh: ac43d471571736f7
+  en: 6e3cec37db5e814b
+  zh: 9811f1eb847fe1e8
 /ui-mockup/scope:
   en: 6de6a50b0fc43852
   zh: c9154e3e5493f1bc
@@ -27,8 +27,8 @@
   en: 0a69eb1ccac4299f
   zh: 740b3248397032c3
 /ui-mockup/local-review:
-  en: 70984dabae6d9eef
-  zh: 703d1a82ed6463fb
+  en: c955e6a88f6a482f
+  zh: ad6ec2bbb5d0297a
 /ui-mockup/open-questions-and-non-goals:
   en: e01c67e93eba6778
   zh: 2835f81b630ddbdc

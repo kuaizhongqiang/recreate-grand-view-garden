@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- docs/feature-development/README.md
 /feature-development-planning-overview:
-  en: 04442071cf3446fa
-  zh: c868eb0eab84fd20
+  en: 7b95d0e69eb9c9df
+  zh: 55c2b769730738a2
 /feature-development-planning-overview/confirmed-direction-and-current-scope:
-  en: 2c60f2c9718e4e16
-  zh: f7ebd5063dee0745
+  en: 79cc4ce500c7933c
+  zh: 50989a27cf6a72b7
 /feature-development-planning-overview/what-this-documentation-answers:
   en: 7670b2b817de0926
   zh: cb3b3c28eb508ae4

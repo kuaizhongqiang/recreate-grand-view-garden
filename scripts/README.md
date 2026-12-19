@@ -1,8 +1,8 @@
-# Validation and Policy Tooling
+# Validation, Policy, and Browser Verification Tooling
 
 English | [中文](README.zh.md)
 
-The `scripts/` directory contains the dependency-free Node.js validators and tests that keep documentation, governance, and UI assets consistent. They run locally through npm and in the required Repository Gate jobs.
+The `scripts/` directory contains the dependency-free Node.js validators and tests that keep documentation, governance, UI assets, and Stage 1 content contracts consistent, plus local browser harnesses that verify the built Stage 1 environment. Validators and their Node tests run locally through npm and in the required Repository Gate jobs; the browser harnesses are local checks and are not part of required CI.
 
 ## Scripts
 
@@ -12,7 +12,16 @@ The `scripts/` directory contains the dependency-free Node.js validators and tes
 | `scripts/check-bilingual-docs.mjs` | CLI for checking, listing, and recording bilingual pairs. |
 | `scripts/repository-policy.mjs` | Validate required files, locked dependencies, workflow pins, emoji bans, layered agent handbooks, skill pointers, and UI assets. |
 | `scripts/check-repository-policy.mjs` | CLI entry point for the repository policy check. |
-| `scripts/tests/` | Node test suites for bilingual docs, repository policy, UI tokens and artwork metadata, and documentation captures. |
+| `scripts/tests/` | Node test suites for bilingual docs, repository policy, UI tokens and artwork metadata, documentation captures, and Stage 1 content, input, world, settings, UI, and integration behavior. |
+| `scripts/e2e/stage1-e2e.mjs` | Main Stage 1 browser acceptance walkthrough from the default entry: loading, Start, roaming, doorway and road-list travel, placeholder dialogue and inspection, settings, pause, return, and end journey. |
+| `scripts/e2e/stage1-reliability.mjs` | Local reliability harness for content and travel failures, retries, repeated travel and input cleanup, corrupt or unavailable settings storage, WebGL failure, and memory trends. |
+| `scripts/e2e/stage1-accessibility.mjs` | Local keyboard and accessibility harness: focus order and restoration, dialog semantics, reduced motion, accessible names and states, and layout checks at `1280x720`, `1440x900`, and `1920x1080`. |
+| `scripts/e2e/static-smoke.mjs` | Build smoke for the domain root and a `/garden` subpath: relative asset and content URLs, the Stage 1 entry, and the retained mockup and shader previews. |
+| `scripts/e2e/stage1-perf.mjs` | Hardware-WebGL performance baseline: startup samples, frame timing, scene-switch timing, and memory and resource trends at `1920x1080`. |
+| `scripts/e2e/static-server.mjs` | Dependency-free local static server for `dist/`, optionally beneath a URL prefix; shared by the smoke and Stage 1 harnesses. |
+| `scripts/e2e/browser.mjs` | Shared launcher for an installed desktop Edge or Chrome, with `GVG_BROWSER_PATH` override and explicit software-WebGL opt-in. |
+| `scripts/e2e/checks.mjs` | Shared reliability and accessibility harness for CLI parsing, scenarios, diagnostics, JSON reports, and failure captures. |
+| `scripts/e2e/stage1-captures.mjs` | Optional documentation-capture helper for the registered Stage 1 screenshots and their asset manifest entries; it is not a verification suite. |
 
 ## Commands
 
@@ -27,7 +36,23 @@ npm run i18n:record -- README.md
 npm run build
 ```
 
-`npm test` runs every Node test, including the checked-in policy and corpus assertions. `npm run check` combines TypeScript, bilingual documentation, and repository policy checks. `npm run i18n:record -- <source.md>` regenerates only the named pair record after both language files are updated.
+`npm test` runs every Node test, including the checked-in policy and corpus assertions and the Stage 1 unit and contract suites. `npm run check` combines TypeScript, bilingual documentation, and repository policy checks. `npm run i18n:record -- <source.md>` regenerates only the named pair record after both language files are updated. Required CI runs the locked install, `node --test`, the production build, and the full check in `repository-policy`, plus the documentation check in `bilingual-docs`.
+
+## Browser verification
+
+These commands build `dist/` first and run the matching harness against a locally served build:
+
+```text
+npm run test:e2e
+npm run test:reliability
+npm run test:a11y
+npm run test:smoke
+npm run test:perf
+```
+
+Prerequisites are Node.js 22.12 or newer and a locally installed desktop Microsoft Edge or Google Chrome on Windows. `playwright-core` is a development-only Apache-2.0 dependency maintained as part of Playwright; it drives the installed browser through its executable path, does not download a browser, adds no runtime or bundle code, and collects no telemetry. Edge is the default: pass `-- --browser=chrome` for example to `npm run test:e2e` to select Chrome, or set `GVG_BROWSER_PATH` to another installed executable. The `stage1-perf.mjs` harness also accepts `--samples=1` through `--samples=10`.
+
+Hardware WebGL is the default. Set `GVG_E2E_SOFTWARE=1` to opt in to software WebGL for non-performance checks; the performance baseline refuses to run in software mode because its numbers must come from a hardware renderer. Reports, screenshots, and HTML failure captures are written under gitignored `test-results/`; never commit them. The browser suites are local checks and are not part of required CI, which runs only Node checks and the build.
 
 ## What is checked
 
@@ -35,12 +60,17 @@ npm run build
 - Layered handbooks: every `AGENTS.md` at any depth must be valid English prose, with Chinese allowed only inside inline code or fenced examples. `.agents/` may contain only pointer-only skill stubs whose targets resolve to an existing handbook H2.
 - Repository policy: required files, MIT metadata, dependency and build scripts, workflow action pins, read-only workflow permissions, and no-emoji rules must remain intact.
 - UI integrity: tests verify route definitions, theme-token parity, token usage, manifest checksums, prompt provenance, and theme variants.
+- Stage 1 contracts and logic: the Node suites validate the content package and cross-record alignment, input contexts and movement mapping, collision and out-of-bounds recovery, settings defaults and recovery, UI view models, and integration paths.
+- Browser suites: local Playwright Core runs cover the main Stage 1 acceptance journey, failure and recovery paths, keyboard accessibility, static-build smoke at the domain root and the `/garden` subpath for Stage 1 and the retained previews, and loading, frame-time, and memory baselines.
 
 ## Changing checks
 
 - Add both a passing case and a failing case for every new validator behavior.
 - Fix a failing gate at its root cause; never delete a test, weaken a validator, or suppress an error for a specific path.
 - Keep tests isolated in temporary directories or repository copies so they never mutate the working tree.
+- Keep browser harnesses local: never commit `test-results/` artifacts, download or commit a browser, mutate application content, call real services, or use credentials.
+- Prefer deterministic waits on state or DOM conditions to fixed sleeps; treat hardware WebGL as the default and software WebGL as an explicit opt-in; keep the performance harness hardware-only.
+- Reuse shared harness plumbing in `scripts/e2e/`; when report names, options, or prerequisites change, update these guides in the same change.
 - Update the [documentation contract](../docs/AGENTS.md) and contributor guidance in the same change when the contract changes.
 
 ## Related guides
@@ -48,4 +78,5 @@ npm run build
 - [Contributing guide](../CONTRIBUTING.md): change workflow, commit format, and review expectations.
 - [Documentation contract](../docs/i18n/README.md): the full three-file pairing rules.
 - [Development guide](../docs/development.md): local setup, dependencies, and verification.
+- [Web interface guide](../src/README.md): default Stage 1 entry, module map, retained previews, and local test commands.
 - [scripts/AGENTS.md](AGENTS.md): agent-facing rules for validator maintenance.

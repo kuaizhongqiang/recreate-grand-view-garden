@@ -3,26 +3,26 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- README.md
 /grand-view-garden:
-  en: 5eac8424c52c431a
-  zh: 0613adfaf52f0ca7
-/grand-view-garden/preview:
-  en: ae5caa094f12eb91
-  zh: 688becf931ac787c
+  en: fbb0b61d0f3f68c0
+  zh: 81327d694738e214
+/grand-view-garden/retained-reference-ui-prototype:
+  en: 34f1418562b8705d
+  zh: 93a8c5577c4e7cf5
 /grand-view-garden/current-status:
-  en: f8e41813b92585b4
-  zh: 05f1b5d4a73d47ad
+  en: 22e19dabbfa0dc8b
+  zh: 6e8267e24acde8f1
 /grand-view-garden/what-is-in-the-repository:
-  en: 801ba4a2ab65652a
-  zh: f7b1bea2844ffef9
+  en: 0b2920d7f7b6b79b
+  zh: 2f2d09d585e2ae53
 /grand-view-garden/quick-start:
-  en: 4a532082726bfd3b
-  zh: 5d6df7b5aba407e0
+  en: 798a4e85a11d3f67
+  zh: 2d557c22460cda32
 /grand-view-garden/repository-map:
-  en: 846c76865efcc3c2
-  zh: 6f7756ef6ff30fab
+  en: 0bbd7e4e708245c4
+  zh: d1fed5b772004ce1
 /grand-view-garden/engineering-standards:
-  en: 98a5438765b6341d
-  zh: 09e08180bdde5cde
+  en: 5749a92deebcf9ca
+  zh: 6995270b25a1c64b
 /grand-view-garden/contributing:
   en: 99ac495394a69055
   zh: 51587efbf0aa9d59

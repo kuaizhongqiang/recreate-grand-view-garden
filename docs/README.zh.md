@@ -6,7 +6,7 @@
 
 ## 从这里开始
 
-- [项目 README](../README.zh.md)：产品概览、真实界面截图、快速开始、仓库地图与工程标准。
+- [项目 README](../README.zh.md)：产品概览、保留原型截图、快速开始、仓库地图与工程标准。
 - [参与贡献](../CONTRIBUTING.zh.md)：本地配置、变更流程、文档要求与审核流程。
 - [治理规则](../GOVERNANCE.zh.md)：角色、分支模型、合并门禁与管理员旁路政策。
 - [安全策略](../SECURITY.zh.md)：如何私下报告安全漏洞。
@@ -15,14 +15,14 @@
 
 - [UI 原型指南](ui-mockup.zh.md)：横向路由、组件、主题、令牌、评审控件与美术来源记录。
 - [Shader 预览指南](shader-preview.zh.md)：独立的 `?preview=shader` 场景、带大尺寸颜料晕染的三阶三渲二材质、柔和滤波的方向光投射及接受阴影、克制的轮廓与分层手工纸合成阶段、控件、代码地图与验证边界。
-- [开发指南](development.zh.md)：本地命令、Web 脚手架、依赖、验证与 Blender 工作流。
+- [开发指南](development.zh.md)：本地命令、阶段 1 默认入口与预览、Web 脚手架、依赖、浏览器验证与 Blender 工作流。
 - [文献语料与叙事数据模型](data-model.zh.md)：固定来源、导入文本结构、JSON Schema、空模板与扩展边界。
 - [双语文档契约](i18n/README.zh.md)：三文件配对模型、范围、翻译规则与一致性记录。
-- [README 截图清单](assets/manifest.json)：两张文档截图的来源、作者、许可证、采集视口、路由、主题、字节数与校验和。
+- [截图清单](assets/manifest.json)：文档截图的来源、作者、许可证、采集视口、路由、主题、字节数与校验和，包括保留的原型截图与已登记的阶段 1 功能验证截图。
 
 ## 功能开发策划（阶段 1）
 
-以下提案文档组是「开发功能」工作流的策划基线，当前只覆盖阶段 1「漫游 + 简单交互」；后续方向只保留扩展边界。
+以下提案文档组是「开发功能」工作流的策划基线，当前只覆盖阶段 1「漫游 + 简单交互」；后续方向只保留扩展边界。已实现的默认入口、阶段 1 模块地图、验证命令与当前边界记录在 [Web 界面指南](../src/README.zh.md)、[校验与浏览器工具指南](../scripts/README.zh.md) 与 [开发指南](development.zh.md) 中；这套策划文档仍是阶段 1 范围与契约的参考。
 
 - [功能开发策划总纲](feature-development/README.zh.md)：状态、范围、文档地图与 GitHub 跟踪。
 - [范围与扩展边界](feature-development/01-scope-and-boundaries.zh.md)：阶段 1 功能开发负责什么、不做什么，以及给后续方向留下的边界。
@@ -36,8 +36,8 @@
 
 | 路径 | 本地指南 |
 | --- | --- |
-| `src/` | [Web 界面 README](../src/README.zh.md)说明入口、主题、路由、组件与本地验证。 |
-| `scripts/` | [校验脚本 README](../scripts/README.zh.md)梳理双语与策略检查及其测试。 |
+| `src/` | [Web 界面 README](../src/README.zh.md)说明阶段 1 默认入口、模块地图、保留原型的主题与路由，以及本地验证。 |
+| `scripts/` | [校验与浏览器工具 README](../scripts/README.zh.md)梳理双语与策略检查、阶段 1 浏览器套件、前置条件与产物。 |
 | `blender/` | [Blender 工作区 README](../blender/README.zh.md)说明源文件与运行时导出布局及交付预期。 |
 | `public/images/ui/` | [UI 美术素材 README](../public/images/ui/README.zh.md)汇总生成插画及其来源记录清单。 |
 
@@ -49,8 +49,8 @@
 | --- | --- |
 | [根 AGENTS.md](../AGENTS.md) | 项目级优先级、不可协商规则、工作循环与仓库管理。 |
 | [docs/AGENTS.md](AGENTS.md) | 文档配对、翻译与文档素材规则。 |
-| [src/AGENTS.md](../src/AGENTS.md) | Web 脚手架、UI 原型、图标使用与验证规则。 |
-| [scripts/AGENTS.md](../scripts/AGENTS.md) | 校验器职责与失败路径测试。 |
+| [src/AGENTS.md](../src/AGENTS.md) | 阶段 1 运行时、Web 脚手架、保留的 UI 原型、图标使用与验证规则。 |
+| [scripts/AGENTS.md](../scripts/AGENTS.md) | 校验器职责、浏览器套件规则与失败路径测试。 |
 | [blender/AGENTS.md](../blender/AGENTS.md) | Blender 检查、建模、导出与来源记录。 |
 | [public/images/ui/AGENTS.md](../public/images/ui/AGENTS.md) | 生成插画来源记录与清单维护。 |
 
