@@ -1,0 +1,43 @@
+# Bilingual-pair consistency record for stage1-acceptance-report.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/feature-development/stage1-acceptance-report.md
+/stage-1-acceptance-report-functional-verification-environment:
+  en: 396c6a67a4d6f89c
+  zh: e54ec739fd25b436
+/stage-1-acceptance-report-functional-verification-environment/environment-and-verified-build:
+  en: a5cc3b8fc5773d38
+  zh: 6732608202640b5d
+/stage-1-acceptance-report-functional-verification-environment/entry-points-and-boundaries:
+  en: b7705f63556ec182
+  zh: e2d57497a651a3e6
+/stage-1-acceptance-report-functional-verification-environment/requirement-coverage:
+  en: c1030f2447f4a431
+  zh: 5fdebd09f4df500d
+/stage-1-acceptance-report-functional-verification-environment/reference-acceptance-script-results:
+  en: dcf19ea3b8625ffe
+  zh: bd90f349a01e0055
+/stage-1-acceptance-report-functional-verification-environment/automated-results:
+  en: 40d9be8e2ffe4702
+  zh: 5152f954a40d03e1
+/stage-1-acceptance-report-functional-verification-environment/performance-and-loading-baseline:
+  en: a745d1829a47bc1e
+  zh: 253dc020d51e735d
+/stage-1-acceptance-report-functional-verification-environment/accessibility-failure-paths-and-privacy:
+  en: 11276fc6a63353e6
+  zh: e8e9a4c161d375b4
+/stage-1-acceptance-report-functional-verification-environment/accessibility-failure-paths-and-privacy/keyboard-walkthrough-and-layout:
+  en: 9c639cc78966da6e
+  zh: 0bdb195268e2bcbe
+/stage-1-acceptance-report-functional-verification-environment/accessibility-failure-paths-and-privacy/failure-paths-and-resource-release:
+  en: e4cdb08e474a8e79
+  zh: e5106277e6182a90
+/stage-1-acceptance-report-functional-verification-environment/known-limits-and-follow-up-triggers:
+  en: 690bcd549e65c604
+  zh: 8c7c58184f4c0675
+/stage-1-acceptance-report-functional-verification-environment/acceptance-screenshots-and-evidence-index:
+  en: 42b1d8fa6a73049d
+  zh: 18e6172b434da518
+/stage-1-acceptance-report-functional-verification-environment/maintainer-confirmation-and-conclusion:
+  en: 91d6947be4c71011
+  zh: 5805d7ea6c53bb88

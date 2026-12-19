@@ -28,6 +28,7 @@ This documentation set is the planning proposal for main task 2, "feature develo
 | [Data and content contracts](04-content-contracts.md) | How does development receive the results of literature review, modelling and scripts? How are IDs, versions, saves and validation defined? |
 | [Quality, delivery and decisions](05-quality-delivery-decisions.md) | What are the quality bar, verification methods, milestones, work packages, risks and open decisions? |
 | [Functional sandbox design and development](06-dev-sandbox.md) | What minimal 3D environment does development build and use to run and accept features before formal level design? How is it built and how far does it go? |
+| [Stage 1 acceptance report](stage1-acceptance-report.md) | What software acceptance evidence covers the implemented Stage 1 functional verification environment, and what remains outside it? |
 
 ## Core positions
 

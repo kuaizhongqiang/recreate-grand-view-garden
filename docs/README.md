@@ -31,6 +31,7 @@ The following proposal-only suite is the planning baseline for the "feature deve
 - [Data and content contracts](feature-development/04-content-contracts.md): sources of truth, identifiers, content vocabulary, coordinates, settings, and validation.
 - [Quality, delivery and decisions](feature-development/05-quality-delivery-decisions.md): quality baseline, verification, definition of done, milestones, work packages, risks, and open decisions.
 - [Functional sandbox design and development](feature-development/06-dev-sandbox.md): the development-owned minimal 3D environment for running and accepting stage 1 before formal level design — purpose, topology, placeholders, build approach, acceptance, and limits.
+- [Stage 1 acceptance report](feature-development/stage1-acceptance-report.md): software acceptance evidence for FD-M1 and FD-M2 on the `testOnly` functional verification environment, covering requirement results, automated runs, baselines, and limits.
 
 ## Directory guides
 
