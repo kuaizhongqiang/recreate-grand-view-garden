@@ -25,13 +25,13 @@
     "test:perf": "npm run build && node scripts/e2e/stage1-perf.mjs"
   },
   "dependencies": {
-    "lucide": "^1.94.0",
-    "three": "^0.187.0"
+    "lucide": "^1.96.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "playwright-core": "^1.66.1",
     "typescript": "~7.1.2",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   }
 }
