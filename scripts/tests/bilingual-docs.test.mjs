@@ -250,6 +250,7 @@ test('the checked-in documentation corpus satisfies the pairing gate', () => {
     'docs/asset-code-registry.md',
     'docs/asset-data-model.md',
     'docs/asset-fill-rules.md',
+    'docs/asset-prerequisite-decisions.md',
     'docs/asset-production-pipeline.md',
     'docs/data-model.md',
     'docs/development.md',
