@@ -342,6 +342,27 @@ test('validation rejects fill evidence without reference or reason and text evid
   assert.ok(badKind.length > 0);
 });
 
+test('candidate reference tables in both fill-rule languages are accepted fill references', () => {
+  for (const relative of ['docs/asset-fill-rules.md', 'docs/asset-fill-rules.zh.md']) {
+    const heading = relative.endsWith('.zh.md') ? '## 参照候选' : '## Candidate references';
+    const lines = fs.readFileSync(path.join(ROOT, relative), 'utf8').split('\n');
+    const start = lines.indexOf(heading);
+    assert.ok(start >= 0, `${relative} heading`);
+    let count = 0;
+    for (let index = start + 1; index < lines.length && !lines[index].startsWith('## '); index += 1) {
+      const line = lines[index];
+      if (!line.startsWith('|') || /^\|\s*---/u.test(line)) continue;
+      const cell = line.split('|')[1].trim();
+      if (cell === 'Reference' || cell === '参照') continue;
+      const match = cell.match(/^`([^`]+)`$/u);
+      assert.ok(match, `${relative} reference cell must be inline code: ${cell}`);
+      assert.deepEqual(validateFillReference(match[1], ROOT), [], `${relative} ${match[1]}`);
+      count += 1;
+    }
+    assert.equal(count, 6, `${relative} candidate reference rows`);
+  }
+});
+
 test('validation resolves fill references and rejects dangling paths, pointers, and malformed citations', () => {
   const file = clone(validPlacementFile('Y2'));
   assert.ok(file.placements[0].basis.kind === 'fill');
