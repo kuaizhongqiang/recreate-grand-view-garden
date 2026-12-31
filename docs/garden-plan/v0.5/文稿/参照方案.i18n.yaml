@@ -1,0 +1,310 @@
+# Bilingual-pair consistency record for 参照方案.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/garden-plan/v0.5/文稿/参照方案.md
+/grand-view-garden-reference-plan-sources-and-research:
+  en: 847e88e54bb9e773
+  zh: e24cb6b9432f7358
+/grand-view-garden-reference-plan-sources-and-research/0-about-this-document:
+  en: ab7963f849312527
+  zh: effba4e9c5eb9681
+/grand-view-garden-reference-plan-sources-and-research/1-goals-principles-and-scope:
+  en: 37df3f14d816594e
+  zh: 712370a60f82f71b
+/grand-view-garden-reference-plan-sources-and-research/1-goals-principles-and-scope/1-1-goals:
+  en: 0d542d92d4c653e7
+  zh: 0ca38455ee2b8374
+/grand-view-garden-reference-plan-sources-and-research/1-goals-principles-and-scope/1-2-basic-principles:
+  en: 29c5b37812dcd4ac
+  zh: 8b49ac8107b62e87
+/grand-view-garden-reference-plan-sources-and-research/1-goals-principles-and-scope/1-3-out-of-scope:
+  en: 509c0dba2912efbd
+  zh: 62a5fb94d8483bb5
+/grand-view-garden-reference-plan-sources-and-research/2-overall-workflow:
+  en: 7a9680b432149078
+  zh: 007633f9d44dfbab
+/grand-view-garden-reference-plan-sources-and-research/2-overall-workflow/2-1-small-before-large-definite-before-completion:
+  en: 14664e49e5045dfc
+  zh: 5fd9cefe007f2b8c
+/grand-view-garden-reference-plan-sources-and-research/3-edition-selection-and-collation:
+  en: 570d440be9add64f
+  zh: 4887f743a38aeb4f
+/grand-view-garden-reference-plan-sources-and-research/3-edition-selection-and-collation/3-1-edition-overview:
+  en: a22fc2a1fe5bcca7
+  zh: 36f0324b08d8c4c2
+/grand-view-garden-reference-plan-sources-and-research/3-edition-selection-and-collation/3-2-base-text-strategy:
+  en: 4f29d65b3bf7cee7
+  zh: fb5ef3b12bbe137a
+/grand-view-garden-reference-plan-sources-and-research/3-edition-selection-and-collation/3-3-collation-rules:
+  en: 8074b77def93fd80
+  zh: 7c396197148fa1f7
+/grand-view-garden-reference-plan-sources-and-research/3-edition-selection-and-collation/3-4-the-last-forty-chapters:
+  en: 03c3aa8c27c577ab
+  zh: f3c01e2b9dcc6f01
+/grand-view-garden-reference-plan-sources-and-research/3-edition-selection-and-collation/3-5-conflated-critical-editions-and-reference-works:
+  en: 4ddea423b32210a5
+  zh: 03d763400b1e579a
+/grand-view-garden-reference-plan-sources-and-research/4-text-layer-extracting-spatial-information:
+  en: 4fc47709ef8929f7
+  zh: 4d9e86333b4477f1
+/grand-view-garden-reference-plan-sources-and-research/4-text-layer-extracting-spatial-information/4-1-prerequisite-material:
+  en: 83d83f56d4df08c7
+  zh: b6b18449e1eabeff
+/grand-view-garden-reference-plan-sources-and-research/4-text-layer-extracting-spatial-information/4-2-spatial-card-fields:
+  en: 4f6b2e76ebc9abda
+  zh: 42697f569807516f
+/grand-view-garden-reference-plan-sources-and-research/4-text-layer-extracting-spatial-information/4-3-key-chapters:
+  en: db86c6fd587505f8
+  zh: df3bf7154a1ddec9
+/grand-view-garden-reference-plan-sources-and-research/4-text-layer-extracting-spatial-information/4-4-alias-table:
+  en: dc63d4532504bb34
+  zh: e6ece3b88c8756de
+/grand-view-garden-reference-plan-sources-and-research/4-text-layer-extracting-spatial-information/4-5-constructing-the-overall-plan:
+  en: 4959ce01d25ea51d
+  zh: 1b5cfafdf394f64b
+/grand-view-garden-reference-plan-sources-and-research/4-text-layer-extracting-spatial-information/4-6-route-verification:
+  en: 0a319481e35c7300
+  zh: 4ad6d3406abdc00f
+/grand-view-garden-reference-plan-sources-and-research/4-text-layer-extracting-spatial-information/4-7-types-of-contradiction-and-their-handling:
+  en: b712b4eb753e1d4d
+  zh: 38d674030cc2a199
+/grand-view-garden-reference-plan-sources-and-research/5-architectural-reference-layer:
+  en: c408067d8bffde6e
+  zh: 2b4971c1326a14c0
+/grand-view-garden-reference-plan-sources-and-research/5-architectural-reference-layer/5-1-period-and-regional-anchors:
+  en: ba93012fe7bf73ab
+  zh: 7d1acf8b9bc489ea
+/grand-view-garden-reference-plan-sources-and-research/5-architectural-reference-layer/5-2-literature-layer:
+  en: 8bf935a73abeebea
+  zh: b8591942734c4823
+/grand-view-garden-reference-plan-sources-and-research/5-architectural-reference-layer/5-3-comparison-with-extant-examples:
+  en: 91089d26149e7fa0
+  zh: ed32f44fe2de4e64
+/grand-view-garden-reference-plan-sources-and-research/5-architectural-reference-layer/5-4-rank-regulations:
+  en: 1ace2082a33a75d9
+  zh: 7f3fb5b0fa3bda04
+/grand-view-garden-reference-plan-sources-and-research/5-architectural-reference-layer/5-5-terminology-concordance:
+  en: 487c043e4257e67a
+  zh: 0757a42d2025b244
+/grand-view-garden-reference-plan-sources-and-research/5-architectural-reference-layer/5-6-plants-and-phenology:
+  en: 7adb2e8bda6a1561
+  zh: 5c450841fad6acef
+/grand-view-garden-reference-plan-sources-and-research/5-architectural-reference-layer/5-7-interiors-and-objects:
+  en: c11594e05c02dd2c
+  zh: 87015377ab3fd68d
+/grand-view-garden-reference-plan-sources-and-research/5-architectural-reference-layer/5-8-images-and-secondary-material-to-use-with-caution:
+  en: 25cae49f5ccaeb55
+  zh: 067872949cb32cd2
+/grand-view-garden-reference-plan-sources-and-research/5-architectural-reference-layer/5-9-film-and-television-reference-cctv-s-1987-honglou-meng-grade-d:
+  en: 272f7f642d8b1a1b
+  zh: 1619060188d29c24
+/grand-view-garden-reference-plan-sources-and-research/6-setting-compendium-output-specification:
+  en: 778d6af09ca8c12d
+  zh: f0ae6764f2bf0e64
+/grand-view-garden-reference-plan-sources-and-research/6-setting-compendium-output-specification/6-1-contents:
+  en: b4f93ecd2f1bf15d
+  zh: 2699a5e174ce128b
+/grand-view-garden-reference-plan-sources-and-research/6-setting-compendium-output-specification/6-2-drawing-standards:
+  en: 9900cc52e6f9124a
+  zh: 423a853ab95df552
+/grand-view-garden-reference-plan-sources-and-research/6-setting-compendium-output-specification/6-3-version-management:
+  en: 54ad44b3205ea851
+  zh: 9a4bb74fb57657c9
+/grand-view-garden-reference-plan-sources-and-research/6-setting-compendium-output-specification/6-4-supplements-for-3d-modelling-and-the-game:
+  en: fac12b10cbed5e56
+  zh: f558afbdc9f0f089
+/grand-view-garden-reference-plan-sources-and-research/7-implementation-plan-and-risks:
+  en: b35004eed36fb90b
+  zh: 771f9c6c8d580b09
+/grand-view-garden-reference-plan-sources-and-research/7-implementation-plan-and-risks/7-1-plan:
+  en: 565d834df0361689
+  zh: c774edc4ce7ef30a
+/grand-view-garden-reference-plan-sources-and-research/7-implementation-plan-and-risks/7-2-risks-and-mitigations:
+  en: e5b8a612521d15e1
+  zh: 160ec096ba2f25e0
+/grand-view-garden-reference-plan-sources-and-research/8-questions-pending-confirmation-and-verification-checklist:
+  en: 32fe6eb6bf0f5518
+  zh: 916f8b53cf1aee62
+/grand-view-garden-reference-plan-sources-and-research/8-questions-pending-confirmation-and-verification-checklist/8-1-confirmed-matters:
+  en: 6178f8673c0efd17
+  zh: a73be3dcedd24a76
+/grand-view-garden-reference-plan-sources-and-research/8-questions-pending-confirmation-and-verification-checklist/8-2-verification-checklist:
+  en: 320f8ec53b52fa90
+  zh: 259b3de4a5a9aa32
+/grand-view-garden-reference-plan-sources-and-research/8-questions-pending-confirmation-and-verification-checklist/8-3-next-steps:
+  en: b8ef139df6725f45
+  zh: f8f53e63243c243b
+/grand-view-garden-reference-plan-sources-and-research/9-overview-layer-material-macro:
+  en: c8cee64384c42ad0
+  zh: 3db45627185a4bed
+/grand-view-garden-reference-plan-sources-and-research/9-overview-layer-material-macro/9-1-scope-and-labels:
+  en: 862396b290c84c75
+  zh: e24c515712398906
+/grand-view-garden-reference-plan-sources-and-research/9-overview-layer-material-macro/9-2-origin-location-and-scale:
+  en: 40d643ca871c5471
+  zh: d0ed4fb21fb3e880
+/grand-view-garden-reference-plan-sources-and-research/9-overview-layer-material-macro/9-3-garden-tour-route-of-jia-zheng-s-party-chapter-17:
+  en: 31b6c1a78a282788
+  zh: 0f9ecc55ad047c79
+/grand-view-garden-reference-plan-sources-and-research/9-overview-layer-material-macro/9-4-other-tour-routes-and-bestowed-names:
+  en: 128bed260933104a
+  zh: 5d1b3c0b03568bec
+/grand-view-garden-reference-plan-sources-and-research/9-overview-layer-material-macro/9-5-mountain-forms-and-water-system:
+  en: e1a1199b6dea8c94
+  zh: 5f7a7e96ef9e0b87
+/grand-view-garden-reference-plan-sources-and-research/9-overview-layer-material-macro/9-6-master-node-table:
+  en: 669187791681fea7
+  zh: 31eb85c83e3706ee
+/grand-view-garden-reference-plan-sources-and-research/9-overview-layer-material-macro/9-7-connections-to-the-outside:
+  en: d4ee0529b64035e0
+  zh: b4177d094df9c990
+/grand-view-garden-reference-plan-sources-and-research/9-overview-layer-material-macro/9-8-comparison-with-secondary-reconstructions-d-for-reference-only:
+  en: 64b0db6ca0ee6e6c
+  zh: 4b80177e73f5c469
+/grand-view-garden-reference-plan-sources-and-research/9-overview-layer-material-macro/9-9-contradictions-confusions-and-gaps:
+  en: e2662249c6135b04
+  zh: 169f1070e7968b81
+/grand-view-garden-reference-plan-sources-and-research/9-overview-layer-material-macro/9-10-adjacency-and-orientation-clues-original-text-for-the-layout-stage:
+  en: 11ba4109a5a350be
+  zh: dfadb758b71d4d61
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined:
+  en: c1e30bd0766f15d6
+  zh: c8e978ff75b17597
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-1-method:
+  en: e530d783d4479579
+  zh: 743135ada8651edb
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-2-courtyard-list-and-batches:
+  en: bd605dc87083019a
+  zh: 0bd588b72c6eafbe
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-3-first-batch-of-courtyard-cards:
+  en: ac3fe6448b0739c9
+  zh: 176b4028b373be1b
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-3-first-batch-of-courtyard-cards/10-3-1-yihong-courtyard-baoyu:
+  en: 93fb18138e58a199
+  zh: 95ffa4b7e227d184
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-3-first-batch-of-courtyard-cards/10-3-2-xiaoxiang-lodge-daiyu:
+  en: fcc4b0fd1caaf852
+  zh: 53d4ce6ef80395f2
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-3-first-batch-of-courtyard-cards/10-3-3-hengwu-yuan-baochai:
+  en: 3c3b7a6dae107a78
+  zh: c59b8fe88c8ba149
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-3-first-batch-of-courtyard-cards/10-3-4-daoxiang-village-li-wan:
+  en: 2a067c9ee4b17a81
+  zh: 0b52873319a27df1
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-3-first-batch-of-courtyard-cards/10-3-5-qiushuang-study-tanchun:
+  en: 17234bb64e4d99ec
+  zh: d30ea8aef2d5c4cb
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-4-source-scope-for-the-second-batch:
+  en: c718348774979971
+  zh: 0453ad6075611902
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-5-second-batch-of-courtyard-cards-partially-obtained:
+  en: fe4d95dee5debc53
+  zh: 7cde1be623c541f0
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-5-second-batch-of-courtyard-cards-partially-obtained/10-5-1-longcui-nunnery-miaoyu:
+  en: 61d5571a5ad1ad77
+  zh: 8f3c1959e0ad7bd9
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-5-second-batch-of-courtyard-cards-partially-obtained/10-5-2-liaofeng-pavilion-and-nuanxiang-dock-xichun:
+  en: bce47911bb383bf5
+  zh: e3ce547d2ab80846
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-5-second-batch-of-courtyard-cards-partially-obtained/10-5-3-ouxiang-pavilion:
+  en: 6f2b04732581fbcc
+  zh: 272cc2865790a7da
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-5-second-batch-of-courtyard-cards-partially-obtained/10-5-4-luxue-guang-zhiyan-edition-the-popular-edition-has-luxue-hermitage:
+  en: 9d45ff79eaa4dff3
+  zh: e23693566b2a7855
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-5-second-batch-of-courtyard-cards-partially-obtained/10-5-5-tubi-villa-and-aojing-creek-lodge:
+  en: 684ff420da6936be
+  zh: 749240f15f27715f
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-5-second-batch-of-courtyard-cards-partially-obtained/10-5-6-zilingzhou-and-zhuijin-tower-yingchun:
+  en: 1715d1a0ba260e70
+  zh: 237d03524f58c4ec
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-6-third-batch-of-node-cards-main-hall-area-and-water-system-nodes:
+  en: 91916513765a091f
+  zh: 4fd10d25148854a8
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-6-third-batch-of-node-cards-main-hall-area-and-water-system-nodes/10-6-1-imperial-visitation-main-hall-district:
+  en: fef7031b745c9a11
+  zh: 0e0fb8488bf297f3
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-6-third-batch-of-node-cards-main-hall-area-and-water-system-nodes/10-6-2-qinfang-pavilion-bridge-and-qinfang-sluice:
+  en: 1a305d52d875b38c
+  zh: 78eb2d0b83c6e5c0
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-6-third-batch-of-node-cards-main-hall-area-and-water-system-nodes/10-6-3-flower-cove-liao-ting-flower-cove:
+  en: fe3a0da65e4bf11b
+  zh: 6c02de4b0ae40e5e
+/grand-view-garden-reference-plan-sources-and-research/10-courtyard-cards-progressively-refined/10-6-third-batch-of-node-cards-main-hall-area-and-water-system-nodes/10-6-4-dicui-pavilion:
+  en: 6812352244760907
+  zh: 70ddadbf9d64b4d8
+/grand-view-garden-reference-plan-sources-and-research/11-layout-layer-draft-v0-1:
+  en: a4a02741d7cbbc46
+  zh: 39f02753e47d94da
+/grand-view-garden-reference-plan-sources-and-research/11-layout-layer-draft-v0-1/11-1-method:
+  en: 8cd676f85255b150
+  zh: 5abed049f482a9d5
+/grand-view-garden-reference-plan-sources-and-research/11-layout-layer-draft-v0-1/11-2-adjacency-graph-first-version:
+  en: c9e1a2143e0a84a8
+  zh: 95d867d5a2050dac
+/grand-view-garden-reference-plan-sources-and-research/11-layout-layer-draft-v0-1/11-3-structure-read-from-the-graph:
+  en: 37280151ae30c5aa
+  zh: 88c222c96202191b
+/grand-view-garden-reference-plan-sources-and-research/11-layout-layer-draft-v0-1/11-4-route-verification-first-round:
+  en: 36aeff978ef6ec66
+  zh: 1ab35b18a880be57
+/grand-view-garden-reference-plan-sources-and-research/11-layout-layer-draft-v0-1/11-5-decisions-pending-and-further-source-collection:
+  en: 6fc35dbe19de956a
+  zh: ce690a96246455f5
+/grand-view-garden-reference-plan-sources-and-research/12-completion-layer-batch-1-whole-garden-framework:
+  en: 0e99b11972a13d2b
+  zh: b137659eabf8aded
+/grand-view-garden-reference-plan-sources-and-research/12-completion-layer-batch-1-whole-garden-framework/12-1-scale-decision:
+  en: 196fa4ff41581d4e
+  zh: d6790de846193767
+/grand-view-garden-reference-plan-sources-and-research/12-completion-layer-batch-1-whole-garden-framework/12-2-orientation-clues:
+  en: 5684613fbc80fdd4
+  zh: efb4134402f427d3
+/grand-view-garden-reference-plan-sources-and-research/12-completion-layer-batch-1-whole-garden-framework/12-3-whole-garden-framework-v0-1:
+  en: b73309eb54aa2977
+  zh: b43e8cfbe5871c76
+/grand-view-garden-reference-plan-sources-and-research/12-completion-layer-batch-1-whole-garden-framework/12-4-parts-not-yet-located:
+  en: 23d681343ab3524f
+  zh: 75131c2e202867de
+/grand-view-garden-reference-plan-sources-and-research/appendix-a-building-card-example-xiaoxiang-lodge-draft:
+  en: 5b315119bdd727f3
+  zh: fc6e1a8a370cc817
+/grand-view-garden-reference-plan-sources-and-research/appendix-b-variant-reading-record-template:
+  en: c7097f12de0e51d1
+  zh: 9fd35149aeb9f561
+/grand-view-garden-reference-plan-sources-and-research/appendix-c-verification-record-and-sources:
+  en: 3b3f6c12d56f4178
+  zh: 2d83e3f54d8c9a7a
+/grand-view-garden-reference-plan-sources-and-research/appendix-c-verification-record-and-sources/sources:
+  en: dcb5c912060de3d4
+  zh: 7dcb6b42eb16c42d
+/grand-view-garden-reference-plan-sources-and-research/appendix-c-verification-record-and-sources/sources-courtyard-layer:
+  en: 4da8216e9d06cb3c
+  zh: 5caf48b40a2d9286
+/grand-view-garden-reference-plan-sources-and-research/appendix-c-verification-record-and-sources/sources-overview-layer:
+  en: 832e086abd566b00
+  zh: 4f3d0ef556cd2af6
+/grand-view-garden-reference-plan-sources-and-research/appendix-c-verification-record-and-sources/sources-filling-gaps:
+  en: d78b9a092fb35f0f
+  zh: 8d8a5fa38f0a2303
+/grand-view-garden-reference-plan-sources-and-research/appendix-c-verification-record-and-sources/sources-completing-edges-of-the-adjacency-graph:
+  en: 08b3015518cc263a
+  zh: 9106da4e72517893
+/grand-view-garden-reference-plan-sources-and-research/appendix-c-verification-record-and-sources/sources-full-text-search:
+  en: 9c6f7ba8d1d628b2
+  zh: ff894f05603a8994
+/grand-view-garden-reference-plan-sources-and-research/appendix-d-buildings-found-in-supplementary-searches-zhi-edition-working-text:
+  en: 866ffd1f7ca3e28e
+  zh: b27514f16aa789cd
+/grand-view-garden-reference-plan-sources-and-research/appendix-e-supporting-buildings-dimensions-and-recheck-record:
+  en: bd06e52ec2c64a15
+  zh: 1ecb096f85b726e8
+/grand-view-garden-reference-plan-sources-and-research/appendix-e-supporting-buildings-dimensions-and-recheck-record/original-text-on-staff-and-supporting-buildings:
+  en: 3d6deb5ba1b57541
+  zh: 01334708d86a64f9
+/grand-view-garden-reference-plan-sources-and-research/appendix-e-supporting-buildings-dimensions-and-recheck-record/proportions-of-minor-style-buildings:
+  en: 48015c5aee8df9e1
+  zh: f48a567c60fb626f
+/grand-view-garden-reference-plan-sources-and-research/appendix-e-supporting-buildings-dimensions-and-recheck-record/recheck-record:
+  en: 5927d26f5409bccb
+  zh: 013aa5ac6ec90664

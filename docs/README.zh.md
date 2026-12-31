@@ -17,6 +17,7 @@
 - [Shader 预览指南](shader-preview.zh.md)：独立的 `?preview=shader` 场景、带大尺寸颜料晕染的三阶三渲二材质、柔和滤波的方向光投射及接受阴影、克制的轮廓与分层手工纸合成阶段、控件、代码地图与验证边界。
 - [开发指南](development.zh.md)：本地命令、阶段 1 默认入口与预览、Web 脚手架、依赖、浏览器验证与 Blender 工作流。
 - [文献语料与叙事数据模型](data-model.zh.md)：固定来源、导入文本结构、JSON Schema、空模板与扩展边界。
+- [大观园总平面定稿包 v0.5](garden-plan/README.zh.md)：导入的 v0.5 总平面定稿包、来源、效力与冲突优先级、坐标与装配约定，以及包内仍开放的条目。
 - [双语文档契约](i18n/README.zh.md)：三文件配对模型、范围、翻译规则与一致性记录。
 - [截图清单](assets/manifest.json)：文档截图的来源、作者、许可证、采集视口、路由、主题、字节数与校验和，包括保留的原型截图与已登记的阶段 1 功能验证截图。
 
@@ -41,6 +42,7 @@
 | `scripts/` | [校验与浏览器工具 README](../scripts/README.zh.md)梳理双语与策略检查、阶段 1 浏览器套件、前置条件与产物。 |
 | `blender/` | [Blender 工作区 README](../blender/README.zh.md)说明源文件与运行时导出布局及交付预期。 |
 | `public/images/ui/` | [UI 美术素材 README](../public/images/ui/README.zh.md)汇总生成插画及其来源记录清单。 |
+| `docs/garden-plan/` | [大观园总平面指南](garden-plan/README.zh.md)说明导入的 v0.5 定稿包、来源与坐标约定。 |
 
 ## 智能体手册
 

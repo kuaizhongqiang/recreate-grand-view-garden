@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 交接说明.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/garden-plan/v0.5/交接说明.md
+/grand-view-garden-drawing-handoff-notes-v0-5-final:
+  en: acbaa86d3b3fef9d
+  zh: 364f857c9c39a4f0
+/grand-view-garden-drawing-handoff-notes-v0-5-final/where-to-start:
+  en: dd80d25e3fb1bb43
+  zh: 86ec6df84cff3c18
+/grand-view-garden-drawing-handoff-notes-v0-5-final/three-js-assembly:
+  en: 95eed532c462f111
+  zh: 0e0be8b632e95562
+/grand-view-garden-drawing-handoff-notes-v0-5-final/scripts:
+  en: 341b6c40a835bebf
+  zh: ce4b7c6043defe68
+/grand-view-garden-drawing-handoff-notes-v0-5-final/other-directories:
+  en: 925096d8f678ecbe
+  zh: 8a4a3ba854ebbc22

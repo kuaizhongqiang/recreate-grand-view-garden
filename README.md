@@ -4,7 +4,7 @@ English | [中文](README.zh.md)
 
 **An open-source, browser-based reimagining of the Grand View Garden from *Dream of the Red Chamber*.**
 
-Grand View Garden is building an explorable 3D interpretation of the novel's garden on a modern web stack. The default entry now runs the Stage 1 first-person functional verification environment: a minimal Three.js sandbox for proving the roaming journey and simple interactions before formal art, level design, or script content arrives. A retained interface prototype and a provisional shader preview remain available as separate preview entries.
+Grand View Garden is building an explorable 3D interpretation of the novel's garden on a modern web stack. The default entry now runs the Stage 1 first-person functional verification environment: a minimal Three.js sandbox for proving the roaming journey and simple interactions before formal 3D art, production level implementation, or script content arrives. A retained interface prototype and a provisional shader preview remain available as separate preview entries.
 
 ## Retained reference UI prototype
 
@@ -19,7 +19,7 @@ Registered captures of the Stage 1 functional verification environment are liste
 
 ## Current status
 
-> **Current stage: the Stage 1 functional verification environment is the default entry, with the reference UI prototype and shader preview retained.** The default entry runs a first-person Three.js verification environment covering loading, Start, a main sandbox with three sub-scenes, movement, collision, doorway and road-list travel, placeholder dialogue and inspection, pause, help, settings, and retry/error states. All Stage 1 geometry, labels, dialogue, and props are `testOnly` placeholders marked `功能验证环境 · 非正式内容`; formal art, level design, script, and production content have not started. The overall roadmap, final scene list, architectural layout, script, and final art specification remain unapproved; a Windows wrapper, a backend, and a published release are not in place. The retained mockup's labels, dialogue, and visual values remain review proposals.
+> **Current stage: the Stage 1 functional verification environment is the default entry, with the reference UI prototype and shader preview retained.** The default entry runs a first-person Three.js verification environment covering loading, Start, a main sandbox with three sub-scenes, movement, collision, doorway and road-list travel, placeholder dialogue and inspection, pause, help, settings, and retry/error states. All Stage 1 geometry, labels, dialogue, and props are `testOnly` placeholders marked `功能验证环境 · 非正式内容`. The v0.5 garden plan package in `docs/garden-plan/v0.5/` is the finalized reference for the garden master plan, courtyard layout, dimensions, courtyard coordinates, and adjacency edges, and it prevails where it conflicts with other layout documentation; formal 3D art, runtime level implementation, script, and production content have not started. The overall game roadmap, first-batch production sub-scene selection, script, and final art specification remain open; a Windows wrapper, a backend, and a published release are not in place. The retained mockup's labels, dialogue, and visual values remain review proposals.
 
 ## What is in the repository
 
@@ -34,7 +34,8 @@ Registered captures of the Stage 1 functional verification environment are liste
 | Literature data | A 120-chapter traditional-script corpus with checksums, plus a proposed JSON Schema and empty template for narrative data. No character, event, or location records are filled in. |
 | 3D foundation | Vite + TypeScript + JavaScript + CSS + HTML with Three.js. The default entry runs the Stage 1 Three.js environment; the mockup and shader preview remain separate preview entries. `src/viewport.js` is retained unused. |
 | Modeling | Blender inspection, modeling, export, and provenance conventions documented for agent-assisted work. No `.blend` sources or `.glb` models have been committed yet. |
-| Planning | The Stage 1 planning set lives under `docs/feature-development/`. The overall roadmap, final scene list, architectural layout, script, and final art specification remain unapproved. |
+| Garden plan (v0.5, finalized) | Imported v0.5 final package under `docs/garden-plan/v0.5/`: master plan drawings and data, 18 courtyard drawing/data sets, manuscript, and generation scripts. It is authoritative for garden layout, coordinates, and adjacency edges but is not yet wired into the Three.js runtime. See the [garden plan guide](docs/garden-plan/README.md). |
+| Planning | The Stage 1 planning set lives under `docs/feature-development/`. The v0.5 package finalizes garden layout and coordinates; the overall game roadmap, first-batch production sub-scene selection, script, and final art specification remain open. |
 
 ## Quick start
 
@@ -78,6 +79,7 @@ The browser suites build `dist/` and drive it through a local static server. The
 | `data/` | Pinned literature corpus and the proposed narrative catalog schema. See the [literature data guide](docs/data-model.md). |
 | `public/images/ui/` | Generated illustrations, their provenance manifest, and the [artwork guide](public/images/ui/README.md). |
 | `docs/` | Product, UI, development, and bilingual documentation guides, indexed by the [documentation index](docs/README.md); the Stage 1 planning set lives under `docs/feature-development/`. |
+| `docs/garden-plan/v0.5/` | Finalized v0.5 garden plan package with paired bilingual guide and documents, drawings, courtyard data, and generation scripts. See the [garden plan guide](docs/garden-plan/README.md). |
 | `blender/` | Reserved workspace for editable sources and reproducible modeling scripts. See the [Blender guide](blender/README.md). |
 | `public/models/` | Reserved runtime location for reviewed model exports served by Vite; it currently contains only a placeholder. |
 | `.github/` | Repository Gate workflow, pull request template, issue forms, code owners, and Dependabot configuration. |

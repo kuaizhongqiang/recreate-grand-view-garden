@@ -1,0 +1,7 @@
+# Bilingual-pair consistency record for 邻接边对照_v0.5.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/garden-plan/v0.5/总平面/邻接边对照_v0.5.md
+/adjacency-edges-comparison-v0-5-final:
+  en: b07adb87a0c66a7f
+  zh: ef5c7c0b5247b2d5
