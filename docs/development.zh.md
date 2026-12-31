@@ -35,7 +35,7 @@ npm run preview
 
 默认入口运行 `src/stage1/` 下的阶段 1 第一人称功能验证环境。其流程为：加载页 -> Start（漫游可用；RPG 与动画显示为尚未开放）-> 第一人称主沙盒 -> 通过门洞或路线列表进入三个子场景（怡红院、带林黛玉与紫鹃占位对白的潇湘馆、带两件占位摆件的贾母屋子）-> 返回主沙盒。环境包含 WASD 与鼠标指针锁定移动、碰撞与越界恢复、信息与对白面板、暂停、帮助、设置、结束旅程、重试与错误状态、资源释放，以及保存在本地存储键 `gvg.stage1.settings` 下的鼠标灵敏度。阶段 1 的几何、标签、对白与摆件全部是 `testOnly` 占位内容，并带有可见的 `功能验证环境 · 非正式内容` 标记；正式美术、关卡设计、剧本与正式内容尚未开始。
 
-`?preview=mockup#/start` 选择保留的、为 HTML 与 Windows 外壳提案的可交互横向 UI 原型，包含四条 hash 路由、所需界面组件与完整的明暗两套主题；在该预览下，其 hash 路由与 `?theme=` 覆盖仍然可用。`?preview=shader` 会按需加载独立的临时 Three.js shader 预览，其中包含程序化天空、云、地形、植被、简易水榭、摆件与水面。它是用于材质评审的白模，不是生产园林或最终场景。`?preview=measure&manifest=<url-path>` 会按需加载开发测量预览，从清单加载地形与院落 glb 单元，应用基线流式档位并记录渲染指标、帧指标、按视图与按单元的实例数、散布 draw call 与散布三角面（含可选清单 `instances` 元数据）；它属于开发工具，不是生产内容。`src/viewport.js` 仍保留且未使用。原型中的数值、地点名称与对白是评审提案，不是已定稿的设计规格。
+`?preview=mockup#/start` 选择保留的、为 HTML 与 Windows 外壳提案的可交互横向 UI 原型，包含四条 hash 路由、所需界面组件与完整的明暗两套主题；在该预览下，其 hash 路由与 `?theme=` 覆盖仍然可用。`?preview=shader` 会按需加载独立的临时 Three.js shader 预览，其中包含程序化天空、云、地形、植被、简易水榭、摆件与水面。它是用于材质评审的白模，不是生产园林或最终场景。`?preview=measure&manifest=<url-path>` 会按需加载开发测量预览，从清单加载地形与院落 glb 单元，应用基线流式档位并记录渲染指标、帧指标、按视图与按单元的摆放实例数、散布 draw call 与散布三角面（来自实例化网格与名称含 `scatter` 的节点，排除结构网格），并与可选的清单 `instances` 元数据核对；它属于开发工具，不是生产内容。`src/viewport.js` 仍保留且未使用。原型中的数值、地点名称与对白是评审提案，不是已定稿的设计规格。
 
 | 路径 | 作用 |
 | --- | --- |
@@ -120,7 +120,7 @@ npm run test:perf
 npm run test:measure
 ```
 
-`npm run test:e2e` 运行阶段 1 主流程验收。其余脚本覆盖失败路径与恢复、键盘可访问性、在域名根路径与配置子路径下的静态构建冒烟、加载、帧时间与内存基线，以及测量预览。套件需要 Windows 上已安装的桌面版 Microsoft Edge 或 Google Chrome；Playwright Core 是仅用于开发的依赖，不会下载浏览器。默认使用 Edge；向 `npm run test:e2e` 传入 `-- --browser=chrome` 可选择 Chrome，也可通过 `GVG_BROWSER_PATH` 指定其他已安装的可执行文件。默认使用硬件 WebGL；设置 `GVG_E2E_SOFTWARE=1` 可为非性能套件显式启用软件 WebGL。性能基线需要硬件 WebGL，并会拒绝软件模式。`npm run test:measure` 默认指向 `dist/measurement/manifest.json`（或 `--manifest=<url-path>`）并写出 `test-results/asset-measure-report.json`；缺少 #97、#99 与 #101 产物时会列为缺失依赖，`--fixture` 则使用 `test-results/` 下的临时夹具自测，不作为基线证据。在 artifact 模式下，报告的 `passed` 要求硬件 WebGL、参考机匹配、聚合与每单元预算（每单元 draw call 采用网格/材质组估算）、30 FPS / p95 33.33 ms 帧率下限、非空的 `baseVersion` 与 `sourceRevision` 以及干净的流程断言；`measurementOk` 只记录可运行流程，`baselineEvidence` 仅在 artifact 模式 PASS 时为真。报告与失败截图写入被 git 忽略的 `test-results/`，不得提交。功能验证环境中测得的性能结果只是基线，不是对正式内容的承诺。
+`npm run test:e2e` 运行阶段 1 主流程验收。其余脚本覆盖失败路径与恢复、键盘可访问性、在域名根路径与配置子路径下的静态构建冒烟、加载、帧时间与内存基线，以及测量预览。套件需要 Windows 上已安装的桌面版 Microsoft Edge 或 Google Chrome；Playwright Core 是仅用于开发的依赖，不会下载浏览器。默认使用 Edge；向 `npm run test:e2e` 传入 `-- --browser=chrome` 可选择 Chrome，也可通过 `GVG_BROWSER_PATH` 指定其他已安装的可执行文件。默认使用硬件 WebGL；设置 `GVG_E2E_SOFTWARE=1` 可为非性能套件显式启用软件 WebGL。性能基线需要硬件 WebGL，并会拒绝软件模式。`npm run test:measure` 默认指向 `dist/measurement/manifest.json`（或 `--manifest=<url-path>`）并写出 `test-results/asset-measure-report.json`；缺少 #97、#99 与 #101 产物时会列为缺失依赖，`--fixture` 则使用 `test-results/` 下包含结构网格与散布网格的临时夹具自测，不作为基线证据。在 artifact 模式下，报告的 `passed` 要求硬件 WebGL、参考机匹配、聚合帧预算、地形共享纹理集 ≤ 64 MiB、每单元三角面、draw call（网格/材质组估算）与纹理预算、院落 LOD0/LOD1 每场景实例上限 ≤ 400 与 LOD0 摆放三角面总和 ≤ 24,000、院落 LOD0 导出集合体积 ≤ 40 MiB、单个 glb 体积 ≤ 8 MiB、30 FPS / p95 33.33 ms 帧率下限、非空的 `baseVersion` 与 `sourceRevision`、干净的流程断言，以及观测摆放指标与任何清单 `instances` 声明一致；`measurementOk` 只记录可运行流程，`budgetOk` 只记录预算断言（含 glb 与导出集合体积），`baselineEvidence` 仅在 artifact 模式 PASS 且两者均为真时为真。每类型 ≤ 400 实例上限与摆放清单计数归院落摆放与地编回写报告负责。报告与失败截图写入被 git 忽略的 `test-results/`，不得提交。功能验证环境中测得的性能结果只是基线，不是对正式内容的承诺。
 
 ## 当前边界
 

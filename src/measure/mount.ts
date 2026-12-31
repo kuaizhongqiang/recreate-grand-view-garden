@@ -17,6 +17,7 @@ import {
   distanceToBounds,
   estimateTextureBytes,
   parseMeasureManifest,
+  placementMeshContribution,
   residencyForDistance,
   resolveLodFile,
 } from './rules.js';
@@ -236,17 +237,22 @@ function collectStats(root: Object3D): {
     const meshTriangles = Math.round(base) * instances;
     triangles += meshTriangles;
     estimatedDrawCalls += drawCalls;
-    instanceCount += instances;
-    let scatter = /scatter/i.test(mesh.name ?? '');
+    let scatterNamed = /scatter/i.test(mesh.name ?? '');
     let parent = mesh.parent;
-    while (!scatter && parent) {
-      if (/scatter/i.test(parent.name ?? '')) scatter = true;
+    while (!scatterNamed && parent) {
+      if (/scatter/i.test(parent.name ?? '')) scatterNamed = true;
       parent = parent.parent;
     }
-    if (scatter) {
-      scatterDrawCalls += drawCalls;
-      scatterTriangles += meshTriangles;
-    }
+    const contribution = placementMeshContribution({
+      isInstancedMesh: Boolean(mesh.isInstancedMesh),
+      count: instances,
+      drawCalls,
+      triangles: meshTriangles,
+      scatterNamed,
+    });
+    instanceCount += contribution.instanceCount;
+    scatterDrawCalls += contribution.scatterDrawCalls;
+    scatterTriangles += contribution.scatterTriangles;
   });
   return { triangles, meshCount, estimatedDrawCalls, instanceCount, scatterDrawCalls, scatterTriangles };
 }
