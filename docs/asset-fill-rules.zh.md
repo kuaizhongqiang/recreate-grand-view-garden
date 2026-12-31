@@ -49,7 +49,7 @@
 | `《閒情偶寄》` | 李渔所著清代陈设与日常器物文献 | 公有领域；用于室内与案头器物参照 |
 | `data/literature/hongloumeng/manifest.json` | 固定来源的公有领域语料清单 | `text` 依据的主要来源；原著点名的物品不得用填充替代 |
 | `docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json` | v0.5 定稿院落数据示例 | 几何、院落布局与既有摆放种子的项目来源 |
-| `docs/asset-production-pipeline.zh.md` | 资产制作流水线提案 | 仅供制作惯例参考，不作为物品依据 |
+| `docs/asset-production-pipeline.zh.md` | 资产制作流水线策划基线 | 仅供制作惯例参考，不作为物品依据 |
 
 参照列中的值均可直接作为 `fill.basis.reference`：纯书名号引用或仓库内存在的文件路径。不接受目录路径，请引用具体文件，例如语料清单或院落数据文件。
 

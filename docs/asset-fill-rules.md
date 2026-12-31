@@ -49,7 +49,7 @@ A catalog type record carries the same `basis` block in place of a placement pos
 | `《閒情偶寄》` | Qing dynasty source on furnishing and daily objects by 李漁 | Public domain; use for interior and tabletop objects |
 | `data/literature/hongloumeng/manifest.json` | Pinned public-domain corpus manifest | Primary source for `text` evidence; do not substitute fill for a named item |
 | `docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json` | Finalized v0.5 courtyard data example | Project source for geometry, courtyard layout, and existing object seeds |
-| `docs/asset-production-pipeline.md` | Asset production pipeline proposal | Planning reference for production conventions only; not evidence of an item |
+| `docs/asset-production-pipeline.md` | Asset production pipeline planning baseline | Planning reference for production conventions only; not evidence of an item |
 
 Values in the Reference column are accepted `fill.basis.reference` forms: a pure bracketed citation or an existing repository file path. Directory paths are not accepted, so cite a concrete file such as the corpus manifest or a courtyard data file.
 
