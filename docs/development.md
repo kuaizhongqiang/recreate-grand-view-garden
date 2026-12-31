@@ -9,7 +9,7 @@ This guide covers the default Stage 1 first-person functional verification envir
 - Node.js 22.12 or newer and npm.
 - Git; the GitHub CLI is optional for issue and pull request work.
 - Browser verification suites need a locally installed desktop Microsoft Edge or Google Chrome on Windows. Playwright Core is a dev-only dependency and does not download a browser; set `GVG_BROWSER_PATH` to select another installed executable.
-- Blender is required only for modeling. The exporter baseline was smoke-tested locally with Blender 5.3.0, but no single Blender version is pinned yet. Live agent control also needs an agent host configured with the Blender MCP tools and the add-on socket running.
+- Blender is required only for 3D asset production. The production baseline is Blender 5.3.1, which generated exports and pipeline scripts must record. Live agent control also needs an agent host configured with the Blender MCP tools and the add-on socket running.
 
 ## Install and run
 
@@ -128,7 +128,7 @@ npm run test:perf
 
 ## Blender modeling workflow
 
-Blender is the agent-facing intermediary for 3D modeling. The repository skill entry [`.agents/skills/blender-modeling/SKILL.md`](../.agents/skills/blender-modeling/SKILL.md) is a pointer to the directory-level [blender/AGENTS.md](../blender/AGENTS.md), which contains the complete [Blender modeling rules](../blender/AGENTS.md#blender-modeling). The human-facing workspace overview is [blender/README.md](../blender/README.md).
+Blender is the agent-facing intermediary for 3D modeling. The repository skill entry [`.agents/skills/blender-modeling/SKILL.md`](../.agents/skills/blender-modeling/SKILL.md) is a pointer to the directory-level [blender/AGENTS.md](../blender/AGENTS.md), which contains the complete [Blender modeling rules](../blender/AGENTS.md#blender-modeling). For pipeline stages, gates, and artifact paths, the [`.agents/skills/asset-production-pipeline/SKILL.md`](../.agents/skills/asset-production-pipeline/SKILL.md) skill entry is a pointer to the same handbook's [asset production pipeline section](../blender/AGENTS.md#asset-production-pipeline). The human-facing workspace overview is [blender/README.md](../blender/README.md).
 
 The working convention is to keep editable `.blend` sources and any reproducible modeling scripts under `blender/`, then publish reviewed runtime exports as glTF 2.0 binary (`.glb`) under `public/models/`. This is a scaffold convention, not an approved asset list or final art specification.
 

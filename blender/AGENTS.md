@@ -24,3 +24,47 @@ Blender is the agent-facing intermediary for 3D modeling. Editable sources belon
 6. Record provenance in the pull request or the asset manifest once one exists: source `.blend`, scripts, exported files, author, license (project content is MIT unless a compatible source says otherwise), modifications, Blender version, and verification evidence. Never commit unlicensed third-party assets or generated downloads.
 
 The complete human-facing summary is in [docs/development.md](../docs/development.md). This section is the agent-facing source for Blender procedure; the project skill is a pointer to it.
+
+## Asset production pipeline
+
+The production methodology is fixed by the [asset production pipeline baseline](../docs/asset-production-pipeline.md). Read that baseline and the current milestone tracking issue before producing pipeline artifacts; the baseline remains authoritative for stage detail, numbers, and budgets, and this section holds the operating rules for agents executing it.
+
+### Tooling baseline
+
+- The baseline Blender version is 5.3.1. Record the exact Blender version in every model entry and in pull-request provenance.
+- Generate scripted pipeline artifacts in Blender background mode with factory startup so runs do not depend on local user preferences, startup files, or third-party add-ons:
+
+```text
+blender --background --factory-startup --python <script>
+```
+
+- Keep the reproducible `.py` generator beside its outputs under `blender/` and record any manual step. Interactive sessions and live MCP inspection follow the modeling section above; scripted base and blockout stages never use interactive edits.
+- Export and verify runtime models with the glTF 2.0 binary (`.glb`) handoff rules in the modeling section above.
+
+### Stage order and gates
+
+- Freeze the shared base before any courtyard work, then batch-produce blockout for all 19 scene units and the garden, run the Y2 Yihong Courtyard pilot through the full loop, and only then scale to the remaining courtyards and the garden.
+- The stage order is blockout, white model, textures, placement, terrain, set dressing, and performance validation. Each stage ends at a gate recorded with its reviewed artifacts, checks, approval, and any waiver.
+- Only gate-passing exports enter `public/models/` and register in catalog `models[]`; pre-gate `.blend`, `.glb`, and consistency artifacts stay under `blender/`.
+- Textures cannot pass until an ink-wash 3D and cel-shaded art-direction decision is recorded in the repository; before that, use only the provisional placeholder materials from `?preview=shader`.
+- When a metric exceeds a baseline budget, return the artifact to the responsible stage and record the fix; never lower quality globally or change a budget without a recorded review decision.
+
+### Artifacts, naming, and write scopes
+
+| Artifact | Location and rule |
+| --- | --- |
+| Shared base | `blender/base/base.json` plus generated terrain and water files; change records at `blender/base/changes/<baseVersion>.json` approved by the maintainer or code owner |
+| Blockout | `blender/blockout/<scene-slug>/<scene-slug>-blockout.blend`, `-blockout.glb`, `-consistency-report.json`, and `blender/blockout/consistency-summary.json`; lowercase scene slugs, `jy` and `tb` for the shared Y12 file, no `y12` unit |
+| Type source | `blender/<asset>/<asset>.blend`, single-writer per type; courtyards reference the type instead of keeping private copies |
+| Runtime export | `public/models/<asset>/<asset>-lod<n>.glb`, lowercase, registered in the owning type `models[]` with checksum, triangle count, source path, and Blender version |
+| Placement lists | Each scene writes only its own `data/assets/placements/<sceneId>.json`; `JY` and `TB` keep separate `.blend` files and treat the shared Y12 data as read-only |
+| Variant codes | Allocate variant codes through `data/assets/code-registry.json`; never rewrite or reassign a published code or `assetId` |
+
+- Coordinates are metres; courtyard-local axes are x east, y north, z up, and runtime coordinates are `(x, z, -y)`. Use the baseline datum `z = 0.00 m`, water surface `z = -0.40 m`, and pond bed `z = -1.20 m`; a courtyard never sets its own elevation or water level.
+- Never hand-edit generated base files, blockout outputs, or generated placement data; regenerate them through their scripts and keep the consistency reports reproducible.
+- Hero models follow the baseline trigger and registration rules on a separate on-demand branch; they are not scheduled into the scripted batch.
+
+### Verification
+
+- Run `npm test`, `npm run check`, and `npm run build` before opening a pull request that changes pipeline scripts, generated data, or schemas.
+- Attach gate evidence to the linked issue or pull request: stage, reviewed artifacts, checks performed, pass or fail, Blender version, base version, and source data revision.
