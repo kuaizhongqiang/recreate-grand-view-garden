@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "Y3",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-y3-furniture-001",
+      "assetId": "asset-utensil-004",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": 24,
+        "y": 23,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/0",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-furniture-002",
+      "assetId": "asset-utensil-004",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": 24,
+        "y": 2,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/1",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-furniture-003",
+      "assetId": "asset-rock-003",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": -13.5,
+        "y": 37,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/2",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-furniture-004",
+      "assetId": "asset-rock-003",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": -10,
+        "y": 29,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/3",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-furniture-005",
+      "assetId": "asset-rock-003",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": 11,
+        "y": 28,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/4",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-furniture-006",
+      "assetId": "asset-rock-003",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": 14,
+        "y": 35,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/5",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-furniture-007",
+      "assetId": "asset-rock-003",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": 17,
+        "y": 6,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/6",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-furniture-008",
+      "assetId": "asset-rock-003",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": -13.5,
+        "y": 9,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/7",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-furniture-009",
+      "assetId": "asset-structure-006",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": -10,
+        "y": 44,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/8",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-furniture-010",
+      "assetId": "asset-structure-006",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": 6,
+        "y": 39,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/9",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-furniture-011",
+      "assetId": "asset-rock-003",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": 19,
+        "y": 22,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/10",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-rock-001",
+      "assetId": "asset-rock-009",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": 0,
+        "y": 9.6667,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/rocks/0",
+        "reason": "Seeded from the v0.5 courtyard data rocks entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-rock-002",
+      "assetId": "asset-rock-005",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": 16.8333,
+        "y": 45.8333,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/rocks/1",
+        "reason": "Seeded from the v0.5 courtyard data rocks entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-plant-area-001",
+      "assetId": "asset-plant-033",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": -9.25,
+        "y": 8,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/plant_areas/0",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-plant-area-002",
+      "assetId": "asset-plant-033",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": 8.5,
+        "y": 10.25,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/plant_areas/1",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y3-plant-area-003",
+      "assetId": "asset-plant-031",
+      "locationId": "location-y3-courtyard",
+      "position": {
+        "x": -8.5,
+        "y": 42.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/plant_areas/2",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}

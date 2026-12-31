@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "Y10",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-y10-furniture-004",
+      "assetId": "asset-plant-001",
+      "locationId": "location-y10-courtyard",
+      "position": {
+        "x": 14,
+        "y": 31,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y10_藕香榭_数据.json#/furniture/3",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y10-tree-001",
+      "assetId": "asset-plant-009",
+      "locationId": "location-y10-courtyard",
+      "position": {
+        "x": -12,
+        "y": 32,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y10_藕香榭_数据.json#/trees/0",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y10-tree-002",
+      "assetId": "asset-plant-009",
+      "locationId": "location-y10-courtyard",
+      "position": {
+        "x": -7,
+        "y": 33,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y10_藕香榭_数据.json#/trees/1",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y10-rock-001",
+      "assetId": "asset-rock-006",
+      "locationId": "location-y10-courtyard",
+      "position": {
+        "x": -8,
+        "y": 35,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y10_藕香榭_数据.json#/rocks/0",
+        "reason": "Seeded from the v0.5 courtyard data rocks entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}

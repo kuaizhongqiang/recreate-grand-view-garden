@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "Y2",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-y2-furniture-001",
+      "assetId": "asset-utensil-006",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": -4,
+        "y": 20.3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/0",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-furniture-002",
+      "assetId": "asset-utensil-006",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 4,
+        "y": 20.3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/1",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-furniture-003",
+      "assetId": "asset-plant-018",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": -11,
+        "y": 28,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/2",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-furniture-004",
+      "assetId": "asset-plant-018",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": -11,
+        "y": 33,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/3",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-furniture-005",
+      "assetId": "asset-plant-017",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 11,
+        "y": 28,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/4",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-furniture-006",
+      "assetId": "asset-plant-017",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 11,
+        "y": 33,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/5",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-furniture-007",
+      "assetId": "asset-rock-001",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": -13.5,
+        "y": 43.2,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/6",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-furniture-008",
+      "assetId": "asset-rock-001",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 12,
+        "y": 43.2,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/7",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-furniture-009",
+      "assetId": "asset-furniture-002",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 11,
+        "y": 14,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/8",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-furniture-010",
+      "assetId": "asset-utensil-004",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 19,
+        "y": 30,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/9",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-furniture-011",
+      "assetId": "asset-utensil-004",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 19,
+        "y": 32,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/10",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-furniture-012",
+      "assetId": "asset-utensil-016",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 21.4,
+        "y": 3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/11",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-tree-001",
+      "assetId": "asset-plant-022",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 8,
+        "y": 9,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/trees/0",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-tree-002",
+      "assetId": "asset-plant-004",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": -9.5,
+        "y": 17,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/trees/1",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-tree-003",
+      "assetId": "asset-plant-007",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": -13,
+        "y": -3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/trees/2",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-tree-004",
+      "assetId": "asset-plant-007",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": -7,
+        "y": -3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/trees/3",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-tree-005",
+      "assetId": "asset-plant-007",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 7,
+        "y": -3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/trees/4",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-tree-006",
+      "assetId": "asset-plant-007",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 13,
+        "y": -3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/trees/5",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-rock-001",
+      "assetId": "asset-rock-008",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": -0.6,
+        "y": 10.6,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/rocks/0",
+        "reason": "Seeded from the v0.5 courtyard data rocks entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-plant-area-001",
+      "assetId": "asset-plant-037",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": -8.5,
+        "y": 8.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/plant_areas/0",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-plant-area-002",
+      "assetId": "asset-structure-005",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": -6.8,
+        "y": 40,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/plant_areas/1",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y2-plant-area-003",
+      "assetId": "asset-structure-001",
+      "locationId": "location-y2-courtyard",
+      "position": {
+        "x": 6.8,
+        "y": 40,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/plant_areas/2",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}

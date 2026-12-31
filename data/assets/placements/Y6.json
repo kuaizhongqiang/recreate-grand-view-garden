@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "Y6",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-y6-furniture-001",
+      "assetId": "asset-plant-008",
+      "locationId": "location-y6-courtyard",
+      "position": {
+        "x": 9.5,
+        "y": 11.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y6_紫菱洲缀锦楼_数据.json#/furniture/0",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y6-furniture-002",
+      "assetId": "asset-furniture-003",
+      "locationId": "location-y6-courtyard",
+      "position": {
+        "x": 7,
+        "y": 15.8,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y6_紫菱洲缀锦楼_数据.json#/furniture/1",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y6-furniture-003",
+      "assetId": "asset-utensil-004",
+      "locationId": "location-y6-courtyard",
+      "position": {
+        "x": -6,
+        "y": 7.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y6_紫菱洲缀锦楼_数据.json#/furniture/2",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y6-furniture-004",
+      "assetId": "asset-plant-001",
+      "locationId": "location-y6-courtyard",
+      "position": {
+        "x": -11,
+        "y": 13,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y6_紫菱洲缀锦楼_数据.json#/furniture/3",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for asset-code-registry.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/asset-code-registry.md
+/asset-code-registry:
+  en: aba3e2e8471bf7b5
+  zh: 6cf0bbf6a2ae7c6d
+/asset-code-registry/grammar:
+  en: 79ede3238195bebc
+  zh: 3394e7e40ae6aa47
+/asset-code-registry/categories:
+  en: 6b72a7d85953d851
+  zh: c0a55947b0c37c55
+/asset-code-registry/registry-file:
+  en: 2211623ae8847233
+  zh: f402bb4c091a05f0
+/asset-code-registry/assignment-rules:
+  en: 72d9b83bb1261ed1
+  zh: 1dca3d2cb7d87028
+/asset-code-registry/current-coverage:
+  en: f14dcb9dda00bbf3
+  zh: f6ca4916fbe1ac11

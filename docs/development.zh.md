@@ -60,7 +60,9 @@ npm run preview
 | `scripts/e2e/` | 用于阶段 1 验收、可靠性、可访问性、静态构建冒烟与性能的浏览器套件，以及共享的静态服务器与浏览器辅助模块 |
 | `scripts/tests/` | 校验器、UI 原型、文献语料与阶段 1 模块的 Node 单元与契约测试 |
 | `data/literature/hongloumeng/` | 固定来源的 120 回语料、回目记录与来源清单 |
-| `data/schema/` | 叙事目录 Schema 提案与空集合模板 |
+| `data/schema/` | 叙事目录 Schema、资产目录与摆放清单 Schema，以及叙事空集合模板 |
+| `data/assets/` | 资产目录、编号表、各场景摆放种子、原著抽取候选与报告 |
+| `scripts/asset-data.mjs` | 由检查命令行与测试共用的无依赖资产 Schema 与跨记录校验器 |
 | `scripts/import-hongloumeng.mjs` | 针对固定上游语料的确定性导入脚本 |
 | `vite.config.ts` | Vite 构建配置 |
 | `tsconfig.json` | TypeScript 与 JavaScript 类型检查配置 |
@@ -101,7 +103,7 @@ npm run check
 npm run build
 ```
 
-`npm test` 运行 Node 单元与契约测试套件，包括校验器、内容契约、输入、碰撞、设置、UI 与集成测试。`npm run check` 运行 TypeScript 检查、双语文档检查与仓库策略检查。`npm run build` 先做类型检查，再由 Vite 写入使用相对 `base: './'` 的生产包。CI 在 `repository-policy` 任务中安装锁定依赖、运行 Node 测试、验证构建并运行完整检查；`bilingual-docs` 任务只运行文档检查。下方浏览器套件属于本地检查，不纳入必需 CI。
+`npm test` 运行 Node 单元与契约测试套件，包括校验器、资产数据、内容契约、输入、碰撞、设置、UI 与集成测试。`npm run check` 运行 TypeScript 检查、双语文档检查、仓库策略检查与资产数据检查。`npm run build` 先做类型检查，再由 Vite 写入使用相对 `base: './'` 的生产包。CI 在 `repository-policy` 任务中安装锁定依赖、运行 Node 测试、验证构建并运行完整检查；`bilingual-docs` 任务只运行文档检查。下方浏览器套件属于本地检查，不纳入必需 CI。
 
 ### 浏览器验证套件
 

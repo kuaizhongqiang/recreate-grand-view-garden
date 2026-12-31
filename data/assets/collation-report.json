@@ -1,0 +1,817 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "source-wikisource-hongloumeng",
+  "generatedBy": "scripts/extract-asset-evidence.mjs",
+  "summary": {
+    "chaptersScanned": 120,
+    "paragraphsScanned": 2730,
+    "courtyardsWithRules": 19,
+    "courtyardsWithEntries": 13,
+    "entries": 38,
+    "textEntries": 15,
+    "inferredEntries": 23,
+    "doubtfulEntries": 30
+  },
+  "courtyards": {
+    "Y1": {
+      "aliases": [
+        "瀟湘館",
+        "有鳳來儀"
+      ],
+      "entries": 3,
+      "textEntries": 1,
+      "inferredEntries": 2,
+      "doubtfulHits": 24
+    },
+    "Y2": {
+      "aliases": [
+        "怡紅院",
+        "怡紅快綠",
+        "紅香綠玉"
+      ],
+      "entries": 6,
+      "textEntries": 3,
+      "inferredEntries": 3,
+      "doubtfulHits": 44
+    },
+    "Y3": {
+      "aliases": [
+        "蘅蕪苑",
+        "蘅芷清芬"
+      ],
+      "entries": 5,
+      "textEntries": 0,
+      "inferredEntries": 5,
+      "doubtfulHits": 12
+    },
+    "Y4": {
+      "aliases": [
+        "稻香村",
+        "杏簾在望",
+        "杏帘在望",
+        "浣葛山莊"
+      ],
+      "entries": 10,
+      "textEntries": 1,
+      "inferredEntries": 9,
+      "doubtfulHits": 19
+    },
+    "Y5": {
+      "aliases": [
+        "秋爽齋"
+      ],
+      "entries": 2,
+      "textEntries": 0,
+      "inferredEntries": 2,
+      "doubtfulHits": 9
+    },
+    "Y6": {
+      "aliases": [
+        "紫菱洲",
+        "綴錦樓",
+        "綴錦閣"
+      ],
+      "entries": 0,
+      "textEntries": 0,
+      "inferredEntries": 0,
+      "doubtfulHits": 0
+    },
+    "Y7": {
+      "aliases": [
+        "蓼風軒",
+        "暖香塢"
+      ],
+      "entries": 0,
+      "textEntries": 0,
+      "inferredEntries": 0,
+      "doubtfulHits": 0
+    },
+    "Y8": {
+      "aliases": [
+        "櫳翠庵"
+      ],
+      "entries": 1,
+      "textEntries": 1,
+      "inferredEntries": 0,
+      "doubtfulHits": 8
+    },
+    "Y9": {
+      "aliases": [
+        "省親別墅",
+        "大觀樓",
+        "玉石牌坊"
+      ],
+      "entries": 1,
+      "textEntries": 1,
+      "inferredEntries": 0,
+      "doubtfulHits": 1
+    },
+    "Y10": {
+      "aliases": [
+        "藕香榭"
+      ],
+      "entries": 2,
+      "textEntries": 2,
+      "inferredEntries": 0,
+      "doubtfulHits": 19
+    },
+    "Y11": {
+      "aliases": [
+        "蘆雪庵",
+        "蘆雪廣"
+      ],
+      "entries": 3,
+      "textEntries": 1,
+      "inferredEntries": 2,
+      "doubtfulHits": 0
+    },
+    "JY": {
+      "aliases": [
+        "嘉蔭堂"
+      ],
+      "entries": 1,
+      "textEntries": 1,
+      "inferredEntries": 0,
+      "doubtfulHits": 17
+    },
+    "TB": {
+      "aliases": [
+        "凸碧山莊",
+        "凸碧堂"
+      ],
+      "entries": 0,
+      "textEntries": 0,
+      "inferredEntries": 0,
+      "doubtfulHits": 18
+    },
+    "Y13": {
+      "aliases": [
+        "凹晶溪館",
+        "凹晶館"
+      ],
+      "entries": 0,
+      "textEntries": 0,
+      "inferredEntries": 0,
+      "doubtfulHits": 18
+    },
+    "Y14": {
+      "aliases": [
+        "紅香圃"
+      ],
+      "entries": 0,
+      "textEntries": 0,
+      "inferredEntries": 0,
+      "doubtfulHits": 8
+    },
+    "Y15": {
+      "aliases": [
+        "沁芳亭",
+        "沁芳閘",
+        "沁芳"
+      ],
+      "entries": 2,
+      "textEntries": 2,
+      "inferredEntries": 0,
+      "doubtfulHits": 3
+    },
+    "Y16": {
+      "aliases": [
+        "滴翠亭"
+      ],
+      "entries": 1,
+      "textEntries": 1,
+      "inferredEntries": 0,
+      "doubtfulHits": 2
+    },
+    "Y17": {
+      "aliases": [
+        "園門"
+      ],
+      "entries": 1,
+      "textEntries": 1,
+      "inferredEntries": 0,
+      "doubtfulHits": 0
+    },
+    "Y18": {
+      "aliases": [
+        "後門小廚房"
+      ],
+      "entries": 0,
+      "textEntries": 0,
+      "inferredEntries": 0,
+      "doubtfulHits": 0
+    }
+  },
+  "doubtful": [
+    {
+      "courtyard": "JY",
+      "name": "桂花",
+      "keyword": "桂花",
+      "hits": 17,
+      "sample": [
+        {
+          "chapterId": "chapter-005",
+          "paragraph": 30,
+          "quote": "，揭開看時，只見畫著一株桂花，下面有一池沼，其中水涸泥乾，蓮枯藕敗，後面書云："
+        },
+        {
+          "chapterId": "chapter-028",
+          "paragraph": 26,
+          "quote": "不回歸。女兒愁，無錢去打桂花油。女兒喜，燈花并頭結雙蕊。女兒樂，夫唱婦隨真和合。”說"
+        },
+        {
+          "chapterId": "chapter-037",
+          "paragraph": 36,
+          "quote": "敬到二十分。因那日見園里桂花，折了兩枝，原是自己要插瓶的，忽然想起來說，這是自己園里"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "TB",
+      "name": "桂花",
+      "keyword": "桂花",
+      "hits": 18,
+      "sample": [
+        {
+          "chapterId": "chapter-005",
+          "paragraph": 30,
+          "quote": "，揭開看時，只見畫著一株桂花，下面有一池沼，其中水涸泥乾，蓮枯藕敗，後面書云："
+        },
+        {
+          "chapterId": "chapter-028",
+          "paragraph": 26,
+          "quote": "不回歸。女兒愁，無錢去打桂花油。女兒喜，燈花并頭結雙蕊。女兒樂，夫唱婦隨真和合。”說"
+        },
+        {
+          "chapterId": "chapter-037",
+          "paragraph": 36,
+          "quote": "敬到二十分。因那日見園里桂花，折了兩枝，原是自己要插瓶的，忽然想起來說，這是自己園里"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y1",
+      "name": "梨花",
+      "keyword": "梨花",
+      "hits": 4,
+      "sample": [
+        {
+          "chapterId": "chapter-007",
+          "paragraph": 7,
+          "quote": "今從南帶至北，現在就埋在梨花樹底下呢。」周瑞家的又問道：「這藥可有名子沒有呢？」寶釵"
+        },
+        {
+          "chapterId": "chapter-018",
+          "paragraph": 22,
+          "quote": "四字的匾額十數個，諸如“梨花春雨”，“桐剪秋風”，“荻蘆夜雪”等名，此時悉難全記。又"
+        },
+        {
+          "chapterId": "chapter-023",
+          "paragraph": 29,
+          "quote": "松影一庭惟見鶴，梨花滿地不聞鶯。"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y1",
+      "name": "翠竹",
+      "keyword": "翠竹",
+      "hits": 11,
+      "sample": [
+        {
+          "chapterId": "chapter-023",
+          "paragraph": 9,
+          "quote": "里想著瀟湘館好，愛那幾竿竹子隱著一道曲欄，比別處更覺幽靜。”寶玉聽了拍手笑道：“正和"
+        },
+        {
+          "chapterId": "chapter-027",
+          "paragraph": 15,
+          "quote": "的那柳枝兒編的小籃子，整竹子根摳的香盒兒，膠泥垛的風爐兒，這就好了。我喜歡的什麼似的"
+        },
+        {
+          "chapterId": "chapter-037",
+          "paragraph": 8,
+          "quote": "女英灑淚在竹上成斑，故今斑竹又名湘妃竹。如今他住的是瀟湘館，他又愛哭，將來他想林姐夫"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y1",
+      "name": "芭蕉",
+      "keyword": "芭蕉",
+      "hits": 9,
+      "sample": [
+        {
+          "chapterId": "chapter-001",
+          "paragraph": 21,
+          "quote": "定睛一看，只見烈日炎炎，芭蕉冉冉，所夢之事便忘了大半。又見奶母正抱了英蓮走來。士隱見"
+        },
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 17,
+          "quote": "，度芍藥圃，入薔薇院，出芭蕉塢，盤旋曲折。忽聞水聲潺湲，瀉出石洞，上則蘿薜倒垂，下則"
+        },
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 26,
+          "quote": "襯幾塊山石，一邊种著數本芭蕉，那一邊乃是一棵西府海棠，其勢若傘，絲垂翠縷，葩吐丹砂。"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y10",
+      "name": "桂花",
+      "keyword": "桂花",
+      "hits": 17,
+      "sample": [
+        {
+          "chapterId": "chapter-005",
+          "paragraph": 30,
+          "quote": "，揭開看時，只見畫著一株桂花，下面有一池沼，其中水涸泥乾，蓮枯藕敗，後面書云："
+        },
+        {
+          "chapterId": "chapter-028",
+          "paragraph": 26,
+          "quote": "不回歸。女兒愁，無錢去打桂花油。女兒喜，燈花并頭結雙蕊。女兒樂，夫唱婦隨真和合。”說"
+        },
+        {
+          "chapterId": "chapter-037",
+          "paragraph": 36,
+          "quote": "敬到二十分。因那日見園里桂花，折了兩枝，原是自己要插瓶的，忽然想起來說，這是自己園里"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y10",
+      "name": "竹橋",
+      "keyword": "竹橋",
+      "hits": 2,
+      "sample": [
+        {
+          "chapterId": "chapter-038",
+          "paragraph": 3,
+          "quote": "蓉影破歸蘭槳，菱藕香深寫竹橋。"
+        },
+        {
+          "chapterId": "chapter-049",
+          "paragraph": 19,
+          "quote": "蘆度葦過去，便是藕香榭的竹橋了。眾丫鬟婆子見他披蓑戴笠而來，卻笑道：“我們才說正少一"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y13",
+      "name": "桂花",
+      "keyword": "桂花",
+      "hits": 18,
+      "sample": [
+        {
+          "chapterId": "chapter-005",
+          "paragraph": 30,
+          "quote": "，揭開看時，只見畫著一株桂花，下面有一池沼，其中水涸泥乾，蓮枯藕敗，後面書云："
+        },
+        {
+          "chapterId": "chapter-028",
+          "paragraph": 26,
+          "quote": "不回歸。女兒愁，無錢去打桂花油。女兒喜，燈花并頭結雙蕊。女兒樂，夫唱婦隨真和合。”說"
+        },
+        {
+          "chapterId": "chapter-037",
+          "paragraph": 36,
+          "quote": "敬到二十分。因那日見園里桂花，折了兩枝，原是自己要插瓶的，忽然想起來說，這是自己園里"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y14",
+      "name": "石凳",
+      "keyword": "石凳",
+      "hits": 1,
+      "sample": [
+        {
+          "chapterId": "chapter-062",
+          "paragraph": 22,
+          "quote": "涼快，在山子後頭一塊青板石凳上睡著了。”眾人聽說，都笑道：“快別吵嚷。”說著，都走來"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y14",
+      "name": "芍藥",
+      "keyword": "芍藥",
+      "hits": 7,
+      "sample": [
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 17,
+          "quote": "再入木香棚，越牡丹亭，度芍藥圃，入薔薇院，出芭蕉塢，盤旋曲折。忽聞水聲潺湲，瀉出石洞"
+        },
+        {
+          "chapterId": "chapter-040",
+          "paragraph": 16,
+          "quote": "花。」黛玉道：「仙杖香挑芍藥花。」說完，飲了一口。鴛鴦道：「左邊『四五』成花九。」迎"
+        },
+        {
+          "chapterId": "chapter-062",
+          "paragraph": 8,
+          "quote": "耍。見他們來了，都說：“芍藥欄里預備下了，快去上席罷。”寶釵等隨攜了他們同到了芍藥欄"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y15",
+      "name": "柳",
+      "keyword": "柳",
+      "hits": 3,
+      "sample": [
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 26,
+          "quote": "的月洞門，俄見粉牆環護，綠柳周垂。賈政與眾人進去，一入門，兩邊都是游廊相接。院中點襯"
+        },
+        {
+          "chapterId": "chapter-018",
+          "paragraph": 10,
+          "quote": "油涂朱，畢則大書“前門綠柳垂金鎖，後戶青山列錦屏”之類，則以為大雅可觀，豈《石頭記》"
+        },
+        {
+          "chapterId": "chapter-035",
+          "paragraph": 13,
+          "quote": "帶些嬌艷。”鶯兒道：“蔥綠柳黃是我最愛的。”寶玉道：“也罷了，也打一條桃紅，再打一條"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y16",
+      "name": "柳",
+      "keyword": "柳",
+      "hits": 2,
+      "sample": [
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 17,
+          "quote": "引人出來，轉過山坡，穿花度柳，撫石依泉，過了荼蘼架，再入木香棚，越牡丹亭，度芍藥圃，"
+        },
+        {
+          "chapterId": "chapter-072",
+          "paragraph": 2,
+          "quote": "被鴛鴦驚散，那小廝早穿花度柳，從角門出去了。司棋一夜不曾睡著，又後悔不來。至次日見了"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y2",
+      "name": "寶相",
+      "keyword": "寶相",
+      "hits": 1,
+      "sample": [
+        {
+          "chapterId": "chapter-056",
+          "paragraph": 6,
+          "quote": "有一帶篱笆上薔薇，月季，寶相，金銀藤，單這沒要緊的草花乾了，賣到茶葉舖藥舖去，也值幾"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y2",
+      "name": "山石",
+      "keyword": "山石",
+      "hits": 25,
+      "sample": [
+        {
+          "chapterId": "chapter-002",
+          "paragraph": 13,
+          "quote": "就是後一帶花園子裏面樹木山石，也還都有蓊蔚洇潤之氣，那裏象個衰敗之家？」冷子興笑道："
+        },
+        {
+          "chapterId": "chapter-003",
+          "paragraph": 11,
+          "quote": "峻壯麗，且院中隨處之樹木山石皆在。一時進入正室，早有許多盛妝麗服之姬妾丫鬟迎著，邢夫"
+        },
+        {
+          "chapterId": "chapter-011",
+          "paragraph": 13,
+          "quote": "一步步行來贊賞。猛然從假山石後走過一個人來，向前對鳳姐兒說道：“請嫂子安。”鳳姐兒猛"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y2",
+      "name": "碧桃",
+      "keyword": "碧桃",
+      "hits": 1,
+      "sample": [
+        {
+          "chapterId": "chapter-063",
+          "paragraph": 7,
+          "quote": "回話，若遲呵，錯教人留恨碧桃花。"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y2",
+      "name": "芭蕉",
+      "keyword": "芭蕉",
+      "hits": 8,
+      "sample": [
+        {
+          "chapterId": "chapter-001",
+          "paragraph": 21,
+          "quote": "定睛一看，只見烈日炎炎，芭蕉冉冉，所夢之事便忘了大半。又見奶母正抱了英蓮走來。士隱見"
+        },
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 7,
+          "quote": "則是後院，有大株梨花兼著芭蕉。又有兩間小小退步。後院牆下忽開一隙，得泉一派，開溝僅尺"
+        },
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 17,
+          "quote": "，度芍藥圃，入薔薇院，出芭蕉塢，盤旋曲折。忽聞水聲潺湲，瀉出石洞，上則蘿薜倒垂，下則"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y2",
+      "name": "薔薇",
+      "keyword": "薔薇",
+      "hits": 8,
+      "sample": [
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 17,
+          "quote": "，越牡丹亭，度芍藥圃，入薔薇院，出芭蕉塢，盤旋曲折。忽聞水聲潺湲，瀉出石洞，上則蘿薜"
+        },
+        {
+          "chapterId": "chapter-030",
+          "paragraph": 12,
+          "quote": "耳蟬聲，靜無人語。剛到了薔薇花架，只聽有人哽噎之聲。寶玉心中疑惑，便站住細聽，果然架"
+        },
+        {
+          "chapterId": "chapter-036",
+          "paragraph": 9,
+          "quote": "，再一細看，原來就是那日薔薇花下划“薔”字那一個。又見如此景況，從來未經過這番被人棄"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y2",
+      "name": "金魚",
+      "keyword": "金魚",
+      "hits": 1,
+      "sample": [
+        {
+          "chapterId": "chapter-026",
+          "paragraph": 11,
+          "quote": "院外，順著沁芳溪看了一回金魚。只見那邊山坡上兩只小鹿箭也似的跑來，寶玉不解其意。正自"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y3",
+      "name": "杜若",
+      "keyword": "杜若",
+      "hits": 1,
+      "sample": [
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 20,
+          "quote": "麝蘭芳靄斜陽院，杜若香飄明月洲。眾人道：“妙則妙矣，只是‘斜陽’二字不妥。”"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y3",
+      "name": "異草",
+      "keyword": "異草",
+      "hits": 1,
+      "sample": [
+        {
+          "chapterId": "chapter-005",
+          "paragraph": 67,
+          "quote": "窗玉作宮。更見仙花馥郁，異草芬芳，真好個所在。又聽警幻笑道：「你們快出來迎接貴客！」"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y3",
+      "name": "菊花",
+      "keyword": "菊花",
+      "hits": 9,
+      "sample": [
+        {
+          "chapterId": "chapter-011",
+          "paragraph": 3,
+          "quote": "時候，天氣正涼爽，滿園的菊花又盛開，請老祖宗過來散散悶，看著眾兒孫熱鬧熱鬧，是這個意"
+        },
+        {
+          "chapterId": "chapter-035",
+          "paragraph": 5,
+          "quote": "上面鑿著有豆子大小，也有菊花的，也有梅花的，也有蓮蓬的，也有菱角的，共有三四十樣，打"
+        },
+        {
+          "chapterId": "chapter-037",
+          "paragraph": 51,
+          "quote": "作了海棠詩，我如今要作個菊花詩如何？”寶釵道：“菊花倒也合景，只是前人太多了。”湘雲"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y3",
+      "name": "藤蘿",
+      "keyword": "藤蘿",
+      "hits": 1,
+      "sample": [
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 3,
+          "quote": "縱橫拱立，上面苔蘚成斑，藤蘿掩映，其中微露羊腸小徑。賈政道：“我們就從此小徑游去，回"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y4",
+      "name": "杏花",
+      "keyword": "杏花",
+      "hits": 5,
+      "sample": [
+        {
+          "chapterId": "chapter-058",
+          "paragraph": 8,
+          "quote": "想道：「能病了幾天，竟把杏花辜負了！不覺倒『綠葉成蔭子滿枝』了！」因此仰望杏子不舍。"
+        },
+        {
+          "chapterId": "chapter-058",
+          "paragraph": 9,
+          "quote": "：我昨夜作了一個夢，夢見杏花神和我要一挂白紙錢，不可叫本房人燒，要一個生人替我燒了，"
+        },
+        {
+          "chapterId": "chapter-063",
+          "paragraph": 8,
+          "quote": "了起來，眾人看上面是一枝杏花，那紅字寫著“瑤池仙品”四字，詩云："
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y4",
+      "name": "桑",
+      "keyword": "桑",
+      "hits": 7,
+      "sample": [
+        {
+          "chapterId": "chapter-009",
+          "paragraph": 5,
+          "quote": "目勾留，或設言托意，或詠桑寓柳，遙以心照，卻外面自為避人眼目。不意偏又有幾個滑賊看"
+        },
+        {
+          "chapterId": "chapter-016",
+          "paragraph": 7,
+          "quote": "話打趣，偏一點兒他們就指桑說槐的報怨。‘坐山觀虎斗’，‘借劍殺人’，‘引風吹火’，"
+        },
+        {
+          "chapterId": "chapter-018",
+          "paragraph": 78,
+          "quote": "菱荇鵝兒水，桑榆燕子梁。"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y4",
+      "name": "榆",
+      "keyword": "榆",
+      "hits": 5,
+      "sample": [
+        {
+          "chapterId": "chapter-018",
+          "paragraph": 78,
+          "quote": "菱荇鵝兒水，桑榆燕子梁。"
+        },
+        {
+          "chapterId": "chapter-027",
+          "paragraph": 22,
+          "quote": "柳絲榆莢自芳菲，不管桃飄與李飛。"
+        },
+        {
+          "chapterId": "chapter-063",
+          "paragraph": 29,
+          "quote": "還席，說紅香圃太熱，便在榆蔭堂中擺了幾席新酒佳肴。可喜尤氏又帶了佩鳳偕鴛二妾過來游"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y4",
+      "name": "槿",
+      "keyword": "槿",
+      "hits": 1,
+      "sample": [
+        {
+          "chapterId": "chapter-049",
+          "paragraph": 19,
+          "quote": "上，一帶幾間，茅檐土壁，槿篱竹牖，推窗便可垂釣，四面都是蘆葦掩覆，一條去徑逶迤穿蘆"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y4",
+      "name": "轆轤",
+      "keyword": "轆轤",
+      "hits": 1,
+      "sample": [
+        {
+          "chapterId": "chapter-082",
+          "paragraph": 7,
+          "quote": "一上一下，輾轉纏綿，竟象轆轤一般。歎了一回氣，掉了幾點淚，無情無緒，和衣倒下。"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y5",
+      "name": "芭蕉",
+      "keyword": "芭蕉",
+      "hits": 9,
+      "sample": [
+        {
+          "chapterId": "chapter-001",
+          "paragraph": 21,
+          "quote": "定睛一看，只見烈日炎炎，芭蕉冉冉，所夢之事便忘了大半。又見奶母正抱了英蓮走來。士隱見"
+        },
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 7,
+          "quote": "則是後院，有大株梨花兼著芭蕉。又有兩間小小退步。後院牆下忽開一隙，得泉一派，開溝僅尺"
+        },
+        {
+          "chapterId": "chapter-017",
+          "paragraph": 17,
+          "quote": "，度芍藥圃，入薔薇院，出芭蕉塢，盤旋曲折。忽聞水聲潺湲，瀉出石洞，上則蘿薜倒垂，下則"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y8",
+      "name": "紅梅",
+      "keyword": "紅梅",
+      "hits": 8,
+      "sample": [
+        {
+          "chapterId": "chapter-049",
+          "paragraph": 18,
+          "quote": "妙玉門前櫳翠庵中有十數株紅梅如胭脂一般，映著雪色，分外顯得精神，好不有趣！寶玉便立住"
+        },
+        {
+          "chapterId": "chapter-050",
+          "paragraph": 94,
+          "quote": "只見寶玉笑嘻嘻的掮了一枝紅梅進來，眾丫鬟忙已接過，插入瓶內。眾人都笑稱謝。寶玉笑道："
+        },
+        {
+          "chapterId": "chapter-050",
+          "paragraph": 95,
+          "quote": "各自寫了出來。眾人便依“紅梅花”三字之序看去，寫道是："
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    },
+    {
+      "courtyard": "Y9",
+      "name": "玉石牌坊",
+      "keyword": "玉石牌坊",
+      "hits": 1,
+      "sample": [
+        {
+          "chapterId": "chapter-001",
+          "paragraph": 19,
+          "quote": "中奪了去，與道人竟過一大石牌坊，上書四個大字，乃是「太虛幻境」。兩邊又有一幅對聯，道是"
+        }
+      ],
+      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    }
+  ]
+}

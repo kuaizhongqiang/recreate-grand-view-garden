@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "TB",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-tb-furniture-001",
+      "assetId": "asset-plant-009",
+      "locationId": "location-tb-courtyard",
+      "position": {
+        "x": -11,
+        "y": 47,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json#/furniture/0",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-tb-furniture-002",
+      "assetId": "asset-plant-009",
+      "locationId": "location-tb-courtyard",
+      "position": {
+        "x": 11,
+        "y": 47,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json#/furniture/1",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-tb-furniture-003",
+      "assetId": "asset-furniture-001",
+      "locationId": "location-tb-courtyard",
+      "position": {
+        "x": 3,
+        "y": 45.8,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json#/furniture/2",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-tb-furniture-004",
+      "assetId": "asset-furniture-006",
+      "locationId": "location-tb-courtyard",
+      "position": {
+        "x": 5.5,
+        "y": 48,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json#/furniture/3",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-tb-furniture-018",
+      "assetId": "asset-plant-004",
+      "locationId": "location-tb-courtyard",
+      "position": {
+        "x": 9,
+        "y": 58,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json#/furniture/17",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-tb-furniture-023",
+      "assetId": "asset-rock-008",
+      "locationId": "location-tb-courtyard",
+      "position": {
+        "x": -9,
+        "y": 58,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json#/furniture/22",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}

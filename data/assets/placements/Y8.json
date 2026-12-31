@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "Y8",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-y8-furniture-001",
+      "assetId": "asset-utensil-015",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": 2,
+        "y": 15.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/furniture/0",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-furniture-004",
+      "assetId": "asset-furniture-003",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": 9,
+        "y": 20,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/furniture/3",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-furniture-005",
+      "assetId": "asset-plant-020",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": 5,
+        "y": 2.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/furniture/4",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-furniture-006",
+      "assetId": "asset-plant-020",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": 8,
+        "y": 2.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/furniture/5",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-furniture-007",
+      "assetId": "asset-plant-020",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": 11,
+        "y": 2.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/furniture/6",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-furniture-008",
+      "assetId": "asset-plant-020",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": 5,
+        "y": 5.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/furniture/7",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-furniture-009",
+      "assetId": "asset-plant-020",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": 11,
+        "y": 18,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/furniture/8",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-furniture-010",
+      "assetId": "asset-plant-020",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": 11,
+        "y": 21.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/furniture/9",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-001",
+      "assetId": "asset-plant-020",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": -11.5,
+        "y": 4,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/0",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-002",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": -11.5,
+        "y": 7.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/1",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-003",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": -11.5,
+        "y": 11,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/2",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-004",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": -11.5,
+        "y": 14.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/3",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-005",
+      "assetId": "asset-plant-020",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": -8,
+        "y": 4,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/4",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-006",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": -8,
+        "y": 7.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/5",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-007",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": -8,
+        "y": 11,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/6",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-008",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": -8,
+        "y": 14.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/7",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-009",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": -4.5,
+        "y": 4,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/8",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-010",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": 4.5,
+        "y": 4,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/9",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-011",
+      "assetId": "asset-plant-020",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": -11,
+        "y": 29,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/10",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-tree-012",
+      "assetId": "asset-plant-020",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": 11,
+        "y": 29,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/trees/11",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y8-rock-001",
+      "assetId": "asset-rock-011",
+      "locationId": "location-y8-courtyard",
+      "position": {
+        "x": 0,
+        "y": 35.9,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/rocks/0",
+        "reason": "Seeded from the v0.5 courtyard data rocks entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}

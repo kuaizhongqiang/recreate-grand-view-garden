@@ -1,53 +1,91 @@
-# Asset data model (proposal)
+# Asset data model
 
 English | [中文](asset-data-model.zh.md)
 
-This proposal describes how the project could record three-dimensional asset data before any formal asset content is authored. It is a proposal rather than an approved content plan: the schema files, identifiers, and field names used here are unconfirmed and are tracked by the asset data milestone. Narrative facts stay in the [literature corpus and narrative data model](data-model.md); this document covers items, their placement, and the evidence behind both.
+This document describes the three-layer asset data model implemented for the asset data milestone. It records item types, per-courtyard placements, and the evidence behind both. Formal modeling, finalized art direction, and runtime loading remain out of scope, and narrative facts stay in the [literature corpus and narrative data model](data-model.md).
 
 ## Layers
 
-| Layer | Scope | Main contents |
+| Layer | Scope | Main files |
 | --- | --- | --- |
-| Type catalog | What a kind of thing is and which files it exports | `id`, `code`, `category`, `name`, nominal size, opening fit rules, evidence, model entries |
-| Placement list | Where one instance sits and on what evidence | `assetId`, host location, position, rotation, evidence, status |
-| Scene assembly | Which courtyard data and placement lists build one runtime scene | scene ID, frame, courtyard data file, placement references |
+| Type catalog | What a kind of thing is, its business code, opening fit rule, evidence, and exported models | `data/assets/catalog.json` |
+| Placement list | Where one instance sits, its asset type, host location, evidence, and status | `data/assets/placements/<sceneId>.json` |
+| Scene assembly | Which courtyard data and placement lists build one runtime scene | `docs/garden-plan/README.md` and scene IDs from the v0.5 master plan |
 
-The type and placement layers are separate files so one type can be reused across courtyards. Structural shell geometry such as walls, column grids, floors, and terraces stays in the v0.5 courtyard data and is not duplicated in either asset file. Scene assembly references the courtyard data in the [garden plan v0.5](garden-plan/README.md) and the placement lists, and keeps links to the narrative catalog through existing asset key fields.
+The type and placement layers are separate files so one type can be reused across courtyards. Structural shell geometry such as walls, column grids, floors, platforms, and terraces stays in the v0.5 courtyard data and is not duplicated in either asset file. Openings stay in the courtyard `openings` array and resolve to a catalog type through a fit rule.
+
+## Files and schemas
+
+- `data/schema/asset-catalog.schema.json` defines the asset type catalog with JSON Schema 2020-12.
+- `data/schema/placement-list.schema.json` defines one scene's placement list with JSON Schema 2020-12.
+- `data/assets/catalog.json` and `data/assets/code-registry.json` hold the type catalog and controlled business codes; see the [asset code registry guide](asset-code-registry.md).
+- `data/assets/placements/` holds one placement list per scene ID from the v0.5 master plan, including `JY` and `TB` which share the Y12 courtyard data file.
+- `data/assets/collation/candidates.json` and `data/assets/collation-report.json` hold text-extraction candidates and the collation report.
+- `data/assets/placement-coverage-report.json` records per-scene placement counts, opening fit matches, unmapped entries, and entries skipped outside `local_core`.
 
 ## Identifiers and codes
 
-- A stable ID uses lowercase ASCII kebab-case with an `asset-` or `placement-` prefix; display names may change without changing the ID.
-- A business code such as `窗01-02-05a` is the human-facing classification code assigned through a controlled registry; it may contain Chinese characters.
-- The code answers which class an item belongs to and the ID answers which recorded entry; a type may carry both.
+- A stable asset ID uses lowercase ASCII kebab-case with an `asset-` prefix; a placement ID uses a `placement-` prefix.
+- A business code such as `窗01-02-05a` is the human-facing classification code assigned through the controlled registry; it may contain Chinese characters.
+- The code answers which class an item belongs to and the ID answers which recorded entry; every catalog type carries both.
 
 ## Evidence
 
-Every type and every placement carries an evidence block with one `kind` value:
+Every catalog type and every placement carries an evidence block with one `kind` value:
 
-- `text` is asserted by the imported corpus and points to `SourceRef` entries with chapter, paragraph range, and a short quote.
-- `inferred` is implied by a passage or carried over from another courtyard, with the reasoning recorded.
-- `fill` has no textual basis and records which reference was consulted.
+- `text` requires at least one `sourceRefs` entry pointing into the imported corpus with chapter, paragraph range, and a short quote. The quote is verified against the cited paragraph range.
+- `inferred` requires a non-empty `reasoning` string and may carry `sourceRefs` for the related passage.
+- `fill` requires a non-empty `reference` and `reason` and must not carry `sourceRefs`; see the [asset fill rules](asset-fill-rules.md).
 
-No record may omit its evidence, and a fact without a source must not be recorded as `text`. Source references reuse the `SourceRef` shape already defined in the narrative catalog.
+No record may omit its evidence, and a fact without a source must not be recorded as `text`. Source references reuse the `SourceRef` shape already defined in the narrative catalog: `sourceId`, `chapterId`, optional one-based `paragraphStart` and `paragraphEnd`, and optional `quote`.
 
 ## Models and LOD
 
-- Each model entry lists the exported glb path under `public/models/`, triangle count, checksum, source `.blend`, and Blender version.
-- LOD belongs to the type, so a window type may carry two levels while a wall or a window frame carries one.
-- Only exports enter the runtime; editable `.blend` sources stay under `blender/` and follow the Blender handbook.
+- Each model entry lists the exported glb path under `public/models/`, triangle count, SHA-256 checksum, source `.blend` path under `blender/`, and Blender version.
+- LOD belongs to the type, so a window type may carry several levels while a small prop carries one; `lodSwitchDistance` is optional on the type.
+- Only exports enter the runtime; editable `.blend` sources stay under `blender/` and follow the Blender handbook. Catalog types currently carry empty `models` arrays until a model is exported.
 
 ## Coordinates and assembly
 
 - Units are metres; courtyard-local axes are x east, y north, z up, and the runtime converts to (x, z, -y).
-- Every placement file states its `frame` as courtyard-local or garden; courtyard-local coordinates plus the courtyard offset give garden coordinates.
-- Windows are mapped through an opening fit rule keyed by opening name and size against the courtyard `openings` array, so window positions have a single source.
+- Every placement file states its `frame` as `courtyard-local` or `garden`; the seeds use `courtyard-local`, and courtyard-local coordinates plus the scene offset give garden coordinates.
+- Windows and doors are mapped through an opening fit rule keyed by opening name and size against the courtyard `openings` array, so opening positions have a single source in the courtyard data.
+- Seeded placements contain objects inside the scene's `local_core`; entries outside `local_core` are skipped and listed in the coverage report.
+- The status vocabulary is `proposed`, `blockout`, `in_review`, `production`, `retired`, reused from the narrative catalog.
 
 ## Validation
 
-JSON Schema 2020-12 is the proposed validation form beside the existing schema, with loader tests under `scripts/tests/`. Failure cases cover a dangling `assetId`, a `text` record without `sourceRefs`, coordinates outside `local_core`, duplicate IDs, and a placement file without `frame`. Documentation follows the [bilingual documentation contract](i18n/README.md).
+Run the Node tests and checks from the repository root:
+
+```text
+npm test
+npm run check
+npm run check:assets
+```
+
+`scripts/asset-data.mjs` provides the dependency-free schema subset validator and cross-record checks; `scripts/check-asset-data.mjs` is the CLI used by `npm run check`. Failure cases cover a dangling `assetId`, `text` evidence without `sourceRefs`, coordinates outside `local_core`, duplicate IDs, a missing `frame`, `fill` evidence without `reference` or `reason`, quotes not found in the cited paragraph, registry corruption, and missing opening fit rules.
+
+## Generation workflow
+
+The checked-in asset data is generated in this order and verified for determinism by the tests:
+
+```text
+npm run assets:extract
+npm run assets:catalog
+npm run assets:placements
+npm run check:assets
+```
+
+`scripts/extract-asset-evidence.mjs` searches the 120-chapter corpus by courtyard aliases, section hints, and item keywords, merges repeated mentions of one item into one candidate with several `SourceRef` entries, and records doubtful hits in the report without marking them as `text`. `scripts/build-asset-catalog.mjs` merges textual candidates with the v0.5 courtyard data into catalog types and allocates codes through the registry. `scripts/seed-asset-placements.mjs` converts furniture, trees, rocks, planted areas, and bamboo points from the courtyard data into placement seeds and reports opening fit coverage.
+
+## Resolved design questions
+
+- Placement lists are one file per scene, under `data/assets/placements/`, with scene IDs from the v0.5 master plan.
+- Windows and doors are mapped through opening fit rules instead of being listed as placements; structural geometry stays in the courtyard data.
+- The asset schemas are standalone files under `data/schema/` rather than extensions of the narrative catalog schema.
 
 ## Open questions
 
-- Whether placement lists are one file per courtyard or one file for the whole garden.
-- Whether windows are mapped through opening fit rules or listed directly as placements.
-- Whether the first schema version is a standalone file or an extension of the narrative-catalog schema.
+- Whether placement lists later split by individual building or room when a courtyard grows large, and how `locationId` maps to narrative location records.
+- Whether model entries and LOD switch distances are finalized in the production pipeline milestone.
+- Whether further collation passes need newer editions or commentary variants beyond the pinned corpus.

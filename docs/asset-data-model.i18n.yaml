@@ -2,27 +2,36 @@
 # One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- docs/asset-data-model.md
-/asset-data-model-proposal:
-  en: 5a28a4f54dfd70fc
-  zh: 7d65340c68ee9790
-/asset-data-model-proposal/layers:
-  en: 314480a09c454c36
-  zh: 92dd53375ac8ef37
-/asset-data-model-proposal/identifiers-and-codes:
-  en: 1c721d9f261cf661
-  zh: 27e199c91f61efc1
-/asset-data-model-proposal/evidence:
-  en: 23afa7a93697038d
-  zh: b700f94c7158f69d
-/asset-data-model-proposal/models-and-lod:
-  en: ef3e903fbb27c317
-  zh: 08edf36c2179f16b
-/asset-data-model-proposal/coordinates-and-assembly:
-  en: e85779793697d0f8
-  zh: 49d4e2c04da6a5d6
-/asset-data-model-proposal/validation:
-  en: 05e3ecbc8bd874d3
-  zh: a24885233de46f3e
-/asset-data-model-proposal/open-questions:
-  en: d2851b271f8692c4
-  zh: 6fd553ba6f288c02
+/asset-data-model:
+  en: 6fc5c8e9d1b3e53d
+  zh: b6749d371dc9d290
+/asset-data-model/layers:
+  en: 4ebbd01e452bc53f
+  zh: bc504e50bd6c7337
+/asset-data-model/files-and-schemas:
+  en: 047708e3d815408b
+  zh: 87f7af6caf10c4ea
+/asset-data-model/identifiers-and-codes:
+  en: 6ca9a2588486ddec
+  zh: 62e230336756f5e1
+/asset-data-model/evidence:
+  en: ca5b4edce5579870
+  zh: 3d1a1cf270268e17
+/asset-data-model/models-and-lod:
+  en: 5eb05fc171aad1ae
+  zh: 209133cf406963a6
+/asset-data-model/coordinates-and-assembly:
+  en: 3730156d252db664
+  zh: 5801bea4bce00ce0
+/asset-data-model/validation:
+  en: 52875d7de834e625
+  zh: dff4fa76554aacd2
+/asset-data-model/generation-workflow:
+  en: 1532d0b79e19d4bc
+  zh: fd16d4c9095f60da
+/asset-data-model/resolved-design-questions:
+  en: e2e67096f01b15dd
+  zh: 4d51ae97f4a8d2c2
+/asset-data-model/open-questions:
+  en: 9ebb56959155110a
+  zh: f93db8255d47a346

@@ -60,7 +60,9 @@ The default entry runs the Stage 1 first-person functional verification environm
 | `scripts/e2e/` | Browser harnesses for Stage 1 acceptance, reliability, accessibility, static-build smoke, and performance, plus shared static-server and browser helpers |
 | `scripts/tests/` | Node unit and contract tests for the validators, UI mockup, literature corpus, and Stage 1 modules |
 | `data/literature/hongloumeng/` | Pinned 120-chapter corpus, chapter records, and provenance manifest |
-| `data/schema/` | Proposed narrative catalog schema and empty collection template |
+| `data/schema/` | Narrative catalog schema, asset catalog and placement schemas, and the empty narrative template |
+| `data/assets/` | Asset catalog, code registry, per-scene placement seeds, collation candidates and reports |
+| `scripts/asset-data.mjs` | Dependency-free asset schema and cross-record validator shared by the check CLI and tests |
 | `scripts/import-hongloumeng.mjs` | Deterministic importer for the pinned upstream corpus |
 | `vite.config.ts` | Vite build configuration |
 | `tsconfig.json` | TypeScript and JavaScript typechecking configuration |
@@ -101,7 +103,7 @@ npm run check
 npm run build
 ```
 
-`npm test` runs the Node unit and contract test suite, including validator, content contract, input, collision, settings, UI, and integration tests. `npm run check` runs the TypeScript check, bilingual documentation check, and repository policy check. `npm run build` typechecks before Vite writes the production bundle with relative `base: './'`. CI installs the locked dependencies, runs the Node tests, verifies the build, and runs the full check in the `repository-policy` job; the `bilingual-docs` job runs only the documentation check. The browser suites below are local checks and are not part of required CI.
+`npm test` runs the Node unit and contract test suite, including validator, asset data, content contract, input, collision, settings, UI, and integration tests. `npm run check` runs the TypeScript check, bilingual documentation check, repository policy check, and asset data check. `npm run build` typechecks before Vite writes the production bundle with relative `base: './'`. CI installs the locked dependencies, runs the Node tests, verifies the build, and runs the full check in the `repository-policy` job; the `bilingual-docs` job runs only the documentation check. The browser suites below are local checks and are not part of required CI.
 
 ### Browser verification suites
 

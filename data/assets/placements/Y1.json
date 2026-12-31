@@ -1,0 +1,5583 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "Y1",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-y1-furniture-001",
+      "assetId": "asset-furniture-003",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.6,
+        "y": 23.6,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/furniture/0",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-furniture-002",
+      "assetId": "asset-utensil-004",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.6,
+        "y": 29.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/furniture/1",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-furniture-003",
+      "assetId": "asset-utensil-008",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 18.8,
+        "y": 24,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/furniture/2",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-furniture-004",
+      "assetId": "asset-utensil-009",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 19,
+        "y": 28,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/furniture/3",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-furniture-005",
+      "assetId": "asset-rock-001",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -2.8,
+        "y": 23.4,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/furniture/4",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-tree-001",
+      "assetId": "asset-plant-013",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.5,
+        "y": 25,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/trees/0",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-tree-002",
+      "assetId": "asset-plant-013",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.8,
+        "y": 22,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/trees/1",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-tree-003",
+      "assetId": "asset-plant-037",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -2.2,
+        "y": 28.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/trees/2",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-tree-004",
+      "assetId": "asset-plant-037",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 0.6,
+        "y": 29.6,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/trees/3",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-001",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.48,
+        "y": 1.17,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/0",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-002",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.42,
+        "y": 0.88,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/1",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-003",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.8,
+        "y": 0.97,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/2",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-004",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.97,
+        "y": 1.14,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/3",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-005",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.5,
+        "y": 0.76,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/4",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-006",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.38,
+        "y": 0.97,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/5",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-007",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.67,
+        "y": 0.75,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/6",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-008",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.08,
+        "y": 1.11,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/7",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-009",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.44,
+        "y": 1.22,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/8",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-010",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.35,
+        "y": 0.77,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/9",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-011",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.04,
+        "y": 1.02,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/10",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-012",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.08,
+        "y": 1.69,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/11",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-013",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.69,
+        "y": 1.71,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/12",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-014",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.04,
+        "y": 1.61,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/13",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-015",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.08,
+        "y": 1.75,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/14",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-016",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.43,
+        "y": 1.62,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/15",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-017",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.69,
+        "y": 1.73,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/16",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-018",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.91,
+        "y": 1.51,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/17",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-019",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.88,
+        "y": 1.78,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/18",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-020",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.23,
+        "y": 1.59,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/19",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-021",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.3,
+        "y": 1.93,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/20",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-022",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.99,
+        "y": 1.67,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/21",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-023",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.19,
+        "y": 2.61,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/22",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-024",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.33,
+        "y": 2.46,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/23",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-025",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.63,
+        "y": 2.59,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/24",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-026",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.15,
+        "y": 2.54,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/25",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-027",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.11,
+        "y": 2.67,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/26",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-028",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.55,
+        "y": 2.54,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/27",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-029",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.03,
+        "y": 2.37,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/28",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-030",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.9,
+        "y": 2.46,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/29",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-031",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.46,
+        "y": 2.52,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/30",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-032",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.45,
+        "y": 2.59,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/31",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-033",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.86,
+        "y": 2.47,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/32",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-034",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.3,
+        "y": 3.39,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/33",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-035",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.54,
+        "y": 3.2,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/34",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-036",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.81,
+        "y": 3.01,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/35",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-037",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.28,
+        "y": 3.35,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/36",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-038",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.06,
+        "y": 3.3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/37",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-039",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.6,
+        "y": 3.09,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/38",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-040",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.8,
+        "y": 3.49,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/39",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-041",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.91,
+        "y": 3.27,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/40",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-042",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.12,
+        "y": 3.12,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/41",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-043",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.54,
+        "y": 3.48,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/42",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-044",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.76,
+        "y": 3.23,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/43",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-045",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.42,
+        "y": 4.02,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/44",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-046",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.32,
+        "y": 3.75,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/45",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-047",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.66,
+        "y": 4.16,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/46",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-048",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.86,
+        "y": 4.12,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/47",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-049",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.15,
+        "y": 4.01,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/48",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-050",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.52,
+        "y": 3.96,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/49",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-051",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.02,
+        "y": 4.19,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/50",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-052",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.02,
+        "y": 3.85,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/51",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-053",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.3,
+        "y": 3.99,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/52",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-054",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.62,
+        "y": 3.92,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/53",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-055",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.78,
+        "y": 4.06,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/54",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-056",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.24,
+        "y": 4.73,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/55",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-057",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.79,
+        "y": 4.61,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/56",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-058",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.96,
+        "y": 4.79,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/57",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-059",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.87,
+        "y": 4.9,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/58",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-060",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.15,
+        "y": 4.91,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/59",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-061",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.67,
+        "y": 4.92,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/60",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-062",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.71,
+        "y": 4.54,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/61",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-063",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.29,
+        "y": 4.51,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/62",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-064",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.17,
+        "y": 4.62,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/63",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-065",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.75,
+        "y": 4.81,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/64",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-066",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.88,
+        "y": 4.53,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/65",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-067",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.47,
+        "y": 5.51,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/66",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-068",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.72,
+        "y": 5.39,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/67",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-069",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.69,
+        "y": 5.48,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/68",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-070",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.14,
+        "y": 5.49,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/69",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-071",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.54,
+        "y": 5.44,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/70",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-072",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.59,
+        "y": 5.34,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/71",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-073",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7,
+        "y": 5.7,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/72",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-074",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.04,
+        "y": 5.35,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/73",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-075",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.25,
+        "y": 5.66,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/74",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-076",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.79,
+        "y": 5.26,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/75",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-077",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.98,
+        "y": 5.61,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/76",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-078",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.47,
+        "y": 6.35,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/77",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-079",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.46,
+        "y": 6.27,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/78",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-080",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.94,
+        "y": 6.49,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/79",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-081",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.9,
+        "y": 6.26,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/80",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-082",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.44,
+        "y": 6.32,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/81",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-083",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.6,
+        "y": 6.29,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/82",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-084",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.89,
+        "y": 6.32,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/83",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-085",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.27,
+        "y": 6.15,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/84",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-086",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.07,
+        "y": 6.44,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/85",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-087",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.65,
+        "y": 6.43,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/86",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-088",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.89,
+        "y": 6.47,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/87",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-089",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.18,
+        "y": 6.96,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/88",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-090",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.67,
+        "y": 6.75,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/89",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-091",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.61,
+        "y": 6.77,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/90",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-092",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.89,
+        "y": 7.23,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/91",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-093",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.26,
+        "y": 6.84,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/92",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-094",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.37,
+        "y": 7.24,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/93",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-095",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.7,
+        "y": 7,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/94",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-096",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.11,
+        "y": 6.92,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/95",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-097",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.45,
+        "y": 7.09,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/96",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-098",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.58,
+        "y": 6.85,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/97",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-099",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4,
+        "y": 7.08,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/98",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-100",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.4,
+        "y": 7.75,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/99",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-101",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.64,
+        "y": 7.94,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/100",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-102",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.6,
+        "y": 7.51,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/101",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-103",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.2,
+        "y": 7.66,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/102",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-104",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.06,
+        "y": 7.89,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/103",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-105",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.63,
+        "y": 7.61,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/104",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-106",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.71,
+        "y": 7.92,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/105",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-107",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.83,
+        "y": 7.67,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/106",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-108",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.11,
+        "y": 7.84,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/107",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-109",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.56,
+        "y": 7.99,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/108",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-110",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.93,
+        "y": 7.86,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/109",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-111",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.51,
+        "y": 8.33,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/110",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-112",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.34,
+        "y": 8.36,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/111",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-113",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.67,
+        "y": 8.55,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/112",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-114",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.88,
+        "y": 8.43,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/113",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-115",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.38,
+        "y": 8.4,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/114",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-116",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.37,
+        "y": 8.55,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/115",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-117",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.57,
+        "y": 8.69,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/116",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-118",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.23,
+        "y": 8.53,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/117",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-119",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.5,
+        "y": 8.27,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/118",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-120",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.76,
+        "y": 8.68,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/119",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-121",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.66,
+        "y": 8.66,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/120",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-122",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.41,
+        "y": 9.19,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/121",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-123",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.76,
+        "y": 9.11,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/122",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-124",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.26,
+        "y": 9.13,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/123",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-125",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.1,
+        "y": 9.28,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/124",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-126",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.34,
+        "y": 9.23,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/125",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-127",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.91,
+        "y": 9.39,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/126",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-128",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.89,
+        "y": 9.01,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/127",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-129",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.21,
+        "y": 9.05,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/128",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-130",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.74,
+        "y": 9.44,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/129",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-131",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.03,
+        "y": 9.12,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/130",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-132",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.36,
+        "y": 10.24,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/131",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-133",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.35,
+        "y": 9.9,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/132",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-134",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.92,
+        "y": 9.99,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/133",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-135",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.25,
+        "y": 10.08,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/134",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-136",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.53,
+        "y": 9.76,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/135",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-137",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.31,
+        "y": 9.9,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/136",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-138",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.75,
+        "y": 9.97,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/137",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-139",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.39,
+        "y": 10.53,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/138",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-140",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.34,
+        "y": 10.98,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/139",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-141",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.06,
+        "y": 10.77,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/140",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-142",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.46,
+        "y": 10.83,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/141",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-143",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.92,
+        "y": 10.77,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/142",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-144",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.15,
+        "y": 10.62,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/143",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-145",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.51,
+        "y": 10.64,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/144",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-146",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.31,
+        "y": 10.72,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/145",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-147",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.72,
+        "y": 10.82,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/146",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-148",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.08,
+        "y": 11.45,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/147",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-149",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.65,
+        "y": 11.41,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/148",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-150",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.89,
+        "y": 11.67,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/149",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-151",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.93,
+        "y": 11.26,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/150",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-152",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.18,
+        "y": 11.29,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/151",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-153",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.27,
+        "y": 11.29,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/152",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-154",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.76,
+        "y": 11.57,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/153",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-155",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.9,
+        "y": 11.65,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/154",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-156",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.3,
+        "y": 12.43,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/155",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-157",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.72,
+        "y": 12.25,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/156",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-158",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.65,
+        "y": 12.04,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/157",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-159",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.83,
+        "y": 12.09,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/158",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-160",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.16,
+        "y": 12.49,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/159",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-161",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.84,
+        "y": 12.15,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/160",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-162",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.1,
+        "y": 12.07,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/161",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-163",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.34,
+        "y": 12.02,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/162",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-164",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.89,
+        "y": 12.45,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/163",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-165",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.15,
+        "y": 13.2,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/164",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-166",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.38,
+        "y": 13.12,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/165",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-167",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.71,
+        "y": 12.84,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/166",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-168",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.08,
+        "y": 12.83,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/167",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-169",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.19,
+        "y": 13.08,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/168",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-170",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.67,
+        "y": 12.78,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/169",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-171",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.57,
+        "y": 13.15,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/170",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-172",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -5.12,
+        "y": 12.98,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/171",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-173",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.6,
+        "y": 12.92,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/172",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-174",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.92,
+        "y": 12.76,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/173",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-175",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -11.23,
+        "y": 13.71,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/174",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-176",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -10.51,
+        "y": 13.53,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/175",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-177",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.87,
+        "y": 13.57,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/176",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-178",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -9.24,
+        "y": 13.63,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/177",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-179",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -8.14,
+        "y": 13.7,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/178",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-180",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -7.6,
+        "y": 13.81,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/179",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-181",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -6.93,
+        "y": 13.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/180",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-182",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -4.46,
+        "y": 13.87,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/181",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-183",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": -3.93,
+        "y": 13.75,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/182",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-184",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 5.69,
+        "y": 0.86,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/183",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-185",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.41,
+        "y": 1.03,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/184",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-186",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.4,
+        "y": 1.21,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/185",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-187",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.84,
+        "y": 1.07,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/186",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-188",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.47,
+        "y": 0.79,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/187",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-189",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.46,
+        "y": 1.19,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/188",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-190",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.03,
+        "y": 1.13,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/189",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-191",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 11.14,
+        "y": 0.91,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/190",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-192",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 5.8,
+        "y": 1.92,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/191",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-193",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.39,
+        "y": 1.85,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/192",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-194",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.32,
+        "y": 1.8,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/193",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-195",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.13,
+        "y": 1.95,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/194",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-196",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.93,
+        "y": 1.79,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/195",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-197",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.29,
+        "y": 1.63,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/196",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-198",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.06,
+        "y": 1.78,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/197",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-199",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 11.08,
+        "y": 1.53,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/198",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-200",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 5.79,
+        "y": 2.61,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/199",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-201",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.37,
+        "y": 2.51,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/200",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-202",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.03,
+        "y": 2.61,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/201",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-203",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.72,
+        "y": 2.74,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/202",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-204",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.85,
+        "y": 2.56,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/203",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-205",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.33,
+        "y": 2.71,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/204",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-206",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.43,
+        "y": 2.32,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/205",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-207",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 11.09,
+        "y": 2.67,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/206",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-208",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 5.78,
+        "y": 3.35,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/207",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-209",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.42,
+        "y": 3.46,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/208",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-210",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.44,
+        "y": 3.19,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/209",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-211",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.1,
+        "y": 3.22,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/210",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-212",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.53,
+        "y": 3.16,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/211",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-213",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.26,
+        "y": 3.45,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/212",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-214",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.43,
+        "y": 3.06,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/213",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-215",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 11,
+        "y": 3.2,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/214",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-216",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 5.51,
+        "y": 3.9,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/215",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-217",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.32,
+        "y": 4.12,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/216",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-218",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.95,
+        "y": 3.84,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/217",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-219",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.92,
+        "y": 3.76,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/218",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-220",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.76,
+        "y": 4.05,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/219",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-221",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.62,
+        "y": 3.85,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/220",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-222",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.09,
+        "y": 4.02,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/221",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-223",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.84,
+        "y": 4.04,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/222",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-224",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 5.58,
+        "y": 4.84,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/223",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-225",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.6,
+        "y": 4.9,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/224",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-226",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.44,
+        "y": 4.77,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/225",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-227",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.95,
+        "y": 4.93,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/226",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-228",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.83,
+        "y": 4.79,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/227",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-229",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.39,
+        "y": 4.64,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/228",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-230",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10,
+        "y": 4.9,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/229",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-231",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.76,
+        "y": 4.87,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/230",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-232",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.58,
+        "y": 5.74,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/231",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-233",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.02,
+        "y": 5.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/232",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-234",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.99,
+        "y": 5.41,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/233",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-235",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.7,
+        "y": 5.43,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/234",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-236",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.46,
+        "y": 5.25,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/235",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-237",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.17,
+        "y": 5.47,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/236",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-238",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.85,
+        "y": 5.45,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/237",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-239",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.45,
+        "y": 6.32,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/238",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-240",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.14,
+        "y": 6.1,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/239",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-241",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.7,
+        "y": 6.14,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/240",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-242",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.75,
+        "y": 6.44,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/241",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-243",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.61,
+        "y": 6.26,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/242",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-244",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.44,
+        "y": 6.23,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/243",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-245",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 11.12,
+        "y": 6.2,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/244",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-246",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.35,
+        "y": 6.84,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/245",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-247",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.26,
+        "y": 7.02,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/246",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-248",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.88,
+        "y": 6.75,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/247",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-249",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.64,
+        "y": 6.96,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/248",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-250",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.4,
+        "y": 7.18,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/249",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-251",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.24,
+        "y": 7.12,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/250",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-252",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 11.15,
+        "y": 7.12,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/251",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-253",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.52,
+        "y": 7.82,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/252",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-254",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.26,
+        "y": 7.7,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/253",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-255",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.01,
+        "y": 7.82,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/254",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-256",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.92,
+        "y": 7.89,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/255",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-257",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.62,
+        "y": 7.88,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/256",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-258",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.36,
+        "y": 7.8,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/257",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-259",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.87,
+        "y": 7.63,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/258",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-260",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.47,
+        "y": 8.33,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/259",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-261",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.37,
+        "y": 8.49,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/260",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-262",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.93,
+        "y": 8.27,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/261",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-263",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.71,
+        "y": 8.62,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/262",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-264",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.41,
+        "y": 8.43,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/263",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-265",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.28,
+        "y": 8.26,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/264",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-266",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.95,
+        "y": 8.72,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/265",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-267",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.54,
+        "y": 9.3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/266",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-268",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.05,
+        "y": 9.1,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/267",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-269",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.14,
+        "y": 9.13,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/268",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-270",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.49,
+        "y": 9.42,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/269",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-271",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.46,
+        "y": 9.18,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/270",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-272",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.21,
+        "y": 9.37,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/271",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-273",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.78,
+        "y": 9.33,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/272",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-274",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.33,
+        "y": 10.05,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/273",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-275",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.07,
+        "y": 10.03,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/274",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-276",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.79,
+        "y": 10.14,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/275",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-277",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.88,
+        "y": 9.91,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/276",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-278",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.31,
+        "y": 10.23,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/277",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-279",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.3,
+        "y": 10.17,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/278",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-280",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.72,
+        "y": 10.2,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/279",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-281",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.42,
+        "y": 10.88,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/280",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-282",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.34,
+        "y": 10.59,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/281",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-283",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.01,
+        "y": 10.58,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/282",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-284",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.94,
+        "y": 10.72,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/283",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-285",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.66,
+        "y": 10.86,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/284",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-286",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.25,
+        "y": 10.63,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/285",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-287",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.96,
+        "y": 10.57,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/286",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-288",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 5.52,
+        "y": 11.61,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/287",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-289",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.38,
+        "y": 11.63,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/288",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-290",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.07,
+        "y": 11.61,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/289",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-291",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.06,
+        "y": 11.4,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/290",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-292",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.5,
+        "y": 11.45,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/291",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-293",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.45,
+        "y": 11.3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/292",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-294",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.04,
+        "y": 11.28,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/293",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-295",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 11,
+        "y": 11.69,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/294",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-296",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 5.56,
+        "y": 12.02,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/295",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-297",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.55,
+        "y": 12.41,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/296",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-298",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.43,
+        "y": 12.31,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/297",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-299",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.87,
+        "y": 12.42,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/298",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-300",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.51,
+        "y": 12.35,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/299",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-301",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.25,
+        "y": 12.2,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/300",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-302",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.2,
+        "y": 12.19,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/301",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-303",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.78,
+        "y": 12.12,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/302",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-304",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 5.86,
+        "y": 12.98,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/303",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-305",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.49,
+        "y": 12.86,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/304",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-306",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.31,
+        "y": 12.92,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/305",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-307",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8,
+        "y": 13.2,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/306",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-308",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.95,
+        "y": 12.77,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/307",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-309",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.6,
+        "y": 13.18,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/308",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-310",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.11,
+        "y": 12.94,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/309",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-311",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.99,
+        "y": 13.21,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/310",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-312",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 5.65,
+        "y": 13.94,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/311",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-313",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 6.58,
+        "y": 13.58,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/312",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-314",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.41,
+        "y": 13.51,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/313",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-315",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 7.77,
+        "y": 13.83,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/314",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-316",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 8.48,
+        "y": 13.69,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/315",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-317",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 9.26,
+        "y": 13.73,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/316",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-318",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.37,
+        "y": 13.95,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/317",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y1-bamboo-319",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y1-courtyard",
+      "position": {
+        "x": 10.72,
+        "y": 13.53,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/bamboo/318",
+        "reason": "Seeded from the v0.5 courtyard data bamboo entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}

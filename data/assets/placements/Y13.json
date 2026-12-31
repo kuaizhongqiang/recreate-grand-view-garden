@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "Y13",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-y13-furniture-001",
+      "assetId": "asset-furniture-004",
+      "locationId": "location-y13-courtyard",
+      "position": {
+        "x": -3.6,
+        "y": 5.3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y13_凹晶溪馆_数据.json#/furniture/0",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y13-furniture-002",
+      "assetId": "asset-furniture-004",
+      "locationId": "location-y13-courtyard",
+      "position": {
+        "x": 3.6,
+        "y": 5.3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y13_凹晶溪馆_数据.json#/furniture/1",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y13-furniture-003",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y13-courtyard",
+      "position": {
+        "x": -10,
+        "y": 8.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y13_凹晶溪馆_数据.json#/furniture/2",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y13-furniture-004",
+      "assetId": "asset-plant-019",
+      "locationId": "location-y13-courtyard",
+      "position": {
+        "x": 10,
+        "y": 8.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y13_凹晶溪馆_数据.json#/furniture/3",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y13-rock-001",
+      "assetId": "asset-rock-007",
+      "locationId": "location-y13-courtyard",
+      "position": {
+        "x": 0,
+        "y": 15.1429,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y13_凹晶溪馆_数据.json#/rocks/0",
+        "reason": "Seeded from the v0.5 courtyard data rocks entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}
