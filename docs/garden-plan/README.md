@@ -24,12 +24,12 @@ This directory holds the v0.5 final garden plan package imported from the user-s
 
 - Authority: where this package conflicts with other repository documentation or assets, the v0.5 package prevails for the garden master plan, courtyard layout, dimensions, courtyard coordinates, and adjacency edges (user decision 2026-12-31). Open items recorded in the package remain open.
 - Provenance: original project design material supplied by the repository owner in `daguanyuan_v0.5.zip` and released under the project MIT License; no third-party assets were added by the import.
-- Repository edits: the 69 non-Markdown files are unchanged; Chinese Markdown files received the language switcher, manuscript split, and a note that `历史/` was not imported; English files are translations.
+- Repository edits: the 69 non-Markdown files are unchanged; Chinese Markdown files received the language switcher, manuscript split, the note that `历史/` was not imported, and the runtime-defaults note in the handoff notes; English files are translations.
 - Scope limit: this is reference design data, not runtime content. The Stage 1 `testOnly` sandbox in `public/content/dev-sandbox/world.json` is unchanged, and no Three.js geometry has been assembled from these data yet.
 - Scripts: `脚本/run.sh` documents Python dependencies (`cairosvg`, `shapely`, `pillow`) but they are not repository npm dependencies and the scripts are not run by project checks.
 
 ## Coordinates and assembly
 
-- Plan coordinates are metres: x east, y north, z elevation, origin at the southwest corner of the 420×455 m outer frame. Add each courtyard's offset from `总平面_数据.json` to local coordinates to get garden coordinates; Three.js scene coordinates are `(x, z, -y)`. Eye height is 1.6 m, character radius 0.3 m.
+- Plan coordinates are metres: x east, y north, z elevation, origin at the southwest corner of the 420×455 m outer frame. Add each courtyard's offset from `总平面_数据.json` to local coordinates to get garden coordinates; Three.js scene coordinates are `(x, z, -y)`. The package notes 1.6 m eye height and 0.3 m character radius as plan-assembly reference; the Stage 1 runtime uses `eyeHeight = 1.65 m` and `playerRadius = 0.32 m` (`DEFAULT_MOVEMENT_CONFIG` in `src/stage1/world/collision.ts`), which is the production runtime authority.
 - Assemble only each courtyard's `local_core`; outside it, use whole-garden terrain for ground and water. Cut wall openings from the door and window schedule, use `ground.walkable` for walkable area, and read `Y1` separately because it uses `floors` instead of `platforms`.
 - Within the package, `文稿/定稿记录_v0.5.md` prevails where the older manuscript differs.

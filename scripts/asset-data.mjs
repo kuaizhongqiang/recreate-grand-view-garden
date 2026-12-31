@@ -501,6 +501,21 @@ export function validateCatalog(catalog, options = {}) {
         errors.push(`/types/${index}.category ${type.category} must match code prefix ${prefix}`);
       }
     }
+    if (Array.isArray(type?.models) && typeof type?.id === 'string') {
+      for (const [modelIndex, model] of type.models.entries()) {
+        if (!model || typeof model !== 'object') continue;
+        if (typeof model.lod === 'string') {
+          const expectedPath = `public/models/${type.id}/${type.id}-${model.lod}.glb`;
+          if (model.path !== expectedPath) {
+            errors.push(`/types/${index}/models/${modelIndex}.path ${model.path} must be ${expectedPath}`);
+          }
+        }
+        const expectedSource = `blender/${type.id}/${type.id}.blend`;
+        if (model.source !== expectedSource) {
+          errors.push(`/types/${index}/models/${modelIndex}.source ${model.source} must be ${expectedSource}`);
+        }
+      }
+    }
   }
   if (corpus) {
     for (const [index, type] of catalog.types.entries()) {

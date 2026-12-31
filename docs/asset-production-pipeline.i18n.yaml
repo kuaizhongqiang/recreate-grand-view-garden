@@ -7,34 +7,34 @@
   zh: c3e66e79792585d0
 /asset-production-pipeline-planning-baseline/stages-and-gates:
   en: 12a3336942314f24
-  zh: a4eed3fdab3acb23
+  zh: 57b0b6ca8b539eff
 /asset-production-pipeline-planning-baseline/order-of-work:
-  en: c5b0e07e05e87803
-  zh: 3a89b80edb478194
+  en: 373a171de7f66c4a
+  zh: f54a2327b448a62a
 /asset-production-pipeline-planning-baseline/shared-base:
   en: 6c7bbfb4d7536abf
   zh: 2426e1a019deea61
 /asset-production-pipeline-planning-baseline/shared-base/base-contents:
-  en: 5e57085dd0758cc1
-  zh: 46431446d916e6b8
+  en: fbcfe164cf619dc7
+  zh: 2f9439e310bd89fb
 /asset-production-pipeline-planning-baseline/shared-base/elevation-and-water-rules:
-  en: 3de357be8a4913ee
-  zh: 9032bf1fe4caffd7
+  en: c37df3f11390db33
+  zh: f12e7ebc0f10cac8
 /asset-production-pipeline-planning-baseline/shared-base/elevation-assumptions:
-  en: 721cc461a2ec39e2
-  zh: 38cdd444ff39cdfb
+  en: bd3098ce8d25cc6b
+  zh: 447c9abb091f7c48
 /asset-production-pipeline-planning-baseline/blockout-batch:
-  en: 12d5c12103a7a5a8
-  zh: a870f76ce90cea85
+  en: dc1f4225a012053b
+  zh: 571fb376c9414b4d
 /asset-production-pipeline-planning-baseline/blockout-batch/generation-rules:
-  en: f8e6961958203670
-  zh: 7000ce0b05489ee1
+  en: 88a809a0c3f50e45
+  zh: 8f6f34c1814e9a3b
 /asset-production-pipeline-planning-baseline/blockout-batch/outputs-and-consistency-report:
-  en: a1c0368d08292f12
-  zh: 3007aa03a2c3c729
+  en: b68a67fed24fe5eb
+  zh: 4fe4a27134d8446c
 /asset-production-pipeline-planning-baseline/y2-yihong-courtyard-pilot:
-  en: 4476b9b07000d780
-  zh: 121bf0bd0c6e847d
+  en: 0c6128d66216bc5b
+  zh: 6e252ebc0ee3de13
 /asset-production-pipeline-planning-baseline/y2-yihong-courtyard-pilot/pilot-sequence-and-interface-checkpoints:
   en: ebaa8bf458a1068f
   zh: 3bb921f141debfa0
@@ -45,32 +45,32 @@
   en: 748964f5e49a41b8
   zh: eb0aedd75af4d430
 /asset-production-pipeline-planning-baseline/shared-types-variants-and-hero-model-branch/single-writer-and-variant-rules:
-  en: 3364c175ed63160c
-  zh: 6e59d48cf1bd772c
+  en: c977f7992f2bfc71
+  zh: 47f19c316d41a841
 /asset-production-pipeline-planning-baseline/shared-types-variants-and-hero-model-branch/hero-model-branch:
-  en: c77bf1abe8cfe23d
-  zh: b733705a6c90da26
+  en: 405be06cb53dbd93
+  zh: b9b60867eaafba1a
 /asset-production-pipeline-planning-baseline/runtime-chunks-and-performance-validation:
   en: fcad405b28919d27
   zh: 153121412723d9cf
 /asset-production-pipeline-planning-baseline/runtime-chunks-and-performance-validation/authoring-and-runtime-units:
-  en: 6a86f4cbfd8b9236
-  zh: b466184b122f009a
+  en: 9a817a909781579e
+  zh: 4fc73439d95acdac
 /asset-production-pipeline-planning-baseline/runtime-chunks-and-performance-validation/seam-checks:
   en: b058c64e26d2932c
   zh: e40a6482ab8911ed
 /asset-production-pipeline-planning-baseline/runtime-chunks-and-performance-validation/performance-metrics-and-budgets:
-  en: 4f37d3102fd5bc31
-  zh: d4bf2cd45b4e4cec
+  en: 138102c7f20cb7ae
+  zh: ff3dc384ce6d6420
 /asset-production-pipeline-planning-baseline/runtime-chunks-and-performance-validation/over-budget-fallback-rules:
   en: 899b9367a8b68379
   zh: 5d11f309758a21e3
 /asset-production-pipeline-planning-baseline/data-contracts-and-exports:
-  en: 9bdd17c276af5d2c
-  zh: a4ab0d9000b03ca8
+  en: a9fc9af7572df03a
+  zh: 8639e47efb54e153
 /asset-production-pipeline-planning-baseline/milestone-acceptance-baseline:
   en: c9558829f18d4eec
   zh: c95b83e55af7edd6
 /asset-production-pipeline-planning-baseline/resolved-planning-decisions:
-  en: eec02d21d4c8d02d
-  zh: 527f583de030455f
+  en: b1d553c0db4cdd3c
+  zh: 866dd2655ea89d20

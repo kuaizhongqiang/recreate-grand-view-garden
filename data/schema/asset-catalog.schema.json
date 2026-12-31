@@ -271,7 +271,7 @@
         },
         "path": {
           "type": "string",
-          "pattern": "^public/models/[a-z0-9][a-z0-9/_-]*\\.glb$"
+          "pattern": "^public/models/asset-[a-z0-9]+(?:-[a-z0-9]+)*/asset-[a-z0-9]+(?:-[a-z0-9]+)*-lod[0-3]\\.glb$"
         },
         "triangles": {
           "type": "integer",
@@ -283,7 +283,7 @@
         },
         "source": {
           "type": "string",
-          "pattern": "^blender/[a-z0-9][a-z0-9/_-]*\\.blend$"
+          "pattern": "^blender/asset-[a-z0-9]+(?:-[a-z0-9]+)*/asset-[a-z0-9]+(?:-[a-z0-9]+)*\\.blend$"
         },
         "blender": {
           "type": "string",

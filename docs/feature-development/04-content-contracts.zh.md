@@ -53,7 +53,7 @@
 
 ## 坐标、单位与锚点
 
-- v0.5 总平面定稿包已确定园林坐标约定：总平面坐标单位为米，x 向东、y 向北、z 为标高，原点位于 420×455 米外框西南角。院落局部坐标加上 总平面_数据.json 中的 offset 得到全园坐标，Three.js 场景坐标为 (x, z, -y)。视高 1.6 米，角色半径 0.3 米；见[大观园总平面指南](../garden-plan/README.zh.md)。
+- v0.5 总平面定稿包已确定园林坐标约定：总平面坐标单位为米，x 向东、y 向北、z 为标高，原点位于 420×455 米外框西南角。院落局部坐标加上 总平面_数据.json 中的 offset 得到全园坐标，Three.js 场景坐标为 (x, z, -y)。定稿包中的视高 1.6 米与角色半径 0.3 米仅作平面装配参考；阶段 1 运行时与生产权威值为 `DEFAULT_MOVEMENT_CONFIG` 的 `eyeHeight = 1.65 m` 与 `playerRadius = 0.32 m`；见[大观园总平面指南](../garden-plan/README.zh.md)。
 - 每处院落只装配 local_core 范围内的内容，范围外的地面与水面由全园地形替换；墙体按门窗表挖洞，ground 字段的 walkable 决定可走范围，Y1 用 floors 代替 platforms，需单独读取。当前运行时仍使用 testOnly 占位几何，尚未按这些数据装配。
 - 现有叙事 Schema 的 SceneAnchor 含 kind、position、rotationY、radius 等字段。正式锚点在装配 v0.5 院落数据时推导并复核；blockout 的锚点坐标仍是临时值，不代表最终布局或尺寸。
 - 交互定义通过 anchorId 指向场景锚点；锚点、模型、碰撞和可行走信息必须对齐。加载评审时要实际检查选点是否落在正确的位置。

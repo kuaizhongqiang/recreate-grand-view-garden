@@ -68,6 +68,36 @@ test('checked-in asset data passes schema, cross-reference, evidence, coordinate
   assert.deepEqual(validateFitCoverage({ root: ROOT, catalog }), []);
 });
 
+test('model registrations require nested per-asset paths with matching LOD suffix and source', () => {
+  const valid = clone(catalog);
+  const validType = valid.types.find((item) => item.id === 'asset-rock-008');
+  validType.models = [{
+    lod: 'lod1',
+    path: 'public/models/asset-rock-008/asset-rock-008-lod1.glb',
+    triangles: 1200,
+    sha256: 'a'.repeat(64),
+    source: 'blender/asset-rock-008/asset-rock-008.blend',
+    blender: '4.5',
+  }];
+  assert.deepEqual(validateCatalog(valid, { schemas, registry, corpus, root: ROOT }), []);
+
+  const flatPath = clone(valid);
+  flatPath.types.find((item) => item.id === 'asset-rock-008').models[0].path = 'public/models/asset-rock-008-lod1.glb';
+  assert.ok(validateCatalog(flatPath, { schemas, corpus, root: ROOT }).some((error) => error.includes('/models/0/path')));
+
+  const wrongLod = clone(valid);
+  wrongLod.types.find((item) => item.id === 'asset-rock-008').models[0].path = 'public/models/asset-rock-008/asset-rock-008-lod2.glb';
+  assert.ok(validateCatalog(wrongLod, { schemas, corpus, root: ROOT }).some((error) => error.includes('must be public/models/asset-rock-008/asset-rock-008-lod1.glb')));
+
+  const wrongDirectory = clone(valid);
+  wrongDirectory.types.find((item) => item.id === 'asset-rock-008').models[0].path = 'public/models/asset-rock-010/asset-rock-008-lod1.glb';
+  assert.ok(validateCatalog(wrongDirectory, { schemas, corpus, root: ROOT }).some((error) => error.includes('must be public/models/asset-rock-008/asset-rock-008-lod1.glb')));
+
+  const wrongSource = clone(valid);
+  wrongSource.types.find((item) => item.id === 'asset-rock-008').models[0].source = 'blender/asset-rock-010/asset-rock-010.blend';
+  assert.ok(validateCatalog(wrongSource, { schemas, corpus, root: ROOT }).some((error) => error.includes('must be blender/asset-rock-008/asset-rock-008.blend')));
+});
+
 test('catalog and placement files are deterministic outputs of their generator scripts', () => {
   const generatedCatalog = buildCatalog({ root: ROOT });
   assert.deepEqual(generatedCatalog.catalog, catalog);

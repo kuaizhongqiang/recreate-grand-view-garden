@@ -8,8 +8,8 @@
 
 | 路径 | 用途 |
 | --- | --- |
-| `blender/` | 可编辑的 `.blend` 源文件、可复现的建模 `.py` 脚本与手工步骤记录。 |
-| `public/models/` | 经评审并由 Vite 提供的运行时导出，通常为 glTF 2.0 二进制（`.glb`）。 |
+| `blender/` | 位于 `blender/<asset>/<asset>.blend` 的可编辑类型资产源文件、可复现的建模 `.py` 脚本、手工步骤记录，以及 `blender/base/` 与 `blender/blockout/<scene-slug>/` 下的流水线产物。 |
+| `public/models/` | 经评审并由 Vite 提供的运行时导出，位于 `public/models/<asset>/<asset>-lod<n>.glb`，通常为 glTF 2.0 二进制（`.glb`）。 |
 | `docs/development.md` | 前置条件、依赖配置、验证与面向人类的建模工作流摘要。 |
 
 ## 工作流概览
@@ -24,6 +24,7 @@
 - 只使用原创、公有领域或许可证兼容的内容。每项素材都要记录来源、作者、许可证、改动、Blender 版本与验证证据。
 - 付费生成器与外部素材库需要明确批准，并在提交任何产物前完成来源记录审核。
 - 默认交付格式为 glTF 2.0 二进制（`.glb`），除非用户批准其他格式。始终以 `.blend` 源文件为事实来源。
+- 类型资产源文件与运行时导出统一采用嵌套约定：`blender/<asset>/<asset>.blend` 与 `public/models/<asset>/<asset>-lod<n>.glb`，其中 `<asset>` 为资产目录 ID（如 `asset-rock-008`），`<n>` 为已登记的 LOD 档位（`0` 至 `3`）；路径保持小写，资产目录校验器会拒绝平铺或不匹配的路径与源路径。公共底座与简模产物遵循[资产制作流水线策划基线](../docs/asset-production-pipeline.zh.md)。
 - 不要仅为演练工作流而向仓库添加演示或测试模型。在明确批准具体建模任务前，该目录仍只是预留约定。
 
 ## 相关指南
