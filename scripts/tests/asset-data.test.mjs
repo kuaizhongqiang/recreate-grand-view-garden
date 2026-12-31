@@ -98,6 +98,28 @@ test('model registrations require nested per-asset paths with matching LOD suffi
   assert.ok(validateCatalog(wrongSource, { schemas, corpus, root: ROOT }).some((error) => error.includes('must be blender/asset-rock-008/asset-rock-008.blend')));
 });
 
+test('lodSwitchDistance may only shorten the 80 m LOD0 switch boundary', () => {
+  const valid = clone(catalog);
+  valid.types[0].lodSwitchDistance = 80;
+  assert.deepEqual(validateCatalog(valid, { schemas, registry, corpus, root: ROOT }), []);
+  valid.types[0].lodSwitchDistance = 35;
+  assert.deepEqual(validateCatalog(valid, { schemas, registry, corpus, root: ROOT }), []);
+
+  const tooFar = clone(catalog);
+  tooFar.types[0].lodSwitchDistance = 81;
+  const tooFarErrors = validateCatalog(tooFar, { schemas, corpus, root: ROOT });
+  assert.ok(tooFarErrors.some((error) => error.includes('lodSwitchDistance 81 must be > 0 and <= 80')));
+  assert.ok(tooFarErrors.some((error) => error.includes('must be <= 80')));
+
+  const zero = clone(catalog);
+  zero.types[0].lodSwitchDistance = 0;
+  assert.ok(validateCatalog(zero, { schemas, corpus, root: ROOT }).some((error) => error.includes('lodSwitchDistance 0 must be > 0 and <= 80')));
+
+  const negative = clone(catalog);
+  negative.types[0].lodSwitchDistance = -10;
+  assert.ok(validateCatalog(negative, { schemas, corpus, root: ROOT }).some((error) => error.includes('lodSwitchDistance -10 must be > 0 and <= 80')));
+});
+
 test('catalog and placement files are deterministic outputs of their generator scripts', () => {
   const generatedCatalog = buildCatalog({ root: ROOT });
   assert.deepEqual(generatedCatalog.catalog, catalog);
