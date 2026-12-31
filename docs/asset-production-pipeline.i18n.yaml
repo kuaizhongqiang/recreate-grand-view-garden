@@ -3,26 +3,74 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- docs/asset-production-pipeline.md
 /asset-production-pipeline-proposal:
-  en: 91bec96078e3120f
-  zh: 5ea903d1dcf7b792
+  en: 97e2c10f947f4140
+  zh: fc245dfa00352d6e
 /asset-production-pipeline-proposal/stages-and-gates:
-  en: afe171c32804e94e
-  zh: ded7222d4773a734
+  en: b7056422f6cba070
+  zh: c3618ff78f400dc9
 /asset-production-pipeline-proposal/order-of-work:
   en: c5b0e07e05e87803
   zh: 3a89b80edb478194
-/asset-production-pipeline-proposal/parallel-work-and-shared-resources:
-  en: 6182a07b95482267
-  zh: d0a54e1c5edc4c70
-/asset-production-pipeline-proposal/elevation-and-water:
-  en: 1cacad269aac6c0a
-  zh: c7c20e1d4e860ed7
-/asset-production-pipeline-proposal/map-chunking:
-  en: 75c2603eaa37120e
-  zh: 5999b22867325a25
+/asset-production-pipeline-proposal/shared-base:
+  en: 6c7bbfb4d7536abf
+  zh: 2426e1a019deea61
+/asset-production-pipeline-proposal/shared-base/base-contents:
+  en: 17d9ccb91fd87cb6
+  zh: 1aa3ea66c4d160b8
+/asset-production-pipeline-proposal/shared-base/elevation-and-water-rules:
+  en: 5741940f69d21461
+  zh: f03eef755910b1b7
+/asset-production-pipeline-proposal/shared-base/elevation-assumptions:
+  en: 56af2da4f486c3a7
+  zh: 5e0266c11ceacb34
+/asset-production-pipeline-proposal/blockout-batch:
+  en: bdb63eab388753cb
+  zh: 07fc920b7609328d
+/asset-production-pipeline-proposal/blockout-batch/generation-rules:
+  en: f8e6961958203670
+  zh: 7000ce0b05489ee1
+/asset-production-pipeline-proposal/blockout-batch/outputs-and-consistency-report:
+  en: f755e00b7de096f2
+  zh: 9f883292a8414628
+/asset-production-pipeline-proposal/y2-yihong-courtyard-pilot:
+  en: 4476b9b07000d780
+  zh: 121bf0bd0c6e847d
+/asset-production-pipeline-proposal/y2-yihong-courtyard-pilot/pilot-sequence-and-interface-checkpoints:
+  en: 85a82acf5f5d1eb1
+  zh: 1b10c95ac06013f1
+/asset-production-pipeline-proposal/y2-yihong-courtyard-pilot/pilot-deliverables:
+  en: 57717e85b92454a6
+  zh: 3e855ed0a3108267
+/asset-production-pipeline-proposal/shared-types-variants-and-hero-model-branch:
+  en: 748964f5e49a41b8
+  zh: eb0aedd75af4d430
+/asset-production-pipeline-proposal/shared-types-variants-and-hero-model-branch/single-writer-and-variant-rules:
+  en: 3364c175ed63160c
+  zh: 6e59d48cf1bd772c
+/asset-production-pipeline-proposal/shared-types-variants-and-hero-model-branch/hero-model-branch:
+  en: e283532d312821f7
+  zh: c84e5f8b47165777
+/asset-production-pipeline-proposal/runtime-chunks-and-performance-validation:
+  en: fcad405b28919d27
+  zh: 153121412723d9cf
+/asset-production-pipeline-proposal/runtime-chunks-and-performance-validation/authoring-and-runtime-units:
+  en: a4202d087a22e878
+  zh: a766ee48ad90bb3a
+/asset-production-pipeline-proposal/runtime-chunks-and-performance-validation/seam-checks:
+  en: b058c64e26d2932c
+  zh: e40a6482ab8911ed
+/asset-production-pipeline-proposal/runtime-chunks-and-performance-validation/performance-metrics-and-budgets:
+  en: 079b606a1912a71a
+  zh: f6b8954542bacdc1
+/asset-production-pipeline-proposal/runtime-chunks-and-performance-validation/over-budget-fallback-rules:
+  en: 899b9367a8b68379
+  zh: e96deafb18988953
 /asset-production-pipeline-proposal/data-contracts-and-exports:
-  en: 8263de8df4477b4f
-  zh: 470860577052d1a8
+  en: 1941d897ec5286f8
+  zh: fe9abcc7dd777d25
+/asset-production-pipeline-proposal/milestone-acceptance-baseline:
+  en: 45cd7df100512271
+  zh: 98f4a71ab27806f2
 /asset-production-pipeline-proposal/open-questions:
-  en: 4549e5baf24f85c8
-  zh: 595a373592223439
+  en: 9efc70048759c432
+  zh: 3fae3586776daef3

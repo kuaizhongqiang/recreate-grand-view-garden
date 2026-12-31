@@ -20,7 +20,7 @@ This index routes contributors to the project's human-facing guides. Each in-sco
 - [Asset data model](asset-data-model.md): implemented three-layer asset data — type catalog, per-courtyard placement lists, evidence kinds, model and LOD registration, coordinate frame, and validation.
 - [Asset code registry](asset-code-registry.md): business code grammar, category prefixes, registry file, assignment rules, and current coverage.
 - [Asset fill rules](asset-fill-rules.md): ordering after textual extraction, record template, validation rules, status flow, and candidate reference list.
-- [Asset production pipeline (proposal)](asset-production-pipeline.md): proposed seven-stage courtyard and garden pipeline, shared base, parallel rules, map chunking, and performance validation.
+- [Asset production pipeline (proposal)](asset-production-pipeline.md): proposed seven-stage courtyard and garden pipeline with stage gates, shared elevation and water base, blockout batch, Y2 pilot, shared-type and hero-model rules, runtime chunking, performance validation, and the milestone acceptance baseline.
 - [Garden plan v0.5 (finalized)](garden-plan/README.md): imported v0.5 garden plan package, provenance, authority and conflict precedence, coordinate and assembly conventions, and remaining package-level open items.
 - [Bilingual documentation contract](i18n/README.md): the three-file pairing model, scope, translation rules, and consistency records.
 - [Screenshot manifest](assets/manifest.json): source, author, license, capture viewport, route, theme, byte counts, and checksums for the documentation captures, including the retained prototype screenshots and the registered Stage 1 functional-verification captures.
