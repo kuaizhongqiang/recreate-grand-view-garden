@@ -10,11 +10,17 @@ import {
 export { REPOSITORY_ROOT };
 
 export const REQUIRED_CHECKS = ['bilingual-docs', 'repository-policy'];
-export const REQUIRED_SKILLS = ['bilingual-docs', 'repo-management', 'blender-modeling'];
+export const REQUIRED_SKILLS = [
+  'bilingual-docs',
+  'repo-management',
+  'blender-modeling',
+  'asset-production-pipeline',
+];
 export const SKILL_TARGETS = {
   'bilingual-docs': { file: 'docs/AGENTS.md', anchor: 'bilingual-documentation' },
   'repo-management': { file: 'AGENTS.md', anchor: 'repository-management' },
   'blender-modeling': { file: 'blender/AGENTS.md', anchor: 'blender-modeling' },
+  'asset-production-pipeline': { file: 'blender/AGENTS.md', anchor: 'asset-production-pipeline' },
 };
 export const SKILL_ANCHORS = Object.fromEntries(
   Object.entries(SKILL_TARGETS).map(([skillName, target]) => [skillName, target.anchor]),

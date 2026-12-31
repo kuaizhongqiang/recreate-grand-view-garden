@@ -22,6 +22,10 @@ const BLENDER_POINTER_SOURCE = fs.readFileSync(
   path.join(REPOSITORY_ROOT, '.agents/skills/blender-modeling/SKILL.md'),
   'utf8',
 );
+const ASSET_PIPELINE_POINTER_SOURCE = fs.readFileSync(
+  path.join(REPOSITORY_ROOT, '.agents/skills/asset-production-pipeline/SKILL.md'),
+  'utf8',
+);
 
 function copyRepository(t) {
   const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'gvg-policy-'));
@@ -220,6 +224,10 @@ test('nested AGENTS.md handbooks are allowed, validated, and English-only', (t) 
 test('skill pointers are valid complete pointers', () => {
   assert.deepEqual(validateSkillPointer(POINTER_SOURCE, 'bilingual-docs', HANDBOOKS), []);
   assert.deepEqual(validateSkillPointer(BLENDER_POINTER_SOURCE, 'blender-modeling', HANDBOOKS), []);
+  assert.deepEqual(
+    validateSkillPointer(ASSET_PIPELINE_POINTER_SOURCE, 'asset-production-pipeline', HANDBOOKS),
+    [],
+  );
 });
 
 test('the Blender skill pointer and its handbook section are required', (t) => {
@@ -249,6 +257,40 @@ test('the Blender skill pointer and its handbook section are required', (t) => {
     errors.some((error) =>
       error.includes(
         'blender/AGENTS.md: missing required H2 section for the "blender-modeling" pointer (#blender-modeling)',
+      ),
+    ),
+  );
+});
+
+test('the asset production pipeline skill pointer and its handbook section are required', (t) => {
+  const root = copyRepository(t);
+  fs.rmSync(path.join(root, '.agents/skills/asset-production-pipeline/SKILL.md'));
+  let errors = validateRepository(root);
+  assert.ok(
+    errors.includes(
+      'Missing required project skill pointer: .agents/skills/asset-production-pipeline/SKILL.md',
+    ),
+  );
+
+  const wrongAnchorRoot = copyRepository(t);
+  fs.writeFileSync(
+    path.join(wrongAnchorRoot, '.agents/skills/asset-production-pipeline/SKILL.md'),
+    ASSET_PIPELINE_POINTER_SOURCE.replace('#asset-production-pipeline', '#repository-management'),
+  );
+  errors = validateRepository(wrongAnchorRoot);
+  assert.ok(errors.some((error) => error.includes('blender/AGENTS.md#asset-production-pipeline')));
+
+  const missingSectionRoot = copyRepository(t);
+  const agentsPath = path.join(missingSectionRoot, 'blender', 'AGENTS.md');
+  fs.writeFileSync(
+    agentsPath,
+    fs.readFileSync(agentsPath, 'utf8').replace('## Asset production pipeline', '## Asset production workflow'),
+  );
+  errors = validateRepository(missingSectionRoot);
+  assert.ok(
+    errors.some((error) =>
+      error.includes(
+        'blender/AGENTS.md: missing required H2 section for the "asset-production-pipeline" pointer (#asset-production-pipeline)',
       ),
     ),
   );

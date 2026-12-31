@@ -9,7 +9,7 @@
 - Node.js 22.12 或更高版本与 npm。
 - Git；GitHub CLI 用于 Issue 与 Pull Request 操作，属于可选项。
 - 浏览器验证套件需要 Windows 上已安装的桌面版 Microsoft Edge 或 Google Chrome。Playwright Core 是仅用于开发的依赖，不会下载浏览器；可通过 `GVG_BROWSER_PATH` 选择其他已安装的可执行文件。
-- Blender 只在建模时需要。导出基线已在本机用 Blender 5.3.0 做冒烟验证，但仓库尚未锁定单一 Blender 版本。实时智能体控制还需要在智能体宿主中配置 Blender MCP 工具，并确保插件套接字正在运行。
+- Blender 只在三维资产制作时需要。制作基线为 Blender 5.3.1，生成的导出与流水线脚本都必须记录该版本。实时智能体控制还需要在智能体宿主中配置 Blender MCP 工具，并确保插件套接字正在运行。
 
 ## 安装与运行
 
@@ -128,7 +128,7 @@ npm run test:perf
 
 ## Blender 建模工作流
 
-Blender 是面向智能体的三维建模中间平台。仓库技能入口 [`.agents/skills/blender-modeling/SKILL.md`](../.agents/skills/blender-modeling/SKILL.md) 是指针，指向目录级 [blender/AGENTS.md](../blender/AGENTS.md) 中完整的 [Blender 建模规则](../blender/AGENTS.md#blender-modeling)。面向人类的工作区概览见 [blender/README.md](../blender/README.zh.md)。
+Blender 是面向智能体的三维建模中间平台。仓库技能入口 [`.agents/skills/blender-modeling/SKILL.md`](../.agents/skills/blender-modeling/SKILL.md) 是指针，指向目录级 [blender/AGENTS.md](../blender/AGENTS.md) 中完整的 [Blender 建模规则](../blender/AGENTS.md#blender-modeling)。流水线阶段、门槛与产物路径见 [`.agents/skills/asset-production-pipeline/SKILL.md`](../.agents/skills/asset-production-pipeline/SKILL.md) 技能入口，它指向同一手册的[资产制作流水线章节](../blender/AGENTS.md#asset-production-pipeline)。面向人类的工作区概览见 [blender/README.md](../blender/README.zh.md)。
 
 当前约定是：把可编辑的 `.blend` 源文件与可复现的建模脚本保存在 `blender/` 下，再把经过检查的运行时导出文件以 glTF 2.0 二进制（`.glb`）格式放在 `public/models/` 下。这只是脚手架约定，不是已批准的素材清单或最终美术规格。
 
