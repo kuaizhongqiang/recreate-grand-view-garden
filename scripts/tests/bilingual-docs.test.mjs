@@ -248,6 +248,7 @@ test('the checked-in documentation corpus satisfies the pairing gate', () => {
     'blender/README.md',
     'docs/README.md',
     'docs/asset-data-model.md',
+    'docs/asset-production-pipeline.md',
     'docs/data-model.md',
     'docs/development.md',
     'docs/feature-development/01-scope-and-boundaries.md',

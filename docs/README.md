@@ -18,6 +18,7 @@ This index routes contributors to the project's human-facing guides. Each in-sco
 - [Development guide](development.md): local commands, the Stage 1 default entry and previews, web scaffold, dependencies, browser verification, and the Blender workflow.
 - [Literature corpus and narrative data model](data-model.md): pinned source, imported text structure, JSON Schema, empty template, and extension boundaries.
 - [Asset data model (proposal)](asset-data-model.md): proposed three-layer asset data — type catalog, per-courtyard placement lists, evidence kinds, model and LOD registration, coordinate frame, and validation approach.
+- [Asset production pipeline (proposal)](asset-production-pipeline.md): proposed seven-stage courtyard and garden pipeline, shared base, parallel rules, map chunking, and performance validation.
 - [Garden plan v0.5 (finalized)](garden-plan/README.md): imported v0.5 garden plan package, provenance, authority and conflict precedence, coordinate and assembly conventions, and remaining package-level open items.
 - [Bilingual documentation contract](i18n/README.md): the three-file pairing model, scope, translation rules, and consistency records.
 - [Screenshot manifest](assets/manifest.json): source, author, license, capture viewport, route, theme, byte counts, and checksums for the documentation captures, including the retained prototype screenshots and the registered Stage 1 functional-verification captures.
