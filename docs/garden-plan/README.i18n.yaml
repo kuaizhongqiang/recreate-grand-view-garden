@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for README.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/garden-plan/README.md
+/garden-plan-v0-5-finalized:
+  en: 99dfcc0d8d935f7b
+  zh: 0f3e659e45e6fba4
+/garden-plan-v0-5-finalized/imported-package:
+  en: aaf6f2069d5fb87a
+  zh: fe9ffa8d65b067e2
+/garden-plan-v0-5-finalized/authority-and-provenance:
+  en: b5b089cdf5da65d1
+  zh: bc71e65689041aa2
+/garden-plan-v0-5-finalized/coordinates-and-assembly:
+  en: cf84a7f9a0584e44
+  zh: 87099e39e5d7b7b5

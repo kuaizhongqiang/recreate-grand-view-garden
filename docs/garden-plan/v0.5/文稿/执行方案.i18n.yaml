@@ -1,0 +1,85 @@
+# Bilingual-pair consistency record for 执行方案.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/garden-plan/v0.5/文稿/执行方案.md
+/grand-view-garden-execution-plan:
+  en: a6edc6101d503c30
+  zh: 9677ce5719d0fdbc
+/grand-view-garden-execution-plan/0-how-to-use-this-document:
+  en: e16a046cb054fb5a
+  zh: 2b20eb9d9c67e0bf
+/grand-view-garden-execution-plan/1-structure-and-order-of-progress:
+  en: 5a6841d072e348f1
+  zh: 357df4dda3c4cc0a
+/grand-view-garden-execution-plan/2-global-conventions:
+  en: 2316c972614c3c77
+  zh: bc3fe010e8e0d441
+/grand-view-garden-execution-plan/3-courtyard-list:
+  en: 0ec741eb3eb6a275
+  zh: 852cdc35e66755d0
+/grand-view-garden-execution-plan/4-courtyard-plans:
+  en: 5c53123c7911ec97
+  zh: 0bf2d877b5d510ed
+/grand-view-garden-execution-plan/4-courtyard-plans/y1-xiaoxiang-lodge-daiyu:
+  en: cbfd1158fbe57628
+  zh: 7d45103f344938c6
+/grand-view-garden-execution-plan/4-courtyard-plans/y2-yihong-courtyard-baoyu:
+  en: 88afdb49f5633a9c
+  zh: 32b9be409e4c3f6c
+/grand-view-garden-execution-plan/4-courtyard-plans/y3-hengwu-yuan-baochai:
+  en: 52198f58eb50b50b
+  zh: 3c900c3e6e9d942e
+/grand-view-garden-execution-plan/4-courtyard-plans/y4-daoxiang-village-li-wan:
+  en: 89ee7cd91d589139
+  zh: 45e58e5f6811a725
+/grand-view-garden-execution-plan/4-courtyard-plans/y5-qiushuang-study-tanchun:
+  en: f6d94efbc7529255
+  zh: a8ea58ba51ef31e3
+/grand-view-garden-execution-plan/4-courtyard-plans/y6-zilingzhou-and-zhuijin-tower-yingchun:
+  en: 8adfcf2024a09044
+  zh: 074fc36124298200
+/grand-view-garden-execution-plan/4-courtyard-plans/y7-liaofeng-pavilion-and-nuanxiang-dock-xichun:
+  en: 962846ba87d011c3
+  zh: 64db43d421a3fb05
+/grand-view-garden-execution-plan/4-courtyard-plans/y8-longcui-nunnery-miaoyu:
+  en: 01b15d7408799acb
+  zh: 7756821a9602baa7
+/grand-view-garden-execution-plan/4-courtyard-plans/y9-imperial-visitation-main-hall-district:
+  en: 18cd515e824adb80
+  zh: 264932733f9f5d9f
+/grand-view-garden-execution-plan/4-courtyard-plans/y10-ouxiang-pavilion:
+  en: ababecc661369487
+  zh: ce46a145fa364865
+/grand-view-garden-execution-plan/4-courtyard-plans/y11-luxue-guang:
+  en: 089d610c9645ba07
+  zh: 61db1aedb22c6760
+/grand-view-garden-execution-plan/4-courtyard-plans/y12-jiayin-hall-and-tubi-villa:
+  en: 5b10503a5beb76b3
+  zh: 47d5868bc732f779
+/grand-view-garden-execution-plan/4-courtyard-plans/y13-aojing-creek-lodge:
+  en: 3967c7b96cd67c20
+  zh: 453862e5692f2107
+/grand-view-garden-execution-plan/4-courtyard-plans/y14-hongxiang-garden:
+  en: 128f474745ac6dd4
+  zh: a7ab7200a830b532
+/grand-view-garden-execution-plan/4-courtyard-plans/y15-qinfang-pavilion-bridge-and-sluice:
+  en: 002c1065bce1a4d0
+  zh: 653e807063ac383f
+/grand-view-garden-execution-plan/4-courtyard-plans/y16-dicui-pavilion:
+  en: 6d134ccd988fb3c0
+  zh: 74c78cb91175c52f
+/grand-view-garden-execution-plan/4-courtyard-plans/y17-garden-gate-area:
+  en: 77d702e38a14e98d
+  zh: 8c174e1fa94fb92e
+/grand-view-garden-execution-plan/4-courtyard-plans/y18-rear-gate-and-small-kitchen:
+  en: 64c08945d3698b4f
+  zh: 098c2bbaa15ee7c0
+/grand-view-garden-execution-plan/4-courtyard-plans/buildings-with-only-a-name-and-no-form-yet:
+  en: 60104c2ce869a335
+  zh: d69438d53027493e
+/grand-view-garden-execution-plan/5-supporting-buildings:
+  en: eed7a829391b89ef
+  zh: f2eb698e343d237e
+/grand-view-garden-execution-plan/6-current-progress:
+  en: 5dc1aed9513b9371
+  zh: c915941b22426729

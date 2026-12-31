@@ -1,0 +1,7 @@
+# Bilingual-pair consistency record for 院落坐标表.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/garden-plan/v0.5/院落坐标表.md
+/courtyard-coordinate-table-v0-5-final:
+  en: 8df4a6416d5f89d6
+  zh: 30b63b09ddf135d4

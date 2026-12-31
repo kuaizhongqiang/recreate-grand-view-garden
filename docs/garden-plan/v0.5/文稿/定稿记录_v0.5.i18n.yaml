@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 定稿记录_v0.5.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/garden-plan/v0.5/文稿/定稿记录_v0.5.md
+/finalization-record-v0-5:
+  en: b2ef398fc95f22bb
+  zh: 4a4b86c28e846826
+/finalization-record-v0-5/settled-items:
+  en: f65d078e43b793b2
+  zh: 28b79cbe96bb9fa3
+/finalization-record-v0-5/deliverables:
+  en: 07322acd001720e4
+  zh: e616406e6a236f56
+/finalization-record-v0-5/evidence-grades:
+  en: 4d453916713b1fce
+  zh: 02571f8a1b57ba0c
+/finalization-record-v0-5/open-items-next-round:
+  en: 88ddf169722bc1ee
+  zh: 7dcbb82fc1e63802

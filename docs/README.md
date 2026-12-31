@@ -17,6 +17,7 @@ This index routes contributors to the project's human-facing guides. Each in-sco
 - [Shader preview guide](shader-preview.md): the separate `?preview=shader` scene, its three-tone cel materials with large-scale pigment wash, soft-filtered directional cast and received shadows, the restrained outline and layered handmade-paper composite pass, controls, code map, and verification limits.
 - [Development guide](development.md): local commands, the Stage 1 default entry and previews, web scaffold, dependencies, browser verification, and the Blender workflow.
 - [Literature corpus and narrative data model](data-model.md): pinned source, imported text structure, JSON Schema, empty template, and extension boundaries.
+- [Garden plan v0.5 (finalized)](garden-plan/README.md): imported v0.5 garden plan package, provenance, authority and conflict precedence, coordinate and assembly conventions, and remaining package-level open items.
 - [Bilingual documentation contract](i18n/README.md): the three-file pairing model, scope, translation rules, and consistency records.
 - [Screenshot manifest](assets/manifest.json): source, author, license, capture viewport, route, theme, byte counts, and checksums for the documentation captures, including the retained prototype screenshots and the registered Stage 1 functional-verification captures.
 
@@ -41,6 +42,7 @@ The following proposal-only suite is the planning baseline for the "feature deve
 | `scripts/` | [Validation and browser tooling README](../scripts/README.md) maps the bilingual and policy checks, Stage 1 browser harnesses, prerequisites, and artifacts. |
 | `blender/` | [Blender workspace README](../blender/README.md) describes the source and runtime-export layout and handoff expectations. |
 | `public/images/ui/` | [UI artwork README](../public/images/ui/README.md) summarizes the generated illustrations and their provenance manifest. |
+| `docs/garden-plan/` | [Garden plan guide](garden-plan/README.md) explains the imported v0.5 final package, provenance, and coordinate conventions. |
 
 ## Agent handbooks
 

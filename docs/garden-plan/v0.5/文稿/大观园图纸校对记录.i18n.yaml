@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for 大观园图纸校对记录.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/garden-plan/v0.5/文稿/大观园图纸校对记录.md
+/grand-view-garden-drawing-proofreading-record-v0-1:
+  en: badd6533af788ca7
+  zh: a6a9da2079a109a2
+/grand-view-garden-drawing-proofreading-record-v0-1/master-plan-matches:
+  en: 7570cd93d120fa13
+  zh: aa54edf69b985d3a
+/grand-view-garden-drawing-proofreading-record-v0-1/master-plan-mismatches-or-weak-points:
+  en: 0e1c0766578ae7c0
+  zh: fc783b11316c3814
+/grand-view-garden-drawing-proofreading-record-v0-1/courtyard-plans:
+  en: 0a1b51239c30a33b
+  zh: 795e3bd2e59dc39a
+/grand-view-garden-drawing-proofreading-record-v0-1/manuscript-items-to-fix-source-document-unchanged:
+  en: 1deb9cd097b43618
+  zh: e9bc9bd473007d0b
+/grand-view-garden-drawing-proofreading-record-v0-1/lixiang-court-placement-master-plan-v0-3:
+  en: 90c5a721608b3e36
+  zh: f8e1d3c86ed5a8ce
+/grand-view-garden-drawing-proofreading-record-v0-1/handled-in-this-round-master-plan-v0-4-it-supersedes-matching-items-above:
+  en: 00b208959db11056
+  zh: 5ec25cf4630be30f
+/grand-view-garden-drawing-proofreading-record-v0-1/still-open:
+  en: d91ff8c4c319d50f
+  zh: bfb77b8a8a8d9773
+/grand-view-garden-drawing-proofreading-record-v0-1/v0-5-finalization-addendum-2026-12-28:
+  en: 0f69e3edb0a15803
+  zh: 7923877c8c630a54
