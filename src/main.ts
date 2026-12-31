@@ -1,5 +1,6 @@
 import './styles.css';
 import { mountMockup } from './ui/app';
+import { isMeasurePreviewRequest } from './measure/request.js';
 import { isShaderPreviewRequest } from './shader-preview/request.js';
 
 const app = document.querySelector<HTMLElement>('#app');
@@ -9,6 +10,15 @@ if (!app) {
 }
 
 async function boot(): Promise<void> {
+  if (isMeasurePreviewRequest(window.location.search)) {
+    const { mountMeasurePreview } = await import('./measure/mount');
+    const disposeMeasure = mountMeasurePreview(app as HTMLElement);
+    if (import.meta.hot) {
+      import.meta.hot.dispose(() => disposeMeasure());
+    }
+    return;
+  }
+
   if (isShaderPreviewRequest(window.location.search)) {
     const { mountShaderPreview } = await import('./shader-preview/mount');
     const disposePreview = mountShaderPreview(app as HTMLElement);

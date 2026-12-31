@@ -23,7 +23,8 @@ The `scripts/` directory contains the dependency-free Node.js validators and tes
 | `scripts/e2e/stage1-accessibility.mjs` | Local keyboard and accessibility harness: focus order and restoration, dialog semantics, reduced motion, accessible names and states, and layout checks at `1280x720`, `1440x900`, and `1920x1080`. |
 | `scripts/e2e/static-smoke.mjs` | Build smoke for the domain root and a `/garden` subpath: relative asset and content URLs, the Stage 1 entry, and the retained mockup and shader previews. |
 | `scripts/e2e/stage1-perf.mjs` | Hardware-WebGL performance baseline: startup samples, frame timing, scene-switch timing, and memory and resource trends at `1920x1080`. |
-| `scripts/e2e/static-server.mjs` | Dependency-free local static server for `dist/`, optionally beneath a URL prefix; shared by the smoke and Stage 1 harnesses. |
+| `scripts/e2e/asset-measure.mjs` | Hardware-WebGL glTF measurement harness for `?preview=measure`: loads a unit and LOD manifest, applies the streaming tiers and courtyard hysteresis, and records `renderer.info` metrics, texture estimates, glb sizes, and frame samples at `1920x1080`; missing #97, #99, and #101 artifacts are reported, and `--fixture` runs an ephemeral self-test under `test-results/`. |
+| `scripts/e2e/static-server.mjs` | Dependency-free local static server for `dist/`, optionally beneath a URL prefix or with extra mounts; shared by the smoke, Stage 1, and measurement harnesses. |
 | `scripts/e2e/browser.mjs` | Shared launcher for an installed desktop Edge or Chrome, with `GVG_BROWSER_PATH` override and explicit software-WebGL opt-in. |
 | `scripts/e2e/checks.mjs` | Shared reliability and accessibility harness for CLI parsing, scenarios, diagnostics, JSON reports, and failure captures. |
 | `scripts/e2e/stage1-captures.mjs` | Optional documentation-capture helper for the registered Stage 1 screenshots and their asset manifest entries; it is not a verification suite. |
@@ -57,9 +58,10 @@ npm run test:reliability
 npm run test:a11y
 npm run test:smoke
 npm run test:perf
+npm run test:measure
 ```
 
-Prerequisites are Node.js 22.12 or newer and a locally installed desktop Microsoft Edge or Google Chrome on Windows. `playwright-core` is a development-only Apache-2.0 dependency maintained as part of Playwright; it drives the installed browser through its executable path, does not download a browser, adds no runtime or bundle code, and collects no telemetry. Edge is the default: pass `-- --browser=chrome` for example to `npm run test:e2e` to select Chrome, or set `GVG_BROWSER_PATH` to another installed executable. The `stage1-perf.mjs` harness also accepts `--samples=1` through `--samples=10`.
+Prerequisites are Node.js 22.12 or newer and a locally installed desktop Microsoft Edge or Google Chrome on Windows. `playwright-core` is a development-only Apache-2.0 dependency maintained as part of Playwright; it drives the installed browser through its executable path, does not download a browser, adds no runtime or bundle code, and collects no telemetry. Edge is the default: pass `-- --browser=chrome` for example to `npm run test:e2e` to select Chrome, or set `GVG_BROWSER_PATH` to another installed executable. The `stage1-perf.mjs` harness also accepts `--samples=1` through `--samples=10`. The `asset-measure.mjs` harness accepts `--manifest=<url-path>` under `dist/` (default `/measurement/manifest.json`), `--fixture` for an ephemeral self-test, and `--sample-ms=<ms>`; it writes `test-results/asset-measure-report.json`, and without a manifest it records the missing #97, #99, and #101 artifacts. Fixture models are generated only under `test-results/` and are never committed or reported as baseline performance evidence.
 
 Hardware WebGL is the default. Set `GVG_E2E_SOFTWARE=1` to opt in to software WebGL for non-performance checks; the performance baseline refuses to run in software mode because its numbers must come from a hardware renderer. Reports, screenshots, and HTML failure captures are written under gitignored `test-results/`; never commit them. The browser suites are local checks and are not part of required CI, which runs only Node checks and the build.
 
@@ -71,7 +73,7 @@ Hardware WebGL is the default. Set `GVG_E2E_SOFTWARE=1` to opt in to software We
 - UI integrity: tests verify route definitions, theme-token parity, token usage, manifest checksums, prompt provenance, and theme variants.
 - Asset data inventory: tests validate the two asset schemas, code registry grammar, uniqueness and required keys, collation candidates, separate text and inferred evidence, ambiguous and doubtful items, placement seeds against `local_core` and known scenes, optional garden-frame placements against the master plan `boundary` and scene cores, fill reference paths and JSON pointers, evidence pointers and quotes for catalog and placements, model export path and source conventions with matching LOD suffixes, `lodSwitchDistance` bounds, opening fit coverage, and generator determinism, with failure cases for each rejected path.
 - Stage 1 contracts and logic: the Node suites validate the content package and cross-record alignment, input contexts and movement mapping, collision and out-of-bounds recovery, settings defaults and recovery, UI view models, and integration paths.
-- Browser suites: local Playwright Core runs cover the main Stage 1 acceptance journey, failure and recovery paths, keyboard accessibility, static-build smoke at the domain root and the `/garden` subpath for Stage 1 and the retained previews, and loading, frame-time, and memory baselines.
+- Browser suites: local Playwright Core runs cover the main Stage 1 acceptance journey, failure and recovery paths, keyboard accessibility, static-build smoke at the domain root and the `/garden` subpath for Stage 1 and the retained previews, loading, frame-time, and memory baselines, and the measurement preview with streaming tiers, LOD transitions, metrics, and frame samples (plus missing-artifact reporting).
 
 ## Changing checks
 

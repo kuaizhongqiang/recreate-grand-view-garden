@@ -17,7 +17,8 @@ This directory-level handbook owns rules for repository automation, local browse
 - `scripts/e2e/stage1-accessibility.mjs` covers keyboard operability, focus order and restoration, dialog semantics, reduced-motion behavior, accessible names and states, and layout checks at `1280x720`, `1440x900`, and `1920x1080`.
 - `scripts/e2e/static-smoke.mjs` serves the built `dist/` at the domain root and beneath the `/garden` prefix, checks relative asset and content URLs, and opens the Stage 1 entry plus the retained mockup and shader previews.
 - `scripts/e2e/stage1-perf.mjs` collects loading, frame-time, scene-switch, and memory baselines at `1920x1080` and requires hardware WebGL; it refuses to run when `GVG_E2E_SOFTWARE=1` is set. Accepts `--samples=1` through `--samples=10`.
-- `scripts/e2e/static-server.mjs`, `scripts/e2e/browser.mjs`, and `scripts/e2e/checks.mjs` are shared helpers for the prefixed local static server, installed-browser launch, CLI parsing, scenario reporting, diagnostics, and failure artifacts. Reuse them instead of duplicating harness plumbing.
+- `scripts/e2e/asset-measure.mjs` drives `?preview=measure` against a unit/LOD manifest at `1920x1080` on hardware WebGL, checks streaming and courtyard hysteresis against the baseline rules, and records `renderer.info` metrics, texture estimates, glb sizes, and frame samples in `test-results/asset-measure-report.json`. Without `--fixture`, a missing manifest reports the #97, #99, and #101 artifacts as missing dependencies; `--fixture` generates ephemeral glb files only under `test-results/` for self-testing and never commits or reports them as baseline evidence.
+- `scripts/e2e/static-server.mjs`, `scripts/e2e/browser.mjs`, and `scripts/e2e/checks.mjs` are shared helpers for the prefixed local static server, optional extra URL mounts, installed-browser launch, CLI parsing, scenario reporting, diagnostics, and failure artifacts. Reuse them instead of duplicating harness plumbing.
 - `scripts/e2e/stage1-captures.mjs` is an optional documentation-capture helper for the registered Stage 1 screenshots and manifest entries. Run it only as part of a scoped documentation-asset change; do not treat its output as test evidence.
 
 The browser suites run from the repository root:
@@ -28,6 +29,7 @@ npm run test:reliability
 npm run test:a11y
 npm run test:smoke
 npm run test:perf
+npm run test:measure
 ```
 
 Each `test:*` script builds `dist/` first and then runs the matching harness against the built files. They require Node.js 22.12.0 or newer and a locally installed desktop Microsoft Edge or Google Chrome on Windows. `playwright-core` is a development-only Apache-2.0 dependency used to drive that browser; it does not download a browser or add runtime code. Edge is the default; pass `-- --browser=chrome` to select Chrome (or use `GVG_E2E_BROWSER` where a helper reads it), or set `GVG_BROWSER_PATH` to another installed executable. Reports, screenshots, and HTML failure captures go under gitignored `test-results/`. These suites are local checks and are not part of required CI.
