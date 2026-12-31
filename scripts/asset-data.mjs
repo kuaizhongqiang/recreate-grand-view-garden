@@ -16,6 +16,8 @@ export const PLACEMENT_ID_PATTERN = /^placement-[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 export const EVIDENCE_KINDS = ['text', 'inferred', 'fill'];
 export const STATUSES = ['proposed', 'blockout', 'in_review', 'production', 'retired'];
 export const MAX_LOD_SWITCH_DISTANCE = 80;
+export const GARDEN_SCENE_ID = 'garden';
+export const PLACEMENT_FRAMES = ['courtyard-local', 'garden'];
 
 export const SCHEMA_PATHS = {
   catalog: 'data/schema/asset-catalog.schema.json',
@@ -540,24 +542,66 @@ export function sceneBounds(masterPlan) {
   return bounds;
 }
 
+export function pointInPolygon(x, y, polygon) {
+  if (!Array.isArray(polygon) || polygon.length < 3) return false;
+  let inside = false;
+  for (let index = 0, previous = polygon.length - 1; index < polygon.length; previous = index, index += 1) {
+    const [xi, yi] = polygon[index];
+    const [xj, yj] = polygon[previous];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+export function gardenFrameConfig(masterPlan) {
+  const boundary = masterPlan?.boundary ?? [];
+  const cores = Object.entries(masterPlan?.placements ?? {}).map(([sceneId, scene]) => {
+    const [minX, minY, maxX, maxY] = scene.local_core;
+    const [offsetX, offsetY] = scene.offset;
+    return {
+      sceneId,
+      minX: minX + offsetX,
+      minY: minY + offsetY,
+      maxX: maxX + offsetX,
+      maxY: maxY + offsetY,
+    };
+  });
+  return { boundary, cores };
+}
+
 export function validatePlacementFile(file, options = {}) {
   const {
     fileName,
     catalog,
     bounds,
+    garden,
     corpus,
     root = REPOSITORY_ROOT,
     schemas = loadSchemas(options.root),
   } = options;
-  const errors = validateSchema(schemas.placement, file).map((error) => `${fileName ?? 'placement'}: ${error}`);
+  const prefixName = fileName ?? 'placement';
+  const errors = validateSchema(schemas.placement, file).map((error) => `${prefixName}: ${error}`);
   if (fileName && file?.sceneId && path.basename(fileName, '.json') !== file.sceneId) {
     errors.push(`${fileName}: sceneId ${file.sceneId} does not match the file name`);
+  }
+  if (file && typeof file === 'object') {
+    if (!PLACEMENT_FRAMES.includes(file.frame)) {
+      errors.push(`${prefixName}: frame ${String(file.frame)} must be one of ${PLACEMENT_FRAMES.join(', ')}`);
+    }
+    if (file.frame === GARDEN_SCENE_ID && file.sceneId !== GARDEN_SCENE_ID) {
+      errors.push(`${prefixName}: frame ${GARDEN_SCENE_ID} requires sceneId ${GARDEN_SCENE_ID}`);
+    }
+    if (file.frame !== GARDEN_SCENE_ID && file.sceneId === GARDEN_SCENE_ID) {
+      errors.push(`${prefixName}: sceneId ${GARDEN_SCENE_ID} requires frame ${GARDEN_SCENE_ID}`);
+    }
   }
   if (!Array.isArray(file?.placements)) return errors;
   const typeIds = new Set((catalog?.types ?? []).map((type) => type.id));
   const localIds = new Set();
   for (const [index, placement] of file.placements.entries()) {
-    const prefix = `${fileName ?? 'placement'}:/placements/${index}`;
+    const prefix = `${prefixName}:/placements/${index}`;
     if (typeof placement?.id === 'string') {
       if (!PLACEMENT_ID_PATTERN.test(placement.id)) errors.push(`${prefix}.id ${placement.id} is not a valid placement ID`);
       if (localIds.has(placement.id)) errors.push(`${prefix}.id duplicates ${placement.id}`);
@@ -566,15 +610,33 @@ export function validatePlacementFile(file, options = {}) {
     if (catalog && typeof placement?.assetId === 'string' && !typeIds.has(placement.assetId)) {
       errors.push(`${prefix}.assetId ${placement.assetId} does not exist in the asset catalog`);
     }
-    if (bounds && placement?.position && typeof placement.position === 'object') {
+    if (placement?.position && typeof placement.position === 'object') {
       const { x, y, z } = placement.position;
       if (typeof x === 'number' && typeof y === 'number' && typeof z === 'number') {
-        if (x < bounds.minX || x > bounds.maxX || y < bounds.minY || y > bounds.maxY) {
-          errors.push(
-            `${prefix}.position (${x}, ${y}) is outside local_core (${bounds.minX}, ${bounds.minY}, ${bounds.maxX}, ${bounds.maxY})`,
-          );
+        if (file?.frame === GARDEN_SCENE_ID) {
+          if (!garden || !Array.isArray(garden.boundary) || !Array.isArray(garden.cores)) {
+            errors.push(`${prefixName}: garden-frame validation requires the master plan boundary and scene cores`);
+          } else {
+            if (!pointInPolygon(x, y, garden.boundary)) {
+              errors.push(`${prefix}.position (${x}, ${y}) is outside the master plan boundary`);
+            }
+            for (const core of garden.cores) {
+              if (x >= core.minX && x <= core.maxX && y >= core.minY && y <= core.maxY) {
+                errors.push(
+                  `${prefix}.position (${x}, ${y}) falls inside local_core of scene ${core.sceneId}; use that scene's courtyard-local placement file`,
+                );
+              }
+            }
+            if (z < 0) errors.push(`${prefix}.position.z ${z} must not be below garden datum zero`);
+          }
+        } else if (bounds) {
+          if (x < bounds.minX || x > bounds.maxX || y < bounds.minY || y > bounds.maxY) {
+            errors.push(
+              `${prefix}.position (${x}, ${y}) is outside local_core (${bounds.minX}, ${bounds.minY}, ${bounds.maxX}, ${bounds.maxY})`,
+            );
+          }
+          if (z < 0) errors.push(`${prefix}.position.z ${z} must not be below courtyard local elevation zero`);
         }
-        if (z < 0) errors.push(`${prefix}.position.z ${z} must not be below courtyard local elevation zero`);
       }
     }
     if (corpus && placement?.basis) {
@@ -689,6 +751,7 @@ export function validateDataset(root = REPOSITORY_ROOT) {
   errors.push(...validateCatalog(catalog, { schemas, registry, corpus, root }));
   errors.push(...validateCollation(candidates, report, corpus, { root }));
   const bounds = sceneBounds(masterPlan);
+  const garden = gardenFrameConfig(masterPlan);
 
   const placementsDirectory = path.join(root, ASSET_DATA_PATHS.placementsDirectory);
   if (!fs.existsSync(placementsDirectory)) {
@@ -699,13 +762,15 @@ export function validateDataset(root = REPOSITORY_ROOT) {
     const globalIds = new Map();
     for (const fileName of files) {
       const file = JSON.parse(fs.readFileSync(path.join(placementsDirectory, fileName), 'utf8'));
-      const scene = bounds.get(file.sceneId);
-      if (!scene) errors.push(`${fileName}: sceneId ${file.sceneId} is not a scene in the v0.5 master plan`);
+      const isGarden = file.sceneId === GARDEN_SCENE_ID;
+      const scene = isGarden ? undefined : bounds.get(file.sceneId);
+      if (!isGarden && !scene) errors.push(`${fileName}: sceneId ${file.sceneId} is not a scene in the v0.5 master plan`);
       errors.push(
         ...validatePlacementFile(file, {
           fileName,
           catalog,
           bounds: scene,
+          garden,
           corpus,
           root,
           schemas,

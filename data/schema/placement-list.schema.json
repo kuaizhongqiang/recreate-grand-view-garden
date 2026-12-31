@@ -1,35 +1,77 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:gvg:schema:placement-list:1",
-  "title": "Grand View Garden courtyard placement list",
-  "description": "Schema for one scene's placement list. Each placement references a catalog asset type and records its evidence and review status.",
+  "title": "Grand View Garden placement list",
+  "description": "Schema for one placement list. Courtyard files use the courtyard-local frame with a scene ID from the v0.5 master plan; the whole-garden file uses the garden frame with sceneId garden. Each placement references a catalog asset type and records its evidence and review status.",
   "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "schemaVersion",
-    "sceneId",
-    "frame",
-    "placements"
-  ],
-  "properties": {
-    "schemaVersion": {
-      "const": 1
+  "oneOf": [
+    {
+      "$ref": "#/$defs/CourtyardPlacementList"
     },
-    "sceneId": {
-      "$ref": "#/$defs/SceneId"
-    },
-    "frame": {
-      "description": "Only courtyard-local frames are accepted until a garden-frame boundary rule is implemented.",
-      "const": "courtyard-local"
-    },
-    "placements": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Placement"
-      }
+    {
+      "$ref": "#/$defs/GardenPlacementList"
     }
-  },
+  ],
   "$defs": {
+    "CourtyardPlacementList": {
+      "type": "object",
+      "description": "A courtyard-local placement list owned by one scene unit.",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "sceneId",
+        "frame",
+        "placements"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "sceneId": {
+          "$ref": "#/$defs/SceneId"
+        },
+        "frame": {
+          "const": "courtyard-local"
+        },
+        "placements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Placement"
+          }
+        }
+      }
+    },
+    "GardenPlacementList": {
+      "type": "object",
+      "description": "The whole-garden placement list in garden coordinates for terrain and set-dressing entries outside every courtyard local_core.",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "sceneId",
+        "frame",
+        "placements"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "sceneId": {
+          "$ref": "#/$defs/GardenSceneId"
+        },
+        "frame": {
+          "const": "garden"
+        },
+        "placements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Placement"
+          }
+        }
+      }
+    },
+    "GardenSceneId": {
+      "const": "garden"
+    },
     "SceneId": {
       "type": "string",
       "enum": [

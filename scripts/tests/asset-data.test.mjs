@@ -11,6 +11,7 @@ import {
   loadCorpus,
   loadMasterPlan,
   loadSchemas,
+  gardenFrameConfig,
   readJson,
   sceneBounds,
   validateCatalog,
@@ -52,12 +53,17 @@ test('asset catalog and placement schemas reuse the narrative SourceRef shape an
     assert.deepEqual(schema.$defs.Evidence.oneOf.length, 3);
     assert.deepEqual(schema.$defs.Status.enum, ['proposed', 'blockout', 'in_review', 'production', 'retired']);
   }
-  assert.deepEqual(schemas.placement.required, ['schemaVersion', 'sceneId', 'frame', 'placements']);
+  assert.deepEqual(schemas.placement.$defs.CourtyardPlacementList.required, ['schemaVersion', 'sceneId', 'frame', 'placements']);
+  assert.deepEqual(schemas.placement.$defs.GardenPlacementList.required, ['schemaVersion', 'sceneId', 'frame', 'placements']);
   assert.deepEqual(schemas.placement.$defs.Placement.required, [
     'id', 'assetId', 'locationId', 'position', 'rotationY', 'basis', 'status',
   ]);
   assert.deepEqual(schemas.catalog.$defs.AssetType.properties.code.$ref, '#/$defs/BusinessCode');
-  assert.equal(schemas.placement.properties.frame.const, 'courtyard-local');
+  assert.equal(schemas.placement.$defs.CourtyardPlacementList.properties.frame.const, 'courtyard-local');
+  assert.equal(schemas.placement.$defs.GardenPlacementList.properties.frame.const, 'garden');
+  assert.equal(schemas.placement.$defs.GardenPlacementList.properties.sceneId.$ref, '#/$defs/GardenSceneId');
+  assert.equal(schemas.placement.$defs.GardenSceneId.const, 'garden');
+  assert.equal(schemas.placement.$defs.SceneId.enum.includes('garden'), false);
   assert.equal(schemas.placement.$defs.SceneId.enum.includes('Y12'), false);
 });
 
@@ -307,7 +313,29 @@ test('validation rejects duplicate placement IDs and duplicate catalog IDs', () 
   assert.ok(catalogErrors.some((error) => error.includes('duplicates')));
 });
 
-test('validation rejects a placement file without frame or with the unsupported garden frame', () => {
+const gardenConfig = gardenFrameConfig(masterPlan);
+const validGardenFile = () => ({
+  schemaVersion: 1,
+  sceneId: 'garden',
+  frame: 'garden',
+  placements: [
+    {
+      id: 'placement-garden-test-001',
+      assetId: 'asset-rock-003',
+      locationId: 'location-garden-terrain',
+      position: { x: 300, y: 250, z: 0 },
+      rotationY: 0,
+      basis: {
+        kind: 'fill',
+        reference: 'docs/garden-plan/v0.5/园_定稿包/总平面/总平面_数据.json#/water/0',
+        reason: 'Garden-frame placement validation fixture referencing the master plan data.',
+      },
+      status: 'proposed',
+    },
+  ],
+});
+
+test('validation rejects a placement file without frame or with mismatched scene and frame', () => {
   const file = clone(validPlacementFile('Y2'));
   delete file.frame;
   const errors = validatePlacementFile(file, { fileName: 'Y2.json', catalog, bounds: bounds.get('Y2'), corpus, schemas });
@@ -316,9 +344,61 @@ test('validation rejects a placement file without frame or with the unsupported 
   const gardenFrame = clone(validPlacementFile('Y2'));
   gardenFrame.frame = 'garden';
   const gardenErrors = validatePlacementFile(gardenFrame, {
-    fileName: 'Y2.json', catalog, bounds: bounds.get('Y2'), corpus, schemas,
+    fileName: 'Y2.json', catalog, bounds: bounds.get('Y2'), garden: gardenConfig, corpus, schemas,
   });
-  assert.ok(gardenErrors.some((error) => error.includes('frame') && error.includes('courtyard-local')));
+  assert.ok(gardenErrors.some((error) => error.includes('frame') && error.includes('garden')));
+
+  const gardenScene = clone(validPlacementFile('Y2'));
+  gardenScene.sceneId = 'garden';
+  const sceneErrors = validatePlacementFile(gardenScene, {
+    fileName: 'Y2.json', catalog, garden: gardenConfig, corpus, schemas,
+  });
+  assert.ok(sceneErrors.some((error) => error.includes('sceneId') && error.includes('garden')));
+});
+
+test('validation accepts garden-frame placements inside the boundary and outside every local_core', () => {
+  const file = validGardenFile();
+  assert.deepEqual(validateSchema(schemas.placement, file), []);
+  assert.deepEqual(
+    validatePlacementFile(file, {
+      fileName: 'garden.json', catalog, garden: gardenConfig, corpus, schemas, root: ROOT,
+    }),
+    [],
+  );
+});
+
+test('validation rejects garden-frame placements outside the boundary, inside a local_core, below datum, or mislabeled', () => {
+  const outsideBoundary = validGardenFile();
+  outsideBoundary.placements[0].position = { x: 10, y: 100, z: 0 };
+  const outsideErrors = validatePlacementFile(outsideBoundary, {
+    fileName: 'garden.json', catalog, garden: gardenConfig, corpus, schemas, root: ROOT,
+  });
+  assert.ok(outsideErrors.some((error) => error.includes('outside the master plan boundary')));
+
+  const insideCore = validGardenFile();
+  insideCore.placements[0].position = { x: 175, y: 80, z: 0 };
+  const coreErrors = validatePlacementFile(insideCore, {
+    fileName: 'garden.json', catalog, garden: gardenConfig, corpus, schemas, root: ROOT,
+  });
+  assert.ok(coreErrors.some((error) => error.includes('local_core') && error.includes('Y2')));
+
+  const belowDatum = validGardenFile();
+  belowDatum.placements[0].position = { x: 300, y: 250, z: -0.4 };
+  const datumErrors = validatePlacementFile(belowDatum, {
+    fileName: 'garden.json', catalog, garden: gardenConfig, corpus, schemas, root: ROOT,
+  });
+  assert.ok(datumErrors.some((error) => error.includes('garden datum')));
+
+  const wrongFileName = validGardenFile();
+  const nameErrors = validatePlacementFile(wrongFileName, {
+    fileName: 'Y2.json', catalog, garden: gardenConfig, corpus, schemas, root: ROOT,
+  });
+  assert.ok(nameErrors.some((error) => error.includes('does not match the file name')));
+
+  const missingConfigErrors = validatePlacementFile(validGardenFile(), {
+    fileName: 'garden.json', catalog, corpus, schemas, root: ROOT,
+  });
+  assert.ok(missingConfigErrors.some((error) => error.includes('requires the master plan boundary')));
 });
 
 test('validation rejects fill evidence without reference or reason and text evidence with missing quote', () => {
@@ -551,6 +631,20 @@ test('validateDataset rejects dangling fill references in placements', (t) => {
   fs.writeFileSync(placementPath, `${JSON.stringify(broken, null, 2)}\n`, 'utf8');
   const errors = validateDataset(temp);
   assert.ok(errors.some((error) => error.includes('does not exist')));
+});
+
+test('validateDataset accepts an optional garden placement file and rejects duplicate IDs across files', (t) => {
+  const temp = createDatasetFixture(t);
+  const gardenPath = path.join(temp, ASSET_DATA_PATHS.placementsDirectory, 'garden.json');
+  const gardenFile = validGardenFile();
+  fs.writeFileSync(gardenPath, `${JSON.stringify(gardenFile, null, 2)}\n`, 'utf8');
+  assert.deepEqual(validateDataset(temp), []);
+
+  const sceneFile = JSON.parse(fs.readFileSync(path.join(temp, ASSET_DATA_PATHS.placementsDirectory, 'Y2.json'), 'utf8'));
+  gardenFile.placements[0].id = sceneFile.placements[0].id;
+  fs.writeFileSync(gardenPath, `${JSON.stringify(gardenFile, null, 2)}\n`, 'utf8');
+  const errors = validateDataset(temp);
+  assert.ok(errors.some((error) => error.includes('duplicates')));
 });
 
 test('validation reports missing inputs cleanly', () => {

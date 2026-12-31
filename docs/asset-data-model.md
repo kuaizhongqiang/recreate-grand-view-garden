@@ -17,9 +17,10 @@ The type and placement layers are separate files so one type can be reused acros
 ## Files and schemas
 
 - `data/schema/asset-catalog.schema.json` defines the asset type catalog with JSON Schema 2020-12.
-- `data/schema/placement-list.schema.json` defines one scene's placement list with JSON Schema 2020-12.
+- `data/schema/placement-list.schema.json` defines a placement list with JSON Schema 2020-12; it accepts the `courtyard-local` frame for one scene from the v0.5 master plan or the `garden` frame for the whole-garden list.
 - `data/assets/catalog.json` and `data/assets/code-registry.json` hold the type catalog and controlled business codes; see the [asset code registry guide](asset-code-registry.md).
 - `data/assets/placements/` holds one placement list per scene ID from the v0.5 master plan, including `JY` and `TB` which share the Y12 courtyard data file.
+- `data/assets/placements/garden.json` is the optional whole-garden list (`sceneId` and `frame` both `garden`) for terrain and set-dressing entries; create it only when garden-frame entries exist.
 - `data/assets/collation/candidates.json` and `data/assets/collation-report.json` hold text-extraction candidates and the collation report.
 - `data/assets/placement-coverage-report.json` records per-scene placement counts, opening fit matches, unmapped entries, and entries skipped outside `local_core`.
 
@@ -47,8 +48,9 @@ No record may omit its evidence, and a fact without a source must not be recorde
 
 ## Coordinates and assembly
 
-- Units are metres; courtyard-local axes are x east, y north, z up, and the runtime converts to (x, z, -y).
-- Every placement file states its `frame` as `courtyard-local`; only `courtyard-local` is accepted until a garden-frame boundary rule is implemented. Courtyard-local coordinates plus the scene offset give garden coordinates.
+- Units are metres; courtyard-local and garden axes are x east, y north, z up, and the runtime converts to (x, z, -y).
+- Every courtyard placement file uses the `courtyard-local` frame with a scene ID from the v0.5 master plan; `data/assets/placements/garden.json` uses the `garden` frame with `sceneId` `garden`. Courtyard-local coordinates plus the scene offset give garden coordinates.
+- Garden-frame positions are garden coordinates: they must lie inside the master plan `boundary` polygon, outside every scene's offset `local_core`, and at `z >= 0`. An object inside a courtyard `local_core` belongs to that scene's courtyard-local file, so one location never appears in both frames; evidence rules match courtyard placements.
 - Windows and doors are mapped through an opening fit rule keyed by opening name and size against the courtyard `openings` array, so opening positions have a single source in the courtyard data.
 - Seeded placements contain objects inside the scene's `local_core`; entries outside `local_core` are skipped and listed in the coverage report.
 - The status vocabulary is `proposed`, `blockout`, `in_review`, `production`, `retired`, reused from the narrative catalog.
@@ -63,7 +65,7 @@ npm run check
 npm run check:assets
 ```
 
-`scripts/asset-data.mjs` provides the dependency-free schema subset validator and cross-record checks; `scripts/check-asset-data.mjs` is the CLI used by `npm run check`. Catalog type evidence is checked against the corpus with the same rules as placement evidence. Failure cases cover a dangling `assetId`, `text` evidence without `sourceRefs`, `text` evidence without `quote` or `paragraphStart`, invalid catalog evidence, flat or mismatched model export paths, LOD suffix mismatches, mismatched model source paths, out-of-range `lodSwitchDistance` values, coordinates outside `local_core`, duplicate IDs, a missing `frame`, an unsupported `garden` frame, a placement file for an unknown scene, `fill` evidence without `reference` or `reason`, dangling fill paths or JSON pointers, duplicate or missing registry keys, quotes not found in the cited paragraph, and missing opening fit rules.
+`scripts/asset-data.mjs` provides the dependency-free schema subset validator and cross-record checks; `scripts/check-asset-data.mjs` is the CLI used by `npm run check`. Catalog type evidence is checked against the corpus with the same rules as placement evidence. Failure cases cover a dangling `assetId`, `text` evidence without `sourceRefs`, `text` evidence without `quote` or `paragraphStart`, invalid catalog evidence, flat or mismatched model export paths, LOD suffix mismatches, mismatched model source paths, out-of-range `lodSwitchDistance` values, coordinates outside `local_core`, a garden-frame position outside the master plan `boundary`, inside a scene `local_core`, or below the garden datum, a garden file with the wrong name, a mismatched `sceneId` and `frame`, duplicate IDs within or across scene and garden files, a missing or unknown `frame`, a placement file for an unknown scene, `fill` evidence without `reference` or `reason`, dangling fill paths or JSON pointers, duplicate or missing registry keys, quotes not found in the cited paragraph, and missing opening fit rules.
 
 ## Generation workflow
 
@@ -80,7 +82,7 @@ npm run check:assets
 
 ## Resolved design questions
 
-- Placement lists are one file per scene, under `data/assets/placements/`, with scene IDs from the v0.5 master plan.
+- Placement lists are one file per scene under `data/assets/placements/`, with scene IDs from the v0.5 master plan, plus an optional whole-garden `garden.json` for terrain and set-dressing entries in the `garden` frame.
 - Windows and doors are mapped through opening fit rules instead of being listed as placements; structural geometry stays in the courtyard data.
 - The asset schemas are standalone files under `data/schema/` rather than extensions of the narrative catalog schema.
 

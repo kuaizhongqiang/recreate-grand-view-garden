@@ -12,7 +12,7 @@
 | `scripts/check-bilingual-docs.mjs` | 检查、列出并记录双语文件组的命令行入口。 |
 | `scripts/repository-policy.mjs` | 校验必需文件、锁定依赖、工作流固定版本、emoji 禁令、分层智能体手册、技能指针与 UI 素材。 |
 | `scripts/check-repository-policy.mjs` | 仓库策略检查的命令行入口。 |
-| `scripts/asset-data.mjs` | 无依赖的 JSON Schema 子集校验器与跨记录检查，覆盖资产目录、编号表、抽取输出、摆放种子、依据指针、坐标与开口适配规则。 |
+| `scripts/asset-data.mjs` | 无依赖的 JSON Schema 子集校验器与跨记录检查，覆盖资产目录、编号表、抽取输出、摆放种子、院落局部与全园帧坐标、依据指针与开口适配规则。 |
 | `scripts/check-asset-data.mjs` | `npm run check` 与 `npm run check:assets` 使用的资产数据检查命令行入口。 |
 | `scripts/extract-asset-evidence.mjs` | 按院落别名、章节段落提示与物品关键词检索固定语料，写出抽取候选与校对报告。 |
 | `scripts/build-asset-catalog.mjs` | 把原著候选与 v0.5 院落对象合并为资产目录，并在编号表中分配不可改写的业务编号。 |
@@ -69,7 +69,7 @@ npm run test:perf
 - 分层手册：任意深度的 `AGENTS.md` 都必须是合规英文正文，中文只能出现在行内代码或围栏示例中。`.agents/` 只能包含纯指针技能存根，其目标必须解析到现有手册的 H2。
 - 仓库策略：必需文件、MIT 元数据、依赖与构建脚本、工作流 Action 的固定提交 SHA、工作流只读权限与 no-emoji 规则必须保持有效。
 - UI 完整性：测试校验路由定义、主题令牌对等、令牌使用、素材清单校验和、提示词来源记录与主题变体。
-- 资产数据整理：测试校验两个资产 Schema、编号表语法、唯一性与必填 `key`、抽取候选与分离的 `text`/`inferred` 依据、多院别名歧义与存疑项、摆放种子与 `local_core` 及已知场景的关系、`fill` 参照路径与 JSON 指针、资产目录与摆放的依据指针和引文、模型导出路径与源路径约定及 LOD 后缀匹配、`lodSwitchDistance` 边界、开口适配覆盖率与生成器确定性，并为每条拒绝路径提供失败用例。
+- 资产数据整理：测试校验两个资产 Schema、编号表语法、唯一性与必填 `key`、抽取候选与分离的 `text`/`inferred` 依据、多院别名歧义与存疑项、摆放种子与 `local_core` 及已知场景的关系、可选全园帧摆放相对总平面 `boundary` 与院落核心的范围、`fill` 参照路径与 JSON 指针、资产目录与摆放的依据指针和引文、模型导出路径与源路径约定及 LOD 后缀匹配、`lodSwitchDistance` 边界、开口适配覆盖率与生成器确定性，并为每条拒绝路径提供失败用例。
 - 阶段 1 契约与逻辑：Node 套件校验内容包及其跨记录对齐、输入上下文与移动映射、碰撞与越界恢复、设置默认值与恢复、UI 视图模型与集成路径。
 - 浏览器套件：本地 Playwright Core 运行覆盖阶段 1 主验收流程、失败与恢复路径、键盘可访问性、阶段 1 及保留预览在域名根路径与 `/garden` 子路径下的静态构建冒烟，以及加载、帧时间与内存基线。
 
