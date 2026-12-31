@@ -15,6 +15,7 @@ export const ASSET_ID_PATTERN = /^asset-[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 export const PLACEMENT_ID_PATTERN = /^placement-[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 export const EVIDENCE_KINDS = ['text', 'inferred', 'fill'];
 export const STATUSES = ['proposed', 'blockout', 'in_review', 'production', 'retired'];
+export const MAX_LOD_SWITCH_DISTANCE = 80;
 
 export const SCHEMA_PATHS = {
   catalog: 'data/schema/asset-catalog.schema.json',
@@ -515,6 +516,10 @@ export function validateCatalog(catalog, options = {}) {
           errors.push(`/types/${index}/models/${modelIndex}.source ${model.source} must be ${expectedSource}`);
         }
       }
+    }
+    if (typeof type?.lodSwitchDistance === 'number'
+      && (!(type.lodSwitchDistance > 0) || type.lodSwitchDistance > MAX_LOD_SWITCH_DISTANCE)) {
+      errors.push(`/types/${index}.lodSwitchDistance ${type.lodSwitchDistance} must be > 0 and <= ${MAX_LOD_SWITCH_DISTANCE}`);
     }
   }
   if (corpus) {

@@ -42,7 +42,7 @@
 ## 模型与 LOD
 
 - 每条模型登记列出与其 `lod` 匹配的导出 glb 路径 `public/models/<asset>/<asset>-lod<n>.glb`、三角面数、SHA-256 校验和、位于 `blender/<asset>/<asset>.blend` 的源 `.blend` 路径与 Blender 版本；Schema 模式与目录校验器要求嵌套的按资产目录、LOD 后缀与源路径同所属类型 ID 和条目 LOD 一致。
-- LOD 归属类型层，因此同一窗型可有多个级别，小摆件只有一个级别；类型上的 `lodSwitchDistance` 为可选字段。
+- LOD 归属类型层，因此同一窗型可有多个级别，小摆件只有一个级别；类型上的 `lodSwitchDistance` 为可选字段，取值必须大于 0 且不超过 80 米，只能缩短 LOD0 切换距离，180 米与 320 米边界保持不变。
 - 只有导出物进入运行时；可编辑的 `.blend` 源文件留在 `blender/` 并遵循 Blender 手册。模型导出之前，资产目录类型目前带有空 `models` 数组。
 
 ## 坐标与装配
@@ -63,7 +63,7 @@ npm run check
 npm run check:assets
 ```
 
-`scripts/asset-data.mjs` 提供无依赖的 Schema 子集校验器与跨记录检查；`scripts/check-asset-data.mjs` 是 `npm run check` 使用的命令行入口。资产目录类型的依据会按与摆放依据相同的规则对照语料校验。失败路径覆盖断链 `assetId`、缺少 `sourceRefs` 的 `text` 依据、缺少 `quote` 或 `paragraphStart` 的 `text` 依据、无效的资产目录依据、平铺或不匹配的模型导出路径、LOD 后缀不匹配、模型源路径不匹配、坐标越出 `local_core`、ID 重复、缺失 `frame`、不支持的 `garden` 坐标系、未知场景的摆放文件、缺少 `reference` 或 `reason` 的 `fill` 依据、断链的 `fill` 路径或 JSON 指针、缺失或重复的编号表 `key`、引文在所指段落中找不到，以及缺少开口适配规则。
+`scripts/asset-data.mjs` 提供无依赖的 Schema 子集校验器与跨记录检查；`scripts/check-asset-data.mjs` 是 `npm run check` 使用的命令行入口。资产目录类型的依据会按与摆放依据相同的规则对照语料校验。失败路径覆盖断链 `assetId`、缺少 `sourceRefs` 的 `text` 依据、缺少 `quote` 或 `paragraphStart` 的 `text` 依据、无效的资产目录依据、平铺或不匹配的模型导出路径、LOD 后缀不匹配、模型源路径不匹配、越界 `lodSwitchDistance` 取值、坐标越出 `local_core`、ID 重复、缺失 `frame`、不支持的 `garden` 坐标系、未知场景的摆放文件、缺少 `reference` 或 `reason` 的 `fill` 依据、断链的 `fill` 路径或 JSON 指针、缺失或重复的编号表 `key`、引文在所指段落中找不到，以及缺少开口适配规则。
 
 ## 生成流程
 

@@ -336,7 +336,8 @@
         },
         "lodSwitchDistance": {
           "type": "number",
-          "exclusiveMinimum": 0
+          "exclusiveMinimum": 0,
+          "maximum": 80
         },
         "status": {
           "$ref": "#/$defs/Status"

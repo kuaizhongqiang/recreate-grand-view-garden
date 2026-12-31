@@ -42,7 +42,7 @@ No record may omit its evidence, and a fact without a source must not be recorde
 ## Models and LOD
 
 - Each model entry lists the exported glb path at `public/models/<asset>/<asset>-lod<n>.glb` matching its `lod`, triangle count, SHA-256 checksum, source `.blend` path at `blender/<asset>/<asset>.blend`, and Blender version; the schema patterns and catalog validator require the nested per-asset directory, LOD suffix, and source path to match the owning type ID and entry LOD.
-- LOD belongs to the type, so a window type may carry several levels while a small prop carries one; `lodSwitchDistance` is optional on the type.
+- LOD belongs to the type, so a window type may carry several levels while a small prop carries one; `lodSwitchDistance` is optional on the type, must be greater than 0 and at most 80 m, and may only shorten the LOD0 switch distance while the 180 m and 320 m boundaries stay fixed.
 - Only exports enter the runtime; editable `.blend` sources stay under `blender/` and follow the Blender handbook. Catalog types currently carry empty `models` arrays until a model is exported.
 
 ## Coordinates and assembly
@@ -63,7 +63,7 @@ npm run check
 npm run check:assets
 ```
 
-`scripts/asset-data.mjs` provides the dependency-free schema subset validator and cross-record checks; `scripts/check-asset-data.mjs` is the CLI used by `npm run check`. Catalog type evidence is checked against the corpus with the same rules as placement evidence. Failure cases cover a dangling `assetId`, `text` evidence without `sourceRefs`, `text` evidence without `quote` or `paragraphStart`, invalid catalog evidence, flat or mismatched model export paths, LOD suffix mismatches, mismatched model source paths, coordinates outside `local_core`, duplicate IDs, a missing `frame`, an unsupported `garden` frame, a placement file for an unknown scene, `fill` evidence without `reference` or `reason`, dangling fill paths or JSON pointers, duplicate or missing registry keys, quotes not found in the cited paragraph, and missing opening fit rules.
+`scripts/asset-data.mjs` provides the dependency-free schema subset validator and cross-record checks; `scripts/check-asset-data.mjs` is the CLI used by `npm run check`. Catalog type evidence is checked against the corpus with the same rules as placement evidence. Failure cases cover a dangling `assetId`, `text` evidence without `sourceRefs`, `text` evidence without `quote` or `paragraphStart`, invalid catalog evidence, flat or mismatched model export paths, LOD suffix mismatches, mismatched model source paths, out-of-range `lodSwitchDistance` values, coordinates outside `local_core`, duplicate IDs, a missing `frame`, an unsupported `garden` frame, a placement file for an unknown scene, `fill` evidence without `reference` or `reason`, dangling fill paths or JSON pointers, duplicate or missing registry keys, quotes not found in the cited paragraph, and missing opening fit rules.
 
 ## Generation workflow
 
