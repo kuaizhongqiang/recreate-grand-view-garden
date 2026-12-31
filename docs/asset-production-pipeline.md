@@ -1,8 +1,8 @@
-# Asset production pipeline (proposal)
+# Asset production pipeline (planning baseline)
 
 English | [中文](asset-production-pipeline.zh.md)
 
-This document is the planning baseline for the production pipeline milestone. It describes how the courtyards and the garden could be produced once the [asset data model](asset-data-model.md) milestone is complete: the seven-stage pipeline and its gates, the shared elevation and water base, the blockout batch, the Y2 Yihong Courtyard pilot, shared-type and hero-model rules, runtime loading partitions, performance validation, and the milestone acceptance baseline. It is a proposal rather than an approved plan: stage gates, ordering, rules, paths, and thresholds are unconfirmed and are tracked by the production pipeline milestone. The asset data milestone is assumed complete, so production takes its type catalog, placement lists, evidence records, code registry, and the v0.5 garden plan package as input. This milestone starts no production and changes no schema, model, or runtime code.
+This document is the planning baseline for the production pipeline milestone. It describes how the courtyards and the garden are produced once the [asset data model](asset-data-model.md) milestone is complete: the seven-stage pipeline and its gates, the shared elevation and water base, the blockout batch, the Y2 Yihong Courtyard pilot, shared-type and hero-model rules, runtime loading partitions, performance validation, and the milestone acceptance baseline. The planning decisions below, including the resolved open questions, are settled for this pipeline; production has not started, and this document adds no production artifacts and changes no schema, model, or runtime code. The asset data milestone is assumed complete, so production takes its type catalog, placement lists, evidence records, code registry, and the v0.5 garden plan package as input.
 
 ## Stages and gates
 
@@ -10,7 +10,7 @@ This document is the planning baseline for the production pipeline milestone. It
 | --- | --- | --- | --- |
 | Blockout | Courtyard and master plan data, shared base | Volume `.blend`, low-poly glb, consistency report | Dimensions match data; spacing and clearance hold; no detail modelling |
 | White model | Blockout plus plan module values | LOD0 mesh: columns, walls, openings, terraces, roof volumes | No textures; no clipping or floating parts; openings align with `openings`; roof assumptions written down |
-| Textures | White model plus art direction | UVs, materials, texture specification | Starts only once art direction is confirmed, otherwise placeholder material only |
+| Textures | White model plus art direction | UVs, materials, texture specification | Starts only after a recorded ink-wash 3D art-direction decision; placeholder materials from `?preview=shader` before that |
 | Placement | Shared base, placement seed lists | Placement output written back to JSON | Every entry has an `assetId` and evidence; window fit matches `openings` |
 | Terrain | Master plan `boundary`, `hills`, `water` | Garden terrain mesh with LOD | Elevations join courtyard ground; water level is single-valued; coarse hill assumptions recorded |
 | Set dressing | Terrain, courtyards, vegetation and rocks | Scatter instances written back to placement lists | Instance counts within budget; structural geometry unchanged |
@@ -31,38 +31,40 @@ The shared base is the first frozen artifact: one elevation datum, one water-sur
 
 ### Base contents
 
-| Base item | v0.5 source | Proposed base output | Confirmation status |
+| Base item | v0.5 source | Base output | Decision |
 | --- | --- | --- | --- |
-| Elevation datum | Courtyard local z values and platform heights | One garden-wide datum record with version | Proposal; not fixed |
-| Coarse terrain | Master plan `boundary`, `hills` ellipses, courtyard outlines | Terrain mesh with LOD and labelled height assumptions | Proposal; hill heights assumed |
-| Water body | Master plan `water` polygons and courtyard `water` entries | Water surface mesh at one level | Proposal; level value open |
-| Courtyard ground sampling | Courtyard `local_core`, `platforms` or `floors`, and `ground` | Sampled ground elevation per courtyard | Proposal; sampling tolerance open |
+| Elevation datum | Courtyard local z values and platform heights | Garden-wide datum `z = 0.00 m` at general garden ground (Y17 gate ground) | Decided |
+| Coarse terrain | Master plan `boundary`, `hills` ellipses, courtyard outlines | Terrain mesh with LOD from the hill height table below | Decided |
+| Water body | Master plan `water` polygons and courtyard `water` entries | Water surface at `z = -0.40 m`; pond bed at `z = -1.20 m` with a 2 m shoreline blend | Decided |
+| Courtyard ground sampling | Courtyard `local_core`, `platforms` or `floors`, and `ground` | Terrain sampled at each placement `center`, rounded to 0.05 m, with a 3 m blend band outside `local_core` | Decided |
 
-Proposed base files live under `blender/base/` with a checksum and version record, and the geometry is derived by script from the v0.5 data rather than edited by hand. These paths and formats are proposals and are not implemented in this milestone.
+Base files are generated by script under `blender/base/` and never hand-edited. The first base is `baseVersion: 1`; `blender/base/base.json` records the datum, water level, pond bed, hill height table, sampled courtyard elevations, assumption flags, and SHA-256 checksums of the generated terrain and water files. An approved change adds `blender/base/changes/<baseVersion>.json` with the previous and new version, change class (datum, water, shoreline, terrain, assumption, or tooling), reason, affected courtyards and chunks, before and after values, evidence, and approval; the version increments by one per change. Only the maintainer or code owner approves a base change, through a pull request that contains both the regenerated base and the change record.
 
 ### Elevation and water rules
 
-- A single garden-wide elevation datum and one water-surface level are authoritative before parallel courtyard work starts.
-- Courtyard ground elevation is sampled from the shared base; a courtyard that needs a change records it for the base rather than setting its own value.
+- The garden elevation datum is `z = 0.00 m` at general garden ground, matching the Y17 gate ground and the v0.5 local-origin convention; the single authoritative water-surface level is `z = -0.40 m`.
+- Courtyard ground elevation is sampled from the coarse terrain at the master plan placement `center` (each of `JY` and `TB` uses its own center), rounded to the nearest 0.05 m; local courtyard geometry is offset to that elevation and terrain blends to it over a 3 m band outside `local_core`.
 - Courtyard local coordinates plus the scene offset give garden coordinates, and runtime scene coordinates are `(x, z, -y)` in metres, with eye height 1.6 m and character radius 0.3 m.
 - Only `local_core` is assembled from courtyard data; outside it, ground and water come from the whole-garden terrain, as recorded in the v0.5 finalization record.
-- Changes to the elevation datum, water surface, or shoreline go through a write-back record with the reason, affected courtyards, before and after values, evidence, and approval.
-- The `hills` data are ellipse approximations and must be marked as assumptions when turned into coarse terrain.
+- Under these decisions the lowland courtyards sample `0.00 m`, while `TB` at (106, 378) samples about `+3.15 m` from the main hill, placing Tubi Villa above the lowlands.
+- Changes to the elevation datum, water surface, or shoreline follow the base change record and versioning rule above; a courtyard never sets its own value.
+- Water polygons set the surface at `z = -0.40 m`, the pond bed at `z = -1.20 m`, and a 2 m shoreline blend; bridges, docks, and waterfront pieces reference the single water level.
+- The `hills` data are ellipse approximations; the base uses the decided heights and falloff below and labels them as assumptions in the manifest.
 
 ### Elevation assumptions
 
-| Assumption | Current v0.5 evidence | Proposed handling |
+| Assumption | Current v0.5 evidence | Decided handling |
 | --- | --- | --- |
-| No garden-wide elevation field or datum | Master plan is 2D; courtyard platform and floor `z` values range from 0 to 1.2 m as local heights | Freeze one datum and record sampled courtyard ground values |
-| Hills have no height | `hills` entries give only centre, radii, and name | Add labelled assumed heights in the coarse terrain |
-| Water surface level is absent | `water` polygons are 2D outlines | Store one water level in the base and reference it from all water and waterfront pieces |
-| Elevations and sections use old dimensions | Finalization record says they were not redone to v0.5 dimensions | Re-derive the coarse base from v0.5 data and record old-value differences as open items |
-| Water system is schematic | Finalization record lists an unconnected Y1 channel and Y11 and Y13 waterside faces not facing the water | Keep the gaps in the base open items until corrected or a trade-off is recorded |
-| White-model walkthrough is pending | Finalization record asks for a white-model walkthrough | Treat walkthrough results as gate evidence for the pilot and terrain stages |
+| No garden-wide elevation field or datum | Master plan is 2D; courtyard platform and floor `z` values range from 0 to 1.2 m as local heights | Set the datum at `z = 0.00 m` at general garden ground, sample each courtyard at its placement `center`, and record the rounded values in the base manifest |
+| Hills have no height | `hills` entries give only centre, radii, and name | Use main hill 15 m, north-east hills 10 m, western group 8 m, hill foot 3 m, diagonal ridge 4 m, and hillside 4 m; height is `H × (1 - d^2)^2` where `d` is the normalized radius inside the ellipse, taking the maximum where ellipses overlap; label the heights as assumptions in the manifest |
+| Water surface level is absent | `water` polygons are 2D outlines | Set the surface at `z = -0.40 m` and the pond bed at `z = -1.20 m` with a 2 m shoreline blend; reference this single level from all water and waterfront pieces |
+| Elevations and sections use old dimensions | Finalization record says they were not redone to v0.5 dimensions | Re-derive the coarse base from v0.5 data only; do not import old elevations, and record differences as base manifest notes until corrected |
+| Water system is schematic | Finalization record lists an unconnected Y1 channel and Y11 and Y13 waterside faces not facing the water | Record the gaps in the base manifest and correct them in the terrain or courtyard stages with a base change record when they affect datum, water level, or shoreline |
+| White-model walkthrough is pending | Finalization record asks for a white-model walkthrough | Run the Y2 white-model walkthrough at the pilot gate and record pass or fail as gate evidence |
 
 ## Blockout batch
 
-Blockout is produced by script in one batch for all 18 courtyards and the garden before any courtyard reaches white-model stage. The batch takes the v0.5 master plan data, the courtyard data files, and the shared base as input and writes inspectable `.blend` files, low-poly glb files, and a consistency report. Hand-blocking per courtyard and skipping blockout are rejected because they are slow, non-repeatable against data, or bake unconfirmed assumptions such as roof shapes into later stages.
+Blockout is produced by script in one batch for all 18 courtyards and the garden before any courtyard reaches white-model stage. The batch takes the v0.5 master plan data, the courtyard data files, and the shared base as input and writes inspectable `.blend` files, low-poly glb files, and a consistency report. Hand-blocking per courtyard and skipping blockout are rejected because they are slow, non-repeatable against data, or bake assumptions such as roof shapes into later stages.
 
 ### Generation rules
 
@@ -74,7 +76,7 @@ Blockout is produced by script in one batch for all 18 courtyards and the garden
 
 ### Outputs and consistency report
 
-Proposed naming uses lowercase scene slugs: editable sources at `blender/blockout/<scene-slug>/<scene-slug>-blockout.blend`, low-poly exports at `public/models/blockout/<scene-slug>-blockout.glb`, and a checked-in consistency report per scene plus one summary. Exact paths remain proposals to be confirmed with the first batch.
+Naming uses lowercase scene slugs and keeps pre-gate blockout files out of the runtime: editable sources and low-poly exports live at `blender/blockout/<scene-slug>/<scene-slug>-blockout.blend` and `blender/blockout/<scene-slug>/<scene-slug>-blockout.glb`, the per-scene report is `blender/blockout/<scene-slug>/<scene-slug>-consistency-report.json`, and the summary is `blender/blockout/consistency-summary.json`.
 
 The consistency report asserts at least:
 
@@ -82,9 +84,9 @@ The consistency report asserts at least:
 - Column, wall, and platform counts and positions equal the courtyard data within stated tolerance, and the courtyard bounding box stays inside `local_core`.
 - Garden extents match the master plan boundary and the 420×455 m frame.
 - Every roof volume and hill surface is marked as an assumption, and no detail geometry or texture is present.
-- The regenerated report matches the checked-in report byte-for-byte.
+- The regenerated report matches the checked-in report byte-for-byte, and the batch records the base version and source data revision it used.
 
-Low-poly blockout meshes are also LOD1 or distant-proxy candidates. Where a blockout mesh corresponds to a catalog type, registering it as a `lod1` or `lod2` candidate follows the shared-type rules below after the gate passes; courtyard shell exports are scene-level artifacts and are not catalog type `models[]` entries.
+Low-poly blockout meshes are LOD1 or distant-proxy candidates only; they do not enter the runtime directly. Pre-gate exports stay under `blender/blockout/`. A type-derived blockout mesh is promoted to `public/models/<asset>/<asset>-lod1.glb` or `-lod2.glb` only after its gate passes and a `models[]` entry with checksum is registered under the shared-type rules. Courtyard shell blockout exports are scene-level reference artifacts, not catalog type `models[]` entries, and stay out of `public/models/` unless a later scene-level manifest and gate admit them.
 
 ## Y2 Yihong Courtyard pilot
 
@@ -96,17 +98,17 @@ After the garden blockout batch, Y2 Yihong Courtyard runs the whole loop from wh
 | --- | --- | --- |
 | Blockout | Y2 volume `.blend`, low-poly glb, consistency report | Scene offset, extent, and data check for the pilot |
 | White model | LOD0 mesh: columns, walls, openings, terraces, roof volumes | Opening alignment with the 25 `openings` entries, roof assumptions, and export convention |
-| Textures | Placeholder material only; hold point | Art-direction prerequisite and material handoff |
+| Textures | Placeholder materials from `?preview=shader` only; hold point | Art-direction prerequisite and material handoff |
 | Placement | Placement result written back to `data/assets/placements/Y2.json` | Seed import, round trip back to JSON, and window fit |
 | Terrain interface | Y2 base contact check and seam report | Datum and water-level continuity with the shared base |
 | Set dressing | Scatter instances written back to placement lists | Instance budget and structural geometry separation |
 | Performance validation | Y2 three.js performance report | Triangle, draw call, texture memory, LOD switch, glb size, and frame-rate measurement |
 
-The textures stage pauses at a placeholder-material hold point until the ink-wash 3D art direction is confirmed, as required by the stage table. The pilot validates the shared base and terrain interface before batch terrain work; seam checks run at the Y2 boundary and again in the terrain stage.
+The textures stage starts only after an ink-wash 3D and cel-shaded art-direction decision is recorded in the repository; until then the pipeline uses only the provisional three-tone cel and ink-wash placeholder materials of `?preview=shader`. The pilot's textures step therefore remains a placeholder-material hold point and cannot pass its gate without that decision. The pilot validates the shared base and terrain interface before batch terrain work; seam checks run at the Y2 boundary and again in the terrain stage.
 
 ### Pilot deliverables
 
-The pilot report records, for every step, the exit artifact, the checks performed, pass or fail, the interfaces that needed change, the scripts and naming that proved reusable, and proposed changes to this document and the stage gates. It is attached to the pipeline milestone and does not unilaterally freeze the methodology. The pilot excludes final art direction, final texture art, batch production of the other courtyards, and implementation of the three.js runtime loader; it measures and reports only.
+The pilot report records, for every step, the exit artifact, the checks performed, pass or fail, the interfaces that needed change, the scripts and naming that proved reusable, and changes to this document and the stage gates. It is attached to the pipeline milestone and does not unilaterally freeze the methodology. The pilot excludes final art direction, final texture art, batch production of the other courtyards, and implementation of the three.js runtime loader; it measures and reports only.
 
 ## Shared types, variants, and hero-model branch
 
@@ -122,17 +124,18 @@ The pilot report records, for every step, the exit artifact, the checks performe
 ### Hero-model branch
 
 - Hero models that need manual high detail form a separate branch made by hand on demand; they are not interleaved into the seven-stage mainline.
+- A catalog type is triggered into the hero branch when it is placed in a courtyard and meets at least two of: it has a `text` basis with at least one corpus passage; it is a unique focal object at the garden entrance, on the main route, or at a named courtyard centrepiece; it is viewed at close range during first-person inspection; or its standard model cannot stay within budget at LOD0.
+- The initial hero set is the Y17 entrance screen rock (`asset-rock-010`), the rockery rock type (`asset-rock-008`, placed in Y2, Y14, and TB and supported by two text references), the Y2 Xifu crabapple (`asset-plant-022`), and the Y17 stone lion pair (`asset-utensil-011` and `asset-utensil-012`); additions are selected at each courtyard's white-model gate using the same trigger with a recorded rationale.
 - A hero model is registered as a higher level of the same type asset (for example `lod0` when the standard model is lower) or as a separate catalog type with its own code and `assetId`.
-- Manual steps are recorded in the source `.blend` notes and the pull request provenance together with author, license, and modifications; the model entry keeps the standard fields until a schema extension is agreed.
-- Which models need hero detail and the trigger for the branch remain open; concrete art specifications are out of scope.
+- Manual steps are recorded in the source `.blend` notes and the pull request provenance together with author, license, and modifications; the model entry keeps the standard fields until a schema extension is agreed. No hero model is scheduled in the batch, and concrete art specifications remain outside this pipeline baseline.
 
 ## Runtime chunks and performance validation
 
 ### Authoring and runtime units
 
 - The authoring unit is a courtyard plus the single whole-garden terrain and water body; the garden is never authored in tiles, and only `local_core` of a courtyard is assembled into the garden.
-- Runtime chunks are derived by script from the same master plan and base data, never hand-cut during production: terrain grid cells over the 420×455 m outer frame, and the 19 scene units (18 courtyard data files, with `JY` and `TB` sharing Y12).
-- A proposed starting point is a 64 m terrain grid, giving 7×8 cells, with courtyard units streamed by distance and frustum; distance tiers and switch values build on `lodSwitchDistance`. Cell size, tiers, and numbers are unconfirmed and must be fixed during review and pilot measurement.
+- Runtime chunks are derived by script from the same master plan and base data, never hand-cut during production: 64 m terrain grid cells over the 420×455 m outer frame, giving 7 columns by 8 rows (56 cells, with cells outside `boundary` clipped or skipped), and the 19 scene units (18 courtyard data files, with `JY` and `TB` sharing Y12).
+- Distance tiers are 80 m, 180 m, and 320 m: LOD0 within 80 m, LOD1 from 80 m to 180 m, LOD2 from 180 m to 320 m, and LOD3 beyond 320 m; terrain cells keep LOD3 resident across the whole garden as backdrop, and courtyard units load when their bounds intersect the widened frustum and they are within 500 m and unload beyond 500 m; a type's `lodSwitchDistance` overrides its own LOD0 switch distance.
 - Chunk derivation is deterministic and reruns whenever the shared base changes, so runtime partitions never become a second source of truth.
 
 ### Seam checks
@@ -146,16 +149,16 @@ Seam checks run once in the pilot and once in the terrain stage and are recorded
 
 ### Performance metrics and budgets
 
-Performance validation runs in three.js against the scene in the runtime and reports every metric at target viewpoints on the reference machine at 1920×1080 with hardware WebGL.
+Performance validation runs in three.js against the runtime scene at 1920×1080 with hardware WebGL on the reference machine used for the Stage 1 acceptance report (Intel Core i5-12490F, NVIDIA GeForce RTX 3060). The following budgets are fixed for the pipeline; changing a budget requires a recorded review decision with its reason.
 
-| Metric | Measurement | Proposed budget status |
+| Metric | Measurement | Budget |
 | --- | --- | --- |
-| Triangles | `renderer.info.render.triangles` per view and per chunk | Per-chunk and per-courtyard caps to be fixed from the pilot baseline; proposal, unconfirmed |
-| Draw calls | `renderer.info.render.calls` per view and per chunk | Cap per view to be fixed from the pilot baseline; proposal, unconfirmed |
-| Texture memory | `renderer.info.memory.textures` and estimated bytes | Cap per courtyard and per chunk to be fixed after textures start; proposal, unconfirmed |
-| LOD switching | `lodSwitchDistance` behavior, visible popping, and transition cost | No visible popping; switch distances to be set per type in the pilot; proposal, unconfirmed |
-| glb size | Exported file size and `sha256` per registered model | Per-model cap to be fixed from the pilot export; proposal, unconfirmed |
-| Frame rate | Sustained frame rate at target viewpoints, reported as median and low percentile, without hiding stutter in an average | Align with the Stage 1 quality baseline of 60 FPS target and 30 FPS floor; production values unconfirmed |
+| Triangles | `renderer.info.render.triangles` per view and per chunk | Visible frame ≤ 1,000,000; courtyard LOD0 ≤ 200,000, LOD1 ≤ 50,000, LOD2 ≤ 12,000, LOD3 ≤ 3,000; terrain cell LOD0 ≤ 40,000, LOD1 ≤ 10,000, LOD2 ≤ 2,500, LOD3 ≤ 600 |
+| Draw calls | `renderer.info.render.calls` per view and per chunk | Visible frame ≤ 250; each loaded courtyard unit ≤ 60; each terrain cell ≤ 4 |
+| Texture memory | `renderer.info.memory.textures` and estimated bytes | Visible frame ≤ 384 MiB; each courtyard ≤ 48 MiB; each terrain cell ≤ 8 MiB |
+| LOD switching | `lodSwitchDistance` behavior, visible popping, and transition cost | No visible popping; default switch distances are 80 m, 180 m, and 320 m; a type's `lodSwitchDistance` overrides its LOD0 switch distance |
+| glb size | Exported file size and `sha256` per registered model | Each registered model ≤ 8 MiB; each courtyard LOD0 export set ≤ 40 MiB |
+| Frame rate | Sustained frame rate at target viewpoints, reported as average and low percentile, without hiding stutter in an average | 60 FPS average target and 30 FPS floor (p95 frame time ≤ 33.33 ms) with no sustained stutter |
 
 When a metric exceeds budget, the report names the metric, the value, the responsible stage, and the proposed fix; work returns to that stage rather than lowering quality globally.
 
@@ -172,7 +175,7 @@ When a metric exceeds budget, the report names the metric, the value, the respon
 - Only gate-passing glbs are exported under `public/models/` with stage-independent names and are registered in `models[]` of the type catalog with `lod`, `path`, `triangles`, `sha256`, `source`, and Blender version.
 - Blender sources live under `blender/`; unpassed intermediate stages are not published to the runtime.
 - Placement adjustments made in Blender are written back to the placement JSON, and the next round starts from that JSON.
-- Blockout exports remain available as LOD1 or distant-proxy candidates and are kept even after later stages pass.
+- Blockout exports remain available under `blender/blockout/` as LOD1 or distant-proxy candidates and are kept even after later stages pass.
 - Every export, write-back, seam check, and performance report cites the base version and the source data revision it used.
 
 ## Milestone acceptance baseline
@@ -186,13 +189,17 @@ This milestone covers planning issues and documentation only. It starts no produ
 | Y2 pilot | #69 | Y2 Yihong Courtyard pilot | Ordered steps, checkpoints, deliverables, and limits recorded |
 | Shared types and hero models | #70 | Shared types, variants, and hero-model branch | Single-writer, variant, code, naming, and hero branch rules recorded |
 | Runtime chunks and performance | #71 | Runtime chunks and performance validation | Partition, seam check, metrics, budgets, and fallback rules recorded |
-| Milestone umbrella | #66 | All sections | Acceptance baseline and open questions recorded |
+| Milestone umbrella | #66 | All sections | Acceptance baseline and resolved decisions recorded |
 
-## Open questions
+## Resolved planning decisions
 
-- Who approves changes to the shared elevation and water datum, and how are their records stored and versioned?
-- What assumed water-surface level, hill heights, and datum should freeze the first shared base?
-- When do textures start relative to confirmation of the ink-wash 3D art direction?
-- What chunk size, distance tiers, and numeric performance budgets apply, and which values the pilot fixes?
-- Which models need hero detail, and what triggers the separate branch?
-- Whether blockout low-poly glbs enter the runtime as LOD1 directly or stay reference-only until a type asset is registered?
+The six open questions raised by the milestone are settled as follows and are reflected in the sections above.
+
+| Question | Planning decision |
+| --- | --- |
+| Base change approval and versioning | The maintainer or code owner approves a pull request containing the regenerated base and `blender/base/changes/<baseVersion>.json`; `baseVersion` starts at 1 and increments by one per change; every export and report cites it |
+| First base datum, water, and hill values | Datum `z = 0.00 m` at general garden ground; water surface `z = -0.40 m`; pond bed `z = -1.20 m`; hill heights 15, 10, 8, 3, 4, and 4 m with `(1 - d^2)^2` falloff and maximum overlap; courtyard ground sampled at placement center and rounded to 0.05 m |
+| Textures relative to art direction | Textures start only after an ink-wash 3D and cel-shaded art-direction decision is recorded; before that only `?preview=shader` placeholder materials are used |
+| Chunk size, distance tiers, performance budgets | 64 m terrain grid (7×8 cells); tiers 80/180/320 m; courtyard load and cull radius 500 m; budgets in the table above: 1,000,000 visible triangles, 250 draw calls, 384 MiB texture memory, 8 MiB per model, 60 FPS target and 30 FPS floor |
+| Hero models and trigger | Trigger requires a placed type meeting at least two criteria (text basis, unique focal object, close-range inspection, or budget pressure); initial set is `asset-rock-010`, `asset-rock-008`, `asset-plant-022`, `asset-utensil-011`, and `asset-utensil-012`; additions occur at white-model gates |
+| Blockout glbs entering runtime | Not directly: pre-gate blockout glbs stay under `blender/blockout/`; type-derived proxies enter `public/models/` only after their gate and `models[]` registration; courtyard shell blockout exports are not catalog type `models[]` entries |

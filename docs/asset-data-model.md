@@ -86,6 +86,7 @@ npm run check:assets
 
 ## Open questions
 
+Model entry fields and LOD switch distances are settled by the [asset production pipeline planning baseline](asset-production-pipeline.md).
+
 - Whether placement lists later split by individual building or room when a courtyard grows large, and how `locationId` maps to narrative location records.
-- Whether model entries and LOD switch distances are finalized in the production pipeline milestone.
 - Whether further collation passes need newer editions or commentary variants beyond the pinned corpus.
