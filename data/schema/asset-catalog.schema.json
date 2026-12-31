@@ -27,7 +27,7 @@
     },
     "BusinessCode": {
       "type": "string",
-      "pattern": "^(?:\u7a97|\u95e8|\u5bb6\u5177|\u706f\u5177|\u533e\u8054|\u690d\u7269|\u5c71\u77f3|\u6784\u4ef6|\u5668\u7269|\u56ed\u5703)[0-9]{2}-[0-9]{2}-[0-9]{2}[a-z]$"
+      "pattern": "^(?:窗|门|家具|灯具|匾联|植物|山石|构件|器物|园圃)[0-9]{2}-[0-9]{2}-[0-9]{2}[a-z]$"
     },
     "Status": {
       "enum": [
@@ -75,10 +75,41 @@
         }
       }
     },
+    "EvidenceSourceRef": {
+      "type": "object",
+      "description": "An evidence pointer into the imported corpus. Unlike the optional narrative SourceRef fields, evidence pointers must give a one-based paragraphStart and a short quote that appears in the cited paragraph range.",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "chapterId",
+        "paragraphStart",
+        "quote"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/SourceId"
+        },
+        "chapterId": {
+          "$ref": "#/$defs/ChapterId"
+        },
+        "paragraphStart": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paragraphEnd": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "SourceRefList": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/SourceRef"
+        "$ref": "#/$defs/EvidenceSourceRef"
       },
       "minItems": 1
     },

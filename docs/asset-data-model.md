@@ -33,11 +33,11 @@ The type and placement layers are separate files so one type can be reused acros
 
 Every catalog type and every placement carries an evidence block with one `kind` value:
 
-- `text` requires at least one `sourceRefs` entry pointing into the imported corpus with chapter, paragraph range, and a short quote. The quote is verified against the cited paragraph range.
-- `inferred` requires a non-empty `reasoning` string and may carry `sourceRefs` for the related passage.
-- `fill` requires a non-empty `reference` and `reason` and must not carry `sourceRefs`; see the [asset fill rules](asset-fill-rules.md).
+- `text` requires at least one `sourceRefs` entry pointing into the imported corpus with chapter, paragraph range, and a short quote. Every evidence pointer requires `paragraphStart` and `quote`; `paragraphEnd` is optional and validated when present, and the quote is verified against the cited paragraph range.
+- `inferred` requires a non-empty `reasoning` string and may carry `sourceRefs` for the related passage; any included references follow the same required `paragraphStart` and `quote` rule.
+- `fill` requires a non-empty `reference` and `reason` and must not carry `sourceRefs`; `reference` is either a workspace-relative repository path with an optional `#/json/pointer` or a bracketed bibliographic citation such as `《長物志》`, and paths and JSON pointers must resolve. See the [asset fill rules](asset-fill-rules.md).
 
-No record may omit its evidence, and a fact without a source must not be recorded as `text`. Source references reuse the `SourceRef` shape already defined in the narrative catalog: `sourceId`, `chapterId`, optional one-based `paragraphStart` and `paragraphEnd`, and optional `quote`.
+No record may omit its evidence, and a fact without a source must not be recorded as `text`. Source references reuse the narrative catalog `SourceRef` fields (`sourceId`, `chapterId`, one-based `paragraphStart` and optional `paragraphEnd`, and `quote`), while evidence pointers tighten the contract so `paragraphStart` and `quote` are required and checked against the corpus.
 
 ## Models and LOD
 
@@ -48,7 +48,7 @@ No record may omit its evidence, and a fact without a source must not be recorde
 ## Coordinates and assembly
 
 - Units are metres; courtyard-local axes are x east, y north, z up, and the runtime converts to (x, z, -y).
-- Every placement file states its `frame` as `courtyard-local` or `garden`; the seeds use `courtyard-local`, and courtyard-local coordinates plus the scene offset give garden coordinates.
+- Every placement file states its `frame` as `courtyard-local`; only `courtyard-local` is accepted until a garden-frame boundary rule is implemented. Courtyard-local coordinates plus the scene offset give garden coordinates.
 - Windows and doors are mapped through an opening fit rule keyed by opening name and size against the courtyard `openings` array, so opening positions have a single source in the courtyard data.
 - Seeded placements contain objects inside the scene's `local_core`; entries outside `local_core` are skipped and listed in the coverage report.
 - The status vocabulary is `proposed`, `blockout`, `in_review`, `production`, `retired`, reused from the narrative catalog.
@@ -63,7 +63,7 @@ npm run check
 npm run check:assets
 ```
 
-`scripts/asset-data.mjs` provides the dependency-free schema subset validator and cross-record checks; `scripts/check-asset-data.mjs` is the CLI used by `npm run check`. Failure cases cover a dangling `assetId`, `text` evidence without `sourceRefs`, coordinates outside `local_core`, duplicate IDs, a missing `frame`, `fill` evidence without `reference` or `reason`, quotes not found in the cited paragraph, registry corruption, and missing opening fit rules.
+`scripts/asset-data.mjs` provides the dependency-free schema subset validator and cross-record checks; `scripts/check-asset-data.mjs` is the CLI used by `npm run check`. Catalog type evidence is checked against the corpus with the same rules as placement evidence. Failure cases cover a dangling `assetId`, `text` evidence without `sourceRefs`, `text` evidence without `quote` or `paragraphStart`, invalid catalog evidence, coordinates outside `local_core`, duplicate IDs, a missing `frame`, an unsupported `garden` frame, a placement file for an unknown scene, `fill` evidence without `reference` or `reason`, dangling fill paths or JSON pointers, duplicate or missing registry keys, quotes not found in the cited paragraph, and missing opening fit rules.
 
 ## Generation workflow
 
@@ -76,7 +76,7 @@ npm run assets:placements
 npm run check:assets
 ```
 
-`scripts/extract-asset-evidence.mjs` searches the 120-chapter corpus by courtyard aliases, section hints, and item keywords, merges repeated mentions of one item into one candidate with several `SourceRef` entries, and records doubtful hits in the report without marking them as `text`. `scripts/build-asset-catalog.mjs` merges textual candidates with the v0.5 courtyard data into catalog types and allocates codes through the registry. `scripts/seed-asset-placements.mjs` converts furniture, trees, rocks, planted areas, and bamboo points from the courtyard data into placement seeds and reports opening fit coverage.
+`scripts/extract-asset-evidence.mjs` searches the 120-chapter corpus by courtyard aliases, section hints, and item keywords after normalizing traditional and variant characters for matching. Repeated mentions of one item and one evidence kind merge into one candidate with all matching `SourceRef` entries; a mention is recorded as `text` only when its paragraph names the courtyard directly, or when a section hint and the courtyard alias together resolve it. The same item may therefore have separate `text` and `inferred` candidates, paragraphs naming multiple courtyards without a resolving section hint are listed in the report `ambiguous` array, and doubtful hits are recorded without marking them as `text`. `scripts/build-asset-catalog.mjs` merges textual candidates with the v0.5 courtyard data into catalog types and allocates codes through the registry; it takes only `text` references for a type's `text` basis. `scripts/seed-asset-placements.mjs` converts furniture, trees, rocks, planted areas, and bamboo points from the courtyard data into placement seeds and reports opening fit coverage.
 
 ## Resolved design questions
 

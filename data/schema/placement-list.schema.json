@@ -19,10 +19,8 @@
       "$ref": "#/$defs/SceneId"
     },
     "frame": {
-      "enum": [
-        "courtyard-local",
-        "garden"
-      ]
+      "description": "Only courtyard-local frames are accepted until a garden-frame boundary rule is implemented.",
+      "const": "courtyard-local"
     },
     "placements": {
       "type": "array",
@@ -46,7 +44,6 @@
         "Y9",
         "Y10",
         "Y11",
-        "Y12",
         "Y13",
         "Y14",
         "Y15",
@@ -115,10 +112,41 @@
         }
       }
     },
+    "EvidenceSourceRef": {
+      "type": "object",
+      "description": "An evidence pointer into the imported corpus. Unlike the optional narrative SourceRef fields, evidence pointers must give a one-based paragraphStart and a short quote that appears in the cited paragraph range.",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "chapterId",
+        "paragraphStart",
+        "quote"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/SourceId"
+        },
+        "chapterId": {
+          "$ref": "#/$defs/ChapterId"
+        },
+        "paragraphStart": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paragraphEnd": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "SourceRefList": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/SourceRef"
+        "$ref": "#/$defs/EvidenceSourceRef"
       },
       "minItems": 1
     },

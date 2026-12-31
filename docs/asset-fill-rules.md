@@ -33,12 +33,12 @@ A catalog type record carries the same `basis` block in place of a placement pos
 ## Validation rules
 
 - `kind` must be `fill`; a fill record must never claim `kind` as `text`.
-- `reference` must be a non-empty string naming the reference consulted, such as a v0.5 courtyard data entry, a planning document, or a period source.
+- `reference` must be a non-empty string in one of two forms: a workspace-relative repository path such as `docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/0`, where the file and optional JSON pointer must resolve, or a bracketed bibliographic citation such as `《長物志》`; paths may not leave the repository and JSON pointers are accepted only after `.json` paths.
 - `reason` must be a non-empty string explaining why the item is added at that place.
 - `sourceRefs` must not be attached to fill evidence; textual quotes belong to `text` or `inferred` evidence.
 - The placement carries its position and status; catalog types carry nominal size and status.
 - The status vocabulary is `proposed`, `blockout`, `in_review`, `production`, `retired`; fill items start as `proposed` and pass review before production.
-- `npm run check:assets` rejects incomplete fill evidence, missing extraction outputs, and dangling references.
+- `npm run check:assets` rejects incomplete fill evidence, malformed citations, missing extraction outputs, missing reference files, and JSON pointers that do not resolve.
 
 ## Candidate references
 

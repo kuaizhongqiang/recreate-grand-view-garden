@@ -33,11 +33,11 @@
 
 每条资产类型与每条摆放都带一个依据块，`kind` 取以下一种值：
 
-- `text` 至少需要一条指向已导入语料的 `sourceRefs`，包含回目、段落范围与短引文；引文会对照所引段落范围校验。
-- `inferred` 需要非空的 `reasoning` 字符串，并可携带相关段落的 `sourceRefs`。
-- `fill` 需要非空的 `reference` 与 `reason`，且不得携带 `sourceRefs`；见[资产填充规则](asset-fill-rules.zh.md)。
+- `text` 至少需要一条指向已导入语料的 `sourceRefs`，包含回目、段落范围与短引文。每条依据指针必须提供 `paragraphStart` 与 `quote`；`paragraphEnd` 可选，存在时会校验，且引文会对照所引段落范围校验。
+- `inferred` 需要非空的 `reasoning` 字符串，并可携带相关段落的 `sourceRefs`；携带的引用同样必须提供 `paragraphStart` 与 `quote`。
+- `fill` 需要非空的 `reference` 与 `reason`，且不得携带 `sourceRefs`；`reference` 是工作区相对路径（可带 `#/json/pointer`）或 `《長物志》` 这样的书名号文献引用，路径与 JSON 指针必须可解析。见[资产填充规则](asset-fill-rules.zh.md)。
 
-任何记录不得省略依据，没有出处的信息不得记为 `text`。来源引用复用叙事目录中已定义的 `SourceRef` 结构：`sourceId`、`chapterId`、可选的从 1 开始的 `paragraphStart` 与 `paragraphEnd`，以及可选的 `quote`。
+任何记录不得省略依据，没有出处的信息不得记为 `text`。来源引用复用叙事目录 `SourceRef` 的字段（`sourceId`、`chapterId`、从 1 开始的 `paragraphStart` 与可选 `paragraphEnd`、`quote`），但依据指针收紧了约束，要求必须提供 `paragraphStart` 与 `quote` 并对照语料校验。
 
 ## 模型与 LOD
 
@@ -48,7 +48,7 @@
 ## 坐标与装配
 
 - 单位为米；院落局部坐标 x 向东、y 向北、z 向上，运行时转换为 (x, z, -y)。
-- 每份摆放清单声明 `frame` 为 `courtyard-local` 或 `garden`；种子使用 `courtyard-local`，院落局部坐标加场景偏移得到全园坐标。
+- 每份摆放清单声明 `frame` 为 `courtyard-local`；在实现全园坐标边界规则之前只接受 `courtyard-local`。院落局部坐标加场景偏移得到全园坐标。
 - 门窗通过按开口名称与尺寸索引的适配规则匹配院落 `openings` 数组，使开口位置只在院落数据中保存一份。
 - 种子摆放只包含场景 `local_core` 范围内的对象；范围外的条目被跳过并列入覆盖率报告。
 - 状态词表沿用叙事目录的 `proposed`、`blockout`、`in_review`、`production`、`retired`。
@@ -63,7 +63,7 @@ npm run check
 npm run check:assets
 ```
 
-`scripts/asset-data.mjs` 提供无依赖的 Schema 子集校验器与跨记录检查；`scripts/check-asset-data.mjs` 是 `npm run check` 使用的命令行入口。失败路径覆盖断链 `assetId`、缺少 `sourceRefs` 的 `text` 依据、坐标越出 `local_core`、ID 重复、缺失 `frame`、缺少 `reference` 或 `reason` 的 `fill` 依据、引文在所指段落中找不到、编号表损坏，以及缺少开口适配规则。
+`scripts/asset-data.mjs` 提供无依赖的 Schema 子集校验器与跨记录检查；`scripts/check-asset-data.mjs` 是 `npm run check` 使用的命令行入口。资产目录类型的依据会按与摆放依据相同的规则对照语料校验。失败路径覆盖断链 `assetId`、缺少 `sourceRefs` 的 `text` 依据、缺少 `quote` 或 `paragraphStart` 的 `text` 依据、无效的资产目录依据、坐标越出 `local_core`、ID 重复、缺失 `frame`、不支持的 `garden` 坐标系、未知场景的摆放文件、缺少 `reference` 或 `reason` 的 `fill` 依据、断链的 `fill` 路径或 JSON 指针、缺失或重复的编号表 `key`、引文在所指段落中找不到，以及缺少开口适配规则。
 
 ## 生成流程
 
@@ -76,7 +76,7 @@ npm run assets:placements
 npm run check:assets
 ```
 
-`scripts/extract-asset-evidence.mjs` 按院落别名、章节段落提示与物品关键词检索 120 回语料，把同一物品的多次出现归并为一条带多条 `SourceRef` 的候选，并在报告中记录存疑命中而不把它们记为 `text`。`scripts/build-asset-catalog.mjs` 把原著候选与 v0.5 院落数据合并为资产目录类型，并通过编号表分配编号。`scripts/seed-asset-placements.mjs` 把院落数据中的家具、树木、山石、种植区与竹子点位转换为摆放种子，并报告开口适配覆盖率。
+`scripts/extract-asset-evidence.mjs` 对简繁与异体字归一化后，按院落别名、章节段落提示与物品关键词检索 120 回语料。同一物品同一证据类别的多次出现归并为一条带全部匹配 `SourceRef` 的候选；只有当命中段落直接点名院落，或段落提示与院落别名共同确定归属时才记为 `text`。因此同一物品可以分别有 `text` 与 `inferred` 候选；含多个院落别名且没有段落提示定归属的段落会列入报告 `ambiguous` 数组；存疑命中只记入报告而不记为 `text`。`scripts/build-asset-catalog.mjs` 把原著候选与 v0.5 院落数据合并为资产目录类型，并通过编号表分配编号；类型的 `text` 依据只采用直接 `text` 引用。`scripts/seed-asset-placements.mjs` 把院落数据中的家具、树木、山石、种植区与竹子点位转换为摆放种子，并报告开口适配覆盖率。
 
 ## 已解决的设计问题
 

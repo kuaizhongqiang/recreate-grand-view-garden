@@ -17,13 +17,14 @@ import {
   validateCollation,
   validateDataset,
   validateEvidence,
+  validateFillReference,
   validateFitCoverage,
   validatePlacementFile,
   validateRegistry,
   validateSchema,
 } from '../asset-data.mjs';
 import { buildCatalog } from '../build-asset-catalog.mjs';
-import { extractCollation } from '../extract-asset-evidence.mjs';
+import { COURTYARD_RULES, extractCollation, normalizeText } from '../extract-asset-evidence.mjs';
 import { buildPlacements } from '../seed-asset-placements.mjs';
 
 const ROOT = REPOSITORY_ROOT;
@@ -46,6 +47,8 @@ test('asset catalog and placement schemas reuse the narrative SourceRef shape an
     assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
     assert.deepEqual(schema.$defs.SourceRef.required, ['sourceId', 'chapterId']);
     assert.deepEqual(Object.keys(schema.$defs.SourceRef.properties), Object.keys(narrative.$defs.SourceRef.properties));
+    assert.deepEqual(schema.$defs.EvidenceSourceRef.required, ['sourceId', 'chapterId', 'paragraphStart', 'quote']);
+    assert.deepEqual(schema.$defs.SourceRefList.items.$ref, '#/$defs/EvidenceSourceRef');
     assert.deepEqual(schema.$defs.Evidence.oneOf.length, 3);
     assert.deepEqual(schema.$defs.Status.enum, ['proposed', 'blockout', 'in_review', 'production', 'retired']);
   }
@@ -54,11 +57,13 @@ test('asset catalog and placement schemas reuse the narrative SourceRef shape an
     'id', 'assetId', 'locationId', 'position', 'rotationY', 'basis', 'status',
   ]);
   assert.deepEqual(schemas.catalog.$defs.AssetType.properties.code.$ref, '#/$defs/BusinessCode');
+  assert.equal(schemas.placement.properties.frame.const, 'courtyard-local');
+  assert.equal(schemas.placement.$defs.SceneId.enum.includes('Y12'), false);
 });
 
 test('checked-in asset data passes schema, cross-reference, evidence, coordinate, and fit validation', () => {
   assert.deepEqual(validateDataset(ROOT), []);
-  assert.deepEqual(validateCatalog(catalog, { schemas, registry }), []);
+  assert.deepEqual(validateCatalog(catalog, { schemas, registry, corpus, root: ROOT }), []);
   assert.deepEqual(validateRegistry(registry, { catalog }), []);
   assert.deepEqual(validateFitCoverage({ root: ROOT, catalog }), []);
 });
@@ -124,23 +129,27 @@ test('code registry covers every catalog type with unique grammar-valid codes', 
 
 test('text evidence resolves to quoted source paragraphs and collation report matches candidates', () => {
   const expected = [
-    ['Y1', '翠竹', 'chapter-040', 4],
-    ['Y2', '西府海棠', 'chapter-017', 26],
-    ['Y3', '異草', 'chapter-017', 18],
-    ['Y4', '杏花', 'chapter-017', 11],
-    ['Y8', '紅梅', 'chapter-050', 93],
-    ['Y10', '桂花', 'chapter-038', 1],
+    ['Y1', '翠竹', 'text', 'chapter-040', 4],
+    ['Y2', '西府海棠', 'text', 'chapter-017', 26],
+    ['Y3', '異草', 'inferred', 'chapter-017', 18],
+    ['Y4', '杏花', 'text', 'chapter-017', 13],
+    ['Y4', '杏花', 'inferred', 'chapter-017', 11],
+    ['Y8', '紅梅', 'text', 'chapter-050', 93],
+    ['Y10', '桂花', 'text', 'chapter-038', 1],
+    ['TB', '桂花', 'text', 'chapter-075', 8],
   ];
-  for (const [courtyard, name, chapterId, paragraph] of expected) {
-    const entry = candidates.entries.find((item) => item.courtyard === courtyard && item.name === name);
-    assert.ok(entry, `${courtyard} ${name}`);
+  for (const [courtyard, name, kind, chapterId, paragraph] of expected) {
+    const entry = candidates.entries.find(
+      (item) => item.courtyard === courtyard && item.name === name && item.kind === kind,
+    );
+    assert.ok(entry, `${courtyard} ${name} ${kind}`);
     const ref = entry.sourceRefs.find((item) => item.chapterId === chapterId && item.paragraphStart === paragraph);
-    assert.ok(ref, `${courtyard} ${name} resolves to ${chapterId}:${paragraph}`);
+    assert.ok(ref, `${courtyard} ${name} ${kind} resolves to ${chapterId}:${paragraph}`);
     const chapter = corpus.chapters.get(chapterId);
     assert.ok(chapter.paragraphs[paragraph - 1].includes(ref.quote), `${courtyard} ${name} quote is in the paragraph`);
   }
-  const coral = candidates.entries.filter((entry) => entry.sourceRefs.length > 1);
-  assert.ok(coral.length > 0);
+  const multiRef = candidates.entries.filter((entry) => entry.sourceRefs.length > 1);
+  assert.ok(multiRef.length > 0);
   assert.equal(collationReport.summary.entries, candidates.entries.length);
   assert.equal(collationReport.summary.textEntries, candidates.entries.filter((entry) => entry.kind === 'text').length);
   assert.equal(collationReport.summary.inferredEntries, candidates.entries.filter((entry) => entry.kind === 'inferred').length);
@@ -148,6 +157,67 @@ test('text evidence resolves to quoted source paragraphs and collation report ma
   assert.equal(
     collationReport.doubtful.every((entry) => entry.reason.length > 0 && entry.sample.length > 0),
     true,
+  );
+});
+
+test('collation keeps text and inferred evidence separate and only direct alias mentions are text', () => {
+  const ruleByName = new Map(COURTYARD_RULES.map((rule) => [rule.sceneId, rule]));
+  for (const entry of candidates.entries.filter((item) => item.kind === 'text')) {
+    const rule = ruleByName.get(entry.courtyard);
+    assert.ok(rule, entry.courtyard);
+    const aliases = rule.aliases.map((alias) => normalizeText(alias));
+    for (const ref of entry.sourceRefs) {
+      const paragraph = normalizeText(corpus.chapters.get(ref.chapterId).paragraphs[ref.paragraphStart - 1]);
+      assert.ok(
+        aliases.some((alias) => paragraph.includes(alias)),
+        `${entry.courtyard} ${entry.name} text ref ${ref.chapterId}:${ref.paragraphStart} mentions an alias`,
+      );
+    }
+  }
+  for (const entry of candidates.entries) {
+    for (const ref of entry.sourceRefs) {
+      assert.ok(Number.isInteger(ref.paragraphStart) && ref.paragraphStart >= 1, entry.id);
+      assert.ok(typeof ref.quote === 'string' && ref.quote.length > 0, entry.id);
+    }
+  }
+
+  const refsOf = (courtyard, name, kind) =>
+    candidates.entries
+      .filter((item) => item.courtyard === courtyard && item.name === name && item.kind === kind)
+      .flatMap((item) => item.sourceRefs.map((ref) => `${ref.chapterId}#${ref.paragraphStart}`));
+  assert.deepEqual(refsOf('Y1', '翠竹', 'text'), ['chapter-040#4', 'chapter-040#5']);
+  assert.deepEqual(refsOf('Y1', '翠竹', 'inferred'), ['chapter-017#7']);
+  assert.deepEqual(refsOf('Y4', '杏花', 'text'), ['chapter-017#13']);
+  assert.deepEqual(refsOf('Y4', '杏花', 'inferred'), ['chapter-017#11', 'chapter-017#12']);
+  assert.deepEqual(refsOf('Y15', '柳', 'text'), ['chapter-058#8']);
+  assert.deepEqual(refsOf('Y15', '柳', 'inferred'), ['chapter-017#6']);
+  assert.deepEqual(refsOf('Y2', '薔薇', 'text'), ['chapter-031#7']);
+  assert.deepEqual(refsOf('Y2', '薔薇', 'inferred'), ['chapter-017#27']);
+  assert.deepEqual(refsOf('Y16', '柳', 'text'), []);
+  assert.deepEqual(refsOf('Y16', '柳', 'inferred'), []);
+
+  const textFrom = (courtyard, name) =>
+    candidates.entries.find((item) => item.courtyard === courtyard && item.name === name && item.kind === 'text');
+  assert.ok(textFrom('Y2', '西府海棠')?.sourceRefs.some((ref) => ref.chapterId === 'chapter-017' && ref.paragraphStart === 26));
+  assert.ok(textFrom('Y2', '碧桃')?.sourceRefs.some((ref) => ref.chapterId === 'chapter-017' && ref.paragraphStart === 26));
+  assert.ok(textFrom('Y11', '槿籬')?.sourceRefs.some((ref) => ref.chapterId === 'chapter-049' && ref.paragraphStart === 19));
+  assert.ok(textFrom('Y11', '竹牖')?.sourceRefs.some((ref) => ref.chapterId === 'chapter-049' && ref.paragraphStart === 19));
+
+  assert.equal(collationReport.courtyards.JY.entries, 0);
+  assert.ok(
+    collationReport.ambiguous.some(
+      (item) => item.courtyard === 'JY' && item.name === '桂花' && item.chapterId === 'chapter-075' && item.paragraph === 8,
+    ),
+  );
+  for (const rule of COURTYARD_RULES) {
+    assert.ok(collationReport.courtyards[rule.sceneId].aliasHits > 0, `${rule.sceneId} has a corpus alias hit`);
+  }
+  const willow = catalog.types.find((type) => type.name === '柳');
+  assert.ok(willow);
+  assert.equal(willow.basis.kind, 'text');
+  assert.equal(
+    willow.basis.sourceRefs.some((ref) => ref.chapterId === 'chapter-027' && ref.paragraphStart === 4),
+    false,
   );
 });
 
@@ -185,11 +255,18 @@ test('validation rejects duplicate placement IDs and duplicate catalog IDs', () 
   assert.ok(catalogErrors.some((error) => error.includes('duplicates')));
 });
 
-test('validation rejects a placement file without frame', () => {
+test('validation rejects a placement file without frame or with the unsupported garden frame', () => {
   const file = clone(validPlacementFile('Y2'));
   delete file.frame;
   const errors = validatePlacementFile(file, { fileName: 'Y2.json', catalog, bounds: bounds.get('Y2'), corpus, schemas });
   assert.ok(errors.some((error) => error.includes('frame')));
+
+  const gardenFrame = clone(validPlacementFile('Y2'));
+  gardenFrame.frame = 'garden';
+  const gardenErrors = validatePlacementFile(gardenFrame, {
+    fileName: 'Y2.json', catalog, bounds: bounds.get('Y2'), corpus, schemas,
+  });
+  assert.ok(gardenErrors.some((error) => error.includes('frame') && error.includes('courtyard-local')));
 });
 
 test('validation rejects fill evidence without reference or reason and text evidence with missing quote', () => {
@@ -200,7 +277,9 @@ test('validation rejects fill evidence without reference or reason and text evid
   });
   assert.ok(fillErrors.length > 0);
   assert.ok(validateEvidence({ kind: 'fill' }, corpus).some((error) => error.includes('reference')));
-  assert.ok(validateEvidence({ kind: 'fill', reference: 'doc' }, corpus).some((error) => error.includes('reason')));
+  assert.ok(
+    validateEvidence({ kind: 'fill', reference: '《長物志》' }, corpus).some((error) => error.includes('reason')),
+  );
 
   const badQuote = {
     kind: 'text',
@@ -210,6 +289,22 @@ test('validation rejects fill evidence without reference or reason and text evid
   };
   assert.ok(validateEvidence(badQuote, corpus).some((error) => error.includes('quote was not found')));
 
+  const missingQuote = {
+    kind: 'text',
+    sourceRefs: [{ sourceId: 'source-wikisource-hongloumeng', chapterId: 'chapter-017', paragraphStart: 7 }],
+  };
+  assert.ok(validateEvidence(missingQuote, corpus).some((error) => error.includes('quote is required')));
+  const schemaMissingQuote = validateSchema(schemas.placement, {
+    ...clone(validPlacementFile('Y2')),
+    placements: [
+      {
+        ...clone(validPlacementFile('Y2').placements[0]),
+        basis: { kind: 'text', sourceRefs: missingQuote.sourceRefs },
+      },
+    ],
+  });
+  assert.ok(schemaMissingQuote.length > 0);
+
   const outOfRange = {
     kind: 'text',
     sourceRefs: [
@@ -218,16 +313,74 @@ test('validation rejects fill evidence without reference or reason and text evid
   };
   assert.ok(validateEvidence(outOfRange, corpus).some((error) => error.includes('outside chapter')));
 
+  const inferredEndOnly = {
+    kind: 'inferred',
+    reasoning: 'reason',
+    sourceRefs: [
+      { sourceId: 'source-wikisource-hongloumeng', chapterId: 'chapter-017', paragraphEnd: 7, quote: '翠竹' },
+    ],
+  };
+  const inferredErrors = validateEvidence(inferredEndOnly, corpus);
+  assert.ok(inferredErrors.some((error) => error.includes('paragraphStart is required')));
+  assert.ok(inferredErrors.some((error) => error.includes('quote requires paragraphStart')));
+  const inferredOutOfRange = {
+    kind: 'inferred',
+    reasoning: 'reason',
+    sourceRefs: [{ sourceId: 'source-wikisource-hongloumeng', chapterId: 'chapter-017', paragraphEnd: 999 }],
+  };
+  assert.ok(validateEvidence(inferredOutOfRange, corpus).some((error) => error.includes('outside chapter')));
+
   const badKind = validateSchema(schemas.placement, {
     ...clone(validPlacementFile('Y2')),
     placements: [
       {
         ...clone(validPlacementFile('Y2').placements[0]),
-        basis: { kind: 'text', reference: 'doc', reason: 'reason' },
+        basis: { kind: 'text', reference: '《長物志》', reason: 'reason' },
       },
     ],
   });
   assert.ok(badKind.length > 0);
+});
+
+test('validation resolves fill references and rejects dangling paths, pointers, and malformed citations', () => {
+  const file = clone(validPlacementFile('Y2'));
+  assert.ok(file.placements[0].basis.kind === 'fill');
+  assert.deepEqual(validateFillReference(file.placements[0].basis.reference, ROOT), []);
+  assert.deepEqual(validateFillReference('《長物志》', ROOT), []);
+
+  const missingFile = clone(file);
+  missingFile.placements[0].basis.reference = 'docs/does/not/exist.json#/foo/0';
+  assert.ok(
+    validatePlacementFile(missingFile, { fileName: 'Y2.json', catalog, bounds: bounds.get('Y2'), corpus, schemas, root: ROOT })
+      .some((error) => error.includes('does not exist')),
+  );
+
+  const missingPointer = clone(file);
+  missingPointer.placements[0].basis.reference =
+    'docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/9999';
+  assert.ok(
+    validatePlacementFile(missingPointer, { fileName: 'Y2.json', catalog, bounds: bounds.get('Y2'), corpus, schemas, root: ROOT })
+      .some((error) => error.includes('does not resolve')),
+  );
+
+  assert.ok(validateFillReference('doc', ROOT).some((error) => error.includes('workspace-relative path')));
+  assert.ok(validateFillReference('docs/nonexistent.md', ROOT).some((error) => error.includes('does not exist')));
+  assert.ok(validateFillReference('../outside.json', ROOT).some((error) => error.includes('inside the repository')));
+});
+
+test('validation rejects corrupted catalog evidence against the corpus', () => {
+  const brokenCatalog = clone(catalog);
+  const type = brokenCatalog.types.find((item) => item.basis.kind === 'text');
+  assert.ok(type);
+  type.basis.sourceRefs[0] = {
+    sourceId: 'source-wikisource-hongloumeng',
+    chapterId: 'chapter-120',
+    paragraphStart: 1,
+    quote: 'NOT IN CORPUS',
+  };
+  const errors = validateCatalog(brokenCatalog, { schemas, registry, corpus, root: ROOT });
+  assert.ok(errors.some((error) => error.includes('quote was not found')));
+  assert.ok(validateCatalog(brokenCatalog, { schemas, registry, corpus, root: ROOT }).length > 0);
 });
 
 test('validation rejects registry corruption and incomplete opening fit rules', () => {
@@ -238,6 +391,14 @@ test('validation rejects registry corruption and incomplete opening fit rules', 
   const duplicateRegistry = clone(registry);
   duplicateRegistry.entries.push(clone(duplicateRegistry.entries[0]));
   assert.ok(validateRegistry(duplicateRegistry, { catalog }).some((error) => error.includes('duplicates')));
+
+  const missingKey = clone(registry);
+  delete missingKey.entries[0].key;
+  assert.ok(validateRegistry(missingKey, { catalog }).some((error) => error.includes('key is required')));
+
+  const duplicateKey = clone(registry);
+  duplicateKey.entries[1].key = duplicateKey.entries[2].key;
+  assert.ok(validateRegistry(duplicateKey, { catalog }).some((error) => error.includes('key duplicates')));
 
   const missingEntry = clone(registry);
   missingEntry.entries = missingEntry.entries.slice(1);
@@ -257,6 +418,66 @@ test('validation rejects incomplete collation output', () => {
   brokenCandidates.entries[0].kind = 'text';
   brokenCandidates.entries[0].sourceRefs = [];
   assert.ok(validateCollation(brokenCandidates, collationReport, corpus).some((error) => error.includes('sourceRefs')));
+});
+
+function createDatasetFixture(t) {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'gvg-asset-dataset-'));
+  t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
+  fs.cpSync(path.join(ROOT, 'data'), path.join(temp, 'data'), { recursive: true });
+  fs.cpSync(
+    path.join(ROOT, 'docs/garden-plan/v0.5/园_定稿包'),
+    path.join(temp, 'docs/garden-plan/v0.5/园_定稿包'),
+    { recursive: true },
+  );
+  return temp;
+}
+
+test('validateDataset rejects a catalog with invalid evidence in a repository copy', (t) => {
+  const temp = createDatasetFixture(t);
+  const catalogPath = path.join(temp, ASSET_DATA_PATHS.catalog);
+  const broken = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  const type = broken.types.find((item) => item.basis.kind === 'text');
+  type.basis.sourceRefs[0] = {
+    sourceId: 'source-wikisource-hongloumeng',
+    chapterId: 'chapter-120',
+    paragraphStart: 1,
+    quote: 'NOT IN CORPUS',
+  };
+  fs.writeFileSync(catalogPath, `${JSON.stringify(broken, null, 2)}\n`, 'utf8');
+  const errors = validateDataset(temp);
+  assert.ok(errors.some((error) => error.includes('quote was not found')));
+});
+
+test('validateDataset rejects an extra placement file for an unknown scene such as Y12', (t) => {
+  const temp = createDatasetFixture(t);
+  const extra = clone(validPlacementFile('Y2'));
+  extra.sceneId = 'Y12';
+  extra.placements = [
+    {
+      ...extra.placements[0],
+      id: 'placement-y12-furniture-001',
+      position: { x: 99999, y: 99999, z: 0 },
+      basis: { kind: 'fill', reference: 'anywhere', reason: 'invalid' },
+    },
+  ];
+  fs.writeFileSync(
+    path.join(temp, ASSET_DATA_PATHS.placementsDirectory, 'Y12.json'),
+    `${JSON.stringify(extra, null, 2)}\n`,
+    'utf8',
+  );
+  const errors = validateDataset(temp);
+  assert.ok(errors.some((error) => error.includes('not a scene in the v0.5 master plan')));
+  assert.ok(errors.some((error) => error.includes('Y12.json')));
+});
+
+test('validateDataset rejects dangling fill references in placements', (t) => {
+  const temp = createDatasetFixture(t);
+  const placementPath = path.join(temp, ASSET_DATA_PATHS.placementsDirectory, 'Y2.json');
+  const broken = JSON.parse(fs.readFileSync(placementPath, 'utf8'));
+  broken.placements[0].basis.reference = 'docs/does/not/exist.json#/foo/0';
+  fs.writeFileSync(placementPath, `${JSON.stringify(broken, null, 2)}\n`, 'utf8');
+  const errors = validateDataset(temp);
+  assert.ok(errors.some((error) => error.includes('does not exist')));
 });
 
 test('validation reports missing inputs cleanly', () => {

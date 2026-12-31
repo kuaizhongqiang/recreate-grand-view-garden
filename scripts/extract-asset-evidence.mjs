@@ -4,7 +4,25 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { ASSET_DATA_PATHS, REPOSITORY_ROOT, loadCorpus } from './asset-data.mjs';
 
-const MAX_REFS_PER_ENTRY = 6;
+
+const NORMALIZATION_MAP = {
+  瀟: '潇', 館: '馆', 蕪: '芜', 紅: '红', 齋: '斋', 綴: '缀', 錦: '锦', 樓: '楼', 櫳: '栊',
+  蘆: '芦', 廣: '广', 莊: '庄', 蔭: '荫', 塢: '坞', 風: '风', 軒: '轩', 親: '亲', 觀: '观',
+  閘: '闸', 後: '后', 門: '门', 廚: '厨', 園: '园', 異: '异', 籬: '篱', 寶: '宝', 蘿: '萝',
+  轆: '辘', 轤: '轳', 橋: '桥', 薔: '蔷', 綠: '绿', 邊: '边',
+};
+
+/**
+ * Normalize traditional/variant characters for matching while preserving
+ * one-to-one character offsets so quotes can be sliced from the original text.
+ */
+export function normalizeText(text) {
+  let output = '';
+  for (let index = 0; index < text.length; index += 1) {
+    output += NORMALIZATION_MAP[text[index]] ?? text[index];
+  }
+  return output;
+}
 
 /**
  * Controlled extraction rules. Every courtyard lists corpus aliases (including
@@ -173,7 +191,15 @@ const COURTYARD_RULES = [
   },
   {
     sceneId: 'TB',
-    aliases: ['凸碧山莊', '凸碧堂'],
+    aliases: ['凸碧山莊', '凸碧山庄', '凸碧堂'],
+    sections: [
+      {
+        chapterId: 'chapter-075',
+        from: 8,
+        to: 8,
+        reason: 'Chapter 75 describes the moon-viewing gathering at 凸碧山庄 on the hill ridge.',
+      },
+    ],
     items: [{ name: '桂花', keywords: ['桂花'] }],
   },
   {
@@ -191,7 +217,7 @@ const COURTYARD_RULES = [
   },
   {
     sceneId: 'Y15',
-    aliases: ['沁芳亭', '沁芳閘', '沁芳'],
+    aliases: ['沁芳亭', '沁芳閘', '沁芳橋'],
     sections: [
       {
         chapterId: 'chapter-017',
@@ -201,14 +227,14 @@ const COURTYARD_RULES = [
       },
     ],
     items: [
-      { name: '柳', keywords: ['柳借', '柳垂', '綠柳'] },
+      { name: '柳', keywords: ['柳借', '柳垂'] },
       { name: '石橋', keywords: ['石橋'] },
     ],
   },
   {
     sceneId: 'Y16',
     aliases: ['滴翠亭'],
-    items: [{ name: '柳', keywords: ['度柳'] }],
+    items: [],
   },
   {
     sceneId: 'Y17',
@@ -217,16 +243,15 @@ const COURTYARD_RULES = [
   },
   {
     sceneId: 'Y18',
-    aliases: ['後門小廚房'],
+    aliases: ['後門小廚房', '後門邊', '園中後門', '後園門'],
     items: [],
   },
 ];
 
-function quoteAround(paragraph, keyword) {
-  const index = paragraph.indexOf(keyword);
+function quoteAround(paragraph, index, keywordLength) {
   if (index === -1) return '';
   const start = Math.max(0, index - 12);
-  const end = Math.min(paragraph.length, index + keyword.length + 28);
+  const end = Math.min(paragraph.length, index + keywordLength + 28);
   return paragraph.slice(start, end).trim();
 }
 
@@ -253,28 +278,39 @@ export function extractCollation({ root = REPOSITORY_ROOT } = {}) {
       number: chapter.number,
       paragraph: index + 1,
       text: paragraph,
+      normalized: normalizeText(paragraph),
     }));
     paragraphsByChapter.set(chapter.id, list);
     paragraphsScanned += list.length;
   }
 
-  const aliasSceneIndex = new Map();
-  for (const rule of COURTYARD_RULES) {
+  const rules = COURTYARD_RULES.map((rule) => ({
+    ...rule,
+    normalizedAliases: rule.aliases.map((alias) => normalizeText(alias)),
+    normalizedItems: rule.items.map((item) => ({
+      ...item,
+      normalizedKeywords: item.keywords.map((keyword) => normalizeText(keyword)),
+    })),
+  }));
+
+  const paragraphScenes = new Map();
+  for (const rule of rules) {
     for (const chapter of chapters) {
       for (const entry of paragraphsByChapter.get(chapter.id)) {
-        if (!rule.aliases.some((alias) => entry.text.includes(alias))) continue;
+        if (!rule.normalizedAliases.some((alias) => entry.normalized.includes(alias))) continue;
         const key = `${chapter.id}#${entry.paragraph}`;
-        if (!aliasSceneIndex.has(key)) aliasSceneIndex.set(key, new Set());
-        aliasSceneIndex.get(key).add(rule.sceneId);
+        if (!paragraphScenes.has(key)) paragraphScenes.set(key, new Set());
+        paragraphScenes.get(key).add(rule.sceneId);
       }
     }
   }
 
   const sceneEntries = new Map();
   const doubtfulByItem = new Map();
+  const ambiguousByItem = new Map();
   const courtyardSummaries = {};
 
-  for (const rule of COURTYARD_RULES) {
+  for (const rule of rules) {
     const sectionsByChapter = new Map();
     for (const section of rule.sections ?? []) {
       const bounds = sectionsByChapter.get(section.chapterId) ?? [];
@@ -282,105 +318,126 @@ export function extractCollation({ root = REPOSITORY_ROOT } = {}) {
       sectionsByChapter.set(section.chapterId, bounds);
     }
 
-    const collected = new Map();
-    const doubtful = [];
-
-    for (const item of rule.items) {
-      const hits = [];
-      for (const chapter of chapters) {
-        const list = paragraphsByChapter.get(chapter.id);
-        for (const entry of list) {
-          const keyword = item.keywords.find((candidate) => entry.text.includes(candidate));
-          if (!keyword) continue;
-          hits.push({ ...entry, keyword });
-        }
-      }
-      if (hits.length === 0) continue;
-      let attributed = 0;
-      for (const hit of hits) {
-        const paragraphScenes = aliasSceneIndex.get(`${hit.chapterId}#${hit.paragraph}`) ?? new Set();
-        const sameParagraphAlias = paragraphScenes.size === 1 && paragraphScenes.has(rule.sceneId);
-        const activeSections = (sectionsByChapter.get(hit.chapterId) ?? []).filter(
-          (section) => hit.paragraph >= section.from && hit.paragraph <= section.to,
-        );
-        let kind;
-        let reasoning;
-        if (sameParagraphAlias) {
-          kind = 'text';
-        } else if (activeSections.length > 0) {
-          kind = 'inferred';
-          reasoning = activeSections[0].reason;
-        } else {
-          if (!doubtfulByItem.has(`${rule.sceneId}::${item.name}`)) {
-            doubtfulByItem.set(`${rule.sceneId}::${item.name}`, {
-              courtyard: rule.sceneId,
-              name: item.name,
-              keyword: item.name,
-              hits: 0,
-              sample: [],
-              reason: 'Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution.',
-            });
-          }
-          const doubtfulEntry = doubtfulByItem.get(`${rule.sceneId}::${item.name}`);
-          doubtfulEntry.hits += 1;
-          if (doubtfulEntry.sample.length < 3) {
-            doubtfulEntry.sample.push({
-              chapterId: hit.chapterId,
-              paragraph: hit.paragraph,
-              quote: quoteAround(hit.text, hit.keyword),
-            });
-          }
-          doubtful.push({ name: item.name, chapterId: hit.chapterId, paragraph: hit.paragraph });
-          continue;
-        }
-        attributed += 1;
-        const key = `${rule.sceneId}::${item.name}`;
-        if (!collected.has(key)) {
-          collected.set(key, {
-            courtyard: rule.sceneId,
-            name: item.name,
-            kinds: new Set(),
-            refs: new Map(),
-            reasoning: new Map(),
-          });
-        }
-        const bucket = collected.get(key);
-        bucket.kinds.add(kind);
-        const ref = {
-          sourceId: corpus.chapters.get(hit.chapterId).sourceId,
-          chapterId: hit.chapterId,
-          paragraphStart: hit.paragraph,
-          paragraphEnd: hit.paragraph,
-          quote: quoteAround(hit.text, hit.keyword),
-        };
-        bucket.refs.set(hitKey(hit), ref);
-        if (reasoning) bucket.reasoning.set(hitKey(hit), reasoning);
-      }
-      if (attributed === 0 && !doubtfulByItem.has(`${rule.sceneId}::${item.name}`)) {
-        // All hits were doubtful; they were recorded above.
+    let aliasHits = 0;
+    for (const chapter of chapters) {
+      for (const entry of paragraphsByChapter.get(chapter.id)) {
+        if (rule.normalizedAliases.some((alias) => entry.normalized.includes(alias))) aliasHits += 1;
       }
     }
 
-    const sortedBuckets = [...collected.values()].sort((left, right) => compareText(left.name, right.name));
+    const collected = new Map();
+    let doubtfulHitCount = 0;
+    let ambiguousHitCount = 0;
+
+    for (const item of rule.normalizedItems) {
+      for (const chapter of chapters) {
+        const list = paragraphsByChapter.get(chapter.id);
+        for (const entry of list) {
+          const keywordIndex = item.normalizedKeywords.reduce((best, keyword) => {
+            const index = entry.normalized.indexOf(keyword);
+            if (index === -1) return best;
+            if (best.index === -1 || index < best.index) return { index, length: keyword.length };
+            return best;
+          }, { index: -1, length: 0 });
+          if (keywordIndex.index === -1) continue;
+          const scenes = paragraphScenes.get(`${entry.chapterId}#${entry.paragraph}`) ?? new Set();
+          const hasAlias = scenes.has(rule.sceneId);
+          const activeSections = (sectionsByChapter.get(entry.chapterId) ?? []).filter(
+            (section) => entry.paragraph >= section.from && entry.paragraph <= section.to,
+          );
+          let kind;
+          let reasoning;
+          if (activeSections.length > 0) {
+            kind = hasAlias ? 'text' : 'inferred';
+            reasoning = kind === 'inferred' ? activeSections[0].reason : undefined;
+          } else if (hasAlias && scenes.size === 1) {
+            kind = 'text';
+          } else if (hasAlias && scenes.size > 1) {
+            const key = `${rule.sceneId}::${item.name}::${entry.chapterId}#${entry.paragraph}`;
+            if (!ambiguousByItem.has(key)) {
+              ambiguousByItem.set(key, {
+                courtyard: rule.sceneId,
+                name: item.name,
+                chapterId: entry.chapterId,
+                paragraph: entry.paragraph,
+                scenes: [...scenes].sort(compareText),
+                quote: quoteAround(entry.text, keywordIndex.index, keywordIndex.length),
+                reason:
+                  'Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous.',
+              });
+            }
+            ambiguousHitCount += 1;
+            continue;
+          } else {
+            const doubtfulKey = `${rule.sceneId}::${item.name}`;
+            if (!doubtfulByItem.has(doubtfulKey)) {
+              doubtfulByItem.set(doubtfulKey, {
+                courtyard: rule.sceneId,
+                name: item.name,
+                keyword: item.name,
+                hits: 0,
+                sample: [],
+                reason: 'Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution.',
+              });
+            }
+            const doubtfulEntry = doubtfulByItem.get(doubtfulKey);
+            doubtfulEntry.hits += 1;
+            if (doubtfulEntry.sample.length < 3) {
+              doubtfulEntry.sample.push({
+                chapterId: entry.chapterId,
+                paragraph: entry.paragraph,
+                quote: quoteAround(entry.text, keywordIndex.index, keywordIndex.length),
+              });
+            }
+            doubtfulHitCount += 1;
+            continue;
+          }
+
+          const key = `${rule.sceneId}::${item.name}::${kind}`;
+          if (!collected.has(key)) {
+            collected.set(key, {
+              courtyard: rule.sceneId,
+              name: item.name,
+              kind,
+              refs: new Map(),
+              reasoning: new Map(),
+            });
+          }
+          const bucket = collected.get(key);
+          const ref = {
+            sourceId: corpus.chapters.get(entry.chapterId).sourceId,
+            chapterId: entry.chapterId,
+            paragraphStart: entry.paragraph,
+            paragraphEnd: entry.paragraph,
+            quote: quoteAround(entry.text, keywordIndex.index, keywordIndex.length),
+          };
+          const refKey = `${ref.chapterId}#${ref.paragraphStart}`;
+          bucket.refs.set(refKey, ref);
+          if (reasoning) bucket.reasoning.set(refKey, reasoning);
+        }
+      }
+    }
+
+    const kindOrder = { text: 0, inferred: 1 };
+    const sortedBuckets = [...collected.values()].sort(
+      (left, right) => compareText(left.name, right.name) || kindOrder[left.kind] - kindOrder[right.kind],
+    );
     const entries = [];
     for (const bucket of sortedBuckets) {
-      const refs = [...bucket.refs.values()]
-        .sort((left, right) => {
-          const leftChapter = corpus.chapters.get(left.chapterId)?.number ?? 0;
-          const rightChapter = corpus.chapters.get(right.chapterId)?.number ?? 0;
-          return leftChapter - rightChapter || left.paragraphStart - right.paragraphStart;
-        })
-        .slice(0, MAX_REFS_PER_ENTRY);
-      const kind = bucket.kinds.has('text') ? 'text' : 'inferred';
+      const refs = [...bucket.refs.values()].sort((left, right) => {
+        const leftChapter = corpus.chapters.get(left.chapterId)?.number ?? 0;
+        const rightChapter = corpus.chapters.get(right.chapterId)?.number ?? 0;
+        return leftChapter - rightChapter || left.paragraphStart - right.paragraphStart;
+      });
       const entry = {
         id: `candidate-${rule.sceneId.toLowerCase()}-${String(entries.length + 1).padStart(2, '0')}`,
         courtyard: rule.sceneId,
         name: bucket.name,
-        kind,
+        kind: bucket.kind,
         sourceRefs: refs,
       };
-      if (kind === 'inferred') {
-        const reasons = [...new Set(bucket.reasoning.values())].sort();
+      if (bucket.kind === 'inferred') {
+        const reasons = [...new Set(bucket.reasoning.values())].sort(compareText);
         entry.reasoning = reasons.join(' ') || 'Related to the courtyard description in the corpus.';
       }
       entries.push(entry);
@@ -388,10 +445,12 @@ export function extractCollation({ root = REPOSITORY_ROOT } = {}) {
     sceneEntries.set(rule.sceneId, entries);
     courtyardSummaries[rule.sceneId] = {
       aliases: rule.aliases,
+      aliasHits,
       entries: entries.length,
       textEntries: entries.filter((entry) => entry.kind === 'text').length,
       inferredEntries: entries.filter((entry) => entry.kind === 'inferred').length,
-      doubtfulHits: doubtful.length,
+      doubtfulHits: doubtfulHitCount,
+      ambiguousHits: ambiguousHitCount,
     };
   }
 
@@ -403,7 +462,14 @@ export function extractCollation({ root = REPOSITORY_ROOT } = {}) {
   };
 
   const doubtful = [...doubtfulByItem.values()].sort(
-    (left, right) => left.courtyard.localeCompare(right.courtyard) || compareText(left.name, right.name),
+    (left, right) => compareText(left.courtyard, right.courtyard) || compareText(left.name, right.name),
+  );
+  const ambiguous = [...ambiguousByItem.values()].sort(
+    (left, right) =>
+      compareText(left.courtyard, right.courtyard) ||
+      compareText(left.name, right.name) ||
+      compareText(left.chapterId, right.chapterId) ||
+      left.paragraph - right.paragraph,
   );
   const report = {
     schemaVersion: 1,
@@ -412,15 +478,17 @@ export function extractCollation({ root = REPOSITORY_ROOT } = {}) {
     summary: {
       chaptersScanned: chapters.length,
       paragraphsScanned,
-      courtyardsWithRules: COURTYARD_RULES.length,
+      courtyardsWithRules: rules.length,
       courtyardsWithEntries: [...sceneEntries.entries()].filter(([, entries]) => entries.length > 0).length,
       entries: orderedEntries.length,
       textEntries: orderedEntries.filter((entry) => entry.kind === 'text').length,
       inferredEntries: orderedEntries.filter((entry) => entry.kind === 'inferred').length,
       doubtfulEntries: doubtful.length,
+      ambiguousHits: ambiguous.length,
     },
     courtyards: courtyardSummaries,
     doubtful,
+    ambiguous,
   };
 
   return { candidates, report };

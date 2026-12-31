@@ -177,6 +177,8 @@ function collectDataTypes(root) {
           classification,
           files: new Set(),
           count: 0,
+          firstFile: fileName,
+          firstIndex: index,
         });
       }
       const entry = openings.get(key);
@@ -462,9 +464,8 @@ export function buildCatalog({ root = REPOSITORY_ROOT } = {}) {
       };
       type.basis = {
         kind: 'fill',
-        reference: `docs/garden-plan/v0.5/园_定稿包/院落 (${[...descriptor.opening.files].sort().join(', ')} openings arrays)`,
-        reason:
-          'Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule.',
+        reference: referenceFor(descriptor.opening.firstFile, 'openings', descriptor.opening.firstIndex),
+        reason: `Opening type derived from the opening name and size in the v0.5 courtyard data (${[...descriptor.opening.files].sort().join(', ')} openings arrays); the opening position comes from the courtyard openings array through this fit rule.`,
       };
       type.nominalSize = { width: descriptor.opening.width, height: descriptor.opening.height };
     }

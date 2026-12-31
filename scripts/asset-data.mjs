@@ -214,8 +214,81 @@ export function loadCourtyardFiles(root = REPOSITORY_ROOT) {
   return byYard;
 }
 
+function isInsideRoot(root, target) {
+  const relative = path.relative(root, target);
+  return relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative);
+}
+
+/**
+ * Validate a fill reference. Two documented forms are accepted:
+ * - repository path, optionally followed by a JSON pointer (#/json/pointer);
+ * - bracketed bibliographic citation such as 《長物志》.
+ */
+export function validateFillReference(reference, root = REPOSITORY_ROOT, pointer = '/basis') {
+  const errors = [];
+  if (typeof reference !== 'string' || !reference.trim()) {
+    return [`${pointer}.reference is required for fill evidence`];
+  }
+  const value = reference.trim();
+  if (/^《[^《》]+》$/u.test(value)) return errors;
+  const hashIndex = value.indexOf('#');
+  const filePart = hashIndex === -1 ? value : value.slice(0, hashIndex);
+  const pointerPart = hashIndex === -1 ? null : value.slice(hashIndex + 1);
+  const looksLikePath = filePart.includes('/') || /\.(?:json|md)$/u.test(filePart);
+  if (!looksLikePath) {
+    errors.push(
+      `${pointer}.reference must be a workspace-relative path (optionally with #/json/pointer) or a bracketed bibliographic citation such as 《長物志》`,
+    );
+    return errors;
+  }
+  if (pointerPart !== null && (!pointerPart.startsWith('/') || !filePart.toLowerCase().endsWith('.json'))) {
+    errors.push(`${pointer}.reference pointer form must be a .json path followed by #/json/pointer`);
+    return errors;
+  }
+  const target = path.resolve(root, filePart);
+  if (!isInsideRoot(root, target)) {
+    errors.push(`${pointer}.reference path ${filePart} must stay inside the repository`);
+    return errors;
+  }
+  if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
+    errors.push(`${pointer}.reference path ${filePart} does not exist`);
+    return errors;
+  }
+  if (pointerPart !== null) {
+    let document;
+    try {
+      document = JSON.parse(fs.readFileSync(target, 'utf8'));
+    } catch {
+      errors.push(`${pointer}.reference file ${filePart} is not valid JSON`);
+      return errors;
+    }
+    let current = document;
+    for (const rawToken of pointerPart.slice(1).split('/')) {
+      const token = rawToken.replace(/~1/gu, '/').replace(/~0/gu, '~');
+      if (current === null || typeof current !== 'object') {
+        errors.push(`${pointer}.reference pointer ${value} does not resolve`);
+        return errors;
+      }
+      if (Array.isArray(current)) {
+        if (!/^(?:0|[1-9][0-9]*)$/u.test(token) || Number(token) >= current.length) {
+          errors.push(`${pointer}.reference pointer ${value} does not resolve`);
+          return errors;
+        }
+        current = current[Number(token)];
+      } else {
+        if (!Object.prototype.hasOwnProperty.call(current, token)) {
+          errors.push(`${pointer}.reference pointer ${value} does not resolve`);
+          return errors;
+        }
+        current = current[token];
+      }
+    }
+  }
+  return errors;
+}
+
 export function validateSourceRef(ref, corpus, options = {}) {
-  const { pointer = '', requireParagraph = false } = options;
+  const { pointer = '', requirePointer = false } = options;
   const errors = [];
   if (!ref || typeof ref !== 'object') return [`${pointer} must be a SourceRef object`];
   const chapter = corpus.chapters.get(ref.chapterId);
@@ -228,33 +301,42 @@ export function validateSourceRef(ref, corpus, options = {}) {
   }
   const hasStart = Number.isInteger(ref.paragraphStart);
   const hasEnd = Number.isInteger(ref.paragraphEnd);
-  if (requireParagraph && !hasStart) {
+  if (requirePointer && !hasStart) {
     errors.push(`${pointer}.paragraphStart is required for evidence pointers`);
   }
-  if (hasStart) {
-    if (ref.paragraphStart < 1 || ref.paragraphStart > chapter.paragraphs.length) {
-      errors.push(`${pointer}.paragraphStart ${ref.paragraphStart} is outside chapter ${ref.chapterId}`);
-    }
-    const end = hasEnd ? ref.paragraphEnd : ref.paragraphStart;
-    if (end < 1 || end > chapter.paragraphs.length) {
-      errors.push(`${pointer}.paragraphEnd ${end} is outside chapter ${ref.chapterId}`);
-    }
-    if (end < ref.paragraphStart) {
-      errors.push(`${pointer}.paragraphEnd must not precede paragraphStart`);
-    }
-    if (ref.quote !== undefined) {
-      const from = Math.max(1, ref.paragraphStart);
-      const to = Math.min(chapter.paragraphs.length, Math.max(end, from));
-      const text = chapter.paragraphs.slice(from - 1, to).join('\n\n');
-      if (typeof ref.quote !== 'string' || !ref.quote.length || !text.includes(ref.quote)) {
-        errors.push(`${pointer}.quote was not found in ${ref.chapterId} paragraph(s) ${from}-${to}`);
+  if (hasStart && (ref.paragraphStart < 1 || ref.paragraphStart > chapter.paragraphs.length)) {
+    errors.push(`${pointer}.paragraphStart ${ref.paragraphStart} is outside chapter ${ref.chapterId}`);
+  }
+  if (hasEnd && (ref.paragraphEnd < 1 || ref.paragraphEnd > chapter.paragraphs.length)) {
+    errors.push(`${pointer}.paragraphEnd ${ref.paragraphEnd} is outside chapter ${ref.chapterId}`);
+  }
+  if (hasStart && hasEnd && ref.paragraphEnd < ref.paragraphStart) {
+    errors.push(`${pointer}.paragraphEnd must not precede paragraphStart`);
+  }
+  if (requirePointer && ref.quote === undefined) {
+    errors.push(`${pointer}.quote is required for evidence pointers`);
+  }
+  if (ref.quote !== undefined) {
+    if (!hasStart) {
+      errors.push(`${pointer}.quote requires paragraphStart to locate the cited paragraph`);
+    } else if (typeof ref.quote !== 'string' || !ref.quote.length) {
+      errors.push(`${pointer}.quote must be a non-empty string`);
+    } else if (hasStart && ref.paragraphStart >= 1 && ref.paragraphStart <= chapter.paragraphs.length) {
+      const safeEnd =
+        hasEnd && ref.paragraphEnd >= ref.paragraphStart && ref.paragraphEnd <= chapter.paragraphs.length
+          ? ref.paragraphEnd
+          : ref.paragraphStart;
+      const text = chapter.paragraphs.slice(ref.paragraphStart - 1, safeEnd).join('\n\n');
+      if (!text.includes(ref.quote)) {
+        errors.push(`${pointer}.quote was not found in ${ref.chapterId} paragraph(s) ${ref.paragraphStart}-${safeEnd}`);
       }
     }
   }
   return errors;
 }
 
-export function validateEvidence(evidence, corpus, pointer = '/basis') {
+export function validateEvidence(evidence, corpus, pointer = '/basis', options = {}) {
+  const { root = REPOSITORY_ROOT } = options;
   const errors = [];
   if (!evidence || typeof evidence !== 'object') return [`${pointer} must be an evidence object`];
   if (!EVIDENCE_KINDS.includes(evidence.kind)) {
@@ -267,9 +349,7 @@ export function validateEvidence(evidence, corpus, pointer = '/basis') {
     }
   }
   if (evidence.kind === 'fill') {
-    if (typeof evidence.reference !== 'string' || !evidence.reference.trim()) {
-      errors.push(`${pointer}.reference is required for fill evidence`);
-    }
+    errors.push(...validateFillReference(evidence.reference, root, pointer));
     if (typeof evidence.reason !== 'string' || !evidence.reason.trim()) {
       errors.push(`${pointer}.reason is required for fill evidence`);
     }
@@ -292,7 +372,7 @@ export function validateEvidence(evidence, corpus, pointer = '/basis') {
       errors.push(
         ...validateSourceRef(ref, corpus, {
           pointer: `${pointer}.sourceRefs/${index}`,
-          requireParagraph: evidence.kind === 'text',
+          requirePointer: true,
         }),
       );
     });
@@ -338,16 +418,21 @@ export function validateRegistry(registry, options = {}) {
   }
   const codes = new Map();
   const assetIds = new Map();
+  const keys = new Set();
   for (const [index, entry] of registry.entries.entries()) {
     const prefix = `/entries/${index}`;
     if (!entry || typeof entry !== 'object') {
       errors.push(`${prefix} must be an object`);
       continue;
     }
-    for (const field of ['code', 'assetId', 'category', 'name']) {
+    for (const field of ['key', 'code', 'assetId', 'category', 'name']) {
       if (typeof entry[field] !== 'string' || !entry[field].trim()) {
         errors.push(`${prefix}.${field} is required`);
       }
+    }
+    if (typeof entry.key === 'string' && entry.key.trim()) {
+      if (keys.has(entry.key)) errors.push(`${prefix}.key duplicates ${entry.key}`);
+      keys.add(entry.key);
     }
     if (typeof entry.code === 'string') {
       if (!BUSINESS_CODE_PATTERN.test(entry.code)) errors.push(`${prefix}.code ${entry.code} does not match the business code grammar`);
@@ -394,7 +479,7 @@ export function validateRegistry(registry, options = {}) {
 }
 
 export function validateCatalog(catalog, options = {}) {
-  const { schemas = loadSchemas(options.root), registry } = options;
+  const { schemas = loadSchemas(options.root), registry, corpus, root = REPOSITORY_ROOT } = options;
   const errors = validateSchema(schemas.catalog, catalog);
   if (!Array.isArray(catalog?.types)) return errors;
   const ids = new Set();
@@ -417,6 +502,11 @@ export function validateCatalog(catalog, options = {}) {
       }
     }
   }
+  if (corpus) {
+    for (const [index, type] of catalog.types.entries()) {
+      if (type?.basis) errors.push(...validateEvidence(type.basis, corpus, `/types/${index}/basis`, { root }));
+    }
+  }
   if (registry) errors.push(...validateRegistry(registry, { catalog }));
   return errors;
 }
@@ -436,6 +526,7 @@ export function validatePlacementFile(file, options = {}) {
     catalog,
     bounds,
     corpus,
+    root = REPOSITORY_ROOT,
     schemas = loadSchemas(options.root),
   } = options;
   const errors = validateSchema(schemas.placement, file).map((error) => `${fileName ?? 'placement'}: ${error}`);
@@ -467,7 +558,7 @@ export function validatePlacementFile(file, options = {}) {
       }
     }
     if (corpus && placement?.basis) {
-      errors.push(...validateEvidence(placement.basis, corpus, `${prefix}.basis`));
+      errors.push(...validateEvidence(placement.basis, corpus, `${prefix}.basis`, { root }));
     }
   }
   return errors;
@@ -503,7 +594,8 @@ export function validateFitCoverage(options = {}) {
   return errors;
 }
 
-export function validateCollation(candidates, report, corpus) {
+export function validateCollation(candidates, report, corpus, options = {}) {
+  const { root = REPOSITORY_ROOT } = options;
   const errors = [];
   if (!candidates || typeof candidates !== 'object') return ['collation candidates must be an object'];
   if (candidates.schemaVersion !== 1) errors.push('collation candidates schemaVersion must be 1');
@@ -526,7 +618,7 @@ export function validateCollation(candidates, report, corpus) {
     }
     if (entry.kind === 'text') {
       textCount += 1;
-      errors.push(...validateEvidence({ kind: 'text', sourceRefs: entry.sourceRefs }, corpus, `${prefix}.basis`));
+      errors.push(...validateEvidence({ kind: 'text', sourceRefs: entry.sourceRefs }, corpus, `${prefix}.basis`, { root }));
     } else if (entry.kind === 'inferred') {
       inferredCount += 1;
       errors.push(
@@ -534,6 +626,7 @@ export function validateCollation(candidates, report, corpus) {
           { kind: 'inferred', reasoning: entry.reasoning, sourceRefs: entry.sourceRefs },
           corpus,
           `${prefix}.basis`,
+          { root },
         ),
       );
     } else {
@@ -573,8 +666,8 @@ export function validateDataset(root = REPOSITORY_ROOT) {
   } catch (error) {
     return [`failed to load repository inputs: ${error.message}`];
   }
-  errors.push(...validateCatalog(catalog, { schemas, registry, root }));
-  errors.push(...validateCollation(candidates, report, corpus));
+  errors.push(...validateCatalog(catalog, { schemas, registry, corpus, root }));
+  errors.push(...validateCollation(candidates, report, corpus, { root }));
   const bounds = sceneBounds(masterPlan);
 
   const placementsDirectory = path.join(root, ASSET_DATA_PATHS.placementsDirectory);
@@ -587,12 +680,14 @@ export function validateDataset(root = REPOSITORY_ROOT) {
     for (const fileName of files) {
       const file = JSON.parse(fs.readFileSync(path.join(placementsDirectory, fileName), 'utf8'));
       const scene = bounds.get(file.sceneId);
+      if (!scene) errors.push(`${fileName}: sceneId ${file.sceneId} is not a scene in the v0.5 master plan`);
       errors.push(
         ...validatePlacementFile(file, {
           fileName,
           catalog,
           bounds: scene,
           corpus,
+          root,
           schemas,
         }),
       );

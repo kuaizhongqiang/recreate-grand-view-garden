@@ -31,7 +31,7 @@
 
 ## 编号表文件
 
-编号表文件包含 `schemaVersion`、`grammar` 字符串、开放词表 `categories` 与 `entries`。每条记录写入 `key`、`code`、`assetId`、`category`、`name` 与可选 `note`；`key` 标识来源对象或开口变体，使重新生成时复用既有编号与 ID。每个资产目录类型必须恰好有一条编号表记录，每条编号表记录也必须对应一个资产目录类型。
+编号表文件包含 `schemaVersion`、`grammar` 字符串、开放词表 `categories` 与 `entries`。每条记录写入 `key`、`code`、`assetId`、`category`、`name` 与可选 `note`；`key` 必填且唯一，用于标识来源对象或开口变体，使重新生成时复用既有编号与 ID。每个资产目录类型必须恰好有一条编号表记录，每条编号表记录也必须对应一个资产目录类型。
 
 ## 分配规则
 
