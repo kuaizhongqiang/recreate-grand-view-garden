@@ -21,11 +21,14 @@
   en: 6c860c00e715c495
   zh: e22dddc4cb03b6f0
 /asset-data-model/coordinates-and-assembly:
-  en: 7b3c5c3457f6143c
-  zh: 800b0beea6c5faaa
+  en: dac940bae3d0d0fc
+  zh: 45ef4ffdb0af765d
+/asset-data-model/coordinates-and-assembly/garden-frame-example-structure:
+  en: 34e48472231f5d38
+  zh: dfac2e97b1d435fb
 /asset-data-model/validation:
-  en: e42aa5ef38fc9e48
-  zh: 8c2ef55b32b2b9db
+  en: 59239a4d3acfa826
+  zh: 902c0c9ade4d6da3
 /asset-data-model/generation-workflow:
   en: a65bde4dca95adf8
   zh: d7fd3eb0f21c1de9

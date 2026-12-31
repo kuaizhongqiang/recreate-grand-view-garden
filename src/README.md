@@ -18,7 +18,7 @@ The `src/` tree contains the Vite application for the default Stage 1 first-pers
 | `src/stage1/settings/settings.ts` | Versioned local-storage settings for mouse sensitivity (`gvg.stage1.settings`), with defaults, recovery, and reset. |
 | `src/stage1/ui/` | `view.ts` and `stage1.css`: DOM screens and panels, the visible test-environment marker, accessible focus states, and token-driven styles. |
 | `src/shader-preview/` | Standalone Three.js preview: query helper, palettes, cel-tone and shadow-map GLSL, screen-space composite, procedural world, controls, and token-driven styles. |
-| `src/measure/` | Developer measurement preview (`?preview=measure&manifest=<url>`): query helper, pure streaming/LOD/manifest rules, Three.js glTF measurement scene, and token-driven styles; it loads a manifest of terrain and courtyard glb units, applies the baseline streaming tiers, and records renderer and frame metrics. |
+| `src/measure/` | Developer measurement preview (`?preview=measure&manifest=<url>`): query helper, pure streaming/LOD/manifest rules, Three.js glTF measurement scene, and token-driven styles; it loads a manifest of terrain and courtyard glb units, applies the baseline streaming tiers, records renderer and frame metrics plus per-view and per-unit instance counts, scatter draw calls, and scatter triangles, and accepts optional manifest `instances` metadata. |
 | `src/ui/app.ts` | Retained mockup: four-route renderer, review controls, theme switch, token sheet, and layer sheet. |
 | `src/ui/router.js` | Plain JavaScript hash router with JSDoc types and route aliases. |
 | `src/ui/icons.ts` | Single Lucide icon rendering entry point using named imports. |

@@ -18,7 +18,7 @@
 | `src/stage1/settings/settings.ts` | 版本化的鼠标灵敏度本地存储设置（`gvg.stage1.settings`），含默认值、恢复与重置。 |
 | `src/stage1/ui/` | `view.ts` 与 `stage1.css`：DOM 屏幕与面板、可见的验证环境标记、可访问焦点状态，以及令牌驱动样式。 |
 | `src/shader-preview/` | 独立的 Three.js 预览：查询辅助函数、调色板、三渲二明暗与阴影贴图 GLSL、屏幕空间合成、程序化场景、控件与令牌驱动样式。 |
-| `src/measure/` | 开发测量预览（`?preview=measure&manifest=<url>`）：查询辅助函数、纯函数分区流式加载与 LOD/清单规则、Three.js glTF 测量场景与令牌驱动样式；它加载地形与院落 glb 单元清单，应用基线流式档位并记录渲染与帧指标。 |
+| `src/measure/` | 开发测量预览（`?preview=measure&manifest=<url>`）：查询辅助函数、纯函数分区流式加载与 LOD/清单规则、Three.js glTF 测量场景与令牌驱动样式；它加载地形与院落 glb 单元清单，应用基线流式档位，记录渲染与帧指标以及按视图与按单元的实例数、散布 draw call 与散布三角面，并接受可选的清单 `instances` 元数据。 |
 | `src/ui/app.ts` | 保留原型：四路由渲染器、评审控件、主题切换、令牌面板与图层面板。 |
 | `src/ui/router.js` | 带 JSDoc 类型的纯 JavaScript hash 路由与别名处理。 |
 | `src/ui/icons.ts` | 唯一的 Lucide 图标渲染入口，使用具名导入。 |

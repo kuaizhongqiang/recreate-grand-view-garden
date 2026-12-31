@@ -9,9 +9,14 @@ import { describeHost, launchInstalledBrowser } from './browser.mjs';
 import { Diagnostics, jsonSafe, printUsage, round, writeReport } from './checks.mjs';
 import {
   distanceToBounds,
+  evaluateReferenceMachine,
+  frameBudgetChecks,
+  frameRateWithinFloor,
   parseMeasureManifest,
+  provenanceComplete,
   residencyForDistance,
   resolveLodFile,
+  unitBudgetChecks,
 } from '../../src/measure/rules.js';
 
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
@@ -82,8 +87,9 @@ function printHelp() {
   printUsage('scripts/e2e/asset-measure.mjs');
   process.stdout.write(
     '  --manifest=<url-path>  Manifest URL path served from dist (default /measurement/manifest.json).\n' +
-      '  --fixture              Generate ephemeral glb fixtures under test-results/ and self-test the scene.\n' +
+      '  --fixture              Generate ephemeral glb fixtures under test-results/ and self-test the scene (never baseline evidence).\n' +
       '  --sample-ms=<ms>       Frame sampling window per view (default 1200).\n' +
+      '  Artifact-mode PASS requires hardware WebGL, reference-machine match, budgets, frame-rate floor, and manifest provenance.\n' +
       '  Without --fixture, missing #97, #99, and #101 artifacts are reported as missing dependencies.\n',
   );
 }
@@ -105,7 +111,7 @@ function createTriangleGlb(scale = 1) {
     asset: { version: '2.0', generator: 'gvg-asset-measure-fixture' },
     scene: 0,
     scenes: [{ nodes: [0] }],
-    nodes: [{ mesh: 0, name: 'measure-fixture-mesh' }],
+    nodes: [{ mesh: 0, name: 'scatter-fixture-mesh' }],
     meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 1, material: 0 }] }],
     materials: [{ pbrMetallicRoughness: { baseColorFactor: [0.72, 0.62, 0.42, 1], metallicFactor: 0, roughnessFactor: 1 } }],
     accessors: [
@@ -150,12 +156,14 @@ function writeFixture() {
         kind: 'terrain',
         bounds: { minX: -50, minZ: -50, maxX: 50, maxZ: 50 },
         lodFiles: { lod0: './tile.glb', lod1: './tile.glb', lod2: './tile.glb', lod3: './tile.glb' },
+        instances: { count: 1, scatterDrawCalls: 1, scatterTriangles: 1 },
       },
       {
         id: 'courtyard-fixture',
         kind: 'courtyard',
         bounds: { minX: -10, minZ: -10, maxX: 10, maxZ: 10 },
         lodFiles: { lod0: './tile.glb', lod1: './tile.glb', lod2: './tile.glb', lod3: './tile.glb' },
+        instances: { count: 1, scatterDrawCalls: 1, scatterTriangles: 1 },
       },
     ],
     views: [
@@ -210,6 +218,8 @@ function missingArtifactsReport(manifestUrl) {
     generatedBy: 'scripts/e2e/asset-measure.mjs',
     mode: 'artifacts',
     passed: false,
+    measurementOk: false,
+    baselineEvidence: false,
     status: 'missing-artifacts',
     manifestUrl,
     expectedManifestPath: manifestUrl,
@@ -247,9 +257,13 @@ async function runMeasurement({ browser, channel, manifest, manifestUrl, mode, s
       sourceRevision: manifest.sourceRevision,
       unitCount: manifest.units.length,
       views: manifest.views.map((view) => view.id),
+      instances: manifest.units.map((unit) => ({ id: unit.id, instances: unit.instances ?? null })),
     },
     views: [],
     assertions,
+    measurementOk: false,
+    budgetOk: false,
+    baselineEvidence: false,
   };
   try {
     await page.goto(url.href, { waitUntil: 'load' });
@@ -286,9 +300,12 @@ async function runMeasurement({ browser, channel, manifest, manifestUrl, mode, s
       version: firstState.renderer?.webglVersion ?? null,
       hardware: isHardwareRenderer(gpuRenderer),
     };
-    report.referenceMachineMatched = Boolean(
-      /12490F/i.test(report.cpuModel ?? '') && /RTX 3060/i.test(gpuRenderer),
-    );
+    report.referenceMachineMatched = evaluateReferenceMachine(report.cpuModel, gpuRenderer);
+    report.provenance = {
+      baseVersion: manifest.baseVersion,
+      sourceRevision: manifest.sourceRevision,
+      complete: provenanceComplete(manifest),
+    };
     const resourceEntries = await page.evaluate(() =>
       performance
         .getEntriesByType('resource')
@@ -303,9 +320,25 @@ async function runMeasurement({ browser, channel, manifest, manifestUrl, mode, s
     const maxModelBytes = resourceEntries.reduce((max, entry) => Math.max(max, entry.decodedBodySize), 0);
     report.budgetChecks = report.views.map((view) => ({
       view: view.id,
-      trianglesWithinFrameCap: view.state.metrics.triangles <= 1000000,
-      drawCallsWithinFrameCap: view.state.metrics.drawCalls <= 250,
-      textureMemoryWithinFrameCap: view.state.metrics.estimatedTextureMiB <= 384,
+      ...frameBudgetChecks(view.state.metrics),
+      frameRateWithinFloor: frameRateWithinFloor(view.fps),
+      unitBudgets: view.state.units
+        .filter((unit) => unit.loaded)
+        .map((unit) => ({
+          id: unit.id,
+          kind: unit.kind,
+          lod: unit.loadedLod,
+          checks: unitBudgetChecks(unit.kind, unit.loadedLod, unit),
+        })),
+    }));
+    report.instanceReport = report.views.map((view) => ({
+      view: view.id,
+      instanceCount: view.state.metrics.instanceCount,
+      scatterDrawCalls: view.state.metrics.scatterDrawCalls,
+      scatterTriangles: view.state.metrics.scatterTriangles,
+      declaredInstanceCount: view.state.metrics.declaredInstanceCount,
+      declaredScatterDrawCalls: view.state.metrics.declaredScatterDrawCalls,
+      declaredScatterTriangles: view.state.metrics.declaredScatterTriangles,
     }));
     report.maxModelBytes = maxModelBytes;
     report.modelSizeWithinCap = maxModelBytes <= 8 * 1024 * 1024;
@@ -368,14 +401,51 @@ async function runMeasurement({ browser, channel, manifest, manifestUrl, mode, s
     };
     recordAssertion(assertions, 'diagnostics.clean', diag.consoleErrors.length === 0 && diag.pageErrors.length === 0 &&
       diag.failedRequests.length === 0, JSON.stringify(report.diagnostics));
+    recordAssertion(assertions, 'referenceMachine.matched', report.referenceMachineMatched,
+      'cpu=' + (report.cpuModel ?? 'unknown') + ' gpu=' + gpuRenderer);
+    recordAssertion(assertions, 'manifest.provenance', report.provenance.complete,
+      JSON.stringify(report.provenance));
+    for (const check of report.budgetChecks) {
+      recordAssertion(assertions, 'view.' + check.view + '.budget.triangles', check.trianglesWithinFrameCap,
+        'frame triangles within ' + 1000000);
+      recordAssertion(assertions, 'view.' + check.view + '.budget.drawCalls', check.drawCallsWithinFrameCap,
+        'frame draw calls within ' + 250);
+      recordAssertion(assertions, 'view.' + check.view + '.budget.textureMemory', check.textureMemoryWithinFrameCap,
+        'frame estimated texture memory within ' + 384 + ' MiB');
+      recordAssertion(assertions, 'view.' + check.view + '.frameRateFloor', check.frameRateWithinFloor,
+        'requires avgFps >= 30 and p95Ms <= 33.33');
+      for (const unit of check.unitBudgets) {
+        const passed = unit.checks.length > 0 && unit.checks.every((item) => item.within);
+        recordAssertion(assertions, 'view.' + check.view + '.unit.' + unit.id + '.budget', passed,
+          JSON.stringify(unit.checks));
+      }
+    }
+    for (const entry of report.instanceReport) {
+      const recorded = ['instanceCount', 'scatterDrawCalls', 'scatterTriangles'].every(
+        (key) => Number.isFinite(entry[key]) && entry[key] >= 0,
+      );
+      recordAssertion(assertions, 'view.' + entry.view + '.instancesRecorded', recorded, JSON.stringify(entry));
+    }
   } catch (error) {
     report.error = error instanceof Error ? { name: error.name, message: error.message, stack: error.stack ?? null } : { message: String(error) };
     recordAssertion(assertions, 'harness', false, report.error.message);
   } finally {
     await context.close().catch(() => undefined);
   }
-  const failed = assertions.filter((entry) => entry.passed === false);
-  report.passed = failed.length === 0 && report.views.length > 0;
+  const isFlowAssertion = (id) =>
+    ['scene.ready', 'scene.hardwareWebGL', 'views.measured', 'lod.transitionsObserved', 'model.sizeWithinCap', 'diagnostics.clean'].includes(id) ||
+    /^view\.[^.]+\.(streaming|metrics|frameSample)$/.test(id);
+  const isBudgetAssertion = (id) =>
+    /\.budget\./.test(id) || /\.unit\..*\.budget$/.test(id) || /\.frameRateFloor$/.test(id);
+  const flowAssertions = assertions.filter((entry) => isFlowAssertion(entry.id));
+  const budgetAssertions = assertions.filter((entry) => isBudgetAssertion(entry.id));
+  report.measurementOk = flowAssertions.length > 0 && flowAssertions.every((entry) => entry.passed !== false);
+  report.budgetOk = budgetAssertions.length > 0 && budgetAssertions.every((entry) => entry.passed !== false);
+  const gateAssertions = mode === 'fixture'
+    ? assertions.filter((entry) => entry.id !== 'referenceMachine.matched')
+    : assertions;
+  report.passed = gateAssertions.every((entry) => entry.passed !== false) && report.views.length > 0;
+  report.baselineEvidence = mode === 'artifacts' && report.passed && report.measurementOk;
   return report;
 }
 
@@ -439,13 +509,16 @@ async function main() {
     const reportPath = writeReport(REPORT_FILE, report);
     process.stdout.write(
       'Measurement ' + (report.passed ? 'PASS' : 'FAIL') + ' | ' + mode + ' | ' + browserInfo.channel +
-        ' ' + browserInfo.version + ' | ' + report.views.length + ' views | report ' + reportPath + '\n',
+        ' ' + browserInfo.version + ' | ' + report.views.length + ' views | baselineEvidence=' +
+        report.baselineEvidence + ' | measurementOk=' + report.measurementOk + ' | budgetOk=' + report.budgetOk +
+        ' | report ' + reportPath + '\n',
     );
     for (const view of report.views) {
       process.stdout.write(
         '  ' + view.id + ': triangles=' + view.state.metrics.triangles + ' calls=' + view.state.metrics.drawCalls +
-          ' textures=' + view.state.metrics.texturesInMemory + ' avgFps=' + view.fps.avgFps +
-          ' p95Ms=' + view.fps.p95Ms + '\n',
+          ' textures=' + view.state.metrics.texturesInMemory + ' instances=' + view.state.metrics.instanceCount +
+          ' scatterCalls=' + view.state.metrics.scatterDrawCalls + ' scatterTriangles=' +
+          view.state.metrics.scatterTriangles + ' avgFps=' + view.fps.avgFps + ' p95Ms=' + view.fps.p95Ms + '\n',
       );
     }
     if (!report.passed) {

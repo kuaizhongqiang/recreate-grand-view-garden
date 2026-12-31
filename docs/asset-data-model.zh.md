@@ -50,10 +50,41 @@
 
 - 单位为米；院落局部坐标与全园坐标均为 x 向东、y 向北、z 向上，运行时转换为 (x, z, -y)。
 - 每份院落摆放清单使用 `courtyard-local` 帧与 v0.5 总平面中的场景 ID；`data/assets/placements/garden.json` 使用 `garden` 帧与 `sceneId` `garden`。院落局部坐标加场景偏移得到全园坐标。
-- 全园帧位置使用全园坐标：必须落在总平面 `boundary` 多边形内、在所有场景偏移后的 `local_core` 之外，且 `z >= 0`。落在院落 `local_core` 内的对象属于该场景的院落局部文件，同一地点不会同时出现在两种帧中；依据规则与院落摆放一致。
+- 全园帧位置使用全园坐标：必须落在总平面 `boundary` 多边形内、在所有场景偏移后的 `local_core` 之外，且 `z >= -1.20`。下界取流水线基线的全园池底（`z = -1.20 m`），因此水面（`z = -0.40 m`）与水下地编点位均可表达；低于池底的位置会被拒绝。落在院落 `local_core` 内的对象属于该场景的院落局部文件，同一地点不会同时出现在两种帧中；依据规则与院落摆放一致。
 - 门窗通过按开口名称与尺寸索引的适配规则匹配院落 `openings` 数组，使开口位置只在院落数据中保存一份。
 - 种子摆放只包含场景 `local_core` 范围内的对象；范围外的条目被跳过并列入覆盖率报告。
 - 状态词表沿用叙事目录的 `proposed`、`blockout`、`in_review`、`production`、`retired`。
+
+### 全园帧示例结构
+
+以下最小 `data/assets/placements/garden.json` 结构是供 #97 Terrain 与 #101 地编回写使用的结构示例；其中的 ID、资产引用、坐标与原因均为占位值，不是生产数据。示例点位于总平面 `boundary` 内、所有场景 `local_core` 之外并处于允许的基准范围，`fill` 依据指向总平面文件。
+
+```json
+{
+  "schemaVersion": 1,
+  "sceneId": "garden",
+  "frame": "garden",
+  "placements": [
+    {
+      "id": "placement-garden-example-001",
+      "assetId": "asset-rock-003",
+      "locationId": "location-garden-terrain",
+      "position": { "x": 300, "y": 250, "z": 0 },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/总平面/总平面_数据.json#/boundary",
+        "reason": "Structure example only; placeholder values for #97 terrain and #101 set-dressing write-back."
+      },
+      "status": "proposed"
+    }
+  ]
+}
+```
+
+- 该结构只作为字段与依据模板；创建 `data/assets/placements/garden.json` 前，须把占位 ID、坐标与原因替换为真实回写记录。
+- 水面或水下的全园帧条目使用 `z = -0.40` 至池底 `z = -1.20` 之间的高度；点位保持在所有 `local_core` 之外并位于 `boundary` 内。
+- #97 单独记录底座清单缺口注释与地形产物；#101 从同一底座与摆放输入派生运行时分区并做性能校验。
 
 ## 校验
 
@@ -65,7 +96,7 @@ npm run check
 npm run check:assets
 ```
 
-`scripts/asset-data.mjs` 提供无依赖的 Schema 子集校验器与跨记录检查；`scripts/check-asset-data.mjs` 是 `npm run check` 使用的命令行入口。资产目录类型的依据会按与摆放依据相同的规则对照语料校验。失败路径覆盖断链 `assetId`、缺少 `sourceRefs` 的 `text` 依据、缺少 `quote` 或 `paragraphStart` 的 `text` 依据、无效的资产目录依据、平铺或不匹配的模型导出路径、LOD 后缀不匹配、模型源路径不匹配、越界 `lodSwitchDistance` 取值、坐标越出 `local_core`、全园帧位置越出总平面 `boundary`、落在某场景 `local_core` 内或低于全园基准、全园文件名不匹配、`sceneId` 与 `frame` 不匹配、场景文件与全园文件内或跨文件的 ID 重复、缺失或未知的 `frame`、未知场景的摆放文件、缺少 `reference` 或 `reason` 的 `fill` 依据、断链的 `fill` 路径或 JSON 指针、缺失或重复的编号表 `key`、引文在所指段落中找不到，以及缺少开口适配规则。
+`scripts/asset-data.mjs` 提供无依赖的 Schema 子集校验器与跨记录检查；`scripts/check-asset-data.mjs` 是 `npm run check` 使用的命令行入口。资产目录类型的依据会按与摆放依据相同的规则对照语料校验。失败路径覆盖断链 `assetId`、缺少 `sourceRefs` 的 `text` 依据、缺少 `quote` 或 `paragraphStart` 的 `text` 依据、无效的资产目录依据、平铺或不匹配的模型导出路径、LOD 后缀不匹配、模型源路径不匹配、越界 `lodSwitchDistance` 取值、坐标越出 `local_core`、全园帧位置越出总平面 `boundary`、落在某场景 `local_core` 内或低于全园池底、全园文件名不匹配、`sceneId` 与 `frame` 不匹配、场景文件与全园文件内或跨文件的 ID 重复、缺失或未知的 `frame`、全园文件缺少必填清单或摆放字段、未知场景的摆放文件、缺少 `reference` 或 `reason` 的 `fill` 依据、断链的 `fill` 路径或 JSON 指针、缺失或重复的编号表 `key`、引文在所指段落中找不到，以及缺少开口适配规则。
 
 ## 生成流程
 

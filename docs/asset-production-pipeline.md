@@ -10,7 +10,7 @@ This document is the planning baseline for the production pipeline milestone. It
 | --- | --- | --- | --- |
 | Blockout | Courtyard and master plan data, shared base | Volume `.blend`, low-poly glb, consistency report | Dimensions match data; spacing and clearance hold; no detail modelling |
 | White model | Blockout plus plan module values | LOD0 mesh: columns, walls, openings, terraces, roof volumes | No textures; no clipping or floating parts; openings align with `openings`; roof assumptions written down |
-| Textures | White model plus art direction | UVs, materials, texture specification | Starts only after a recorded ink-wash 3D and cel-shaded art-direction decision; placeholder materials from `?preview=shader` before that |
+| Textures | White model plus art direction | UVs, materials, texture specification | Starts only after a recorded ink-wash 3D and cel-shaded art-direction decision and material and texture specification; before that, only placeholder materials from `?preview=shader` may be used and the textures gate stays closed |
 | Placement | Shared base, placement seed lists | Placement output written back to JSON | Every entry has an `assetId` and evidence; window fit matches `openings` |
 | Terrain | Master plan `boundary`, `hills`, `water` | Garden terrain mesh with LOD | Elevations join courtyard ground; water level is single-valued; coarse hill assumptions recorded |
 | Set dressing | Terrain, courtyards, vegetation and rocks | Scatter instances written back to placement lists | Instance counts within budget; structural geometry unchanged |
@@ -22,7 +22,7 @@ Each stage ends with a gate. Only glb exports that pass a gate enter `public/mod
 
 - Freeze the garden shared base first: one elevation datum, one water-surface level, and coarse terrain and water from the master plan data.
 - Produce blockout for all 19 scene units (18 courtyard data files, with `JY` and `TB` sliced from the shared Y12 file) and the garden in one scripted batch before any scene reaches white-model stage.
-- Run one courtyard through the whole loop from white model to performance validation to surface interface problems, pausing textures at the art-direction prerequisite.
+- Run one courtyard through the whole loop from white model to performance validation to surface interface problems, pausing final textures at the art-direction and material-specification prerequisite while allowing only the interim placeholder-material handoff.
 - Then scale the proven loop to the remaining courtyards and the garden.
 
 ## Shared base
@@ -99,13 +99,13 @@ After the garden blockout batch, Y2 Yihong Courtyard runs the whole loop from wh
 | --- | --- | --- |
 | Blockout | Y2 volume `.blend`, low-poly glb, consistency report | Scene offset, extent, and data check for the pilot |
 | White model | LOD0 mesh: columns, walls, openings, terraces, roof volumes | Opening alignment with the 25 `openings` entries, roof assumptions, and export convention |
-| Textures | Placeholder materials from `?preview=shader` only; hold point | Art-direction prerequisite and material handoff |
+| Textures | Placeholder materials from `?preview=shader` only for the interim handoff; hold point for the textures gate (not a pass) | Art-direction and material-specification prerequisite and material handoff |
 | Placement | Placement result written back to `data/assets/placements/Y2.json` | Seed import, round trip back to JSON, and window fit |
 | Terrain interface | Y2 base contact check and seam report | Datum and water-level continuity with the shared base |
 | Set dressing | Scatter instances written back to placement lists | Instance budget and structural geometry separation |
 | Performance validation | Y2 three.js performance report | Triangle, draw call, texture memory, LOD switch, glb size, and frame-rate measurement |
 
-The textures stage's art-direction prerequisite is recorded as an interim decision in the [asset production prerequisite decisions](asset-prerequisite-decisions.md): the pilot's textures step proceeds with the provisional three-tone cel and ink-wash placeholder materials of `?preview=shader` only, and the final art direction remains open. The pilot validates the shared base and terrain interface before batch terrain work; seam checks run at the Y2 boundary and again in the terrain stage.
+The textures stage's art-direction prerequisite is recorded as an interim decision in the [asset production prerequisite decisions](asset-prerequisite-decisions.md): before the formal art-direction decision and material and texture specification are recorded, the pilot's textures step may run only as an interim placeholder-material handoff check using the provisional three-tone cel and ink-wash placeholder materials of `?preview=shader`, cannot be marked passed as the textures gate, and leaves the final art direction open. The pilot validates the shared base and terrain interface before batch terrain work; seam checks run at the Y2 boundary and again in the terrain stage.
 
 ### Pilot deliverables
 
@@ -214,7 +214,7 @@ The six open questions raised by the milestone are settled as follows and are re
 | --- | --- |
 | Base change approval and versioning | The maintainer or code owner approves a pull request containing the regenerated base and `blender/base/changes/<baseVersion>.json`; `baseVersion` starts at 1 and increments by one per change; every export and report cites it |
 | First base datum, water, and hill values | Datum `z = 0.00 m` at general garden ground; water surface `z = -0.40 m`; pond bed `z = -1.20 m`; hill heights 15, 10, 8, 3, 4, and 4 m with `(1 - d^2)^2` falloff and maximum overlap, clipped inside `local_core`; courtyard ground sampled at placement center and rounded to 0.05 m; outside terrain clamped to a 0.5-slope cone at Euclidean distance from the boundary, with band width computed where the clamp ends |
-| Textures relative to art direction | Textures start only after an ink-wash 3D and cel-shaded art-direction decision is recorded; before that only `?preview=shader` placeholder materials are used |
+| Textures relative to art direction | Textures start only after an ink-wash 3D and cel-shaded art-direction decision and material and texture specification are recorded; before that only `?preview=shader` placeholder materials may be used and the textures gate stays closed |
 | Chunk size, distance tiers, performance budgets | 64 m terrain grid (7×8 cells, all resident); courtyard AABB distance load ≤ 320 m and unload > 360 m with 40 m hysteresis; tiers 80/180/320 m; `lodSwitchDistance` may only shorten the LOD0 switch within 0 < value ≤ 80 m while 180 m and 320 m stay fixed; per-unit and worst-case budgets in the table above: aggregate frame caps 1,000,000 triangles, 250 draw calls, 384 MiB texture memory, worst case 929,000 triangles, 177 draw calls, 358 MiB; 8 MiB per model; 60 FPS target and 30 FPS floor |
 | Hero models and trigger | At least two of: text evidence, entrance focal group, scarce placement, or evidence depth or detail demand; initial set is the exhaustive table of nine placed types (`asset-plant-009`, `asset-plant-018`, `asset-plant-020`, `asset-plant-022`, `asset-plant-037`, `asset-rock-008`, `asset-rock-010`, `asset-utensil-011`, `asset-utensil-012`); additions occur at white-model gates; the LOD0-budget arm applies once models exist |
 | Blockout glbs entering runtime | Not directly: pre-gate blockout glbs stay under `blender/blockout/`; type-derived proxies enter `public/models/` only after their gate and `models[]` registration; courtyard shell blockout exports are not catalog type `models[]` entries |

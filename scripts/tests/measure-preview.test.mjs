@@ -5,15 +5,22 @@ import { isMeasurePreviewRequest, parseMeasureRequest } from '../../src/measure/
 import {
   COURTYARD_LOAD_DISTANCE,
   COURTYARD_UNLOAD_DISTANCE,
+  FRAME_LIMITS,
   LOD_LEVELS,
+  UNIT_LIMITS,
   distanceToBounds,
   estimateTextureBytes,
+  evaluateReferenceMachine,
+  frameBudgetChecks,
+  frameRateWithinFloor,
   lod0SwitchForUnit,
   lodForUnitDistance,
   parseMeasureManifest,
+  provenanceComplete,
   residencyForDistance,
   resolveLodFile,
   tierLodForDistance,
+  unitBudgetChecks,
 } from '../../src/measure/rules.js';
 
 const terrainUnit = {
@@ -142,6 +149,56 @@ test('parseMeasureManifest normalises a valid manifest and supplies a default vi
   const defaultView = parseMeasureManifest({ schemaVersion: 1, units: [terrainUnit] });
   assert.deepEqual(defaultView.views.map((view) => view.id), ['default']);
   assert.equal(defaultView.baseVersion, null);
+  const withInstances = parseMeasureManifest({
+    ...validManifest,
+    units: [{ ...courtyardUnit, instances: { count: 12, scatterDrawCalls: 2, scatterTriangles: 240 } }, terrainUnit],
+  });
+  assert.deepEqual(withInstances.units[0].instances, { count: 12, scatterDrawCalls: 2, scatterTriangles: 240 });
+});
+
+test('measurement gate helpers enforce reference machine, frame floor, budgets, and provenance', () => {
+  assert.equal(evaluateReferenceMachine('Intel(R) Core(TM) i5-12490F CPU @ 3.00GHz', 'NVIDIA GeForce RTX 3060'), true);
+  assert.equal(evaluateReferenceMachine('Intel Core i7-12700', 'NVIDIA GeForce RTX 3060'), false);
+  assert.equal(evaluateReferenceMachine('Intel Core i5-12490F', 'Intel UHD Graphics'), false);
+
+  assert.equal(frameRateWithinFloor({ frames: 60, avgFps: 60, p95Ms: 16.7 }), true);
+  assert.equal(frameRateWithinFloor({ frames: 60, avgFps: 60, p95Ms: 33.34 }), false);
+  assert.equal(frameRateWithinFloor({ frames: 60, avgFps: 29.9, p95Ms: 16.7 }), false);
+  assert.equal(frameRateWithinFloor({ frames: 0, avgFps: 60, p95Ms: 16.7 }), false);
+
+  assert.deepEqual(frameBudgetChecks({ triangles: 1000000, drawCalls: 250, estimatedTextureMiB: 384 }), {
+    trianglesWithinFrameCap: true,
+    drawCallsWithinFrameCap: true,
+    textureMemoryWithinFrameCap: true,
+  });
+  assert.deepEqual(frameBudgetChecks({ triangles: 1000001, drawCalls: 251, estimatedTextureMiB: 384.1 }), {
+    trianglesWithinFrameCap: false,
+    drawCallsWithinFrameCap: false,
+    textureMemoryWithinFrameCap: false,
+  });
+
+  const courtyardOk = unitBudgetChecks('courtyard', 'lod0', {
+    triangles: UNIT_LIMITS.courtyard.lod0.triangles,
+    estimatedDrawCalls: UNIT_LIMITS.courtyard.lod0.drawCalls,
+    estimatedTextureBytes: 24 * 1024 * 1024,
+  });
+  assert.equal(courtyardOk.every((check) => check.within), true);
+  const courtyardOver = unitBudgetChecks('courtyard', 'lod0', {
+    triangles: 60001,
+    estimatedDrawCalls: 11,
+    estimatedTextureBytes: 24 * 1024 * 1024 + 1,
+  });
+  assert.equal(courtyardOver.every((check) => check.within), false);
+  const terrainOk = unitBudgetChecks('terrain', 'lod3', { triangles: 200, estimatedDrawCalls: 1, estimatedTextureBytes: 0 });
+  assert.equal(terrainOk.length, 2);
+  assert.equal(terrainOk.every((check) => check.within), true);
+  assert.deepEqual(unitBudgetChecks('terrain', null, {}), []);
+
+  assert.equal(provenanceComplete({ baseVersion: 1, sourceRevision: 'abc1234' }), true);
+  assert.equal(provenanceComplete({ baseVersion: 'fixture', sourceRevision: 'fixture' }), true);
+  assert.equal(provenanceComplete({ baseVersion: null, sourceRevision: 'abc1234' }), false);
+  assert.equal(provenanceComplete({ baseVersion: 1, sourceRevision: '  ' }), false);
+  assert.equal(FRAME_LIMITS.maxP95FrameMs, 33.33);
 });
 
 test('parseMeasureManifest rejects invalid shapes and out-of-range values', () => {
@@ -157,6 +214,10 @@ test('parseMeasureManifest rejects invalid shapes and out-of-range values', () =
     [{ ...validManifest, units: [{ ...terrainUnit, lodSwitchDistance: 40 }] }, /courtyard units only/],
     [{ ...validManifest, units: [{ ...courtyardUnit, lodSwitchDistance: 81 }] }, /<= 80/],
     [{ ...validManifest, units: [{ ...courtyardUnit, lodSwitchDistance: 0 }] }, /> 0/],
+    [{ ...validManifest, units: [{ ...terrainUnit, instances: [] }] }, /instances must be an object/],
+    [{ ...validManifest, units: [{ ...terrainUnit, instances: { count: -1, scatterDrawCalls: 0, scatterTriangles: 0 } }] }, /non-negative integer/],
+    [{ ...validManifest, units: [{ ...terrainUnit, instances: { count: 1, scatterDrawCalls: 1.5, scatterTriangles: 0 } }] }, /non-negative integer/],
+    [{ ...validManifest, units: [{ ...terrainUnit, instances: { count: 1, scatterDrawCalls: 1 } }] }, /scatterTriangles/],
     [{ ...validManifest, views: [] }, /non-empty array/],
     [{ ...validManifest, views: [{ id: 'near', position: [0, 0], target: [0, 0, 0] }] }, /three finite numbers/],
     [{ ...validManifest, views: [validManifest.views[0], validManifest.views[0]] }, /duplicates/],

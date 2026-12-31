@@ -65,4 +65,6 @@ npm run build
 
 `npm test` runs all Node tests, including the checked-in repository policy and bilingual corpus tests. `npm run check` runs TypeScript, bilingual documentation, and repository policy checks. `npm run build` runs typechecking and writes the production bundle. Report only commands actually executed. CI runs the locked install, the test suite, the build, and the full check in the `repository-policy` job, and runs the bilingual check in the `bilingual-docs` job.
 
+The asset-data test fixture copies repository data with a recursive `readdirSync`/`copyFileSync` helper instead of `fs.cpSync`, because Node 24.14.0 on Windows crashes natively when `fs.cpSync` copies Chinese-named paths. Do not reintroduce `fs.cpSync` there or require an uncommitted preload workaround; `npm test` must pass on Windows with Node 22.12 or newer, including Node 24.14.0.
+
 Run the relevant `npm run test:*` browser suites when changing Stage 1 runtime code or the harnesses. They are local checks: CI does not install browsers or run them. Report the browser channel, WebGL mode, result, and the report path from `test-results/` for each suite actually run.
