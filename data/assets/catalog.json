@@ -1,0 +1,2901 @@
+{
+  "schemaVersion": 1,
+  "types": [
+    {
+      "id": "asset-window-001",
+      "code": "窗01-01-01a",
+      "category": "窗",
+      "name": "槛窗",
+      "nominalSize": {
+        "width": 1.8,
+        "height": 1.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y11_芦雪广_数据.json, Y13_凹晶溪馆_数据.json, Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "槛窗"
+        ],
+        "width": 1.8,
+        "height": 1.4,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-window-002",
+      "code": "窗01-02-01a",
+      "category": "窗",
+      "name": "后窗",
+      "nominalSize": {
+        "width": 1.5,
+        "height": 1.2
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y11_芦雪广_数据.json, Y13_凹晶溪馆_数据.json, Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y1_潇湘馆_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "后窗"
+        ],
+        "width": 1.5,
+        "height": 1.2,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-window-003",
+      "code": "窗01-03-01a",
+      "category": "窗",
+      "name": "四面槅窗",
+      "nominalSize": {
+        "width": 1.1,
+        "height": 1.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y16_滴翠亭_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "四面槅窗"
+        ],
+        "width": 1.1,
+        "height": 1.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-window-004",
+      "code": "窗01-03-01b",
+      "category": "窗",
+      "name": "四面槅窗",
+      "nominalSize": {
+        "width": 1.4,
+        "height": 1.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y10_藕香榭_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "四面槅窗"
+        ],
+        "width": 1.4,
+        "height": 1.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-window-005",
+      "code": "窗01-04-01a",
+      "category": "窗",
+      "name": "月洞窗 直径1.5",
+      "nominalSize": {
+        "width": 1.5,
+        "height": 1.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "月洞窗 直径1.5"
+        ],
+        "width": 1.5,
+        "height": 1.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-window-006",
+      "code": "窗01-05-01a",
+      "category": "窗",
+      "name": "碧纱支摘窗",
+      "nominalSize": {
+        "width": 1.8,
+        "height": 1.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "碧纱支摘窗"
+        ],
+        "width": 1.8,
+        "height": 1.4,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-001",
+      "code": "门01-01-01a",
+      "category": "门",
+      "name": "小门楼院门",
+      "nominalSize": {
+        "width": 1.8,
+        "height": 2.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y5_秋爽斋_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "小门楼院门"
+        ],
+        "width": 1.8,
+        "height": 2.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-002",
+      "code": "门01-01-02a",
+      "category": "门",
+      "name": "山门(常闭)",
+      "nominalSize": {
+        "width": 1.8,
+        "height": 2.6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y8_栊翠庵_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "山门(常闭)"
+        ],
+        "width": 1.8,
+        "height": 2.6,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-003",
+      "code": "门01-01-03a",
+      "category": "门",
+      "name": "正门",
+      "nominalSize": {
+        "width": 1.6,
+        "height": 2.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y7_蓼风轩暖香坞_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "正门"
+        ],
+        "width": 1.6,
+        "height": 2.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-004",
+      "code": "门01-01-04a",
+      "category": "门",
+      "name": "跨院门",
+      "nominalSize": {
+        "width": 1.2,
+        "height": 2.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y5_秋爽斋_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "跨院门"
+        ],
+        "width": 1.2,
+        "height": 2.3,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-005",
+      "code": "门01-01-05a",
+      "category": "门",
+      "name": "院门",
+      "nominalSize": {
+        "width": 1.8,
+        "height": 2.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "院门"
+        ],
+        "width": 1.8,
+        "height": 2.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-006",
+      "code": "门01-01-06a",
+      "category": "门",
+      "name": "院门 双扇板门",
+      "nominalSize": {
+        "width": 1.6,
+        "height": 2.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "院门 双扇板门"
+        ],
+        "width": 1.6,
+        "height": 2.4,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-007",
+      "code": "门01-02-01a",
+      "category": "门",
+      "name": "东角门",
+      "nominalSize": {
+        "width": 2.4,
+        "height": 2.8
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "东角门"
+        ],
+        "width": 2.4,
+        "height": 2.8,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-008",
+      "code": "门01-02-02a",
+      "category": "门",
+      "name": "临水侧门",
+      "nominalSize": {
+        "width": 1.4,
+        "height": 2.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y3_蘅芜苑_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "临水侧门"
+        ],
+        "width": 1.4,
+        "height": 2.3,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-009",
+      "code": "门01-02-03a",
+      "category": "门",
+      "name": "后园门",
+      "nominalSize": {
+        "width": 1.4,
+        "height": 2.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y2_怡红院_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "后园门"
+        ],
+        "width": 1.4,
+        "height": 2.3,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-010",
+      "code": "门01-02-04a",
+      "category": "门",
+      "name": "后门",
+      "nominalSize": {
+        "width": 1,
+        "height": 2.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "后门"
+        ],
+        "width": 1,
+        "height": 2.3,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-011",
+      "code": "门01-02-04b",
+      "category": "门",
+      "name": "后门",
+      "nominalSize": {
+        "width": 1.2,
+        "height": 2.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "后门"
+        ],
+        "width": 1.2,
+        "height": 2.3,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-012",
+      "code": "门01-02-04c",
+      "category": "门",
+      "name": "后门",
+      "nominalSize": {
+        "width": 1.6,
+        "height": 2.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y18_后门小厨房_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "后门"
+        ],
+        "width": 1.6,
+        "height": 2.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-013",
+      "code": "门01-02-04d",
+      "category": "门",
+      "name": "后门",
+      "nominalSize": {
+        "width": 2.4,
+        "height": 2.8
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "后门"
+        ],
+        "width": 2.4,
+        "height": 2.8,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-014",
+      "code": "门01-02-05a",
+      "category": "门",
+      "name": "小门",
+      "nominalSize": {
+        "width": 1.4,
+        "height": 2.2
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y6_紫菱洲缀锦楼_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "小门"
+        ],
+        "width": 1.4,
+        "height": 2.2,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-015",
+      "code": "门01-02-06a",
+      "category": "门",
+      "name": "西角门",
+      "nominalSize": {
+        "width": 2.4,
+        "height": 2.8
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "西角门"
+        ],
+        "width": 2.4,
+        "height": 2.8,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-016",
+      "code": "门01-02-07a",
+      "category": "门",
+      "name": "通园内门",
+      "nominalSize": {
+        "width": 1.8,
+        "height": 2.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y18_后门小厨房_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "通园内门"
+        ],
+        "width": 1.8,
+        "height": 2.4,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-017",
+      "code": "门01-03-01a",
+      "category": "门",
+      "name": "篱门",
+      "nominalSize": {
+        "width": 1.6,
+        "height": 2
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y4_稻香村_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "篱门"
+        ],
+        "width": 1.6,
+        "height": 2,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-018",
+      "code": "门01-03-01b",
+      "category": "门",
+      "name": "篱门",
+      "nominalSize": {
+        "width": 1.8,
+        "height": 1.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y11_芦雪广_数据.json, Y4_稻香村_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "篱门"
+        ],
+        "width": 1.8,
+        "height": 1.4,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-019",
+      "code": "门01-03-02a",
+      "category": "门",
+      "name": "过街门(东)",
+      "nominalSize": {
+        "width": 1.8,
+        "height": 2.6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y7_蓼风轩暖香坞_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "过街门(东)"
+        ],
+        "width": 1.8,
+        "height": 2.6,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-020",
+      "code": "门01-03-03a",
+      "category": "门",
+      "name": "过街门“穿云/度月”",
+      "nominalSize": {
+        "width": 1.8,
+        "height": 2.6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y7_蓼风轩暖香坞_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "过街门“穿云/度月”"
+        ],
+        "width": 1.8,
+        "height": 2.6,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-021",
+      "code": "门02-01-01a",
+      "category": "门",
+      "name": "明间隔扇门 四扇",
+      "nominalSize": {
+        "width": 2.8,
+        "height": 2.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "明间隔扇门 四扇"
+        ],
+        "width": 2.8,
+        "height": 2.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-022",
+      "code": "门02-01-02a",
+      "category": "门",
+      "name": "槅扇门",
+      "nominalSize": {
+        "width": 1.6,
+        "height": 2.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y10_藕香榭_数据.json, Y16_滴翠亭_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "槅扇门"
+        ],
+        "width": 1.6,
+        "height": 2.4,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-023",
+      "code": "门02-01-03a",
+      "category": "门",
+      "name": "隔扇门",
+      "nominalSize": {
+        "width": 2.4,
+        "height": 2.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y17_园门区_数据.json, Y7_蓼风轩暖香坞_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "隔扇门"
+        ],
+        "width": 2.4,
+        "height": 2.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-024",
+      "code": "门02-01-03b",
+      "category": "门",
+      "name": "隔扇门",
+      "nominalSize": {
+        "width": 2.4,
+        "height": 2.6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y17_园门区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "隔扇门"
+        ],
+        "width": 2.4,
+        "height": 2.6,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-025",
+      "code": "门02-01-03c",
+      "category": "门",
+      "name": "隔扇门",
+      "nominalSize": {
+        "width": 2.8,
+        "height": 2.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y13_凹晶溪馆_数据.json, Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "隔扇门"
+        ],
+        "width": 2.8,
+        "height": 2.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-026",
+      "code": "门02-01-03d",
+      "category": "门",
+      "name": "隔扇门",
+      "nominalSize": {
+        "width": 3,
+        "height": 2.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y8_栊翠庵_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "隔扇门"
+        ],
+        "width": 3,
+        "height": 2.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-027",
+      "code": "门02-01-03e",
+      "category": "门",
+      "name": "隔扇门",
+      "nominalSize": {
+        "width": 3.2,
+        "height": 2.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y17_园门区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "隔扇门"
+        ],
+        "width": 3.2,
+        "height": 2.5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-028",
+      "code": "门02-01-03f",
+      "category": "门",
+      "name": "隔扇门",
+      "nominalSize": {
+        "width": 3.2,
+        "height": 3.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "隔扇门"
+        ],
+        "width": 3.2,
+        "height": 3.4,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-029",
+      "code": "门02-01-03g",
+      "category": "门",
+      "name": "隔扇门",
+      "nominalSize": {
+        "width": 3.4,
+        "height": 3.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "隔扇门"
+        ],
+        "width": 3.4,
+        "height": 3.4,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-030",
+      "code": "门02-02-01a",
+      "category": "门",
+      "name": "碧纱橱门",
+      "nominalSize": {
+        "width": 0.9,
+        "height": 2.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "碧纱橱门"
+        ],
+        "width": 0.9,
+        "height": 2.3,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-031",
+      "code": "门02-02-02a",
+      "category": "门",
+      "name": "隔断门",
+      "nominalSize": {
+        "width": 1,
+        "height": 2.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y11_芦雪广_数据.json, Y13_凹晶溪馆_数据.json, Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "隔断门"
+        ],
+        "width": 1,
+        "height": 2.3,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-032",
+      "code": "门02-03-01a",
+      "category": "门",
+      "name": "下房单扇门",
+      "nominalSize": {
+        "width": 0.9,
+        "height": 2.2
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "下房单扇门"
+        ],
+        "width": 0.9,
+        "height": 2.2,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-033",
+      "code": "门02-03-02a",
+      "category": "门",
+      "name": "单扇门",
+      "nominalSize": {
+        "width": 1,
+        "height": 2.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "单扇门"
+        ],
+        "width": 1,
+        "height": 2.3,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-034",
+      "code": "门02-03-03a",
+      "category": "门",
+      "name": "板门",
+      "nominalSize": {
+        "width": 1.2,
+        "height": 2.1
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y11_芦雪广_数据.json, Y4_稻香村_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "板门"
+        ],
+        "width": 1.2,
+        "height": 2.1,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-035",
+      "code": "门02-03-04a",
+      "category": "门",
+      "name": "禅堂门",
+      "nominalSize": {
+        "width": 1.2,
+        "height": 2.2
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y8_栊翠庵_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "禅堂门"
+        ],
+        "width": 1.2,
+        "height": 2.2,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-door-036",
+      "code": "门02-03-05a",
+      "category": "门",
+      "name": "退步单扇门",
+      "nominalSize": {
+        "width": 0.9,
+        "height": 2.2
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+      },
+      "models": [],
+      "status": "proposed",
+      "fit": {
+        "openingNames": [
+          "退步单扇门"
+        ],
+        "width": 0.9,
+        "height": 2.2,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "asset-furniture-001",
+      "code": "家具01-01-01a",
+      "category": "家具",
+      "name": "圆桌椅",
+      "nominalSize": {
+        "radius": 0.45
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json#/furniture/2",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-furniture-002",
+      "code": "家具01-01-02a",
+      "category": "家具",
+      "name": "石凳",
+      "nominalSize": {
+        "radius": 0.45
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json#/furniture/1",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-furniture-003",
+      "code": "家具01-01-03a",
+      "category": "家具",
+      "name": "石桌石凳",
+      "nominalSize": {
+        "radius": 1
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y10_藕香榭_数据.json#/furniture/0",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-furniture-004",
+      "code": "家具01-01-04a",
+      "category": "家具",
+      "name": "竹墩",
+      "nominalSize": {
+        "radius": 0.45
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y13_凹晶溪馆_数据.json#/furniture/0",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-furniture-005",
+      "code": "家具01-01-05a",
+      "category": "家具",
+      "name": "青板石凳",
+      "nominalSize": {
+        "radius": 0.7
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json#/furniture/0",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-furniture-006",
+      "code": "家具01-02-01a",
+      "category": "家具",
+      "name": "围屏",
+      "nominalSize": {
+        "radius": 0.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json#/furniture/3",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-furniture-007",
+      "code": "家具01-02-02a",
+      "category": "家具",
+      "name": "香案",
+      "nominalSize": {
+        "radius": 0.6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json#/furniture/24",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-001",
+      "code": "植物01-01-01a",
+      "category": "植物",
+      "name": "垂柳",
+      "nominalSize": {
+        "radius": 1.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y10_藕香榭_数据.json#/furniture/1",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-002",
+      "code": "植物01-01-02a",
+      "category": "植物",
+      "name": "未命名乔木",
+      "nominalSize": {
+        "radius": 1.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/0",
+        "reason": "Derived from v0.5 courtyard data trees entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-003",
+      "code": "植物01-01-03a",
+      "category": "植物",
+      "name": "杏花",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 11,
+            "paragraphEnd": 11,
+            "quote": "頭皆用稻莖掩護。有幾百株杏花，如噴火蒸霞一般。里面數楹茅屋。外面卻是桑，榆，槿，柘，"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 12,
+            "paragraphEnd": 12,
+            "quote": "古人已道盡矣，莫若直書‘杏花村’妙极，”賈政聽了，笑向賈珍道：“正虧提醒了我。此處都"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 13,
+            "paragraphEnd": 13,
+            "quote": "“好個‘在望’！又暗合‘杏花村’意。”寶玉冷笑道：“村名若用‘杏花’二字，則俗陋不堪"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-004",
+      "code": "植物01-01-04a",
+      "category": "植物",
+      "name": "松",
+      "nominalSize": {
+        "radius": 2.2
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json#/furniture/4",
+        "reason": "Derived from v0.5 courtyard data furniture, trees entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-005",
+      "code": "植物01-01-05a",
+      "category": "植物",
+      "name": "枣树",
+      "nominalSize": {
+        "radius": 0.45
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/7",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-006",
+      "code": "植物01-01-06a",
+      "category": "植物",
+      "name": "柘",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 11,
+            "paragraphEnd": 11,
+            "quote": "屋。外面卻是桑，榆，槿，柘，各色樹稚新條，隨其曲折，編就兩溜青篱。篱外山坡之下，有"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-007",
+      "code": "植物01-01-07a",
+      "category": "植物",
+      "name": "柳",
+      "nominalSize": {
+        "radius": 1.4
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 6,
+            "paragraphEnd": 6,
+            "quote": "繞堤柳借三篙翠，隔岸花分一脈香。"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-058",
+            "paragraphStart": 8,
+            "paragraphEnd": 8,
+            "quote": "沁芳橋一帶堤上走來。只見柳垂金線，桃吐丹霞，山石之後，一株大杏樹，花已全落，葉稠陰翠"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-027",
+            "paragraphStart": 4,
+            "paragraphEnd": 4,
+            "quote": "忽起忽落，來來往往，穿花度柳，將欲過河去了。倒引的寶釵躡手躡腳的，一直跟到池中滴翠亭"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-008",
+      "code": "植物01-01-08a",
+      "category": "植物",
+      "name": "桂树",
+      "nominalSize": {
+        "radius": 1.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y6_紫菱洲缀锦楼_数据.json#/furniture/0",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-009",
+      "code": "植物01-01-09a",
+      "category": "植物",
+      "name": "桂花",
+      "nominalSize": {
+        "radius": 2
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-038",
+            "paragraphStart": 1,
+            "paragraphEnd": 1,
+            "quote": "話。湘雲次日便請賈母等賞桂花。賈母等都說道：“是他有興頭，須要扰他這雅興。”至午，果"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-075",
+            "paragraphStart": 8,
+            "paragraphEnd": 8,
+            "quote": "依次坐定。賈母便命折一枝桂花來，命一媳婦在屏後擊鼓傳花。若花到誰手中，飲酒一杯，罰說"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-010",
+      "code": "植物01-01-10a",
+      "category": "植物",
+      "name": "桃树",
+      "nominalSize": {
+        "radius": 1.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y16_滴翠亭_数据.json#/furniture/3",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-011",
+      "code": "植物01-01-11a",
+      "category": "植物",
+      "name": "桑",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 11,
+            "paragraphEnd": 11,
+            "quote": "。里面數楹茅屋。外面卻是桑，榆，槿，柘，各色樹稚新條，隨其曲折，編就兩溜青篱。篱外"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-012",
+      "code": "植物01-01-12a",
+      "category": "植物",
+      "name": "梧桐",
+      "nominalSize": {
+        "radius": 2
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 37 names 秋爽齋 and the plant nicknames around it. Chapter 40 enters 秋爽齋 and looks out at the rear courtyard.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-037",
+            "paragraphStart": 8,
+            "paragraphEnd": 8,
+            "quote": "到底不恰，且又瘰贅。這里梧桐芭蕉盡有，或指梧桐芭蕉起個倒好。”探春笑道：“有了，我最"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-037",
+            "paragraphStart": 11,
+            "paragraphEnd": 11,
+            "quote": "各自思索起來。獨黛玉或撫梧桐，或看秋色，或又和丫鬟們嘲笑。迎春又令丫鬟炷了一支”夢甜"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-040",
+            "paragraphStart": 11,
+            "paragraphEnd": 11,
+            "quote": "一回，說道：「後廊檐下的梧桐也好了，就只細些。」正說話，忽一陣風過，隱隱聽得鼓樂之聲"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-013",
+      "code": "植物01-01-13a",
+      "category": "植物",
+      "name": "梨树",
+      "nominalSize": {
+        "radius": 2
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/trees/0",
+        "reason": "Derived from v0.5 courtyard data trees entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-014",
+      "code": "植物01-01-14a",
+      "category": "植物",
+      "name": "榆",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 11,
+            "paragraphEnd": 11,
+            "quote": "面數楹茅屋。外面卻是桑，榆，槿，柘，各色樹稚新條，隨其曲折，編就兩溜青篱。篱外山坡"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-015",
+      "code": "植物01-01-15a",
+      "category": "植物",
+      "name": "槿",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 11,
+            "paragraphEnd": 11,
+            "quote": "楹茅屋。外面卻是桑，榆，槿，柘，各色樹稚新條，隨其曲折，編就兩溜青篱。篱外山坡之下"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-016",
+      "code": "植物01-01-16a",
+      "category": "植物",
+      "name": "玉兰",
+      "nominalSize": {
+        "radius": 1.6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json#/furniture/6",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-017",
+      "code": "植物01-01-17a",
+      "category": "植物",
+      "name": "石榴",
+      "nominalSize": {
+        "radius": 1.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/4",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-018",
+      "code": "植物01-01-18a",
+      "category": "植物",
+      "name": "碧桃",
+      "nominalSize": {
+        "radius": 1.4
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the courtyard before chapter 18 names it 怡紅院.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 26,
+            "paragraphEnd": 26,
+            "quote": "了。”說著，一徑引人繞著碧桃花，穿過一層竹篱花障編就的月洞門，俄見粉牆環護，綠柳周垂"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-019",
+      "code": "植物01-01-19a",
+      "category": "植物",
+      "name": "竹丛",
+      "nominalSize": {
+        "radius": 1.6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y13_凹晶溪馆_数据.json#/furniture/2",
+        "reason": "Derived from v0.5 courtyard data bamboo, furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-020",
+      "code": "植物01-01-20a",
+      "category": "植物",
+      "name": "红梅",
+      "nominalSize": {
+        "radius": 1.4
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-050",
+            "paragraphStart": 93,
+            "paragraphEnd": 93,
+            "quote": "必罰你。我才看見櫳翠庵的紅梅有趣，我要折一枝來插瓶。可厭妙玉為人，我不理他。如今罰你"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-050",
+            "paragraphStart": 125,
+            "paragraphEnd": 125,
+            "quote": "等，身後一個丫鬟抱著一瓶紅梅。眾人都笑道：“少了兩個人，他卻在這里等著，也弄梅花去了"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-021",
+      "code": "植物01-01-21a",
+      "category": "植物",
+      "name": "腊梅",
+      "nominalSize": {
+        "radius": 1.2
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y7_蓼风轩暖香坞_数据.json#/furniture/0",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-022",
+      "code": "植物01-01-22a",
+      "category": "植物",
+      "name": "西府海棠",
+      "nominalSize": {
+        "radius": 2.2
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the courtyard before chapter 18 names it 怡紅院.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 26,
+            "paragraphEnd": 26,
+            "quote": "數本芭蕉，那一邊乃是一棵西府海棠，其勢若傘，絲垂翠縷，葩吐丹砂。眾人贊道：“好花，好花！"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-023",
+      "code": "植物01-01-23a",
+      "category": "植物",
+      "name": "青松",
+      "nominalSize": {
+        "radius": 1.8
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json#/furniture/0",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-024",
+      "code": "植物01-02-01a",
+      "category": "植物",
+      "name": "宝相",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the courtyard before chapter 18 names it 怡紅院.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 27,
+            "paragraphEnd": 27,
+            "quote": "一門出去，院中滿架薔薇，寶相。轉過花障，則見青溪前阻。眾人吒异：“這股水又是從何而來"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-025",
+      "code": "植物01-02-02a",
+      "category": "植物",
+      "name": "梨花",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the lodge under the plaque 有鳳來儀 before chapter 18 names it 瀟湘館.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 7,
+            "paragraphEnd": 7,
+            "quote": "門，出去則是後院，有大株梨花兼著芭蕉。又有兩間小小退步。後院牆下忽開一隙，得泉一派，"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-026",
+      "code": "植物01-02-03a",
+      "category": "植物",
+      "name": "秋菊盆花",
+      "nominalSize": {
+        "radius": 0.35
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y5_秋爽斋_数据.json#/furniture/19",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-027",
+      "code": "植物01-02-04a",
+      "category": "植物",
+      "name": "芍药",
+      "nominalSize": {
+        "width": 8.8,
+        "depth": 7.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json#/plant_areas/0",
+        "reason": "Derived from v0.5 courtyard data plant_areas entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-028",
+      "code": "植物01-02-05a",
+      "category": "植物",
+      "name": "菊花",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 40 enters 蘅蕪苑 and describes the plants and vase of chrysanthemums inside.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-040",
+            "paragraphStart": 13,
+            "paragraphEnd": 13,
+            "quote": "只有一個土定瓶中供著數枝菊花，并兩部書，茶奩茶杯而已。床上只吊著青紗帳幔，衾褥也十分"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-029",
+      "code": "植物01-02-06a",
+      "category": "植物",
+      "name": "菜花",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 11,
+            "paragraphEnd": 11,
+            "quote": "之屬。下面分畦列畝，佳蔬菜花，漫然無際。"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-030",
+      "code": "植物01-02-07a",
+      "category": "植物",
+      "name": "蔷薇",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 27,
+            "paragraphEnd": 27,
+            "quote": "，果得一門出去，院中滿架薔薇，寶相。轉過花障，則見青溪前阻。眾人吒异：“這股水又是從"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-031",
+            "paragraphStart": 7,
+            "paragraphEnd": 7,
+            "quote": "。”一面說，一面走，剛到薔薇架下，湘雲道：“你瞧那是誰掉的首飾，金晃晃在那里。”翠縷"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-031",
+      "code": "植物01-02-08a",
+      "category": "植物",
+      "name": "香草",
+      "nominalSize": {
+        "width": 11,
+        "depth": 9
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/plant_areas/2",
+        "reason": "Derived from v0.5 courtyard data plant_areas entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-032",
+      "code": "植物01-03-01a",
+      "category": "植物",
+      "name": "异草",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the courtyard under the plaque name 蘅芷清芬.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 18,
+            "paragraphEnd": 18,
+            "quote": "且一株花木也無。只見許多异草：或有牽藤的，或有引蔓的，或垂山巔，或穿石隙，甚至垂檐繞"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-033",
+      "code": "植物01-03-02a",
+      "category": "植物",
+      "name": "异草藤萝",
+      "nominalSize": {
+        "width": 3,
+        "depth": 12.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/plant_areas/0",
+        "reason": "Derived from v0.5 courtyard data plant_areas entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-034",
+      "code": "植物01-03-03a",
+      "category": "植物",
+      "name": "杜若",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the courtyard under the plaque name 蘅芷清芬.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 18,
+            "paragraphEnd": 18,
+            "quote": "中也有藤蘿薜荔。那香的是杜若蘅蕪，那一种大約是茞蘭，這一种大約是清葛，那一种是金簦草"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-035",
+      "code": "植物01-03-04a",
+      "category": "植物",
+      "name": "翠竹",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 7,
+            "paragraphEnd": 7,
+            "quote": "，里面數楹修舍，有千百竿翠竹遮映。眾人都道：“好個所在！”于是大家進入，只見入門便是"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-040",
+            "paragraphStart": 4,
+            "paragraphEnd": 4,
+            "quote": "瀟湘館。一進門，只見兩邊翠竹夾路，土地下蒼苔布滿，中間羊腸一條石子漫的路。劉姥姥讓出"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-040",
+            "paragraphStart": 5,
+            "paragraphEnd": 5,
+            "quote": "子里頭又沒有個桃杏樹，這竹子已是綠的，再拿這綠紗糊上反不配。我記得咱們先有四五樣顏色"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-036",
+      "code": "植物01-03-05a",
+      "category": "植物",
+      "name": "芦苇",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-049",
+            "paragraphStart": 19,
+            "paragraphEnd": 19,
+            "quote": "，推窗便可垂釣，四面都是蘆葦掩覆，一條去徑逶迤穿蘆度葦過去，便是藕香榭的竹橋了。眾丫"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-049",
+            "paragraphStart": 23,
+            "paragraphEnd": 23,
+            "quote": "肉掏了出來，就把這雪壓的蘆葦子揌上些，以完此劫。”"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-037",
+      "code": "植物01-03-06a",
+      "category": "植物",
+      "name": "芭蕉",
+      "nominalSize": {
+        "radius": 1.3,
+        "width": 10,
+        "depth": 10
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 26,
+            "paragraphEnd": 26,
+            "quote": "襯幾塊山石，一邊种著數本芭蕉，那一邊乃是一棵西府海棠，其勢若傘，絲垂翠縷，葩吐丹砂。"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-026",
+            "paragraphStart": 6,
+            "paragraphEnd": 6,
+            "quote": "院內略略有幾點山石，种著芭蕉，那邊有兩只仙鶴在松樹下剔翎。一溜回廊上吊著各色籠子，各"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-038",
+      "code": "植物01-03-07a",
+      "category": "植物",
+      "name": "藤萝",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the courtyard under the plaque name 蘅芷清芬.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 18,
+            "paragraphEnd": 18,
+            "quote": "認識。”有的說：“是薜荔藤蘿。”賈政道：“薜荔藤蘿不得如此异香。”寶玉道：“果然不是"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plant-039",
+      "code": "植物01-03-08a",
+      "category": "植物",
+      "name": "青芷",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the courtyard under the plaque name 蘅芷清芬.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 18,
+            "paragraphEnd": 18,
+            "quote": "紅的自然是紫芸，綠的定是青芷。想來《離騷》，《文選》等書上所有的那些异草，也有叫作什"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-rock-001",
+      "code": "山石01-01-01a",
+      "category": "山石",
+      "name": "太湖石",
+      "nominalSize": {
+        "radius": 0.9
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y16_滴翠亭_数据.json#/furniture/2",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-rock-002",
+      "code": "山石01-01-02a",
+      "category": "山石",
+      "name": "石笋",
+      "nominalSize": {
+        "radius": 0.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y5_秋爽斋_数据.json#/furniture/18",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-rock-003",
+      "code": "山石01-01-03a",
+      "category": "山石",
+      "name": "置石",
+      "nominalSize": {
+        "radius": 1.1
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/2",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-rock-004",
+      "code": "山石01-02-01a",
+      "category": "山石",
+      "name": "东门外山坡",
+      "nominalSize": {
+        "height": 3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y7_蓼风轩暖香坞_数据.json#/rocks/0",
+        "reason": "Derived from v0.5 courtyard data rocks entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-rock-005",
+      "code": "山石01-02-02a",
+      "category": "山石",
+      "name": "大主山支脉",
+      "nominalSize": {
+        "height": 5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/rocks/1",
+        "reason": "Derived from v0.5 courtyard data rocks entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-rock-006",
+      "code": "山石01-02-03a",
+      "category": "山石",
+      "name": "山坡",
+      "nominalSize": {
+        "height": 3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y10_藕香榭_数据.json#/rocks/0",
+        "reason": "Derived from v0.5 courtyard data rocks entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-rock-007",
+      "code": "山石01-02-04a",
+      "category": "山石",
+      "name": "山怀坡地",
+      "nominalSize": {
+        "height": 5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y13_凹晶溪馆_数据.json#/rocks/0",
+        "reason": "Derived from v0.5 courtyard data rocks entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-rock-008",
+      "code": "山石01-02-05a",
+      "category": "山石",
+      "name": "山石",
+      "nominalSize": {
+        "radius": 1.8,
+        "height": 2.2
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 26,
+            "paragraphEnd": 26,
+            "quote": "是游廊相接。院中點襯幾塊山石，一邊种著數本芭蕉，那一邊乃是一棵西府海棠，其勢若傘，絲"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-026",
+            "paragraphStart": 6,
+            "paragraphEnd": 6,
+            "quote": "看時，只見院內略略有幾點山石，种著芭蕉，那邊有兩只仙鶴在松樹下剔翎。一溜回廊上吊著各"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-rock-009",
+      "code": "山石01-02-06a",
+      "category": "山石",
+      "name": "插天大山石",
+      "nominalSize": {
+        "height": 6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/rocks/0",
+        "reason": "Derived from v0.5 courtyard data rocks entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-rock-010",
+      "code": "山石01-02-07a",
+      "category": "山石",
+      "name": "翠嶂",
+      "nominalSize": {
+        "height": 4
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 3,
+            "paragraphEnd": 3,
+            "quote": "。遂命開門，只見迎面一帶翠嶂擋在前面。眾清客都道：“好山，好山！”賈政道：“非此一山"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-rock-011",
+      "code": "山石01-02-08a",
+      "category": "山石",
+      "name": "背后山坡",
+      "nominalSize": {
+        "height": 4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/rocks/0",
+        "reason": "Derived from v0.5 courtyard data rocks entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-structure-001",
+      "code": "构件01-01-01a",
+      "category": "构件",
+      "name": "宝相花架",
+      "nominalSize": {
+        "width": 10.4,
+        "depth": 6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/plant_areas/2",
+        "reason": "Derived from v0.5 courtyard data plant_areas entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-structure-002",
+      "code": "构件01-01-02a",
+      "category": "构件",
+      "name": "槿篱",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 49 describes 蘆雪庵 on the bank amid reeds.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-049",
+            "paragraphStart": 19,
+            "paragraphEnd": 19,
+            "quote": "上，一帶幾間，茅檐土壁，槿篱竹牖，推窗便可垂釣，四面都是蘆葦掩覆，一條去徑逶迤穿蘆度"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-structure-003",
+      "code": "构件01-01-03a",
+      "category": "构件",
+      "name": "盆景架",
+      "nominalSize": {
+        "radius": 0.45
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y5_秋爽斋_数据.json#/furniture/4",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-structure-004",
+      "code": "构件01-01-04a",
+      "category": "构件",
+      "name": "竹牖",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 49 describes 蘆雪庵 on the bank amid reeds.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-049",
+            "paragraphStart": 19,
+            "paragraphEnd": 19,
+            "quote": "一帶幾間，茅檐土壁，槿篱竹牖，推窗便可垂釣，四面都是蘆葦掩覆，一條去徑逶迤穿蘆度葦過"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-structure-005",
+      "code": "构件01-01-05a",
+      "category": "构件",
+      "name": "蔷薇架",
+      "nominalSize": {
+        "width": 10.4,
+        "depth": 6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/plant_areas/1",
+        "reason": "Derived from v0.5 courtyard data plant_areas entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-structure-006",
+      "code": "构件01-01-06a",
+      "category": "构件",
+      "name": "藤架",
+      "nominalSize": {
+        "radius": 1.6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/furniture/8",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-structure-007",
+      "code": "构件01-02-01a",
+      "category": "构件",
+      "name": "玉石牌坊",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 25,
+            "paragraphEnd": 25,
+            "quote": "一面走，只見正面現出一座玉石牌坊來，上面龍蟠螭護，玲瓏鑿就。賈政道：“此處書以何文？”眾"
+          },
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-018",
+            "paragraphStart": 12,
+            "paragraphEnd": 12,
+            "quote": "便見琳宮綽約，桂殿巍峨。石牌坊上明顯“天仙寶境”四字，賈妃忙命換“省親別墅”四字。于是"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-structure-008",
+      "code": "构件01-02-02a",
+      "category": "构件",
+      "name": "石桥",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 5,
+            "paragraphEnd": 5,
+            "quote": "云，白石為欄，環抱池沿，石橋三港，獸面銜吐。橋上有亭。賈政與諸人上了亭子，倚欄坐了，"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-structure-009",
+      "code": "构件01-02-03a",
+      "category": "构件",
+      "name": "竹桥",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "text",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-038",
+            "paragraphStart": 1,
+            "paragraphEnd": 1,
+            "quote": "是跨水接岸，後面又有曲折竹橋暗接。眾人上了竹橋，鳳姐忙上來攙著賈母，口里說：“老祖宗"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-001",
+      "code": "器物01-01-01a",
+      "category": "器物",
+      "name": "大水缸",
+      "nominalSize": {
+        "radius": 0.6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/1",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-002",
+      "code": "器物01-01-02a",
+      "category": "器物",
+      "name": "太平缸",
+      "nominalSize": {
+        "radius": 0.8
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json#/furniture/14",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-003",
+      "code": "器物01-01-03a",
+      "category": "器物",
+      "name": "水井",
+      "nominalSize": {
+        "radius": 0.45
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/0",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-004",
+      "code": "器物01-01-04a",
+      "category": "器物",
+      "name": "水缸",
+      "nominalSize": {
+        "radius": 0.55
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y11_芦雪广_数据.json#/furniture/1",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-005",
+      "code": "器物01-01-05a",
+      "category": "器物",
+      "name": "泔水桶",
+      "nominalSize": {
+        "radius": 0.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/6",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-006",
+      "code": "器物01-01-06a",
+      "category": "器物",
+      "name": "鱼缸",
+      "nominalSize": {
+        "radius": 0.55
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/0",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-007",
+      "code": "器物01-02-01a",
+      "category": "器物",
+      "name": "拴马桩",
+      "nominalSize": {
+        "radius": 0.25
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/furniture/2",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-008",
+      "code": "器物01-02-02a",
+      "category": "器物",
+      "name": "晾衣竿",
+      "nominalSize": {
+        "radius": 0.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/furniture/2",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-009",
+      "code": "器物01-02-03a",
+      "category": "器物",
+      "name": "柴垛",
+      "nominalSize": {
+        "radius": 1.1
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y11_芦雪广_数据.json#/furniture/0",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-010",
+      "code": "器物01-02-04a",
+      "category": "器物",
+      "name": "桔槔",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 11,
+            "paragraphEnd": 11,
+            "quote": "山坡之下，有一土井，旁有桔槔轆轤之屬。下面分畦列畝，佳蔬菜花，漫然無際。"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-011",
+      "code": "器物01-02-05a",
+      "category": "器物",
+      "name": "石狮(东)",
+      "nominalSize": {
+        "radius": 0.7
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/furniture/1",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-012",
+      "code": "器物01-02-06a",
+      "category": "器物",
+      "name": "石狮(西)",
+      "nominalSize": {
+        "radius": 0.7
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/furniture/0",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-013",
+      "code": "器物01-02-07a",
+      "category": "器物",
+      "name": "石碣",
+      "nominalSize": {
+        "radius": 0.5
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 12,
+            "paragraphEnd": 12,
+            "quote": "欲進篱門去，忽見路旁有一石碣，亦為留題之備。眾人笑道：“更妙，更妙，此處若懸匾待題，"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-014",
+      "code": "器物01-02-08a",
+      "category": "器物",
+      "name": "石磨",
+      "nominalSize": {
+        "radius": 0.6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/5",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-015",
+      "code": "器物01-02-09a",
+      "category": "器物",
+      "name": "石香炉",
+      "nominalSize": {
+        "radius": 0.6
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/furniture/0",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-016",
+      "code": "器物01-02-10a",
+      "category": "器物",
+      "name": "茶炉",
+      "nominalSize": {
+        "radius": 0.4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/furniture/4",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-017",
+      "code": "器物01-02-11a",
+      "category": "器物",
+      "name": "辘轳",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 11,
+            "paragraphEnd": 11,
+            "quote": "之下，有一土井，旁有桔槔轆轤之屬。下面分畦列畝，佳蔬菜花，漫然無際。"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-018",
+      "code": "器物01-02-12a",
+      "category": "器物",
+      "name": "辘轳架",
+      "nominalSize": {
+        "radius": 0.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/furniture/6",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-019",
+      "code": "器物01-02-13a",
+      "category": "器物",
+      "name": "酒幌",
+      "nominalSize": {
+        "note": "Derived from textual collation; nominal size not fixed."
+      },
+      "basis": {
+        "kind": "inferred",
+        "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13.",
+        "sourceRefs": [
+          {
+            "sourceId": "source-wikisource-hongloumeng",
+            "chapterId": "chapter-017",
+            "paragraphStart": 12,
+            "paragraphEnd": 12,
+            "quote": "此處都妙极，只是還少一個酒幌。明日竟作一個，不必華麗，就依外面村庄的式樣作來，用竹竿"
+          }
+        ]
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-020",
+      "code": "器物01-02-14a",
+      "category": "器物",
+      "name": "酒幌竿",
+      "nominalSize": {
+        "radius": 0.2
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/furniture/4",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-021",
+      "code": "器物01-02-15a",
+      "category": "器物",
+      "name": "钓竿架",
+      "nominalSize": {
+        "radius": 0.3
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y11_芦雪广_数据.json#/furniture/2",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-022",
+      "code": "器物01-02-16a",
+      "category": "器物",
+      "name": "铜鹤",
+      "nominalSize": {
+        "radius": 0.5
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json#/furniture/12",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-023",
+      "code": "器物01-02-17a",
+      "category": "器物",
+      "name": "鸡食槽",
+      "nominalSize": {
+        "radius": 0.35
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/furniture/3",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-utensil-024",
+      "code": "器物01-02-18a",
+      "category": "器物",
+      "name": "鼎炉",
+      "nominalSize": {
+        "radius": 0.8
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json#/furniture/10",
+        "reason": "Derived from v0.5 courtyard data furniture entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plot-001",
+      "code": "园圃01-01-01a",
+      "category": "园圃",
+      "name": "分畦菜田",
+      "nominalSize": {
+        "width": 10,
+        "depth": 32
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/plant_areas/0",
+        "reason": "Derived from v0.5 courtyard data plant_areas entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    },
+    {
+      "id": "asset-plot-002",
+      "code": "园圃01-01-02a",
+      "category": "园圃",
+      "name": "鸡鸭鹅栏",
+      "nominalSize": {
+        "width": 6,
+        "depth": 4
+      },
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/plant_areas/1",
+        "reason": "Derived from v0.5 courtyard data plant_areas entries; no textual collation attached."
+      },
+      "models": [],
+      "status": "proposed"
+    }
+  ]
+}

@@ -1,0 +1,1038 @@
+{
+  "schemaVersion": 1,
+  "grammar": "^(?:家具|灯具|匾联|植物|山石|构件|器物|园圃|窗|门)[0-9]{2}-[0-9]{2}-[0-9]{2}[a-z]$",
+  "categories": [
+    {
+      "prefix": "窗",
+      "name": "窗",
+      "description": "Courtyard and building window opening types driven by the openings array."
+    },
+    {
+      "prefix": "门",
+      "name": "门",
+      "description": "Courtyard gates and building door opening types driven by the openings array."
+    },
+    {
+      "prefix": "家具",
+      "name": "家具",
+      "description": "Tables, stools, screens, and other furnishing types."
+    },
+    {
+      "prefix": "灯具",
+      "name": "灯具",
+      "description": "Reserved for lighting fixture types."
+    },
+    {
+      "prefix": "匾联",
+      "name": "匾联",
+      "description": "Reserved for plaques and couplets."
+    },
+    {
+      "prefix": "植物",
+      "name": "植物",
+      "description": "Trees, flowers, bamboo, and planted ground-cover types."
+    },
+    {
+      "prefix": "山石",
+      "name": "山石",
+      "description": "Rockery stones, outcrops, and hill mass types."
+    },
+    {
+      "prefix": "构件",
+      "name": "构件",
+      "description": "Garden structures and architectural fitting types such as bridges, trellises, and lattice screens."
+    },
+    {
+      "prefix": "器物",
+      "name": "器物",
+      "description": "Vats, vessels, utensils, and small courtyard objects."
+    },
+    {
+      "prefix": "园圃",
+      "name": "园圃",
+      "description": "Farm plots and poultry enclosures."
+    }
+  ],
+  "entries": [
+    {
+      "key": "opening:槛窗|1.8x1.4",
+      "code": "窗01-01-01a",
+      "assetId": "asset-window-001",
+      "category": "窗",
+      "name": "槛窗",
+      "note": "1.8m x 1.4m opening variant (49 courtyard instance(s))"
+    },
+    {
+      "key": "opening:后窗|1.5x1.2",
+      "code": "窗01-02-01a",
+      "assetId": "asset-window-002",
+      "category": "窗",
+      "name": "后窗",
+      "note": "1.5m x 1.2m opening variant (63 courtyard instance(s))"
+    },
+    {
+      "key": "opening:四面槅窗|1.1x1.5",
+      "code": "窗01-03-01a",
+      "assetId": "asset-window-003",
+      "category": "窗",
+      "name": "四面槅窗",
+      "note": "1.1m x 1.5m opening variant (4 courtyard instance(s))"
+    },
+    {
+      "key": "opening:四面槅窗|1.4x1.5",
+      "code": "窗01-03-01b",
+      "assetId": "asset-window-004",
+      "category": "窗",
+      "name": "四面槅窗",
+      "note": "1.4m x 1.5m opening variant (4 courtyard instance(s))"
+    },
+    {
+      "key": "opening:月洞窗 直径1.5|1.5x1.5",
+      "code": "窗01-04-01a",
+      "assetId": "asset-window-005",
+      "category": "窗",
+      "name": "月洞窗 直径1.5",
+      "note": "1.5m x 1.5m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:碧纱支摘窗|1.8x1.4",
+      "code": "窗01-05-01a",
+      "assetId": "asset-window-006",
+      "category": "窗",
+      "name": "碧纱支摘窗",
+      "note": "1.8m x 1.4m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:小门楼院门|1.8x2.5",
+      "code": "门01-01-01a",
+      "assetId": "asset-door-001",
+      "category": "门",
+      "name": "小门楼院门",
+      "note": "1.8m x 2.5m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:山门(常闭)|1.8x2.6",
+      "code": "门01-01-02a",
+      "assetId": "asset-door-002",
+      "category": "门",
+      "name": "山门(常闭)",
+      "note": "1.8m x 2.6m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:正门|1.6x2.5",
+      "code": "门01-01-03a",
+      "assetId": "asset-door-003",
+      "category": "门",
+      "name": "正门",
+      "note": "1.6m x 2.5m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:跨院门|1.2x2.3",
+      "code": "门01-01-04a",
+      "assetId": "asset-door-004",
+      "category": "门",
+      "name": "跨院门",
+      "note": "1.2m x 2.3m opening variant (4 courtyard instance(s))"
+    },
+    {
+      "key": "opening:院门|1.8x2.5",
+      "code": "门01-01-05a",
+      "assetId": "asset-door-005",
+      "category": "门",
+      "name": "院门",
+      "note": "1.8m x 2.5m opening variant (2 courtyard instance(s))"
+    },
+    {
+      "key": "opening:院门 双扇板门|1.6x2.4",
+      "code": "门01-01-06a",
+      "assetId": "asset-door-006",
+      "category": "门",
+      "name": "院门 双扇板门",
+      "note": "1.6m x 2.4m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:东角门|2.4x2.8",
+      "code": "门01-02-01a",
+      "assetId": "asset-door-007",
+      "category": "门",
+      "name": "东角门",
+      "note": "2.4m x 2.8m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:临水侧门|1.4x2.3",
+      "code": "门01-02-02a",
+      "assetId": "asset-door-008",
+      "category": "门",
+      "name": "临水侧门",
+      "note": "1.4m x 2.3m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:后园门|1.4x2.3",
+      "code": "门01-02-03a",
+      "assetId": "asset-door-009",
+      "category": "门",
+      "name": "后园门",
+      "note": "1.4m x 2.3m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:后门|1x2.3",
+      "code": "门01-02-04a",
+      "assetId": "asset-door-010",
+      "category": "门",
+      "name": "后门",
+      "note": "1m x 2.3m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:后门|1.2x2.3",
+      "code": "门01-02-04b",
+      "assetId": "asset-door-011",
+      "category": "门",
+      "name": "后门",
+      "note": "1.2m x 2.3m opening variant (10 courtyard instance(s))"
+    },
+    {
+      "key": "opening:后门|1.6x2.5",
+      "code": "门01-02-04c",
+      "assetId": "asset-door-012",
+      "category": "门",
+      "name": "后门",
+      "note": "1.6m x 2.5m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:后门|2.4x2.8",
+      "code": "门01-02-04d",
+      "assetId": "asset-door-013",
+      "category": "门",
+      "name": "后门",
+      "note": "2.4m x 2.8m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:小门|1.4x2.2",
+      "code": "门01-02-05a",
+      "assetId": "asset-door-014",
+      "category": "门",
+      "name": "小门",
+      "note": "1.4m x 2.2m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:西角门|2.4x2.8",
+      "code": "门01-02-06a",
+      "assetId": "asset-door-015",
+      "category": "门",
+      "name": "西角门",
+      "note": "2.4m x 2.8m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:通园内门|1.8x2.4",
+      "code": "门01-02-07a",
+      "assetId": "asset-door-016",
+      "category": "门",
+      "name": "通园内门",
+      "note": "1.8m x 2.4m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:篱门|1.6x2",
+      "code": "门01-03-01a",
+      "assetId": "asset-door-017",
+      "category": "门",
+      "name": "篱门",
+      "note": "1.6m x 2m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:篱门|1.8x1.4",
+      "code": "门01-03-01b",
+      "assetId": "asset-door-018",
+      "category": "门",
+      "name": "篱门",
+      "note": "1.8m x 1.4m opening variant (3 courtyard instance(s))"
+    },
+    {
+      "key": "opening:过街门(东)|1.8x2.6",
+      "code": "门01-03-02a",
+      "assetId": "asset-door-019",
+      "category": "门",
+      "name": "过街门(东)",
+      "note": "1.8m x 2.6m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:过街门“穿云/度月”|1.8x2.6",
+      "code": "门01-03-03a",
+      "assetId": "asset-door-020",
+      "category": "门",
+      "name": "过街门“穿云/度月”",
+      "note": "1.8m x 2.6m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:明间隔扇门 四扇|2.8x2.5",
+      "code": "门02-01-01a",
+      "assetId": "asset-door-021",
+      "category": "门",
+      "name": "明间隔扇门 四扇",
+      "note": "2.8m x 2.5m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:槅扇门|1.6x2.4",
+      "code": "门02-01-02a",
+      "assetId": "asset-door-022",
+      "category": "门",
+      "name": "槅扇门",
+      "note": "1.6m x 2.4m opening variant (8 courtyard instance(s))"
+    },
+    {
+      "key": "opening:隔扇门|2.4x2.5",
+      "code": "门02-01-03a",
+      "assetId": "asset-door-023",
+      "category": "门",
+      "name": "隔扇门",
+      "note": "2.4m x 2.5m opening variant (2 courtyard instance(s))"
+    },
+    {
+      "key": "opening:隔扇门|2.4x2.6",
+      "code": "门02-01-03b",
+      "assetId": "asset-door-024",
+      "category": "门",
+      "name": "隔扇门",
+      "note": "2.4m x 2.6m opening variant (5 courtyard instance(s))"
+    },
+    {
+      "key": "opening:隔扇门|2.8x2.5",
+      "code": "门02-01-03c",
+      "assetId": "asset-door-025",
+      "category": "门",
+      "name": "隔扇门",
+      "note": "2.8m x 2.5m opening variant (11 courtyard instance(s))"
+    },
+    {
+      "key": "opening:隔扇门|3x2.5",
+      "code": "门02-01-03d",
+      "assetId": "asset-door-026",
+      "category": "门",
+      "name": "隔扇门",
+      "note": "3m x 2.5m opening variant (4 courtyard instance(s))"
+    },
+    {
+      "key": "opening:隔扇门|3.2x2.5",
+      "code": "门02-01-03e",
+      "assetId": "asset-door-027",
+      "category": "门",
+      "name": "隔扇门",
+      "note": "3.2m x 2.5m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:隔扇门|3.2x3.4",
+      "code": "门02-01-03f",
+      "assetId": "asset-door-028",
+      "category": "门",
+      "name": "隔扇门",
+      "note": "3.2m x 3.4m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:隔扇门|3.4x3.4",
+      "code": "门02-01-03g",
+      "assetId": "asset-door-029",
+      "category": "门",
+      "name": "隔扇门",
+      "note": "3.4m x 3.4m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:碧纱橱门|0.9x2.3",
+      "code": "门02-02-01a",
+      "assetId": "asset-door-030",
+      "category": "门",
+      "name": "碧纱橱门",
+      "note": "0.9m x 2.3m opening variant (2 courtyard instance(s))"
+    },
+    {
+      "key": "opening:隔断门|1x2.3",
+      "code": "门02-02-02a",
+      "assetId": "asset-door-031",
+      "category": "门",
+      "name": "隔断门",
+      "note": "1m x 2.3m opening variant (30 courtyard instance(s))"
+    },
+    {
+      "key": "opening:下房单扇门|0.9x2.2",
+      "code": "门02-03-01a",
+      "assetId": "asset-door-032",
+      "category": "门",
+      "name": "下房单扇门",
+      "note": "0.9m x 2.2m opening variant (28 courtyard instance(s))"
+    },
+    {
+      "key": "opening:单扇门|1x2.3",
+      "code": "门02-03-02a",
+      "assetId": "asset-door-033",
+      "category": "门",
+      "name": "单扇门",
+      "note": "1m x 2.3m opening variant (2 courtyard instance(s))"
+    },
+    {
+      "key": "opening:板门|1.2x2.1",
+      "code": "门02-03-03a",
+      "assetId": "asset-door-034",
+      "category": "门",
+      "name": "板门",
+      "note": "1.2m x 2.1m opening variant (3 courtyard instance(s))"
+    },
+    {
+      "key": "opening:禅堂门|1.2x2.2",
+      "code": "门02-03-04a",
+      "assetId": "asset-door-035",
+      "category": "门",
+      "name": "禅堂门",
+      "note": "1.2m x 2.2m opening variant (1 courtyard instance(s))"
+    },
+    {
+      "key": "opening:退步单扇门|0.9x2.2",
+      "code": "门02-03-05a",
+      "assetId": "asset-door-036",
+      "category": "门",
+      "name": "退步单扇门",
+      "note": "0.9m x 2.2m opening variant (2 courtyard instance(s))"
+    },
+    {
+      "key": "object:圆桌椅",
+      "code": "家具01-01-01a",
+      "assetId": "asset-furniture-001",
+      "category": "家具",
+      "name": "圆桌椅"
+    },
+    {
+      "key": "object:石凳",
+      "code": "家具01-01-02a",
+      "assetId": "asset-furniture-002",
+      "category": "家具",
+      "name": "石凳"
+    },
+    {
+      "key": "object:石桌石凳",
+      "code": "家具01-01-03a",
+      "assetId": "asset-furniture-003",
+      "category": "家具",
+      "name": "石桌石凳"
+    },
+    {
+      "key": "object:竹墩",
+      "code": "家具01-01-04a",
+      "assetId": "asset-furniture-004",
+      "category": "家具",
+      "name": "竹墩"
+    },
+    {
+      "key": "object:青板石凳",
+      "code": "家具01-01-05a",
+      "assetId": "asset-furniture-005",
+      "category": "家具",
+      "name": "青板石凳"
+    },
+    {
+      "key": "object:围屏",
+      "code": "家具01-02-01a",
+      "assetId": "asset-furniture-006",
+      "category": "家具",
+      "name": "围屏"
+    },
+    {
+      "key": "object:香案",
+      "code": "家具01-02-02a",
+      "assetId": "asset-furniture-007",
+      "category": "家具",
+      "name": "香案"
+    },
+    {
+      "key": "object:垂柳",
+      "code": "植物01-01-01a",
+      "assetId": "asset-plant-001",
+      "category": "植物",
+      "name": "垂柳"
+    },
+    {
+      "key": "object:未命名乔木",
+      "code": "植物01-01-02a",
+      "assetId": "asset-plant-002",
+      "category": "植物",
+      "name": "未命名乔木"
+    },
+    {
+      "key": "object:杏花",
+      "code": "植物01-01-03a",
+      "assetId": "asset-plant-003",
+      "category": "植物",
+      "name": "杏花"
+    },
+    {
+      "key": "object:松",
+      "code": "植物01-01-04a",
+      "assetId": "asset-plant-004",
+      "category": "植物",
+      "name": "松"
+    },
+    {
+      "key": "object:枣树",
+      "code": "植物01-01-05a",
+      "assetId": "asset-plant-005",
+      "category": "植物",
+      "name": "枣树"
+    },
+    {
+      "key": "object:柘",
+      "code": "植物01-01-06a",
+      "assetId": "asset-plant-006",
+      "category": "植物",
+      "name": "柘"
+    },
+    {
+      "key": "object:柳",
+      "code": "植物01-01-07a",
+      "assetId": "asset-plant-007",
+      "category": "植物",
+      "name": "柳"
+    },
+    {
+      "key": "object:桂树",
+      "code": "植物01-01-08a",
+      "assetId": "asset-plant-008",
+      "category": "植物",
+      "name": "桂树"
+    },
+    {
+      "key": "object:桂花",
+      "code": "植物01-01-09a",
+      "assetId": "asset-plant-009",
+      "category": "植物",
+      "name": "桂花"
+    },
+    {
+      "key": "object:桃树",
+      "code": "植物01-01-10a",
+      "assetId": "asset-plant-010",
+      "category": "植物",
+      "name": "桃树"
+    },
+    {
+      "key": "object:桑",
+      "code": "植物01-01-11a",
+      "assetId": "asset-plant-011",
+      "category": "植物",
+      "name": "桑"
+    },
+    {
+      "key": "object:梧桐",
+      "code": "植物01-01-12a",
+      "assetId": "asset-plant-012",
+      "category": "植物",
+      "name": "梧桐"
+    },
+    {
+      "key": "object:梨树",
+      "code": "植物01-01-13a",
+      "assetId": "asset-plant-013",
+      "category": "植物",
+      "name": "梨树"
+    },
+    {
+      "key": "object:榆",
+      "code": "植物01-01-14a",
+      "assetId": "asset-plant-014",
+      "category": "植物",
+      "name": "榆"
+    },
+    {
+      "key": "object:槿",
+      "code": "植物01-01-15a",
+      "assetId": "asset-plant-015",
+      "category": "植物",
+      "name": "槿"
+    },
+    {
+      "key": "object:玉兰",
+      "code": "植物01-01-16a",
+      "assetId": "asset-plant-016",
+      "category": "植物",
+      "name": "玉兰"
+    },
+    {
+      "key": "object:石榴",
+      "code": "植物01-01-17a",
+      "assetId": "asset-plant-017",
+      "category": "植物",
+      "name": "石榴"
+    },
+    {
+      "key": "object:碧桃",
+      "code": "植物01-01-18a",
+      "assetId": "asset-plant-018",
+      "category": "植物",
+      "name": "碧桃"
+    },
+    {
+      "key": "object:竹丛",
+      "code": "植物01-01-19a",
+      "assetId": "asset-plant-019",
+      "category": "植物",
+      "name": "竹丛"
+    },
+    {
+      "key": "object:红梅",
+      "code": "植物01-01-20a",
+      "assetId": "asset-plant-020",
+      "category": "植物",
+      "name": "红梅"
+    },
+    {
+      "key": "object:腊梅",
+      "code": "植物01-01-21a",
+      "assetId": "asset-plant-021",
+      "category": "植物",
+      "name": "腊梅"
+    },
+    {
+      "key": "object:西府海棠",
+      "code": "植物01-01-22a",
+      "assetId": "asset-plant-022",
+      "category": "植物",
+      "name": "西府海棠"
+    },
+    {
+      "key": "object:青松",
+      "code": "植物01-01-23a",
+      "assetId": "asset-plant-023",
+      "category": "植物",
+      "name": "青松"
+    },
+    {
+      "key": "object:宝相",
+      "code": "植物01-02-01a",
+      "assetId": "asset-plant-024",
+      "category": "植物",
+      "name": "宝相"
+    },
+    {
+      "key": "object:梨花",
+      "code": "植物01-02-02a",
+      "assetId": "asset-plant-025",
+      "category": "植物",
+      "name": "梨花"
+    },
+    {
+      "key": "object:秋菊盆花",
+      "code": "植物01-02-03a",
+      "assetId": "asset-plant-026",
+      "category": "植物",
+      "name": "秋菊盆花"
+    },
+    {
+      "key": "object:芍药",
+      "code": "植物01-02-04a",
+      "assetId": "asset-plant-027",
+      "category": "植物",
+      "name": "芍药"
+    },
+    {
+      "key": "object:菊花",
+      "code": "植物01-02-05a",
+      "assetId": "asset-plant-028",
+      "category": "植物",
+      "name": "菊花"
+    },
+    {
+      "key": "object:菜花",
+      "code": "植物01-02-06a",
+      "assetId": "asset-plant-029",
+      "category": "植物",
+      "name": "菜花"
+    },
+    {
+      "key": "object:蔷薇",
+      "code": "植物01-02-07a",
+      "assetId": "asset-plant-030",
+      "category": "植物",
+      "name": "蔷薇"
+    },
+    {
+      "key": "object:香草",
+      "code": "植物01-02-08a",
+      "assetId": "asset-plant-031",
+      "category": "植物",
+      "name": "香草"
+    },
+    {
+      "key": "object:异草",
+      "code": "植物01-03-01a",
+      "assetId": "asset-plant-032",
+      "category": "植物",
+      "name": "异草"
+    },
+    {
+      "key": "object:异草藤萝",
+      "code": "植物01-03-02a",
+      "assetId": "asset-plant-033",
+      "category": "植物",
+      "name": "异草藤萝"
+    },
+    {
+      "key": "object:杜若",
+      "code": "植物01-03-03a",
+      "assetId": "asset-plant-034",
+      "category": "植物",
+      "name": "杜若"
+    },
+    {
+      "key": "object:翠竹",
+      "code": "植物01-03-04a",
+      "assetId": "asset-plant-035",
+      "category": "植物",
+      "name": "翠竹"
+    },
+    {
+      "key": "object:芦苇",
+      "code": "植物01-03-05a",
+      "assetId": "asset-plant-036",
+      "category": "植物",
+      "name": "芦苇"
+    },
+    {
+      "key": "object:芭蕉",
+      "code": "植物01-03-06a",
+      "assetId": "asset-plant-037",
+      "category": "植物",
+      "name": "芭蕉"
+    },
+    {
+      "key": "object:藤萝",
+      "code": "植物01-03-07a",
+      "assetId": "asset-plant-038",
+      "category": "植物",
+      "name": "藤萝"
+    },
+    {
+      "key": "object:青芷",
+      "code": "植物01-03-08a",
+      "assetId": "asset-plant-039",
+      "category": "植物",
+      "name": "青芷"
+    },
+    {
+      "key": "object:太湖石",
+      "code": "山石01-01-01a",
+      "assetId": "asset-rock-001",
+      "category": "山石",
+      "name": "太湖石"
+    },
+    {
+      "key": "object:石笋",
+      "code": "山石01-01-02a",
+      "assetId": "asset-rock-002",
+      "category": "山石",
+      "name": "石笋"
+    },
+    {
+      "key": "object:置石",
+      "code": "山石01-01-03a",
+      "assetId": "asset-rock-003",
+      "category": "山石",
+      "name": "置石"
+    },
+    {
+      "key": "object:东门外山坡",
+      "code": "山石01-02-01a",
+      "assetId": "asset-rock-004",
+      "category": "山石",
+      "name": "东门外山坡"
+    },
+    {
+      "key": "object:大主山支脉",
+      "code": "山石01-02-02a",
+      "assetId": "asset-rock-005",
+      "category": "山石",
+      "name": "大主山支脉"
+    },
+    {
+      "key": "object:山坡",
+      "code": "山石01-02-03a",
+      "assetId": "asset-rock-006",
+      "category": "山石",
+      "name": "山坡"
+    },
+    {
+      "key": "object:山怀坡地",
+      "code": "山石01-02-04a",
+      "assetId": "asset-rock-007",
+      "category": "山石",
+      "name": "山怀坡地"
+    },
+    {
+      "key": "object:山石",
+      "code": "山石01-02-05a",
+      "assetId": "asset-rock-008",
+      "category": "山石",
+      "name": "山石"
+    },
+    {
+      "key": "object:插天大山石",
+      "code": "山石01-02-06a",
+      "assetId": "asset-rock-009",
+      "category": "山石",
+      "name": "插天大山石"
+    },
+    {
+      "key": "object:翠嶂",
+      "code": "山石01-02-07a",
+      "assetId": "asset-rock-010",
+      "category": "山石",
+      "name": "翠嶂"
+    },
+    {
+      "key": "object:背后山坡",
+      "code": "山石01-02-08a",
+      "assetId": "asset-rock-011",
+      "category": "山石",
+      "name": "背后山坡"
+    },
+    {
+      "key": "object:宝相花架",
+      "code": "构件01-01-01a",
+      "assetId": "asset-structure-001",
+      "category": "构件",
+      "name": "宝相花架"
+    },
+    {
+      "key": "object:槿篱",
+      "code": "构件01-01-02a",
+      "assetId": "asset-structure-002",
+      "category": "构件",
+      "name": "槿篱"
+    },
+    {
+      "key": "object:盆景架",
+      "code": "构件01-01-03a",
+      "assetId": "asset-structure-003",
+      "category": "构件",
+      "name": "盆景架"
+    },
+    {
+      "key": "object:竹牖",
+      "code": "构件01-01-04a",
+      "assetId": "asset-structure-004",
+      "category": "构件",
+      "name": "竹牖"
+    },
+    {
+      "key": "object:蔷薇架",
+      "code": "构件01-01-05a",
+      "assetId": "asset-structure-005",
+      "category": "构件",
+      "name": "蔷薇架"
+    },
+    {
+      "key": "object:藤架",
+      "code": "构件01-01-06a",
+      "assetId": "asset-structure-006",
+      "category": "构件",
+      "name": "藤架"
+    },
+    {
+      "key": "object:玉石牌坊",
+      "code": "构件01-02-01a",
+      "assetId": "asset-structure-007",
+      "category": "构件",
+      "name": "玉石牌坊"
+    },
+    {
+      "key": "object:石桥",
+      "code": "构件01-02-02a",
+      "assetId": "asset-structure-008",
+      "category": "构件",
+      "name": "石桥"
+    },
+    {
+      "key": "object:竹桥",
+      "code": "构件01-02-03a",
+      "assetId": "asset-structure-009",
+      "category": "构件",
+      "name": "竹桥"
+    },
+    {
+      "key": "object:大水缸",
+      "code": "器物01-01-01a",
+      "assetId": "asset-utensil-001",
+      "category": "器物",
+      "name": "大水缸"
+    },
+    {
+      "key": "object:太平缸",
+      "code": "器物01-01-02a",
+      "assetId": "asset-utensil-002",
+      "category": "器物",
+      "name": "太平缸"
+    },
+    {
+      "key": "object:水井",
+      "code": "器物01-01-03a",
+      "assetId": "asset-utensil-003",
+      "category": "器物",
+      "name": "水井"
+    },
+    {
+      "key": "object:水缸",
+      "code": "器物01-01-04a",
+      "assetId": "asset-utensil-004",
+      "category": "器物",
+      "name": "水缸"
+    },
+    {
+      "key": "object:泔水桶",
+      "code": "器物01-01-05a",
+      "assetId": "asset-utensil-005",
+      "category": "器物",
+      "name": "泔水桶"
+    },
+    {
+      "key": "object:鱼缸",
+      "code": "器物01-01-06a",
+      "assetId": "asset-utensil-006",
+      "category": "器物",
+      "name": "鱼缸"
+    },
+    {
+      "key": "object:拴马桩",
+      "code": "器物01-02-01a",
+      "assetId": "asset-utensil-007",
+      "category": "器物",
+      "name": "拴马桩"
+    },
+    {
+      "key": "object:晾衣竿",
+      "code": "器物01-02-02a",
+      "assetId": "asset-utensil-008",
+      "category": "器物",
+      "name": "晾衣竿"
+    },
+    {
+      "key": "object:柴垛",
+      "code": "器物01-02-03a",
+      "assetId": "asset-utensil-009",
+      "category": "器物",
+      "name": "柴垛"
+    },
+    {
+      "key": "object:桔槔",
+      "code": "器物01-02-04a",
+      "assetId": "asset-utensil-010",
+      "category": "器物",
+      "name": "桔槔"
+    },
+    {
+      "key": "object:石狮(东)",
+      "code": "器物01-02-05a",
+      "assetId": "asset-utensil-011",
+      "category": "器物",
+      "name": "石狮(东)"
+    },
+    {
+      "key": "object:石狮(西)",
+      "code": "器物01-02-06a",
+      "assetId": "asset-utensil-012",
+      "category": "器物",
+      "name": "石狮(西)"
+    },
+    {
+      "key": "object:石碣",
+      "code": "器物01-02-07a",
+      "assetId": "asset-utensil-013",
+      "category": "器物",
+      "name": "石碣"
+    },
+    {
+      "key": "object:石磨",
+      "code": "器物01-02-08a",
+      "assetId": "asset-utensil-014",
+      "category": "器物",
+      "name": "石磨"
+    },
+    {
+      "key": "object:石香炉",
+      "code": "器物01-02-09a",
+      "assetId": "asset-utensil-015",
+      "category": "器物",
+      "name": "石香炉"
+    },
+    {
+      "key": "object:茶炉",
+      "code": "器物01-02-10a",
+      "assetId": "asset-utensil-016",
+      "category": "器物",
+      "name": "茶炉"
+    },
+    {
+      "key": "object:辘轳",
+      "code": "器物01-02-11a",
+      "assetId": "asset-utensil-017",
+      "category": "器物",
+      "name": "辘轳"
+    },
+    {
+      "key": "object:辘轳架",
+      "code": "器物01-02-12a",
+      "assetId": "asset-utensil-018",
+      "category": "器物",
+      "name": "辘轳架"
+    },
+    {
+      "key": "object:酒幌",
+      "code": "器物01-02-13a",
+      "assetId": "asset-utensil-019",
+      "category": "器物",
+      "name": "酒幌"
+    },
+    {
+      "key": "object:酒幌竿",
+      "code": "器物01-02-14a",
+      "assetId": "asset-utensil-020",
+      "category": "器物",
+      "name": "酒幌竿"
+    },
+    {
+      "key": "object:钓竿架",
+      "code": "器物01-02-15a",
+      "assetId": "asset-utensil-021",
+      "category": "器物",
+      "name": "钓竿架"
+    },
+    {
+      "key": "object:铜鹤",
+      "code": "器物01-02-16a",
+      "assetId": "asset-utensil-022",
+      "category": "器物",
+      "name": "铜鹤"
+    },
+    {
+      "key": "object:鸡食槽",
+      "code": "器物01-02-17a",
+      "assetId": "asset-utensil-023",
+      "category": "器物",
+      "name": "鸡食槽"
+    },
+    {
+      "key": "object:鼎炉",
+      "code": "器物01-02-18a",
+      "assetId": "asset-utensil-024",
+      "category": "器物",
+      "name": "鼎炉"
+    },
+    {
+      "key": "object:分畦菜田",
+      "code": "园圃01-01-01a",
+      "assetId": "asset-plot-001",
+      "category": "园圃",
+      "name": "分畦菜田"
+    },
+    {
+      "key": "object:鸡鸭鹅栏",
+      "code": "园圃01-01-02a",
+      "assetId": "asset-plot-002",
+      "category": "园圃",
+      "name": "鸡鸭鹅栏"
+    }
+  ]
+}

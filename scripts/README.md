@@ -12,7 +12,12 @@ The `scripts/` directory contains the dependency-free Node.js validators and tes
 | `scripts/check-bilingual-docs.mjs` | CLI for checking, listing, and recording bilingual pairs. |
 | `scripts/repository-policy.mjs` | Validate required files, locked dependencies, workflow pins, emoji bans, layered agent handbooks, skill pointers, and UI assets. |
 | `scripts/check-repository-policy.mjs` | CLI entry point for the repository policy check. |
-| `scripts/tests/` | Node test suites for bilingual docs, repository policy, UI tokens and artwork metadata, documentation captures, and Stage 1 content, input, world, settings, UI, and integration behavior. |
+| `scripts/asset-data.mjs` | Dependency-free JSON Schema subset validator and cross-record checks for asset catalogs, the code registry, collation output, placement seeds, evidence pointers, coordinates, and opening fit rules. |
+| `scripts/check-asset-data.mjs` | CLI entry point for the asset data check used by `npm run check` and `npm run check:assets`. |
+| `scripts/extract-asset-evidence.mjs` | Search the pinned corpus by courtyard aliases, section hints, and item keywords; writes collation candidates and the collation report. |
+| `scripts/build-asset-catalog.mjs` | Merge textual candidates and v0.5 courtyard objects into the asset catalog and allocate immutable business codes in the code registry. |
+| `scripts/seed-asset-placements.mjs` | Convert v0.5 courtyard furniture, trees, rocks, planted areas, and bamboo points into per-scene placement seeds and the placement coverage report. |
+| `scripts/tests/` | Node test suites for bilingual docs, repository policy, asset data contracts and failure paths, UI tokens and artwork metadata, documentation captures, and Stage 1 content, input, world, settings, UI, and integration behavior. |
 | `scripts/e2e/stage1-e2e.mjs` | Main Stage 1 browser acceptance walkthrough from the default entry: loading, Start, roaming, doorway and road-list travel, placeholder dialogue and inspection, settings, pause, return, and end journey. |
 | `scripts/e2e/stage1-reliability.mjs` | Local reliability harness for content and travel failures, retries, repeated travel and input cleanup, corrupt or unavailable settings storage, WebGL failure, and memory trends. |
 | `scripts/e2e/stage1-accessibility.mjs` | Local keyboard and accessibility harness: focus order and restoration, dialog semantics, reduced motion, accessible names and states, and layout checks at `1280x720`, `1440x900`, and `1920x1080`. |
@@ -32,11 +37,15 @@ npm test
 npm run check
 npm run check:docs
 npm run check:repo
+npm run check:assets
+npm run assets:extract
+npm run assets:catalog
+npm run assets:placements
 npm run i18n:record -- README.md
 npm run build
 ```
 
-`npm test` runs every Node test, including the checked-in policy and corpus assertions and the Stage 1 unit and contract suites. `npm run check` combines TypeScript, bilingual documentation, and repository policy checks. `npm run i18n:record -- <source.md>` regenerates only the named pair record after both language files are updated. Required CI runs the locked install, `node --test`, the production build, and the full check in `repository-policy`, plus the documentation check in `bilingual-docs`.
+`npm test` runs every Node test, including the checked-in policy and corpus assertions and the Stage 1 unit and contract suites. `npm run check` combines TypeScript, bilingual documentation, repository policy, and asset data checks. `npm run i18n:record -- <source.md>` regenerates only the named pair record after both language files are updated. Required CI runs the locked install, `node --test`, the production build, and the full check in `repository-policy`, plus the documentation check in `bilingual-docs`.
 
 ## Browser verification
 
@@ -60,6 +69,7 @@ Hardware WebGL is the default. Set `GVG_E2E_SOFTWARE=1` to opt in to software We
 - Layered handbooks: every `AGENTS.md` at any depth must be valid English prose, with Chinese allowed only inside inline code or fenced examples. `.agents/` may contain only pointer-only skill stubs whose targets resolve to an existing handbook H2.
 - Repository policy: required files, MIT metadata, dependency and build scripts, workflow action pins, read-only workflow permissions, and no-emoji rules must remain intact.
 - UI integrity: tests verify route definitions, theme-token parity, token usage, manifest checksums, prompt provenance, and theme variants.
+- Asset data inventory: tests validate the two asset schemas, code registry grammar and uniqueness, collation candidates and doubtful items, placement seeds against `local_core`, evidence pointers and quotes, opening fit coverage, and generator determinism, with failure cases for each rejected path.
 - Stage 1 contracts and logic: the Node suites validate the content package and cross-record alignment, input contexts and movement mapping, collision and out-of-bounds recovery, settings defaults and recovery, UI view models, and integration paths.
 - Browser suites: local Playwright Core runs cover the main Stage 1 acceptance journey, failure and recovery paths, keyboard accessibility, static-build smoke at the domain root and the `/garden` subpath for Stage 1 and the retained previews, and loading, frame-time, and memory baselines.
 

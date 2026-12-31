@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "source-wikisource-hongloumeng",
+  "entries": [
+    {
+      "id": "candidate-y1-01",
+      "courtyard": "Y1",
+      "name": "梨花",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 7,
+          "paragraphEnd": 7,
+          "quote": "門，出去則是後院，有大株梨花兼著芭蕉。又有兩間小小退步。後院牆下忽開一隙，得泉一派，"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the lodge under the plaque 有鳳來儀 before chapter 18 names it 瀟湘館."
+    },
+    {
+      "id": "candidate-y1-02",
+      "courtyard": "Y1",
+      "name": "翠竹",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 7,
+          "paragraphEnd": 7,
+          "quote": "，里面數楹修舍，有千百竿翠竹遮映。眾人都道：“好個所在！”于是大家進入，只見入門便是"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-040",
+          "paragraphStart": 4,
+          "paragraphEnd": 4,
+          "quote": "瀟湘館。一進門，只見兩邊翠竹夾路，土地下蒼苔布滿，中間羊腸一條石子漫的路。劉姥姥讓出"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-040",
+          "paragraphStart": 5,
+          "paragraphEnd": 5,
+          "quote": "子里頭又沒有個桃杏樹，這竹子已是綠的，再拿這綠紗糊上反不配。我記得咱們先有四五樣顏色"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y1-03",
+      "courtyard": "Y1",
+      "name": "芭蕉",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 7,
+          "paragraphEnd": 7,
+          "quote": "則是後院，有大株梨花兼著芭蕉。又有兩間小小退步。後院牆下忽開一隙，得泉一派，開溝僅尺"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the lodge under the plaque 有鳳來儀 before chapter 18 names it 瀟湘館."
+    },
+    {
+      "id": "candidate-y2-01",
+      "courtyard": "Y2",
+      "name": "寶相",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 27,
+          "paragraphEnd": 27,
+          "quote": "一門出去，院中滿架薔薇，寶相。轉過花障，則見青溪前阻。眾人吒异：“這股水又是從何而來"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the courtyard before chapter 18 names it 怡紅院."
+    },
+    {
+      "id": "candidate-y2-02",
+      "courtyard": "Y2",
+      "name": "山石",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 26,
+          "paragraphEnd": 26,
+          "quote": "是游廊相接。院中點襯幾塊山石，一邊种著數本芭蕉，那一邊乃是一棵西府海棠，其勢若傘，絲"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-026",
+          "paragraphStart": 6,
+          "paragraphEnd": 6,
+          "quote": "看時，只見院內略略有幾點山石，种著芭蕉，那邊有兩只仙鶴在松樹下剔翎。一溜回廊上吊著各"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y2-03",
+      "courtyard": "Y2",
+      "name": "碧桃",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 26,
+          "paragraphEnd": 26,
+          "quote": "了。”說著，一徑引人繞著碧桃花，穿過一層竹篱花障編就的月洞門，俄見粉牆環護，綠柳周垂"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the courtyard before chapter 18 names it 怡紅院."
+    },
+    {
+      "id": "candidate-y2-04",
+      "courtyard": "Y2",
+      "name": "芭蕉",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 26,
+          "paragraphEnd": 26,
+          "quote": "襯幾塊山石，一邊种著數本芭蕉，那一邊乃是一棵西府海棠，其勢若傘，絲垂翠縷，葩吐丹砂。"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-026",
+          "paragraphStart": 6,
+          "paragraphEnd": 6,
+          "quote": "院內略略有幾點山石，种著芭蕉，那邊有兩只仙鶴在松樹下剔翎。一溜回廊上吊著各色籠子，各"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y2-05",
+      "courtyard": "Y2",
+      "name": "薔薇",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 27,
+          "paragraphEnd": 27,
+          "quote": "，果得一門出去，院中滿架薔薇，寶相。轉過花障，則見青溪前阻。眾人吒异：“這股水又是從"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-031",
+          "paragraphStart": 7,
+          "paragraphEnd": 7,
+          "quote": "。”一面說，一面走，剛到薔薇架下，湘雲道：“你瞧那是誰掉的首飾，金晃晃在那里。”翠縷"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y2-06",
+      "courtyard": "Y2",
+      "name": "西府海棠",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 26,
+          "paragraphEnd": 26,
+          "quote": "數本芭蕉，那一邊乃是一棵西府海棠，其勢若傘，絲垂翠縷，葩吐丹砂。眾人贊道：“好花，好花！"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the courtyard before chapter 18 names it 怡紅院."
+    },
+    {
+      "id": "candidate-y3-01",
+      "courtyard": "Y3",
+      "name": "杜若",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 18,
+          "paragraphEnd": 18,
+          "quote": "中也有藤蘿薜荔。那香的是杜若蘅蕪，那一种大約是茞蘭，這一种大約是清葛，那一种是金簦草"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the courtyard under the plaque name 蘅芷清芬."
+    },
+    {
+      "id": "candidate-y3-02",
+      "courtyard": "Y3",
+      "name": "異草",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 18,
+          "paragraphEnd": 18,
+          "quote": "且一株花木也無。只見許多异草：或有牽藤的，或有引蔓的，或垂山巔，或穿石隙，甚至垂檐繞"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the courtyard under the plaque name 蘅芷清芬."
+    },
+    {
+      "id": "candidate-y3-03",
+      "courtyard": "Y3",
+      "name": "菊花",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-040",
+          "paragraphStart": 13,
+          "paragraphEnd": 13,
+          "quote": "只有一個土定瓶中供著數枝菊花，并兩部書，茶奩茶杯而已。床上只吊著青紗帳幔，衾褥也十分"
+        }
+      ],
+      "reasoning": "Chapter 40 enters 蘅蕪苑 and describes the plants and vase of chrysanthemums inside."
+    },
+    {
+      "id": "candidate-y3-04",
+      "courtyard": "Y3",
+      "name": "藤蘿",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 18,
+          "paragraphEnd": 18,
+          "quote": "認識。”有的說：“是薜荔藤蘿。”賈政道：“薜荔藤蘿不得如此异香。”寶玉道：“果然不是"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the courtyard under the plaque name 蘅芷清芬."
+    },
+    {
+      "id": "candidate-y3-05",
+      "courtyard": "Y3",
+      "name": "青芷",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 18,
+          "paragraphEnd": 18,
+          "quote": "紅的自然是紫芸，綠的定是青芷。想來《離騷》，《文選》等書上所有的那些异草，也有叫作什"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the courtyard under the plaque name 蘅芷清芬."
+    },
+    {
+      "id": "candidate-y4-01",
+      "courtyard": "Y4",
+      "name": "杏花",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 11,
+          "paragraphEnd": 11,
+          "quote": "頭皆用稻莖掩護。有幾百株杏花，如噴火蒸霞一般。里面數楹茅屋。外面卻是桑，榆，槿，柘，"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 12,
+          "paragraphEnd": 12,
+          "quote": "古人已道盡矣，莫若直書‘杏花村’妙极，”賈政聽了，笑向賈珍道：“正虧提醒了我。此處都"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 13,
+          "paragraphEnd": 13,
+          "quote": "“好個‘在望’！又暗合‘杏花村’意。”寶玉冷笑道：“村名若用‘杏花’二字，則俗陋不堪"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y4-02",
+      "courtyard": "Y4",
+      "name": "柘",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 11,
+          "paragraphEnd": 11,
+          "quote": "屋。外面卻是桑，榆，槿，柘，各色樹稚新條，隨其曲折，編就兩溜青篱。篱外山坡之下，有"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13."
+    },
+    {
+      "id": "candidate-y4-03",
+      "courtyard": "Y4",
+      "name": "桑",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 11,
+          "paragraphEnd": 11,
+          "quote": "。里面數楹茅屋。外面卻是桑，榆，槿，柘，各色樹稚新條，隨其曲折，編就兩溜青篱。篱外"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13."
+    },
+    {
+      "id": "candidate-y4-04",
+      "courtyard": "Y4",
+      "name": "桔槔",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 11,
+          "paragraphEnd": 11,
+          "quote": "山坡之下，有一土井，旁有桔槔轆轤之屬。下面分畦列畝，佳蔬菜花，漫然無際。"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13."
+    },
+    {
+      "id": "candidate-y4-05",
+      "courtyard": "Y4",
+      "name": "榆",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 11,
+          "paragraphEnd": 11,
+          "quote": "面數楹茅屋。外面卻是桑，榆，槿，柘，各色樹稚新條，隨其曲折，編就兩溜青篱。篱外山坡"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13."
+    },
+    {
+      "id": "candidate-y4-06",
+      "courtyard": "Y4",
+      "name": "槿",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 11,
+          "paragraphEnd": 11,
+          "quote": "楹茅屋。外面卻是桑，榆，槿，柘，各色樹稚新條，隨其曲折，編就兩溜青篱。篱外山坡之下"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13."
+    },
+    {
+      "id": "candidate-y4-07",
+      "courtyard": "Y4",
+      "name": "石碣",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 12,
+          "paragraphEnd": 12,
+          "quote": "欲進篱門去，忽見路旁有一石碣，亦為留題之備。眾人笑道：“更妙，更妙，此處若懸匾待題，"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13."
+    },
+    {
+      "id": "candidate-y4-08",
+      "courtyard": "Y4",
+      "name": "菜花",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 11,
+          "paragraphEnd": 11,
+          "quote": "之屬。下面分畦列畝，佳蔬菜花，漫然無際。"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13."
+    },
+    {
+      "id": "candidate-y4-09",
+      "courtyard": "Y4",
+      "name": "轆轤",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 11,
+          "paragraphEnd": 11,
+          "quote": "之下，有一土井，旁有桔槔轆轤之屬。下面分畦列畝，佳蔬菜花，漫然無際。"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13."
+    },
+    {
+      "id": "candidate-y4-10",
+      "courtyard": "Y4",
+      "name": "酒幌",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 12,
+          "paragraphEnd": 12,
+          "quote": "此處都妙极，只是還少一個酒幌。明日竟作一個，不必華麗，就依外面村庄的式樣作來，用竹竿"
+        }
+      ],
+      "reasoning": "Chapter 17 describes the farm before the name 稻香村 is settled in paragraph 13."
+    },
+    {
+      "id": "candidate-y5-01",
+      "courtyard": "Y5",
+      "name": "梧桐",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-037",
+          "paragraphStart": 8,
+          "paragraphEnd": 8,
+          "quote": "到底不恰，且又瘰贅。這里梧桐芭蕉盡有，或指梧桐芭蕉起個倒好。”探春笑道：“有了，我最"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-037",
+          "paragraphStart": 11,
+          "paragraphEnd": 11,
+          "quote": "各自思索起來。獨黛玉或撫梧桐，或看秋色，或又和丫鬟們嘲笑。迎春又令丫鬟炷了一支”夢甜"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-040",
+          "paragraphStart": 11,
+          "paragraphEnd": 11,
+          "quote": "一回，說道：「後廊檐下的梧桐也好了，就只細些。」正說話，忽一陣風過，隱隱聽得鼓樂之聲"
+        }
+      ],
+      "reasoning": "Chapter 37 names 秋爽齋 and the plant nicknames around it. Chapter 40 enters 秋爽齋 and looks out at the rear courtyard."
+    },
+    {
+      "id": "candidate-y5-02",
+      "courtyard": "Y5",
+      "name": "芭蕉",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-037",
+          "paragraphStart": 8,
+          "paragraphEnd": 8,
+          "quote": "不恰，且又瘰贅。這里梧桐芭蕉盡有，或指梧桐芭蕉起個倒好。”探春笑道：“有了，我最喜芭"
+        }
+      ],
+      "reasoning": "Chapter 37 names 秋爽齋 and the plant nicknames around it."
+    },
+    {
+      "id": "candidate-y8-01",
+      "courtyard": "Y8",
+      "name": "紅梅",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-050",
+          "paragraphStart": 93,
+          "paragraphEnd": 93,
+          "quote": "必罰你。我才看見櫳翠庵的紅梅有趣，我要折一枝來插瓶。可厭妙玉為人，我不理他。如今罰你"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-050",
+          "paragraphStart": 125,
+          "paragraphEnd": 125,
+          "quote": "等，身後一個丫鬟抱著一瓶紅梅。眾人都笑道：“少了兩個人，他卻在這里等著，也弄梅花去了"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y9-01",
+      "courtyard": "Y9",
+      "name": "玉石牌坊",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 25,
+          "paragraphEnd": 25,
+          "quote": "一面走，只見正面現出一座玉石牌坊來，上面龍蟠螭護，玲瓏鑿就。賈政道：“此處書以何文？”眾"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-018",
+          "paragraphStart": 12,
+          "paragraphEnd": 12,
+          "quote": "便見琳宮綽約，桂殿巍峨。石牌坊上明顯“天仙寶境”四字，賈妃忙命換“省親別墅”四字。于是"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y10-01",
+      "courtyard": "Y10",
+      "name": "桂花",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-038",
+          "paragraphStart": 1,
+          "paragraphEnd": 1,
+          "quote": "話。湘雲次日便請賈母等賞桂花。賈母等都說道：“是他有興頭，須要扰他這雅興。”至午，果"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y10-02",
+      "courtyard": "Y10",
+      "name": "竹橋",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-038",
+          "paragraphStart": 1,
+          "paragraphEnd": 1,
+          "quote": "是跨水接岸，後面又有曲折竹橋暗接。眾人上了竹橋，鳳姐忙上來攙著賈母，口里說：“老祖宗"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y11-01",
+      "courtyard": "Y11",
+      "name": "槿籬",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-049",
+          "paragraphStart": 19,
+          "paragraphEnd": 19,
+          "quote": "上，一帶幾間，茅檐土壁，槿篱竹牖，推窗便可垂釣，四面都是蘆葦掩覆，一條去徑逶迤穿蘆度"
+        }
+      ],
+      "reasoning": "Chapter 49 describes 蘆雪庵 on the bank amid reeds."
+    },
+    {
+      "id": "candidate-y11-02",
+      "courtyard": "Y11",
+      "name": "竹牖",
+      "kind": "inferred",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-049",
+          "paragraphStart": 19,
+          "paragraphEnd": 19,
+          "quote": "一帶幾間，茅檐土壁，槿篱竹牖，推窗便可垂釣，四面都是蘆葦掩覆，一條去徑逶迤穿蘆度葦過"
+        }
+      ],
+      "reasoning": "Chapter 49 describes 蘆雪庵 on the bank amid reeds."
+    },
+    {
+      "id": "candidate-y11-03",
+      "courtyard": "Y11",
+      "name": "蘆葦",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-049",
+          "paragraphStart": 19,
+          "paragraphEnd": 19,
+          "quote": "，推窗便可垂釣，四面都是蘆葦掩覆，一條去徑逶迤穿蘆度葦過去，便是藕香榭的竹橋了。眾丫"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-049",
+          "paragraphStart": 23,
+          "paragraphEnd": 23,
+          "quote": "肉掏了出來，就把這雪壓的蘆葦子揌上些，以完此劫。”"
+        }
+      ]
+    },
+    {
+      "id": "candidate-jy-01",
+      "courtyard": "JY",
+      "name": "桂花",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-075",
+          "paragraphStart": 8,
+          "paragraphEnd": 8,
+          "quote": "依次坐定。賈母便命折一枝桂花來，命一媳婦在屏後擊鼓傳花。若花到誰手中，飲酒一杯，罰說"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y15-01",
+      "courtyard": "Y15",
+      "name": "柳",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 6,
+          "paragraphEnd": 6,
+          "quote": "繞堤柳借三篙翠，隔岸花分一脈香。"
+        },
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-058",
+          "paragraphStart": 8,
+          "paragraphEnd": 8,
+          "quote": "沁芳橋一帶堤上走來。只見柳垂金線，桃吐丹霞，山石之後，一株大杏樹，花已全落，葉稠陰翠"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y15-02",
+      "courtyard": "Y15",
+      "name": "石橋",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 5,
+          "paragraphEnd": 5,
+          "quote": "云，白石為欄，環抱池沿，石橋三港，獸面銜吐。橋上有亭。賈政與諸人上了亭子，倚欄坐了，"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y16-01",
+      "courtyard": "Y16",
+      "name": "柳",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-027",
+          "paragraphStart": 4,
+          "paragraphEnd": 4,
+          "quote": "忽起忽落，來來往往，穿花度柳，將欲過河去了。倒引的寶釵躡手躡腳的，一直跟到池中滴翠亭"
+        }
+      ]
+    },
+    {
+      "id": "candidate-y17-01",
+      "courtyard": "Y17",
+      "name": "翠嶂",
+      "kind": "text",
+      "sourceRefs": [
+        {
+          "sourceId": "source-wikisource-hongloumeng",
+          "chapterId": "chapter-017",
+          "paragraphStart": 3,
+          "paragraphEnd": 3,
+          "quote": "。遂命開門，只見迎面一帶翠嶂擋在前面。眾清客都道：“好山，好山！”賈政道：“非此一山"
+        }
+      ]
+    }
+  ]
+}

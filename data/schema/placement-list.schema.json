@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gvg:schema:placement-list:1",
+  "title": "Grand View Garden courtyard placement list",
+  "description": "Schema for one scene's placement list. Each placement references a catalog asset type and records its evidence and review status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sceneId",
+    "frame",
+    "placements"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "sceneId": {
+      "$ref": "#/$defs/SceneId"
+    },
+    "frame": {
+      "enum": [
+        "courtyard-local",
+        "garden"
+      ]
+    },
+    "placements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Placement"
+      }
+    }
+  },
+  "$defs": {
+    "SceneId": {
+      "type": "string",
+      "enum": [
+        "Y1",
+        "Y2",
+        "Y3",
+        "Y4",
+        "Y5",
+        "Y6",
+        "Y7",
+        "Y8",
+        "Y9",
+        "Y10",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14",
+        "Y15",
+        "Y16",
+        "Y17",
+        "Y18",
+        "JY",
+        "TB"
+      ]
+    },
+    "PlacementId": {
+      "type": "string",
+      "pattern": "^placement-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "AssetId": {
+      "type": "string",
+      "pattern": "^asset-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "LocationId": {
+      "type": "string",
+      "pattern": "^location-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "Status": {
+      "enum": [
+        "proposed",
+        "blockout",
+        "in_review",
+        "production",
+        "retired"
+      ]
+    },
+    "SourceId": {
+      "type": "string",
+      "pattern": "^source-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "ChapterId": {
+      "type": "string",
+      "pattern": "^chapter-(?:00[1-9]|0[1-9][0-9]|1[01][0-9]|120)$"
+    },
+    "SourceRef": {
+      "type": "object",
+      "description": "A reproducible pointer into the imported corpus. Paragraph indexes are one-based within the chapter paragraphs array.",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "chapterId"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/SourceId"
+        },
+        "chapterId": {
+          "$ref": "#/$defs/ChapterId"
+        },
+        "paragraphStart": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paragraphEnd": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "SourceRefList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "minItems": 1
+    },
+    "TextEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceRefs"
+      ],
+      "properties": {
+        "kind": {
+          "const": "text"
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "InferredEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "reasoning"
+      ],
+      "properties": {
+        "kind": {
+          "const": "inferred"
+        },
+        "reasoning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        }
+      }
+    },
+    "FillEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "reference",
+        "reason"
+      ],
+      "properties": {
+        "kind": {
+          "const": "fill"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Evidence": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/TextEvidence"
+        },
+        {
+          "$ref": "#/$defs/InferredEvidence"
+        },
+        {
+          "$ref": "#/$defs/FillEvidence"
+        }
+      ]
+    },
+    "Vector3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "Placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "assetId",
+        "locationId",
+        "position",
+        "rotationY",
+        "basis",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/PlacementId"
+        },
+        "assetId": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "locationId": {
+          "$ref": "#/$defs/LocationId"
+        },
+        "position": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "rotationY": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "basis": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

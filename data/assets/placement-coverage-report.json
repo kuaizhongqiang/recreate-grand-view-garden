@@ -1,0 +1,907 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/seed-asset-placements.mjs",
+  "summary": {
+    "scenes": 19,
+    "placements": 515,
+    "placementsByField": {
+      "furniture": 122,
+      "trees": 52,
+      "rocks": 9,
+      "plant_areas": 13,
+      "bamboo": 319
+    },
+    "openings": {
+      "total": 259,
+      "matched": 259,
+      "unmatched": 0
+    },
+    "unmappedObjectEntries": 0,
+    "skippedOutsideLocalCore": 58
+  },
+  "structuralFields": [
+    "columns",
+    "walls",
+    "platforms",
+    "floors",
+    "steps",
+    "gallery",
+    "water",
+    "routes",
+    "ground",
+    "bridges",
+    "path",
+    "rail"
+  ],
+  "scenes": {
+    "Y1": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json",
+      "localCore": [
+        -12,
+        0,
+        20,
+        32
+      ],
+      "placements": 328,
+      "fields": {
+        "furniture": 5,
+        "trees": 4,
+        "rocks": 0,
+        "plant_areas": 0,
+        "bamboo": 319
+      },
+      "openings": {
+        "total": 17,
+        "matched": 17,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    },
+    "Y2": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json",
+      "localCore": [
+        -20,
+        -6,
+        29,
+        50
+      ],
+      "placements": 22,
+      "fields": {
+        "furniture": 12,
+        "trees": 6,
+        "rocks": 1,
+        "plant_areas": 3,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 25,
+        "matched": 25,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": [
+        {
+          "field": "trees",
+          "index": 6,
+          "name": "碧桃",
+          "x": -4,
+          "y": -8
+        },
+        {
+          "field": "trees",
+          "index": 7,
+          "name": "碧桃",
+          "x": 4,
+          "y": -8
+        }
+      ]
+    },
+    "Y3": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json",
+      "localCore": [
+        -16,
+        0,
+        33,
+        50
+      ],
+      "placements": 16,
+      "fields": {
+        "furniture": 11,
+        "trees": 0,
+        "rocks": 2,
+        "plant_areas": 3,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 23,
+        "matched": 23,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    },
+    "Y4": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json",
+      "localCore": [
+        -16,
+        -12,
+        28,
+        30
+      ],
+      "placements": 33,
+      "fields": {
+        "furniture": 7,
+        "trees": 24,
+        "rocks": 0,
+        "plant_areas": 2,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 18,
+        "matched": 18,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    },
+    "Y5": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y5_秋爽斋_数据.json",
+      "localCore": [
+        -15,
+        0,
+        24,
+        40
+      ],
+      "placements": 26,
+      "fields": {
+        "furniture": 21,
+        "trees": 4,
+        "rocks": 0,
+        "plant_areas": 1,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 14,
+        "matched": 14,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    },
+    "Y6": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y6_紫菱洲缀锦楼_数据.json",
+      "localCore": [
+        -13,
+        0,
+        13,
+        20
+      ],
+      "placements": 4,
+      "fields": {
+        "furniture": 4,
+        "trees": 0,
+        "rocks": 0,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 11,
+        "matched": 11,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    },
+    "Y7": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y7_蓼风轩暖香坞_数据.json",
+      "localCore": [
+        -15,
+        -3,
+        19,
+        30
+      ],
+      "placements": 7,
+      "fields": {
+        "furniture": 6,
+        "trees": 0,
+        "rocks": 1,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 15,
+        "matched": 15,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    },
+    "Y8": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json",
+      "localCore": [
+        -14,
+        0,
+        14,
+        37
+      ],
+      "placements": 21,
+      "fields": {
+        "furniture": 8,
+        "trees": 12,
+        "rocks": 1,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 12,
+        "matched": 12,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": [
+        {
+          "field": "furniture",
+          "index": 1,
+          "name": "水缸",
+          "x": -3,
+          "y": -2
+        },
+        {
+          "field": "furniture",
+          "index": 2,
+          "name": "水缸",
+          "x": 3,
+          "y": -2
+        }
+      ]
+    },
+    "Y10": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y10_藕香榭_数据.json",
+      "localCore": [
+        -19,
+        3,
+        19,
+        36
+      ],
+      "placements": 4,
+      "fields": {
+        "furniture": 1,
+        "trees": 2,
+        "rocks": 1,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 8,
+        "matched": 8,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": [
+        {
+          "field": "furniture",
+          "index": 0,
+          "name": "石桌石凳",
+          "x": -13,
+          "y": 1
+        },
+        {
+          "field": "furniture",
+          "index": 1,
+          "name": "垂柳",
+          "x": -20.3,
+          "y": 22
+        },
+        {
+          "field": "furniture",
+          "index": 2,
+          "name": "垂柳",
+          "x": 20.3,
+          "y": 22
+        }
+      ]
+    },
+    "Y11": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y11_芦雪广_数据.json",
+      "localCore": [
+        -16,
+        -3,
+        16,
+        10
+      ],
+      "placements": 3,
+      "fields": {
+        "furniture": 3,
+        "trees": 0,
+        "rocks": 0,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 15,
+        "matched": 15,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    },
+    "JY": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json",
+      "localCore": [
+        -12,
+        -4,
+        12,
+        14
+      ],
+      "placements": 2,
+      "fields": {
+        "furniture": 2,
+        "trees": 0,
+        "rocks": 0,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 0,
+        "matched": 0,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": [
+        {
+          "field": "furniture",
+          "index": 0,
+          "name": "桂花",
+          "x": -11,
+          "y": 47
+        },
+        {
+          "field": "furniture",
+          "index": 1,
+          "name": "桂花",
+          "x": 11,
+          "y": 47
+        },
+        {
+          "field": "furniture",
+          "index": 2,
+          "name": "圆桌椅",
+          "x": 3,
+          "y": 45.8
+        },
+        {
+          "field": "furniture",
+          "index": 3,
+          "name": "围屏",
+          "x": 5.5,
+          "y": 48
+        },
+        {
+          "field": "furniture",
+          "index": 4,
+          "name": "松",
+          "x": -16,
+          "y": 13
+        },
+        {
+          "field": "furniture",
+          "index": 5,
+          "name": "松",
+          "x": -20,
+          "y": 18
+        },
+        {
+          "field": "furniture",
+          "index": 7,
+          "name": "松",
+          "x": 5,
+          "y": 17
+        },
+        {
+          "field": "furniture",
+          "index": 8,
+          "name": "松",
+          "x": 19,
+          "y": 24
+        },
+        {
+          "field": "furniture",
+          "index": 9,
+          "name": "松",
+          "x": -20,
+          "y": 30
+        },
+        {
+          "field": "furniture",
+          "index": 10,
+          "name": "松",
+          "x": -13,
+          "y": 35
+        },
+        {
+          "field": "furniture",
+          "index": 11,
+          "name": "松",
+          "x": 6,
+          "y": 26
+        },
+        {
+          "field": "furniture",
+          "index": 12,
+          "name": "松",
+          "x": -2,
+          "y": 30
+        },
+        {
+          "field": "furniture",
+          "index": 13,
+          "name": "松",
+          "x": 18,
+          "y": 40
+        },
+        {
+          "field": "furniture",
+          "index": 14,
+          "name": "松",
+          "x": -18,
+          "y": 44
+        },
+        {
+          "field": "furniture",
+          "index": 15,
+          "name": "松",
+          "x": 17,
+          "y": 52
+        },
+        {
+          "field": "furniture",
+          "index": 16,
+          "name": "松",
+          "x": -16,
+          "y": 55
+        },
+        {
+          "field": "furniture",
+          "index": 17,
+          "name": "松",
+          "x": 9,
+          "y": 58
+        },
+        {
+          "field": "furniture",
+          "index": 18,
+          "name": "山石",
+          "x": 21,
+          "y": 9
+        },
+        {
+          "field": "furniture",
+          "index": 19,
+          "name": "山石",
+          "x": -4,
+          "y": 16.5
+        },
+        {
+          "field": "furniture",
+          "index": 20,
+          "name": "山石",
+          "x": 13,
+          "y": 45
+        },
+        {
+          "field": "furniture",
+          "index": 21,
+          "name": "山石",
+          "x": -21,
+          "y": 51
+        },
+        {
+          "field": "furniture",
+          "index": 22,
+          "name": "山石",
+          "x": -9,
+          "y": 58
+        },
+        {
+          "field": "furniture",
+          "index": 23,
+          "name": "山石",
+          "x": 20,
+          "y": 33
+        }
+      ]
+    },
+    "TB": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y12_嘉荫堂凸碧山庄_数据.json",
+      "localCore": [
+        -12,
+        43,
+        12,
+        59
+      ],
+      "placements": 6,
+      "fields": {
+        "furniture": 6,
+        "trees": 0,
+        "rocks": 0,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 0,
+        "matched": 0,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": [
+        {
+          "field": "furniture",
+          "index": 4,
+          "name": "松",
+          "x": -16,
+          "y": 13
+        },
+        {
+          "field": "furniture",
+          "index": 5,
+          "name": "松",
+          "x": -20,
+          "y": 18
+        },
+        {
+          "field": "furniture",
+          "index": 6,
+          "name": "松",
+          "x": -12,
+          "y": 11
+        },
+        {
+          "field": "furniture",
+          "index": 7,
+          "name": "松",
+          "x": 5,
+          "y": 17
+        },
+        {
+          "field": "furniture",
+          "index": 8,
+          "name": "松",
+          "x": 19,
+          "y": 24
+        },
+        {
+          "field": "furniture",
+          "index": 9,
+          "name": "松",
+          "x": -20,
+          "y": 30
+        },
+        {
+          "field": "furniture",
+          "index": 10,
+          "name": "松",
+          "x": -13,
+          "y": 35
+        },
+        {
+          "field": "furniture",
+          "index": 11,
+          "name": "松",
+          "x": 6,
+          "y": 26
+        },
+        {
+          "field": "furniture",
+          "index": 12,
+          "name": "松",
+          "x": -2,
+          "y": 30
+        },
+        {
+          "field": "furniture",
+          "index": 13,
+          "name": "松",
+          "x": 18,
+          "y": 40
+        },
+        {
+          "field": "furniture",
+          "index": 14,
+          "name": "松",
+          "x": -18,
+          "y": 44
+        },
+        {
+          "field": "furniture",
+          "index": 15,
+          "name": "松",
+          "x": 17,
+          "y": 52
+        },
+        {
+          "field": "furniture",
+          "index": 16,
+          "name": "松",
+          "x": -16,
+          "y": 55
+        },
+        {
+          "field": "furniture",
+          "index": 18,
+          "name": "山石",
+          "x": 21,
+          "y": 9
+        },
+        {
+          "field": "furniture",
+          "index": 19,
+          "name": "山石",
+          "x": -4,
+          "y": 16.5
+        },
+        {
+          "field": "furniture",
+          "index": 20,
+          "name": "山石",
+          "x": 13,
+          "y": 45
+        },
+        {
+          "field": "furniture",
+          "index": 21,
+          "name": "山石",
+          "x": -21,
+          "y": 51
+        },
+        {
+          "field": "furniture",
+          "index": 23,
+          "name": "山石",
+          "x": 20,
+          "y": 33
+        },
+        {
+          "field": "furniture",
+          "index": 24,
+          "name": "香案",
+          "x": 5,
+          "y": 2
+        }
+      ]
+    },
+    "Y13": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y13_凹晶溪馆_数据.json",
+      "localCore": [
+        -14,
+        3,
+        14,
+        18
+      ],
+      "placements": 5,
+      "fields": {
+        "furniture": 4,
+        "trees": 0,
+        "rocks": 1,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 8,
+        "matched": 8,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    },
+    "Y14": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json",
+      "localCore": [
+        -12,
+        -10,
+        12,
+        16
+      ],
+      "placements": 8,
+      "fields": {
+        "furniture": 3,
+        "trees": 0,
+        "rocks": 1,
+        "plant_areas": 4,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 0,
+        "matched": 0,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    },
+    "Y15": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y15_沁芳亭桥闸_数据.json",
+      "localCore": [
+        -15,
+        -9,
+        15,
+        11
+      ],
+      "placements": 0,
+      "fields": {
+        "furniture": 0,
+        "trees": 0,
+        "rocks": 0,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 0,
+        "matched": 0,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": [
+        {
+          "field": "furniture",
+          "index": 0,
+          "name": "柳",
+          "x": -9,
+          "y": -11
+        },
+        {
+          "field": "furniture",
+          "index": 1,
+          "name": "柳",
+          "x": 9,
+          "y": -11
+        },
+        {
+          "field": "furniture",
+          "index": 2,
+          "name": "柳",
+          "x": -16.4,
+          "y": 2
+        },
+        {
+          "field": "furniture",
+          "index": 3,
+          "name": "柳",
+          "x": 15.6,
+          "y": 2
+        },
+        {
+          "field": "furniture",
+          "index": 4,
+          "name": "柳",
+          "x": 8,
+          "y": 15
+        }
+      ]
+    },
+    "Y16": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y16_滴翠亭_数据.json",
+      "localCore": [
+        -12,
+        -10,
+        12,
+        12
+      ],
+      "placements": 0,
+      "fields": {
+        "furniture": 0,
+        "trees": 0,
+        "rocks": 0,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 8,
+        "matched": 8,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": [
+        {
+          "field": "furniture",
+          "index": 0,
+          "name": "垂柳",
+          "x": -13,
+          "y": -8
+        },
+        {
+          "field": "furniture",
+          "index": 1,
+          "name": "垂柳",
+          "x": 13,
+          "y": -8
+        },
+        {
+          "field": "furniture",
+          "index": 2,
+          "name": "太湖石",
+          "x": -13,
+          "y": 11
+        },
+        {
+          "field": "furniture",
+          "index": 3,
+          "name": "桃树",
+          "x": 13,
+          "y": 11
+        }
+      ]
+    },
+    "Y17": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json",
+      "localCore": [
+        -16,
+        -13,
+        16,
+        14
+      ],
+      "placements": 6,
+      "fields": {
+        "furniture": 5,
+        "trees": 0,
+        "rocks": 1,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 22,
+        "matched": 22,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    },
+    "Y18": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json",
+      "localCore": [
+        -13,
+        0,
+        13,
+        17
+      ],
+      "placements": 8,
+      "fields": {
+        "furniture": 8,
+        "trees": 0,
+        "rocks": 0,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 18,
+        "matched": 18,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    },
+    "Y9": {
+      "courtyardFile": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json",
+      "localCore": [
+        -32,
+        -6,
+        32,
+        76
+      ],
+      "placements": 16,
+      "fields": {
+        "furniture": 16,
+        "trees": 0,
+        "rocks": 0,
+        "plant_areas": 0,
+        "bamboo": 0
+      },
+      "openings": {
+        "total": 45,
+        "matched": 45,
+        "unmatched": []
+      },
+      "unmapped": [],
+      "skippedOutsideLocalCore": []
+    }
+  }
+}

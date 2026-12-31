@@ -1,53 +1,91 @@
-# 资产数据模型（提案）
+# 资产数据模型
 
 [English](asset-data-model.md) | 中文
 
-本提案说明在正式录入资产内容之前，项目可以如何记录三维资产数据。它是提案，不是已批准的策划：文中出现的 Schema 文件、标识符与字段名均尚未确认，由资产数据里程碑跟踪。叙事事实仍归[文献语料与叙事数据模型](data-model.zh.md)；本文覆盖物品、摆放位置，以及两者背后的依据。
+本文说明资产数据里程碑实际落地的三层资产数据模型。它记录物品类型、各院落摆放实例，以及两者背后的依据。正式建模、美术定稿与运行时加载仍不在范围内；叙事事实仍归[文献语料与叙事数据模型](data-model.zh.md)。
 
 ## 分层
 
-| 层 | 管什么 | 主要内容 |
+| 层 | 范围 | 主要文件 |
 | --- | --- | --- |
-| 类型目录 | 一类东西是什么、导出哪些文件 | `id`、`code`、`category`、`name`、标称尺寸、开口适配规则、依据、模型条目 |
-| 摆放清单 | 某一件放在哪里、凭什么 | `assetId`、宿主位置、坐标、朝向、依据、状态 |
-| 场景装配 | 用哪份院落数据与摆放清单组成一个运行时场景 | 场景 ID、坐标系、院落数据文件、摆放引用 |
+| 类型层 | 一种东西是什么、业务编号、开口适配规则、依据与导出模型 | `data/assets/catalog.json` |
+| 摆放层 | 一个实例在哪、引用哪个资产类型、宿主位置、依据与状态 | `data/assets/placements/<sceneId>.json` |
+| 场景装配层 | 哪些院落数据与摆放清单装配成一个运行时场景 | `docs/garden-plan/README.zh.md` 与 v0.5 总平面的场景 ID |
 
-类型层与摆放层分文件存放，使同一类型可跨院落复用。墙体、柱网、地面、台基等结构壳体几何仍留在 v0.5 院落数据中，不在两个资产文件中重复。场景装配引用[大观园总平面 v0.5](garden-plan/README.zh.md)的院落数据与摆放清单，并通过既有的资产键字段保留到叙事目录的链接。
+类型层与摆放层分文件保存，同一窗型可被多个院落复用。墙体、柱网、地面、台基等结构壳体几何继续由 v0.5 院落数据驱动，不进入资产文件，避免两份几何来源。开口保留在院落 `openings` 数组里，通过适配规则解析到资产目录中的类型。
+
+## 文件与 Schema
+
+- `data/schema/asset-catalog.schema.json` 以 JSON Schema 2020-12 定义资产类型目录。
+- `data/schema/placement-list.schema.json` 以 JSON Schema 2020-12 定义单个场景的摆放清单。
+- `data/assets/catalog.json` 与 `data/assets/code-registry.json` 保存类型目录与受控业务编号；见[资产编号体系指南](asset-code-registry.zh.md)。
+- `data/assets/placements/` 按 v0.5 总平面的场景 ID 各存一份摆放清单，包括共用 Y12 院落数据文件的 `JY` 与 `TB`。
+- `data/assets/collation/candidates.json` 与 `data/assets/collation-report.json` 保存原著抽取候选与校对报告。
+- `data/assets/placement-coverage-report.json` 记录各场景摆放数量、开口适配命中、未映射条目，以及越出 `local_core` 而跳过的条目。
 
 ## 标识符与编号
 
-- 稳定 ID 使用小写 ASCII 短横线写法，带 `asset-` 或 `placement-` 前缀；展示名称变化时 ID 不变。
-- `窗01-02-05a` 这样的业务编号是通过受控码表分配、面向人类的分类编号，可以包含中文。
-- 编号回答物品属于哪一类，ID 回答它对应哪条记录；一个类型可以同时带两者。
+- 稳定资产 ID 采用小写 ASCII kebab-case 并带 `asset-` 前缀；摆放 ID 带 `placement-` 前缀。
+- `窗01-02-05a` 这样的业务编号是面向人的分类编号，由受控编号表分配，可以包含中文字符。
+- 编号回答物品属于哪一类，ID 回答记录在哪一条；每个资产目录类型同时带有两者。
 
 ## 依据
 
-每个类型与每条摆放都带一个依据块，取一个 `kind` 值：
+每条资产类型与每条摆放都带一个依据块，`kind` 取以下一种值：
 
-- `text` 由导入语料直接写明，指向含回目、段落范围与短引文的 `SourceRef` 条目。
-- `inferred` 由段落暗示或从其他院落类推得出，并写明理由。
-- `fill` 没有文本依据，记录参照了什么。
+- `text` 至少需要一条指向已导入语料的 `sourceRefs`，包含回目、段落范围与短引文；引文会对照所引段落范围校验。
+- `inferred` 需要非空的 `reasoning` 字符串，并可携带相关段落的 `sourceRefs`。
+- `fill` 需要非空的 `reference` 与 `reason`，且不得携带 `sourceRefs`；见[资产填充规则](asset-fill-rules.zh.md)。
 
-任何记录都不得省略依据，没有来源的事实不得记为 `text`。来源引证复用叙事目录中已定义的 `SourceRef` 结构。
+任何记录不得省略依据，没有出处的信息不得记为 `text`。来源引用复用叙事目录中已定义的 `SourceRef` 结构：`sourceId`、`chapterId`、可选的从 1 开始的 `paragraphStart` 与 `paragraphEnd`，以及可选的 `quote`。
 
 ## 模型与 LOD
 
-- 每个模型条目登记 `public/models/` 下导出的 glb 路径、三角面数、校验和、源 `.blend` 与 Blender 版本。
-- LOD 属于类型层，因此窗型可以带两档而墙或窗框只带一档。
-- 只有导出物进入运行时；可编辑的 `.blend` 源文件留在 `blender/` 并遵守 Blender 手册。
+- 每条模型登记列出 `public/models/` 下的导出 glb 路径、三角面数、SHA-256 校验和、`blender/` 下的源 `.blend` 路径与 Blender 版本。
+- LOD 归属类型层，因此同一窗型可有多个级别，小摆件只有一个级别；类型上的 `lodSwitchDistance` 为可选字段。
+- 只有导出物进入运行时；可编辑的 `.blend` 源文件留在 `blender/` 并遵循 Blender 手册。模型导出之前，资产目录类型目前带有空 `models` 数组。
 
 ## 坐标与装配
 
-- 单位为米；院落局部坐标轴为 x 东、y 北、z 上，运行时换算为 (x, z, -y)。
-- 每个摆放文件都写明其 `frame` 是院落局部坐标还是全园坐标；院落局部坐标加院落偏移得到全园坐标。
-- 窗通过开口适配规则按“开口名称 + 尺寸”对应院落 `openings` 数组，使窗的位置只有一个来源。
+- 单位为米；院落局部坐标 x 向东、y 向北、z 向上，运行时转换为 (x, z, -y)。
+- 每份摆放清单声明 `frame` 为 `courtyard-local` 或 `garden`；种子使用 `courtyard-local`，院落局部坐标加场景偏移得到全园坐标。
+- 门窗通过按开口名称与尺寸索引的适配规则匹配院落 `openings` 数组，使开口位置只在院落数据中保存一份。
+- 种子摆放只包含场景 `local_core` 范围内的对象；范围外的条目被跳过并列入覆盖率报告。
+- 状态词表沿用叙事目录的 `proposed`、`blockout`、`in_review`、`production`、`retired`。
 
 ## 校验
 
-建议的校验形式是与现有 Schema 并列的 JSON Schema 2020-12，加载器测试放在 `scripts/tests/`。失败用例覆盖断链 `assetId`、缺少 `sourceRefs` 的 `text` 记录、越出 `local_core` 的坐标、重复 ID，以及缺少 `frame` 的摆放文件。文档遵循[双语文档契约](i18n/README.zh.md)。
+在仓库根目录运行 Node 测试与检查：
+
+```text
+npm test
+npm run check
+npm run check:assets
+```
+
+`scripts/asset-data.mjs` 提供无依赖的 Schema 子集校验器与跨记录检查；`scripts/check-asset-data.mjs` 是 `npm run check` 使用的命令行入口。失败路径覆盖断链 `assetId`、缺少 `sourceRefs` 的 `text` 依据、坐标越出 `local_core`、ID 重复、缺失 `frame`、缺少 `reference` 或 `reason` 的 `fill` 依据、引文在所指段落中找不到、编号表损坏，以及缺少开口适配规则。
+
+## 生成流程
+
+仓库中的资产数据按以下顺序生成，并由测试验证其确定性：
+
+```text
+npm run assets:extract
+npm run assets:catalog
+npm run assets:placements
+npm run check:assets
+```
+
+`scripts/extract-asset-evidence.mjs` 按院落别名、章节段落提示与物品关键词检索 120 回语料，把同一物品的多次出现归并为一条带多条 `SourceRef` 的候选，并在报告中记录存疑命中而不把它们记为 `text`。`scripts/build-asset-catalog.mjs` 把原著候选与 v0.5 院落数据合并为资产目录类型，并通过编号表分配编号。`scripts/seed-asset-placements.mjs` 把院落数据中的家具、树木、山石、种植区与竹子点位转换为摆放种子，并报告开口适配覆盖率。
+
+## 已解决的设计问题
+
+- 摆放清单按场景各一份文件，位于 `data/assets/placements/`，场景 ID 取自 v0.5 总平面。
+- 门窗通过开口适配规则映射，不直接列为摆放记录；结构几何留在院落数据中。
+- 资产 Schema 是 `data/schema/` 下的独立文件，不扩展叙事目录 Schema。
 
 ## 待决问题
 
-- 摆放清单按院一文件，还是全园一个文件。
-- 窗通过开口适配规则映射，还是直接写成摆放记录。
-- 第一版 Schema 是独立文件，还是扩展叙事目录 Schema。
+- 院落规模变大后是否按单体建筑或房间拆分摆放清单，以及 `locationId` 如何映射到叙事地点记录。
+- 模型登记与 LOD 切换距离是否在资产制作流水线里程碑中定稿。
+- 后续校对是否需要固定语料之外的新版本或评点异文。

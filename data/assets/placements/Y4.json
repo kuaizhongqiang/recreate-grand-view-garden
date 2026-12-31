@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "Y4",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-y4-furniture-001",
+      "assetId": "asset-utensil-014",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 5.6,
+        "y": 12.2,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/furniture/0",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-furniture-002",
+      "assetId": "asset-utensil-009",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -14.6,
+        "y": 28.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/furniture/1",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-furniture-003",
+      "assetId": "asset-utensil-004",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 8.5,
+        "y": 16,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/furniture/2",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-furniture-004",
+      "assetId": "asset-utensil-023",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -9,
+        "y": 23.8,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/furniture/3",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-furniture-005",
+      "assetId": "asset-utensil-020",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 3.5,
+        "y": -3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/furniture/4",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-furniture-006",
+      "assetId": "asset-utensil-013",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -4,
+        "y": -9.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/furniture/5",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-furniture-007",
+      "assetId": "asset-utensil-018",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 21,
+        "y": -7,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/furniture/6",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-001",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -12.6352,
+        "y": 3.3583,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/0",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-002",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -13.3548,
+        "y": 6.1679,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/1",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-003",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -12.7316,
+        "y": 10.1888,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/2",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-004",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -9.8642,
+        "y": 2.8465,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/3",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-005",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -9.9152,
+        "y": 6.5854,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/4",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-006",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -9.935,
+        "y": 9.7267,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/5",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-007",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -7.0555,
+        "y": 2.9148,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/6",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-008",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -6.8216,
+        "y": 6.8959,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/7",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-009",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -6.6405,
+        "y": 10.0353,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/8",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-010",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -4.0441,
+        "y": 2.8146,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/9",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-011",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -4.3713,
+        "y": 6.122,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/10",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-012",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -4.0281,
+        "y": 9.8548,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/11",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-013",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 3.904,
+        "y": 3.3134,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/12",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-014",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 4.0206,
+        "y": 6.5484,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/13",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-015",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 3.7889,
+        "y": 9.6191,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/14",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-016",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 6.8601,
+        "y": 2.7094,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/15",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-017",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 7.0082,
+        "y": 6.8989,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/16",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-018",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 7.1396,
+        "y": 9.7455,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/17",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-019",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 10.3149,
+        "y": 3.2374,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/18",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-020",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 10.1875,
+        "y": 6.8253,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/19",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-021",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 10.2103,
+        "y": 10.2318,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/20",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-022",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 12.883,
+        "y": 3.3848,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/21",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-023",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 13.3695,
+        "y": 6.2289,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/22",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-tree-024",
+      "assetId": "asset-plant-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 13.2032,
+        "y": 10.1721,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/trees/23",
+        "reason": "Seeded from the v0.5 courtyard data trees entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-plant-area-001",
+      "assetId": "asset-plot-001",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": 23,
+        "y": 14,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/plant_areas/0",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y4-plant-area-002",
+      "assetId": "asset-plot-002",
+      "locationId": "location-y4-courtyard",
+      "position": {
+        "x": -11,
+        "y": 25,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/plant_areas/1",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}

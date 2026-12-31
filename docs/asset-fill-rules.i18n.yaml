@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for asset-fill-rules.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/asset-fill-rules.md
+/asset-fill-rules:
+  en: 29c63687c306c96c
+  zh: 76595f08fcbff445
+/asset-fill-rules/ordering:
+  en: 1f581bf5031c53ac
+  zh: 20a587923a8baecd
+/asset-fill-rules/record-template:
+  en: 7526e7fc935f4ee1
+  zh: 158674857c9b0301
+/asset-fill-rules/validation-rules:
+  en: 7e656ddf3c7349d5
+  zh: 05a52c641fd46b2a
+/asset-fill-rules/candidate-references:
+  en: d16c981901041284
+  zh: 37968eb2df5e0130

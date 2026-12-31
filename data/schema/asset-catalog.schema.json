@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gvg:schema:asset-catalog:1",
+  "title": "Grand View Garden asset type catalog",
+  "description": "Schema for asset types, their evidence blocks, opening fit rules, and exported model registrations. Type records describe what a kind of asset is; they do not place it in a courtyard.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "types"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AssetType"
+      }
+    }
+  },
+  "$defs": {
+    "AssetId": {
+      "type": "string",
+      "pattern": "^asset-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "BusinessCode": {
+      "type": "string",
+      "pattern": "^(?:\u7a97|\u95e8|\u5bb6\u5177|\u706f\u5177|\u533e\u8054|\u690d\u7269|\u5c71\u77f3|\u6784\u4ef6|\u5668\u7269|\u56ed\u5703)[0-9]{2}-[0-9]{2}-[0-9]{2}[a-z]$"
+    },
+    "Status": {
+      "enum": [
+        "proposed",
+        "blockout",
+        "in_review",
+        "production",
+        "retired"
+      ]
+    },
+    "SourceId": {
+      "type": "string",
+      "pattern": "^source-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "ChapterId": {
+      "type": "string",
+      "pattern": "^chapter-(?:00[1-9]|0[1-9][0-9]|1[01][0-9]|120)$"
+    },
+    "SourceRef": {
+      "type": "object",
+      "description": "A reproducible pointer into the imported corpus. Paragraph indexes are one-based within the chapter paragraphs array.",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "chapterId"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/SourceId"
+        },
+        "chapterId": {
+          "$ref": "#/$defs/ChapterId"
+        },
+        "paragraphStart": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paragraphEnd": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "SourceRefList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "minItems": 1
+    },
+    "TextEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sourceRefs"
+      ],
+      "properties": {
+        "kind": {
+          "const": "text"
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "InferredEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "reasoning"
+      ],
+      "properties": {
+        "kind": {
+          "const": "inferred"
+        },
+        "reasoning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRefs": {
+          "$ref": "#/$defs/SourceRefList"
+        }
+      }
+    },
+    "FillEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "reference",
+        "reason"
+      ],
+      "properties": {
+        "kind": {
+          "const": "fill"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Evidence": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/TextEvidence"
+        },
+        {
+          "$ref": "#/$defs/InferredEvidence"
+        },
+        {
+          "$ref": "#/$defs/FillEvidence"
+        }
+      ]
+    },
+    "NominalSize": {
+      "type": "object",
+      "description": "Nominal dimensions in metres. Unknown dimensions are omitted; a short note may explain an irregular footprint.",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "diameter": {
+          "type": "number",
+          "minimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "OpeningFit": {
+      "type": "object",
+      "description": "Opening fit rule keyed by courtyard opening name and size. A matching opening takes its geometry and position from the courtyard data and resolves to this type.",
+      "additionalProperties": false,
+      "required": [
+        "openingNames",
+        "width",
+        "height",
+        "tolerance"
+      ],
+      "properties": {
+        "openingNames": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "Model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lod",
+        "path",
+        "triangles",
+        "sha256",
+        "source",
+        "blender"
+      ],
+      "properties": {
+        "lod": {
+          "type": "string",
+          "pattern": "^lod[0-3]$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^public/models/[a-z0-9][a-z0-9/_-]*\\.glb$"
+        },
+        "triangles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^blender/[a-z0-9][a-z0-9/_-]*\\.blend$"
+        },
+        "blender": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "AssetType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "code",
+        "category",
+        "name",
+        "nominalSize",
+        "basis",
+        "models",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AssetId"
+        },
+        "code": {
+          "$ref": "#/$defs/BusinessCode"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nominalSize": {
+          "$ref": "#/$defs/NominalSize"
+        },
+        "fit": {
+          "$ref": "#/$defs/OpeningFit"
+        },
+        "basis": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Model"
+          }
+        },
+        "lodSwitchDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "Y17",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-y17-furniture-001",
+      "assetId": "asset-utensil-012",
+      "locationId": "location-y17-courtyard",
+      "position": {
+        "x": -6,
+        "y": -5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/furniture/0",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y17-furniture-002",
+      "assetId": "asset-utensil-011",
+      "locationId": "location-y17-courtyard",
+      "position": {
+        "x": 6,
+        "y": -5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/furniture/1",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y17-furniture-003",
+      "assetId": "asset-utensil-007",
+      "locationId": "location-y17-courtyard",
+      "position": {
+        "x": 15,
+        "y": -13,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/furniture/2",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y17-furniture-004",
+      "assetId": "asset-utensil-004",
+      "locationId": "location-y17-courtyard",
+      "position": {
+        "x": 7,
+        "y": 4.5,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/furniture/3",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y17-furniture-005",
+      "assetId": "asset-utensil-016",
+      "locationId": "location-y17-courtyard",
+      "position": {
+        "x": 9.2,
+        "y": 3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/furniture/4",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y17-rock-001",
+      "assetId": "asset-rock-010",
+      "locationId": "location-y17-courtyard",
+      "position": {
+        "x": -0.5,
+        "y": 10.9167,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/rocks/0",
+        "reason": "Seeded from the v0.5 courtyard data rocks entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}

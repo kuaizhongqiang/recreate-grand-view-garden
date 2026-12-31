@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "Y18",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-y18-furniture-001",
+      "assetId": "asset-utensil-003",
+      "locationId": "location-y18-courtyard",
+      "position": {
+        "x": -5,
+        "y": 13,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/0",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y18-furniture-002",
+      "assetId": "asset-utensil-001",
+      "locationId": "location-y18-courtyard",
+      "position": {
+        "x": -9,
+        "y": 7,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/1",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y18-furniture-003",
+      "assetId": "asset-utensil-001",
+      "locationId": "location-y18-courtyard",
+      "position": {
+        "x": -9,
+        "y": 8.6,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/2",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y18-furniture-004",
+      "assetId": "asset-utensil-009",
+      "locationId": "location-y18-courtyard",
+      "position": {
+        "x": 11,
+        "y": 3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/3",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y18-furniture-005",
+      "assetId": "asset-utensil-009",
+      "locationId": "location-y18-courtyard",
+      "position": {
+        "x": 11,
+        "y": 6,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/4",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y18-furniture-006",
+      "assetId": "asset-utensil-014",
+      "locationId": "location-y18-courtyard",
+      "position": {
+        "x": -6,
+        "y": 2.8,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/5",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y18-furniture-007",
+      "assetId": "asset-utensil-005",
+      "locationId": "location-y18-courtyard",
+      "position": {
+        "x": 11,
+        "y": 12,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/6",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y18-furniture-008",
+      "assetId": "asset-plant-005",
+      "locationId": "location-y18-courtyard",
+      "position": {
+        "x": 6.5,
+        "y": 15,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/furniture/7",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}

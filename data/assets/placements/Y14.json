@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "Y14",
+  "frame": "courtyard-local",
+  "placements": [
+    {
+      "id": "placement-y14-furniture-001",
+      "assetId": "asset-furniture-005",
+      "locationId": "location-y14-courtyard",
+      "position": {
+        "x": 0,
+        "y": 15,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json#/furniture/0",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y14-furniture-002",
+      "assetId": "asset-furniture-002",
+      "locationId": "location-y14-courtyard",
+      "position": {
+        "x": 8,
+        "y": 3,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json#/furniture/1",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y14-furniture-003",
+      "assetId": "asset-plant-001",
+      "locationId": "location-y14-courtyard",
+      "position": {
+        "x": -12,
+        "y": 14,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json#/furniture/2",
+        "reason": "Seeded from the v0.5 courtyard data furniture entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y14-rock-001",
+      "assetId": "asset-rock-008",
+      "locationId": "location-y14-courtyard",
+      "position": {
+        "x": -0.5,
+        "y": 9.8333,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json#/rocks/0",
+        "reason": "Seeded from the v0.5 courtyard data rocks entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y14-plant-area-001",
+      "assetId": "asset-plant-027",
+      "locationId": "location-y14-courtyard",
+      "position": {
+        "x": -5.6,
+        "y": -5.25,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json#/plant_areas/0",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y14-plant-area-002",
+      "assetId": "asset-plant-027",
+      "locationId": "location-y14-courtyard",
+      "position": {
+        "x": 5.6,
+        "y": -5.25,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json#/plant_areas/1",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y14-plant-area-003",
+      "assetId": "asset-plant-027",
+      "locationId": "location-y14-courtyard",
+      "position": {
+        "x": -8,
+        "y": 2.75,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json#/plant_areas/2",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    },
+    {
+      "id": "placement-y14-plant-area-004",
+      "assetId": "asset-plant-027",
+      "locationId": "location-y14-courtyard",
+      "position": {
+        "x": 8,
+        "y": 2.75,
+        "z": 0
+      },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y14_红香圃_数据.json#/plant_areas/3",
+        "reason": "Seeded from the v0.5 courtyard data plant_areas entry; no textual collation attached."
+      },
+      "status": "proposed"
+    }
+  ]
+}
