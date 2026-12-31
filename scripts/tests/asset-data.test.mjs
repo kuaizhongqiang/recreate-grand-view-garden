@@ -365,9 +365,18 @@ test('validation accepts garden-frame placements inside the boundary and outside
     }),
     [],
   );
+
+  const waterSurface = validGardenFile();
+  waterSurface.placements[0].position = { x: 300, y: 250, z: -0.4 };
+  assert.deepEqual(
+    validatePlacementFile(waterSurface, {
+      fileName: 'garden.json', catalog, garden: gardenConfig, corpus, schemas, root: ROOT,
+    }),
+    [],
+  );
 });
 
-test('validation rejects garden-frame placements outside the boundary, inside a local_core, below datum, or mislabeled', () => {
+test('validation rejects garden-frame placements outside the boundary, inside a local_core, below the pond bed, or mislabeled', () => {
   const outsideBoundary = validGardenFile();
   outsideBoundary.placements[0].position = { x: 10, y: 100, z: 0 };
   const outsideErrors = validatePlacementFile(outsideBoundary, {
@@ -382,12 +391,12 @@ test('validation rejects garden-frame placements outside the boundary, inside a 
   });
   assert.ok(coreErrors.some((error) => error.includes('local_core') && error.includes('Y2')));
 
-  const belowDatum = validGardenFile();
-  belowDatum.placements[0].position = { x: 300, y: 250, z: -0.4 };
-  const datumErrors = validatePlacementFile(belowDatum, {
+  const belowPondBed = validGardenFile();
+  belowPondBed.placements[0].position = { x: 300, y: 250, z: -1.21 };
+  const datumErrors = validatePlacementFile(belowPondBed, {
     fileName: 'garden.json', catalog, garden: gardenConfig, corpus, schemas, root: ROOT,
   });
-  assert.ok(datumErrors.some((error) => error.includes('garden datum')));
+  assert.ok(datumErrors.some((error) => error.includes('pond bed')));
 
   const wrongFileName = validGardenFile();
   const nameErrors = validatePlacementFile(wrongFileName, {
@@ -399,6 +408,71 @@ test('validation rejects garden-frame placements outside the boundary, inside a 
     fileName: 'garden.json', catalog, corpus, schemas, root: ROOT,
   });
   assert.ok(missingConfigErrors.some((error) => error.includes('requires the master plan boundary')));
+});
+
+test('validation rejects an unknown frame value in garden and courtyard files', () => {
+  for (const fileName of ['garden.json', 'Y2.json']) {
+    const file = clone(fileName === 'garden.json' ? validGardenFile() : validPlacementFile('Y2'));
+    file.frame = 'world';
+    const errors = validatePlacementFile(file, {
+      fileName, catalog, bounds: bounds.get('Y2'), garden: gardenConfig, corpus, schemas, root: ROOT,
+    });
+    assert.ok(errors.some((error) => error.includes('frame') && error.includes('world')), `${fileName} unknown frame`);
+  }
+});
+
+test('validation rejects garden-frame files missing required list or placement fields', () => {
+  const gardenOptions = {
+    fileName: 'garden.json', catalog, garden: gardenConfig, corpus, schemas, root: ROOT,
+  };
+  for (const field of ['schemaVersion', 'sceneId', 'frame', 'placements']) {
+    const file = validGardenFile();
+    delete file[field];
+    const errors = validatePlacementFile(file, gardenOptions);
+    assert.ok(errors.length > 0, `missing ${field} must be rejected`);
+  }
+  for (const field of ['id', 'assetId', 'locationId', 'position', 'rotationY', 'basis', 'status']) {
+    const file = validGardenFile();
+    delete file.placements[0][field];
+    const errors = validatePlacementFile(file, gardenOptions);
+    assert.ok(errors.length > 0, `missing placement ${field} must be rejected`);
+  }
+});
+
+test('validation rejects garden-frame placements with dangling assetId or invalid evidence', () => {
+  const gardenOptions = {
+    fileName: 'garden.json', catalog, garden: gardenConfig, corpus, schemas, root: ROOT,
+  };
+  const dangling = validGardenFile();
+  dangling.placements[0].assetId = 'asset-not-in-catalog';
+  assert.ok(
+    validatePlacementFile(dangling, gardenOptions).some((error) => error.includes('does not exist in the asset catalog')),
+  );
+
+  const fillWithoutReference = validGardenFile();
+  fillWithoutReference.placements[0].basis = { kind: 'fill', reason: 'missing reference' };
+  const referenceErrors = validatePlacementFile(fillWithoutReference, gardenOptions);
+  assert.ok(referenceErrors.some((error) => error.includes('reference')));
+
+  const fillWithoutReason = validGardenFile();
+  fillWithoutReason.placements[0].basis = { kind: 'fill', reference: '《長物志》' };
+  const reasonErrors = validatePlacementFile(fillWithoutReason, gardenOptions);
+  assert.ok(reasonErrors.some((error) => error.includes('reason')));
+
+  const textWithoutRefs = validGardenFile();
+  textWithoutRefs.placements[0].basis = { kind: 'text', sourceRefs: [] };
+  const refsErrors = validatePlacementFile(textWithoutRefs, gardenOptions);
+  assert.ok(refsErrors.some((error) => error.includes('sourceRefs')));
+
+  const textWithBadQuote = validGardenFile();
+  textWithBadQuote.placements[0].basis = {
+    kind: 'text',
+    sourceRefs: [
+      { sourceId: 'source-wikisource-hongloumeng', chapterId: 'chapter-017', paragraphStart: 7, quote: 'not in the corpus' },
+    ],
+  };
+  const quoteErrors = validatePlacementFile(textWithBadQuote, gardenOptions);
+  assert.ok(quoteErrors.some((error) => error.includes('quote was not found')));
 });
 
 test('validation rejects fill evidence without reference or reason and text evidence with missing quote', () => {
@@ -495,6 +569,36 @@ test('candidate reference tables in both fill-rule languages are accepted fill r
   }
 });
 
+test('prerequisite decisions cite v0.5 bridge, roof, and name-only facts accurately', () => {
+  const courtyard = (file) => readJson(ROOT, `docs/garden-plan/v0.5/园_定稿包/院落/${file}`);
+  const y10 = courtyard('Y10_藕香榭_数据.json');
+  const y16 = courtyard('Y16_滴翠亭_数据.json');
+  assert.equal(y10.bridges.filter(([name]) => name === '竹桥').length, 3);
+  assert.equal(y10.bridges.some(([name]) => name === '曲桥'), false);
+  assert.equal(y16.bridges.filter(([name]) => name === '曲桥').length, 7);
+  assert.equal(JSON.stringify(courtyard('Y2_怡红院_数据.json')).includes('卷棚'), false);
+  assert.equal(JSON.stringify(courtyard('Y3_蘅芜苑_数据.json')).includes('卷棚'), true);
+  assert.equal(JSON.stringify(courtyard('Y13_凹晶溪馆_数据.json')).includes('卷棚'), true);
+
+  const finalization = fs.readFileSync(
+    path.join(ROOT, 'docs/garden-plan/v0.5/文稿/定稿记录_v0.5.md'),
+    'utf8',
+  );
+  assert.match(finalization, /boat dock/);
+  assert.match(finalization, /Aunt Xue's new residence/);
+  for (const relative of ['docs/asset-prerequisite-decisions.md', 'docs/asset-prerequisite-decisions.zh.md']) {
+    const text = fs.readFileSync(path.join(ROOT, relative), 'utf8');
+    assert.equal(text.includes('Y10 `bridges` 曲桥'), false, `${relative} wrong bridge source`);
+    assert.equal(text.includes('Y10 `bridges` 中的曲桥'), false, `${relative} wrong bridge source`);
+    assert.equal(text.includes('Y2/Y3/Y13 卷棚'), false, `${relative} wrong Y2 roof attribution`);
+    if (relative.endsWith('.zh.md')) {
+      assert.equal(text.includes('Y10 `bridges` 中的竹桥'), true, `${relative} missing Y10 竹桥 source`);
+    } else {
+      assert.equal(text.includes('Y10 `bridges` 竹桥'), true, `${relative} missing Y10 竹桥 source`);
+    }
+  }
+});
+
 test('validation resolves fill references and rejects dangling paths, pointers, and malformed citations', () => {
   const file = clone(validPlacementFile('Y2'));
   assert.ok(file.placements[0].basis.kind === 'fill');
@@ -573,14 +677,28 @@ test('validation rejects incomplete collation output', () => {
   assert.ok(validateCollation(brokenCandidates, collationReport, corpus).some((error) => error.includes('sourceRefs')));
 });
 
+function copyDirectory(source, destination) {
+  fs.mkdirSync(destination, { recursive: true });
+  for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
+    const from = path.join(source, entry.name);
+    const to = path.join(destination, entry.name);
+    if (entry.isDirectory()) {
+      copyDirectory(from, to);
+    } else if (entry.isSymbolicLink()) {
+      fs.symlinkSync(fs.readlinkSync(from), to);
+    } else {
+      fs.copyFileSync(from, to);
+    }
+  }
+}
+
 function createDatasetFixture(t) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'gvg-asset-dataset-'));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
-  fs.cpSync(path.join(ROOT, 'data'), path.join(temp, 'data'), { recursive: true });
-  fs.cpSync(
+  copyDirectory(path.join(ROOT, 'data'), path.join(temp, 'data'));
+  copyDirectory(
     path.join(ROOT, 'docs/garden-plan/v0.5/园_定稿包'),
     path.join(temp, 'docs/garden-plan/v0.5/园_定稿包'),
-    { recursive: true },
   );
   return temp;
 }

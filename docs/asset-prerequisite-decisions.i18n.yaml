@@ -3,35 +3,38 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- docs/asset-prerequisite-decisions.md
 /asset-production-prerequisite-decisions:
-  en: 8da79edb2242d09f
-  zh: 8ded50f1d6cb259e
+  en: 9158c73d01c2b361
+  zh: 0d399e411f05470d
 /asset-production-prerequisite-decisions/decision-summary:
-  en: fd0ea9e8927c8153
-  zh: 5795377e5ebcbd2b
+  en: 660b745e77288fb1
+  zh: 4bdffc4d2c36583a
 /asset-production-prerequisite-decisions/interim-art-direction-102:
-  en: 73d3c90d7d4140ef
-  zh: 0f7ebf2df6567885
+  en: 3a7f0b06a4f865ba
+  zh: 0df68931ed794e51
 /asset-production-prerequisite-decisions/white-model-assumptions-106:
-  en: cfca68b512e357d0
-  zh: c7ebb484651aa07a
+  en: 3c6cf823533f6a07
+  zh: 58ea81fc2cf0c122
 /asset-production-prerequisite-decisions/water-and-waterfront-107:
-  en: a32bf0060c0a3d06
-  zh: a748f92572a2f589
+  en: d128381bd28cffcc
+  zh: 6972e1bb2c350759
 /asset-production-prerequisite-decisions/garden-legacy-items-108:
-  en: 4484cc2e91117609
-  zh: ed052e4ff851c714
+  en: b200e79d7cbc4487
+  zh: ef102b69e4bab0e7
 /asset-production-prerequisite-decisions/type-dimensions-and-proportions-109:
-  en: 06fc068c580908c6
-  zh: 5ef2dca87363c4fe
+  en: d05fd3aa7a5afb34
+  zh: 88e4dd5754deb54a
 /asset-production-prerequisite-decisions/evidence-coverage-110:
-  en: 263f07463ddc7eef
-  zh: 18069a5efbfbe810
+  en: b37db45e56232c5b
+  zh: 37725bf8db1885d2
+/asset-production-prerequisite-decisions/evidence-coverage-110/evidence-inventory-appendix-110:
+  en: aecc3a2271d1e100
+  zh: 5f48e9551b076970
 /asset-production-prerequisite-decisions/instancing-and-instance-budget-111:
-  en: 987c4fcf230a758d
-  zh: 23c62e1e145536de
+  en: 9383a70bdc9379d9
+  zh: 503226dc24a7fcd4
 /asset-production-prerequisite-decisions/unreferenced-types-and-y15-y16-scope-112:
-  en: b2e91db813a81ec8
-  zh: 5a44a7b82cf71423
+  en: cea60784d1d7ac3b
+  zh: f7e1eb185911810d
 /asset-production-prerequisite-decisions/related-issues-and-follow-up:
   en: a7d70191905850af
   zh: 0b61d362458be9a3

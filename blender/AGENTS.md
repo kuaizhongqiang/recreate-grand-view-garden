@@ -46,7 +46,7 @@ blender --background --factory-startup --python <script>
 - Freeze the shared base before any courtyard work, then batch-produce blockout for all 19 scene units and the garden, run the Y2 Yihong Courtyard pilot through the full loop, and only then scale to the remaining courtyards and the garden.
 - The stage order is blockout, white model, textures, placement, terrain, set dressing, and performance validation. Each stage ends at a gate recorded with its reviewed artifacts, checks, approval, and any waiver.
 - Only gate-passing exports enter `public/models/` and register in catalog `models[]`; pre-gate `.blend`, `.glb`, and consistency artifacts stay under `blender/`.
-- Textures cannot pass until an ink-wash 3D and cel-shaded art-direction decision is recorded in the repository; before that, use only the provisional placeholder materials from `?preview=shader`.
+- The textures gate cannot pass until a formal ink-wash 3D and cel-shaded art-direction decision and material and texture specification are recorded in the repository; before that, only the provisional placeholder materials from `?preview=shader` may be used for interim placeholder handoffs, and those placeholders never constitute a textures-gate pass.
 - When a metric exceeds a baseline budget, return the artifact to the responsible stage and record the fix; never lower quality globally or change a budget without a recorded review decision.
 
 ### Artifacts, naming, and write scopes

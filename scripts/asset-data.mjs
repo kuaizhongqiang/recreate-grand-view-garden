@@ -627,7 +627,7 @@ export function validatePlacementFile(file, options = {}) {
                 );
               }
             }
-            if (z < 0) errors.push(`${prefix}.position.z ${z} must not be below garden datum zero`);
+            if (z < -1.2) errors.push(`${prefix}.position.z ${z} must not be below the garden pond bed (-1.20 m)`);
           }
         } else if (bounds) {
           if (x < bounds.minX || x > bounds.maxX || y < bounds.minY || y > bounds.maxY) {

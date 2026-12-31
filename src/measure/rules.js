@@ -11,16 +11,42 @@ export const MAX_LOD_SWITCH_DISTANCE = 80;
 /** @type {readonly LodLevel[]} */
 export const LOD_LEVELS = Object.freeze(['lod0', 'lod1', 'lod2', 'lod3']);
 
+export const FRAME_LIMITS = Object.freeze({
+  triangles: 1000000,
+  drawCalls: 250,
+  textureMemoryMiB: 384,
+  maxModelBytes: 8 * 1024 * 1024,
+  minAvgFps: 30,
+  maxP95FrameMs: 33.33,
+});
+
+export const UNIT_LIMITS = Object.freeze({
+  courtyard: {
+    lod0: { triangles: 60000, drawCalls: 10, textureMemoryMiB: 24 },
+    lod1: { triangles: 15000, drawCalls: 3, textureMemoryMiB: 8 },
+    lod2: { triangles: 4000, drawCalls: 1, textureMemoryMiB: 2 },
+    lod3: { triangles: 1000, drawCalls: 1, textureMemoryMiB: 0.5 },
+  },
+  terrain: {
+    lod0: { triangles: 12000, drawCalls: 1, textureMemoryMiB: null },
+    lod1: { triangles: 3000, drawCalls: 1, textureMemoryMiB: null },
+    lod2: { triangles: 800, drawCalls: 1, textureMemoryMiB: null },
+    lod3: { triangles: 200, drawCalls: 1, textureMemoryMiB: null },
+  },
+});
+
 /**
  * @typedef {{ minX: number, minZ: number, maxX: number, maxZ: number }} RuntimeBounds
  * @typedef {'terrain' | 'courtyard'} UnitKind
  * @typedef {'lod0' | 'lod1' | 'lod2' | 'lod3'} LodLevel
+ * @typedef {{ count: number, scatterDrawCalls: number, scatterTriangles: number }} MeasureInstances
  * @typedef {{
  *   id: string,
  *   kind: UnitKind,
  *   bounds: RuntimeBounds,
  *   lodFiles: Partial<Record<LodLevel, string>>,
- *   lodSwitchDistance?: number
+ *   lodSwitchDistance?: number,
+ *   instances?: MeasureInstances
  * }} MeasureUnit
  * @typedef {{ id: string, position: [number, number, number], target: [number, number, number] }} MeasureView
  * @typedef {{
@@ -180,6 +206,32 @@ function parseVec3(value, prefix) {
 
 /**
  * @param {unknown} value
+ * @param {string} prefix
+ * @returns {MeasureInstances}
+ */
+function parseInstances(value, prefix) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error(`${prefix}.instances must be an object.`);
+  }
+  const instances = /** @type {Record<string, unknown>} */ (value);
+  /** @type {Record<string, number>} */
+  const parsed = {};
+  for (const key of ['count', 'scatterDrawCalls', 'scatterTriangles']) {
+    const item = instances[key];
+    if (typeof item !== 'number' || !Number.isFinite(item) || item < 0 || !Number.isInteger(item)) {
+      throw new Error(`${prefix}.instances.${key} must be a non-negative integer.`);
+    }
+    parsed[key] = item;
+  }
+  return {
+    count: /** @type {number} */ (parsed.count),
+    scatterDrawCalls: /** @type {number} */ (parsed.scatterDrawCalls),
+    scatterTriangles: /** @type {number} */ (parsed.scatterTriangles),
+  };
+}
+
+/**
+ * @param {unknown} value
  * @returns {MeasureView[]}
  */
 function parseViews(value) {
@@ -273,9 +325,15 @@ export function parseMeasureManifest(input) {
       }
       lodSwitchDistance = unit.lodSwitchDistance;
     }
+    /** @type {MeasureInstances | undefined} */
+    let instances;
+    if (unit.instances !== undefined) {
+      instances = parseInstances(unit.instances, prefix);
+    }
     /** @type {MeasureUnit} */
     const result = { id: unit.id, kind: unit.kind, bounds, lodFiles };
     if (lodSwitchDistance !== undefined) result.lodSwitchDistance = lodSwitchDistance;
+    if (instances !== undefined) result.instances = instances;
     return result;
   });
   const views = parseViews(raw.views);
@@ -286,4 +344,87 @@ export function parseMeasureManifest(input) {
     units,
     views,
   };
+}
+
+/**
+ * Reference machine check used for baseline performance evidence.
+ * @param {string | null | undefined} cpuModel
+ * @param {string | null | undefined} gpuRenderer
+ * @returns {boolean}
+ */
+export function evaluateReferenceMachine(cpuModel, gpuRenderer) {
+  return Boolean(/12490F/i.test(cpuModel ?? '') && /RTX 3060/i.test(gpuRenderer ?? ''));
+}
+
+/**
+ * Frame-rate floor check: 30 FPS average floor and p95 frame time <= 33.33 ms.
+ * @param {{ frames?: number, avgFps?: number, p95Ms?: number } | null | undefined} fps
+ * @returns {boolean}
+ */
+export function frameRateWithinFloor(fps) {
+  return Boolean(
+    fps &&
+      Number.isFinite(fps.frames) &&
+      /** @type {number} */ (fps.frames) > 0 &&
+      Number.isFinite(fps.avgFps) &&
+      /** @type {number} */ (fps.avgFps) >= FRAME_LIMITS.minAvgFps &&
+      Number.isFinite(fps.p95Ms) &&
+      /** @type {number} */ (fps.p95Ms) <= FRAME_LIMITS.maxP95FrameMs,
+  );
+}
+
+/**
+ * Aggregate frame budget checks for one view.
+ * @param {{ triangles: number, drawCalls: number, estimatedTextureMiB: number }} metrics
+ * @returns {{ trianglesWithinFrameCap: boolean, drawCallsWithinFrameCap: boolean, textureMemoryWithinFrameCap: boolean }}
+ */
+export function frameBudgetChecks(metrics) {
+  return {
+    trianglesWithinFrameCap: metrics.triangles <= FRAME_LIMITS.triangles,
+    drawCallsWithinFrameCap: metrics.drawCalls <= FRAME_LIMITS.drawCalls,
+    textureMemoryWithinFrameCap: metrics.estimatedTextureMiB <= FRAME_LIMITS.textureMemoryMiB,
+  };
+}
+
+/**
+ * Per-unit budget checks for a loaded unit at its loaded LOD.
+ * Draw calls use the mesh/material-group estimate recorded by the preview.
+ * @param {UnitKind} kind
+ * @param {LodLevel | null} lod
+ * @param {{ triangles?: number, estimatedDrawCalls?: number, estimatedTextureBytes?: number }} metrics
+ * @returns {Array<{ metric: string, value: number, limit: number, within: boolean }>}
+ */
+export function unitBudgetChecks(kind, lod, metrics) {
+  const limits = lod ? UNIT_LIMITS[kind]?.[lod] : null;
+  if (!limits) return [];
+  const triangles = Number(metrics.triangles ?? 0);
+  const drawCalls = Number(metrics.estimatedDrawCalls ?? 0);
+  const checks = [
+    { metric: 'triangles', value: triangles, limit: limits.triangles, within: triangles <= limits.triangles },
+    { metric: 'estimatedDrawCalls', value: drawCalls, limit: limits.drawCalls, within: drawCalls <= limits.drawCalls },
+  ];
+  if (limits.textureMemoryMiB !== null) {
+    const textureMiB = Number(metrics.estimatedTextureBytes ?? 0) / (1024 * 1024);
+    checks.push({
+      metric: 'textureMemoryMiB',
+      value: textureMiB,
+      limit: limits.textureMemoryMiB,
+      within: textureMiB <= limits.textureMemoryMiB + 1e-9,
+    });
+  }
+  return checks;
+}
+
+/**
+ * Provenance check: baseVersion and sourceRevision must be present and non-empty.
+ * @param {{ baseVersion?: string | number | null, sourceRevision?: string | null } | null | undefined} manifest
+ * @returns {boolean}
+ */
+export function provenanceComplete(manifest) {
+  const baseVersion = manifest?.baseVersion;
+  const sourceRevision = manifest?.sourceRevision;
+  const baseOk =
+    (typeof baseVersion === 'string' && baseVersion.trim().length > 0) ||
+    (typeof baseVersion === 'number' && Number.isFinite(baseVersion));
+  return Boolean(baseOk && typeof sourceRevision === 'string' && sourceRevision.trim().length > 0);
 }

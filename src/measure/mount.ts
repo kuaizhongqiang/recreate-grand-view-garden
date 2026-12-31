@@ -38,6 +38,7 @@ interface MeasureUnit {
   bounds: RuntimeBounds;
   lodFiles: Partial<Record<LodLevel, string>>;
   lodSwitchDistance?: number;
+  instances?: { count: number; scatterDrawCalls: number; scatterTriangles: number };
 }
 
 interface MeasureView {
@@ -85,6 +86,10 @@ interface UnitState {
   root: Object3D | null;
   triangles: number;
   meshCount: number;
+  estimatedDrawCalls: number;
+  instanceCount: number;
+  scatterDrawCalls: number;
+  scatterTriangles: number;
   textureCount: number;
   textureBytes: number;
   lastDistance: number;
@@ -124,6 +129,13 @@ interface MeasureState {
     estimatedTextureMiB: number;
     loadedUnitCount: number;
     residentUnitCount: number;
+    estimatedDrawCalls: number;
+    instanceCount: number;
+    scatterDrawCalls: number;
+    scatterTriangles: number;
+    declaredInstanceCount: number;
+    declaredScatterDrawCalls: number;
+    declaredScatterTriangles: number;
   };
   units: Array<{
     id: string;
@@ -136,6 +148,11 @@ interface MeasureState {
     distance: number;
     triangles: number;
     meshCount: number;
+    estimatedDrawCalls: number;
+    instanceCount: number;
+    scatterDrawCalls: number;
+    scatterTriangles: number;
+    declaredInstances: { count: number; scatterDrawCalls: number; scatterTriangles: number } | null;
     textureCount: number;
     estimatedTextureBytes: number;
     error: string | null;
@@ -191,9 +208,20 @@ function estimateTextureTotal(textures: Texture[]): number {
   return bytes;
 }
 
-function collectStats(root: Object3D): { triangles: number; meshCount: number } {
+function collectStats(root: Object3D): {
+  triangles: number;
+  meshCount: number;
+  estimatedDrawCalls: number;
+  instanceCount: number;
+  scatterDrawCalls: number;
+  scatterTriangles: number;
+} {
   let triangles = 0;
   let meshCount = 0;
+  let estimatedDrawCalls = 0;
+  let instanceCount = 0;
+  let scatterDrawCalls = 0;
+  let scatterTriangles = 0;
   root.traverse((object) => {
     const mesh = object as Mesh & { isInstancedMesh?: boolean; count?: number };
     if (!mesh.isMesh) return;
@@ -203,9 +231,24 @@ function collectStats(root: Object3D): { triangles: number; meshCount: number } 
     const position = geometry.getAttribute('position');
     const base = index && index.count > 0 ? index.count / 3 : position && position.count > 0 ? position.count / 3 : 0;
     const instances = mesh.isInstancedMesh && typeof mesh.count === 'number' ? mesh.count : 1;
-    triangles += Math.round(base) * instances;
+    const materialCount = Array.isArray(mesh.material) ? mesh.material.length : 1;
+    const drawCalls = Math.max(1, materialCount);
+    const meshTriangles = Math.round(base) * instances;
+    triangles += meshTriangles;
+    estimatedDrawCalls += drawCalls;
+    instanceCount += instances;
+    let scatter = /scatter/i.test(mesh.name ?? '');
+    let parent = mesh.parent;
+    while (!scatter && parent) {
+      if (/scatter/i.test(parent.name ?? '')) scatter = true;
+      parent = parent.parent;
+    }
+    if (scatter) {
+      scatterDrawCalls += drawCalls;
+      scatterTriangles += meshTriangles;
+    }
   });
-  return { triangles, meshCount };
+  return { triangles, meshCount, estimatedDrawCalls, instanceCount, scatterDrawCalls, scatterTriangles };
 }
 
 function disposeRoot(root: Object3D): void {
@@ -327,6 +370,10 @@ export function mountMeasurePreview(container: HTMLElement): () => void {
     state.loadedFile = null;
     state.triangles = 0;
     state.meshCount = 0;
+    state.estimatedDrawCalls = 0;
+    state.instanceCount = 0;
+    state.scatterDrawCalls = 0;
+    state.scatterTriangles = 0;
     state.textureCount = 0;
     state.textureBytes = 0;
   }
@@ -355,6 +402,10 @@ export function mountMeasurePreview(container: HTMLElement): () => void {
       state.loadedFile = file;
       state.triangles = stats.triangles;
       state.meshCount = stats.meshCount;
+      state.estimatedDrawCalls = stats.estimatedDrawCalls;
+      state.instanceCount = stats.instanceCount;
+      state.scatterDrawCalls = stats.scatterDrawCalls;
+      state.scatterTriangles = stats.scatterTriangles;
       state.textureCount = textures.length;
       state.textureBytes = estimateTextureTotal(textures);
       state.error = null;
@@ -448,6 +499,13 @@ export function mountMeasurePreview(container: HTMLElement): () => void {
         estimatedTextureMiB: round(estimatedTextureBytes / (1024 * 1024), 3),
         loadedUnitCount: loadedUnits.length,
         residentUnitCount: units.filter((unit) => unit.resident).length,
+        estimatedDrawCalls: loadedUnits.reduce((sum, unit) => sum + unit.estimatedDrawCalls, 0),
+        instanceCount: loadedUnits.reduce((sum, unit) => sum + unit.instanceCount, 0),
+        scatterDrawCalls: loadedUnits.reduce((sum, unit) => sum + unit.scatterDrawCalls, 0),
+        scatterTriangles: loadedUnits.reduce((sum, unit) => sum + unit.scatterTriangles, 0),
+        declaredInstanceCount: loadedUnits.reduce((sum, unit) => sum + (unit.spec.instances?.count ?? 0), 0),
+        declaredScatterDrawCalls: loadedUnits.reduce((sum, unit) => sum + (unit.spec.instances?.scatterDrawCalls ?? 0), 0),
+        declaredScatterTriangles: loadedUnits.reduce((sum, unit) => sum + (unit.spec.instances?.scatterTriangles ?? 0), 0),
       },
       units: units.map((state) => ({
         id: state.spec.id,
@@ -460,6 +518,11 @@ export function mountMeasurePreview(container: HTMLElement): () => void {
         distance: round(state.lastDistance, 3),
         triangles: state.triangles,
         meshCount: state.meshCount,
+        estimatedDrawCalls: state.estimatedDrawCalls,
+        instanceCount: state.instanceCount,
+        scatterDrawCalls: state.scatterDrawCalls,
+        scatterTriangles: state.scatterTriangles,
+        declaredInstances: state.spec.instances ?? null,
         textureCount: state.textureCount,
         estimatedTextureBytes: state.textureBytes,
         error: state.error,
@@ -585,6 +648,10 @@ export function mountMeasurePreview(container: HTMLElement): () => void {
           root: null,
           triangles: 0,
           meshCount: 0,
+          estimatedDrawCalls: 0,
+          instanceCount: 0,
+          scatterDrawCalls: 0,
+          scatterTriangles: 0,
           textureCount: 0,
           textureBytes: 0,
           lastDistance: 0,

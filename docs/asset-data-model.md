@@ -50,10 +50,41 @@ No record may omit its evidence, and a fact without a source must not be recorde
 
 - Units are metres; courtyard-local and garden axes are x east, y north, z up, and the runtime converts to (x, z, -y).
 - Every courtyard placement file uses the `courtyard-local` frame with a scene ID from the v0.5 master plan; `data/assets/placements/garden.json` uses the `garden` frame with `sceneId` `garden`. Courtyard-local coordinates plus the scene offset give garden coordinates.
-- Garden-frame positions are garden coordinates: they must lie inside the master plan `boundary` polygon, outside every scene's offset `local_core`, and at `z >= 0`. An object inside a courtyard `local_core` belongs to that scene's courtyard-local file, so one location never appears in both frames; evidence rules match courtyard placements.
+- Garden-frame positions are garden coordinates: they must lie inside the master plan `boundary` polygon, outside every scene's offset `local_core`, and at `z >= -1.20`. The lower bound is the garden pond bed (`z = -1.20 m`) from the pipeline baseline, so placements at the water surface (`z = -0.40 m`) and underwater set-dressing points are representable; positions below the pond bed are rejected. An object inside a courtyard `local_core` belongs to that scene's courtyard-local file, so one location never appears in both frames; evidence rules match courtyard placements.
 - Windows and doors are mapped through an opening fit rule keyed by opening name and size against the courtyard `openings` array, so opening positions have a single source in the courtyard data.
 - Seeded placements contain objects inside the scene's `local_core`; entries outside `local_core` are skipped and listed in the coverage report.
 - The status vocabulary is `proposed`, `blockout`, `in_review`, `production`, `retired`, reused from the narrative catalog.
+
+### Garden-frame example structure
+
+The following minimal `data/assets/placements/garden.json` structure is a structural example for #97 Terrain and #101 set-dressing write-back; its IDs, asset reference, position, and reason are placeholders, not production data. It uses a point inside the master plan `boundary`, outside every scene `local_core`, and at the allowed datum, with `fill` evidence pointing to the master plan file.
+
+```json
+{
+  "schemaVersion": 1,
+  "sceneId": "garden",
+  "frame": "garden",
+  "placements": [
+    {
+      "id": "placement-garden-example-001",
+      "assetId": "asset-rock-003",
+      "locationId": "location-garden-terrain",
+      "position": { "x": 300, "y": 250, "z": 0 },
+      "rotationY": 0,
+      "basis": {
+        "kind": "fill",
+        "reference": "docs/garden-plan/v0.5/园_定稿包/总平面/总平面_数据.json#/boundary",
+        "reason": "Structure example only; placeholder values for #97 terrain and #101 set-dressing write-back."
+      },
+      "status": "proposed"
+    }
+  ]
+}
+```
+
+- Use this structure only as the field and evidence template; replace placeholder IDs, positions, and reasons with real write-back records before creating `data/assets/placements/garden.json`.
+- Water-surface or underwater garden-frame entries use `z = -0.40` or higher, down to the pond bed `z = -1.20`; keep the point outside every `local_core` and inside `boundary`.
+- #97 records the base manifest gaps notes and terrain output separately; #101 derives runtime chunks and performance validation from the same base and placement inputs.
 
 ## Validation
 
@@ -65,7 +96,7 @@ npm run check
 npm run check:assets
 ```
 
-`scripts/asset-data.mjs` provides the dependency-free schema subset validator and cross-record checks; `scripts/check-asset-data.mjs` is the CLI used by `npm run check`. Catalog type evidence is checked against the corpus with the same rules as placement evidence. Failure cases cover a dangling `assetId`, `text` evidence without `sourceRefs`, `text` evidence without `quote` or `paragraphStart`, invalid catalog evidence, flat or mismatched model export paths, LOD suffix mismatches, mismatched model source paths, out-of-range `lodSwitchDistance` values, coordinates outside `local_core`, a garden-frame position outside the master plan `boundary`, inside a scene `local_core`, or below the garden datum, a garden file with the wrong name, a mismatched `sceneId` and `frame`, duplicate IDs within or across scene and garden files, a missing or unknown `frame`, a placement file for an unknown scene, `fill` evidence without `reference` or `reason`, dangling fill paths or JSON pointers, duplicate or missing registry keys, quotes not found in the cited paragraph, and missing opening fit rules.
+`scripts/asset-data.mjs` provides the dependency-free schema subset validator and cross-record checks; `scripts/check-asset-data.mjs` is the CLI used by `npm run check`. Catalog type evidence is checked against the corpus with the same rules as placement evidence. Failure cases cover a dangling `assetId`, `text` evidence without `sourceRefs`, `text` evidence without `quote` or `paragraphStart`, invalid catalog evidence, flat or mismatched model export paths, LOD suffix mismatches, mismatched model source paths, out-of-range `lodSwitchDistance` values, coordinates outside `local_core`, a garden-frame position outside the master plan `boundary`, inside a scene `local_core`, or below the garden pond bed, a garden file with the wrong name, a mismatched `sceneId` and `frame`, duplicate IDs within or across scene and garden files, a missing or unknown `frame`, a garden file missing required list or placement fields, a placement file for an unknown scene, `fill` evidence without `reference` or `reason`, dangling fill paths or JSON pointers, duplicate or missing registry keys, quotes not found in the cited paragraph, and missing opening fit rules.
 
 ## Generation workflow
 
