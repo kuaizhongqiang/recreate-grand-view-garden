@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for asset-production-pipeline.md (see docs/i18n/README.md).
+# One entry per heading section: SHA-256 prefixes of the English (en) and Chinese (zh) blocks outside fenced code.
+# After editing either side, bring the other along and re-record with:
+#   npm run i18n:record -- docs/asset-production-pipeline.md
+/asset-production-pipeline-proposal:
+  en: 91bec96078e3120f
+  zh: 5ea903d1dcf7b792
+/asset-production-pipeline-proposal/stages-and-gates:
+  en: afe171c32804e94e
+  zh: ded7222d4773a734
+/asset-production-pipeline-proposal/order-of-work:
+  en: c5b0e07e05e87803
+  zh: 3a89b80edb478194
+/asset-production-pipeline-proposal/parallel-work-and-shared-resources:
+  en: 6182a07b95482267
+  zh: d0a54e1c5edc4c70
+/asset-production-pipeline-proposal/elevation-and-water:
+  en: 1cacad269aac6c0a
+  zh: c7c20e1d4e860ed7
+/asset-production-pipeline-proposal/map-chunking:
+  en: 75c2603eaa37120e
+  zh: 5999b22867325a25
+/asset-production-pipeline-proposal/data-contracts-and-exports:
+  en: 8263de8df4477b4f
+  zh: 470860577052d1a8
+/asset-production-pipeline-proposal/open-questions:
+  en: 4549e5baf24f85c8
+  zh: 595a373592223439
