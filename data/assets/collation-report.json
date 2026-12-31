@@ -6,11 +6,12 @@
     "chaptersScanned": 120,
     "paragraphsScanned": 2730,
     "courtyardsWithRules": 19,
-    "courtyardsWithEntries": 13,
-    "entries": 38,
-    "textEntries": 15,
+    "courtyardsWithEntries": 12,
+    "entries": 41,
+    "textEntries": 18,
     "inferredEntries": 23,
-    "doubtfulEntries": 30
+    "doubtfulEntries": 28,
+    "ambiguousHits": 14
   },
   "courtyards": {
     "Y1": {
@@ -18,10 +19,12 @@
         "瀟湘館",
         "有鳳來儀"
       ],
-      "entries": 3,
+      "aliasHits": 63,
+      "entries": 4,
       "textEntries": 1,
-      "inferredEntries": 2,
-      "doubtfulHits": 24
+      "inferredEntries": 3,
+      "doubtfulHits": 18,
+      "ambiguousHits": 6
     },
     "Y2": {
       "aliases": [
@@ -29,20 +32,24 @@
         "怡紅快綠",
         "紅香綠玉"
       ],
-      "entries": 6,
-      "textEntries": 3,
-      "inferredEntries": 3,
-      "doubtfulHits": 44
+      "aliasHits": 76,
+      "entries": 7,
+      "textEntries": 5,
+      "inferredEntries": 2,
+      "doubtfulHits": 40,
+      "ambiguousHits": 4
     },
     "Y3": {
       "aliases": [
         "蘅蕪苑",
         "蘅芷清芬"
       ],
+      "aliasHits": 22,
       "entries": 5,
-      "textEntries": 0,
-      "inferredEntries": 5,
-      "doubtfulHits": 12
+      "textEntries": 1,
+      "inferredEntries": 4,
+      "doubtfulHits": 12,
+      "ambiguousHits": 0
     },
     "Y4": {
       "aliases": [
@@ -51,19 +58,23 @@
         "杏帘在望",
         "浣葛山莊"
       ],
-      "entries": 10,
+      "aliasHits": 24,
+      "entries": 11,
       "textEntries": 1,
-      "inferredEntries": 9,
-      "doubtfulHits": 19
+      "inferredEntries": 10,
+      "doubtfulHits": 19,
+      "ambiguousHits": 0
     },
     "Y5": {
       "aliases": [
         "秋爽齋"
       ],
+      "aliasHits": 6,
       "entries": 2,
       "textEntries": 0,
       "inferredEntries": 2,
-      "doubtfulHits": 9
+      "doubtfulHits": 9,
+      "ambiguousHits": 0
     },
     "Y6": {
       "aliases": [
@@ -71,29 +82,35 @@
         "綴錦樓",
         "綴錦閣"
       ],
+      "aliasHits": 12,
       "entries": 0,
       "textEntries": 0,
       "inferredEntries": 0,
-      "doubtfulHits": 0
+      "doubtfulHits": 0,
+      "ambiguousHits": 0
     },
     "Y7": {
       "aliases": [
         "蓼風軒",
         "暖香塢"
       ],
+      "aliasHits": 8,
       "entries": 0,
       "textEntries": 0,
       "inferredEntries": 0,
-      "doubtfulHits": 0
+      "doubtfulHits": 0,
+      "ambiguousHits": 0
     },
     "Y8": {
       "aliases": [
         "櫳翠庵"
       ],
+      "aliasHits": 19,
       "entries": 1,
       "textEntries": 1,
       "inferredEntries": 0,
-      "doubtfulHits": 8
+      "doubtfulHits": 7,
+      "ambiguousHits": 1
     },
     "Y9": {
       "aliases": [
@@ -101,105 +118,131 @@
         "大觀樓",
         "玉石牌坊"
       ],
+      "aliasHits": 5,
       "entries": 1,
       "textEntries": 1,
       "inferredEntries": 0,
-      "doubtfulHits": 1
+      "doubtfulHits": 1,
+      "ambiguousHits": 0
     },
     "Y10": {
       "aliases": [
         "藕香榭"
       ],
+      "aliasHits": 13,
       "entries": 2,
       "textEntries": 2,
       "inferredEntries": 0,
-      "doubtfulHits": 19
+      "doubtfulHits": 18,
+      "ambiguousHits": 1
     },
     "Y11": {
       "aliases": [
         "蘆雪庵",
         "蘆雪廣"
       ],
+      "aliasHits": 4,
       "entries": 3,
-      "textEntries": 1,
-      "inferredEntries": 2,
-      "doubtfulHits": 0
+      "textEntries": 3,
+      "inferredEntries": 0,
+      "doubtfulHits": 0,
+      "ambiguousHits": 0
     },
     "JY": {
       "aliases": [
         "嘉蔭堂"
       ],
-      "entries": 1,
-      "textEntries": 1,
+      "aliasHits": 2,
+      "entries": 0,
+      "textEntries": 0,
       "inferredEntries": 0,
-      "doubtfulHits": 17
+      "doubtfulHits": 17,
+      "ambiguousHits": 1
     },
     "TB": {
       "aliases": [
         "凸碧山莊",
+        "凸碧山庄",
         "凸碧堂"
       ],
-      "entries": 0,
-      "textEntries": 0,
+      "aliasHits": 2,
+      "entries": 1,
+      "textEntries": 1,
       "inferredEntries": 0,
-      "doubtfulHits": 18
+      "doubtfulHits": 17,
+      "ambiguousHits": 0
     },
     "Y13": {
       "aliases": [
         "凹晶溪館",
         "凹晶館"
       ],
+      "aliasHits": 2,
       "entries": 0,
       "textEntries": 0,
       "inferredEntries": 0,
-      "doubtfulHits": 18
+      "doubtfulHits": 18,
+      "ambiguousHits": 0
     },
     "Y14": {
       "aliases": [
         "紅香圃"
       ],
+      "aliasHits": 5,
       "entries": 0,
       "textEntries": 0,
       "inferredEntries": 0,
-      "doubtfulHits": 8
+      "doubtfulHits": 7,
+      "ambiguousHits": 1
     },
     "Y15": {
       "aliases": [
         "沁芳亭",
         "沁芳閘",
-        "沁芳"
+        "沁芳橋"
       ],
-      "entries": 2,
-      "textEntries": 2,
-      "inferredEntries": 0,
-      "doubtfulHits": 3
+      "aliasHits": 20,
+      "entries": 3,
+      "textEntries": 1,
+      "inferredEntries": 2,
+      "doubtfulHits": 1,
+      "ambiguousHits": 0
     },
     "Y16": {
       "aliases": [
         "滴翠亭"
       ],
-      "entries": 1,
-      "textEntries": 1,
+      "aliasHits": 1,
+      "entries": 0,
+      "textEntries": 0,
       "inferredEntries": 0,
-      "doubtfulHits": 2
+      "doubtfulHits": 0,
+      "ambiguousHits": 0
     },
     "Y17": {
       "aliases": [
         "園門"
       ],
+      "aliasHits": 34,
       "entries": 1,
       "textEntries": 1,
       "inferredEntries": 0,
-      "doubtfulHits": 0
+      "doubtfulHits": 0,
+      "ambiguousHits": 0
     },
     "Y18": {
       "aliases": [
-        "後門小廚房"
+        "後門小廚房",
+        "後門邊",
+        "園中後門",
+        "後園門"
       ],
+      "aliasHits": 3,
       "entries": 0,
       "textEntries": 0,
       "inferredEntries": 0,
-      "doubtfulHits": 0
+      "doubtfulHits": 0,
+      "ambiguousHits": 0
     }
   },
   "doubtful": [
@@ -231,7 +274,7 @@
       "courtyard": "TB",
       "name": "桂花",
       "keyword": "桂花",
-      "hits": 18,
+      "hits": 17,
       "sample": [
         {
           "chapterId": "chapter-005",
@@ -255,7 +298,7 @@
       "courtyard": "Y1",
       "name": "梨花",
       "keyword": "梨花",
-      "hits": 4,
+      "hits": 3,
       "sample": [
         {
           "chapterId": "chapter-007",
@@ -263,14 +306,14 @@
           "quote": "今從南帶至北，現在就埋在梨花樹底下呢。」周瑞家的又問道：「這藥可有名子沒有呢？」寶釵"
         },
         {
-          "chapterId": "chapter-018",
-          "paragraph": 22,
-          "quote": "四字的匾額十數個，諸如“梨花春雨”，“桐剪秋風”，“荻蘆夜雪”等名，此時悉難全記。又"
-        },
-        {
           "chapterId": "chapter-023",
           "paragraph": 29,
           "quote": "松影一庭惟見鶴，梨花滿地不聞鶯。"
+        },
+        {
+          "chapterId": "chapter-028",
+          "paragraph": 19,
+          "quote": "起一片梨來，說道：“雨打梨花深閉門。”完了令。"
         }
       ],
       "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
@@ -279,22 +322,22 @@
       "courtyard": "Y1",
       "name": "翠竹",
       "keyword": "翠竹",
-      "hits": 11,
+      "hits": 8,
       "sample": [
-        {
-          "chapterId": "chapter-023",
-          "paragraph": 9,
-          "quote": "里想著瀟湘館好，愛那幾竿竹子隱著一道曲欄，比別處更覺幽靜。”寶玉聽了拍手笑道：“正和"
-        },
         {
           "chapterId": "chapter-027",
           "paragraph": 15,
           "quote": "的那柳枝兒編的小籃子，整竹子根摳的香盒兒，膠泥垛的風爐兒，這就好了。我喜歡的什麼似的"
         },
         {
-          "chapterId": "chapter-037",
-          "paragraph": 8,
-          "quote": "女英灑淚在竹上成斑，故今斑竹又名湘妃竹。如今他住的是瀟湘館，他又愛哭，將來他想林姐夫"
+          "chapterId": "chapter-038",
+          "paragraph": 1,
+          "quote": "管邁大步走，不相干的，這竹子橋規矩是咯吱咯喳的。”"
+        },
+        {
+          "chapterId": "chapter-049",
+          "paragraph": 18,
+          "quote": "，并無二色，遠遠的是青松翠竹，自己卻如裝在玻璃盒內一般。於是走至山坡之下，順著山腳剛"
         }
       ],
       "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
@@ -303,7 +346,7 @@
       "courtyard": "Y1",
       "name": "芭蕉",
       "keyword": "芭蕉",
-      "hits": 9,
+      "hits": 7,
       "sample": [
         {
           "chapterId": "chapter-001",
@@ -351,17 +394,12 @@
       "courtyard": "Y10",
       "name": "竹橋",
       "keyword": "竹橋",
-      "hits": 2,
+      "hits": 1,
       "sample": [
         {
           "chapterId": "chapter-038",
           "paragraph": 3,
           "quote": "蓉影破歸蘭槳，菱藕香深寫竹橋。"
-        },
-        {
-          "chapterId": "chapter-049",
-          "paragraph": 19,
-          "quote": "蘆度葦過去，便是藕香榭的竹橋了。眾丫鬟婆子見他披蓑戴笠而來，卻笑道：“我們才說正少一"
         }
       ],
       "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
@@ -408,7 +446,7 @@
       "courtyard": "Y14",
       "name": "芍藥",
       "keyword": "芍藥",
-      "hits": 7,
+      "hits": 6,
       "sample": [
         {
           "chapterId": "chapter-017",
@@ -422,8 +460,8 @@
         },
         {
           "chapterId": "chapter-062",
-          "paragraph": 8,
-          "quote": "耍。見他們來了，都說：“芍藥欄里預備下了，快去上席罷。”寶釵等隨攜了他們同到了芍藥欄"
+          "paragraph": 22,
+          "quote": "子上，業經香夢沉酣，四面芍藥花飛了一身，滿頭臉衣襟上皆是紅香散亂，手中的扇子在地下，"
         }
       ],
       "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
@@ -432,55 +470,12 @@
       "courtyard": "Y15",
       "name": "柳",
       "keyword": "柳",
-      "hits": 3,
+      "hits": 1,
       "sample": [
-        {
-          "chapterId": "chapter-017",
-          "paragraph": 26,
-          "quote": "的月洞門，俄見粉牆環護，綠柳周垂。賈政與眾人進去，一入門，兩邊都是游廊相接。院中點襯"
-        },
         {
           "chapterId": "chapter-018",
           "paragraph": 10,
           "quote": "油涂朱，畢則大書“前門綠柳垂金鎖，後戶青山列錦屏”之類，則以為大雅可觀，豈《石頭記》"
-        },
-        {
-          "chapterId": "chapter-035",
-          "paragraph": 13,
-          "quote": "帶些嬌艷。”鶯兒道：“蔥綠柳黃是我最愛的。”寶玉道：“也罷了，也打一條桃紅，再打一條"
-        }
-      ],
-      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
-    },
-    {
-      "courtyard": "Y16",
-      "name": "柳",
-      "keyword": "柳",
-      "hits": 2,
-      "sample": [
-        {
-          "chapterId": "chapter-017",
-          "paragraph": 17,
-          "quote": "引人出來，轉過山坡，穿花度柳，撫石依泉，過了荼蘼架，再入木香棚，越牡丹亭，度芍藥圃，"
-        },
-        {
-          "chapterId": "chapter-072",
-          "paragraph": 2,
-          "quote": "被鴛鴦驚散，那小廝早穿花度柳，從角門出去了。司棋一夜不曾睡著，又後悔不來。至次日見了"
-        }
-      ],
-      "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
-    },
-    {
-      "courtyard": "Y2",
-      "name": "寶相",
-      "keyword": "寶相",
-      "hits": 1,
-      "sample": [
-        {
-          "chapterId": "chapter-056",
-          "paragraph": 6,
-          "quote": "有一帶篱笆上薔薇，月季，寶相，金銀藤，單這沒要緊的草花乾了，賣到茶葉舖藥舖去，也值幾"
         }
       ],
       "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
@@ -527,7 +522,7 @@
       "courtyard": "Y2",
       "name": "芭蕉",
       "keyword": "芭蕉",
-      "hits": 8,
+      "hits": 6,
       "sample": [
         {
           "chapterId": "chapter-001",
@@ -551,7 +546,7 @@
       "courtyard": "Y2",
       "name": "薔薇",
       "keyword": "薔薇",
-      "hits": 8,
+      "hits": 7,
       "sample": [
         {
           "chapterId": "chapter-017",
@@ -779,13 +774,8 @@
       "courtyard": "Y8",
       "name": "紅梅",
       "keyword": "紅梅",
-      "hits": 8,
+      "hits": 7,
       "sample": [
-        {
-          "chapterId": "chapter-049",
-          "paragraph": 18,
-          "quote": "妙玉門前櫳翠庵中有十數株紅梅如胭脂一般，映著雪色，分外顯得精神，好不有趣！寶玉便立住"
-        },
         {
           "chapterId": "chapter-050",
           "paragraph": 94,
@@ -795,6 +785,11 @@
           "chapterId": "chapter-050",
           "paragraph": 95,
           "quote": "各自寫了出來。眾人便依“紅梅花”三字之序看去，寫道是："
+        },
+        {
+          "chapterId": "chapter-050",
+          "paragraph": 96,
+          "quote": "詠紅梅花得“紅”字"
         }
       ],
       "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
@@ -812,6 +807,191 @@
         }
       ],
       "reason": "Keyword appears in the corpus without a courtyard name, section hint, or nearby attribution."
+    }
+  ],
+  "ambiguous": [
+    {
+      "courtyard": "JY",
+      "name": "桂花",
+      "chapterId": "chapter-075",
+      "paragraph": 8,
+      "scenes": [
+        "JY",
+        "TB"
+      ],
+      "quote": "依次坐定。賈母便命折一枝桂花來，命一媳婦在屏後擊鼓傳花。若花到誰手中，飲酒一杯，罰說",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y1",
+      "name": "梨花",
+      "chapterId": "chapter-018",
+      "paragraph": 22,
+      "scenes": [
+        "Y1",
+        "Y10",
+        "Y2",
+        "Y3",
+        "Y4",
+        "Y6",
+        "Y7",
+        "Y9"
+      ],
+      "quote": "四字的匾額十數個，諸如“梨花春雨”，“桐剪秋風”，“荻蘆夜雪”等名，此時悉難全記。又",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y1",
+      "name": "翠竹",
+      "chapterId": "chapter-023",
+      "paragraph": 9,
+      "scenes": [
+        "Y1",
+        "Y2"
+      ],
+      "quote": "里想著瀟湘館好，愛那幾竿竹子隱著一道曲欄，比別處更覺幽靜。”寶玉聽了拍手笑道：“正和",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y1",
+      "name": "翠竹",
+      "chapterId": "chapter-037",
+      "paragraph": 8,
+      "scenes": [
+        "Y1",
+        "Y10",
+        "Y6"
+      ],
+      "quote": "女英灑淚在竹上成斑，故今斑竹又名湘妃竹。如今他住的是瀟湘館，他又愛哭，將來他想林姐夫",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y1",
+      "name": "翠竹",
+      "chapterId": "chapter-108",
+      "paragraph": 7,
+      "scenes": [
+        "Y1",
+        "Y2"
+      ],
+      "quote": "瞬息荒涼。你看獨有那幾杆翠竹菁蔥，這不是瀟湘館么！”襲人道：“你幾個月沒來，連方向都",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y1",
+      "name": "芭蕉",
+      "chapterId": "chapter-018",
+      "paragraph": 58,
+      "scenes": [
+        "Y1",
+        "Y2",
+        "Y3"
+      ],
+      "quote": "孫李’都忘了呢！唐錢珝詠芭蕉詩頭一句：‘冷燭無煙綠蜡乾’，你都忘了不成？”寶玉聽了，",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y1",
+      "name": "芭蕉",
+      "chapterId": "chapter-037",
+      "paragraph": 8,
+      "scenes": [
+        "Y1",
+        "Y10",
+        "Y6"
+      ],
+      "quote": "不恰，且又瘰贅。這里梧桐芭蕉盡有，或指梧桐芭蕉起個倒好。”探春笑道：“有了，我最喜芭",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y10",
+      "name": "竹橋",
+      "chapterId": "chapter-049",
+      "paragraph": 19,
+      "scenes": [
+        "Y10",
+        "Y11",
+        "Y15",
+        "Y5"
+      ],
+      "quote": "蘆度葦過去，便是藕香榭的竹橋了。眾丫鬟婆子見他披蓑戴笠而來，卻笑道：“我們才說正少一",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y14",
+      "name": "芍藥",
+      "chapterId": "chapter-062",
+      "paragraph": 8,
+      "scenes": [
+        "Y14",
+        "Y15"
+      ],
+      "quote": "耍。見他們來了，都說：“芍藥欄里預備下了，快去上席罷。”寶釵等隨攜了他們同到了芍藥欄",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y2",
+      "name": "寶相",
+      "chapterId": "chapter-056",
+      "paragraph": 6,
+      "scenes": [
+        "Y2",
+        "Y3",
+        "Y4"
+      ],
+      "quote": "有一帶篱笆上薔薇，月季，寶相，金銀藤，單這沒要緊的草花乾了，賣到茶葉舖藥舖去，也值幾",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y2",
+      "name": "芭蕉",
+      "chapterId": "chapter-018",
+      "paragraph": 58,
+      "scenes": [
+        "Y1",
+        "Y2",
+        "Y3"
+      ],
+      "quote": "孫李’都忘了呢！唐錢珝詠芭蕉詩頭一句：‘冷燭無煙綠蜡乾’，你都忘了不成？”寶玉聽了，",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y2",
+      "name": "芭蕉",
+      "chapterId": "chapter-036",
+      "paragraph": 5,
+      "scenes": [
+        "Y10",
+        "Y2"
+      ],
+      "quote": "雀無聞，一并連兩只仙鶴在芭蕉下都睡著了。寶釵便順著游廊來至房中，只見外間床上橫三豎四",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y2",
+      "name": "薔薇",
+      "chapterId": "chapter-056",
+      "paragraph": 6,
+      "scenes": [
+        "Y2",
+        "Y3",
+        "Y4"
+      ],
+      "quote": "下多少花？還有一帶篱笆上薔薇，月季，寶相，金銀藤，單這沒要緊的草花乾了，賣到茶葉舖藥",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
+    },
+    {
+      "courtyard": "Y8",
+      "name": "紅梅",
+      "chapterId": "chapter-049",
+      "paragraph": 18,
+      "scenes": [
+        "Y11",
+        "Y4",
+        "Y8"
+      ],
+      "quote": "妙玉門前櫳翠庵中有十數株紅梅如胭脂一般，映著雪色，分外顯得精神，好不有趣！寶玉便立住",
+      "reason": "Paragraph names multiple courtyards and has no section hint for this courtyard; direct attribution is ambiguous."
     }
   ]
 }

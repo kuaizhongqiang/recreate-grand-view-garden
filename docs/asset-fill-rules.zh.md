@@ -33,12 +33,12 @@
 ## 校验规则
 
 - `kind` 必须是 `fill`；填充记录不得把 `kind` 写成 `text`。
-- `reference` 必须是非空字符串，写明参照了什么资料，例如 v0.5 院落数据条目、策划文档或古代生活器具文献。
+- `reference` 必须是非空字符串，且采用以下两种格式之一：工作区相对路径（如 `docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/furniture/0`，文件与可选 JSON 指针必须可解析），或 `《長物志》` 这样的书名号文献引用；路径不得离开仓库，JSON 指针只接受 `.json` 路径之后的写法。
 - `reason` 必须是非空字符串，说明为什么在该位置补入该物品。
 - `fill` 依据不得附带 `sourceRefs`；原文引文属于 `text` 或 `inferred` 依据。
 - 摆放记录带有位置与状态；资产类型记录带有标称尺寸与状态。
 - 状态词表为 `proposed`、`blockout`、`in_review`、`production`、`retired`；填充项从 `proposed` 开始，经评审后才进入制作。
-- `npm run check:assets` 拒绝不完整的填充依据、缺少抽取输出以及断链引用。
+- `npm run check:assets` 拒绝不完整的填充依据、格式错误的文献引用、缺少抽取输出、不存在的参照文件，以及无法解析的 JSON 指针。
 
 ## 参照候选
 

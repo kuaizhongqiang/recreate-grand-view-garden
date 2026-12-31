@@ -31,7 +31,7 @@ For example, `窗01-02-05a` is class `01`, subclass `02`, serial `05`, variant `
 
 ## Registry file
 
-The registry file holds `schemaVersion`, the `grammar` string, the open `categories` list, and `entries`. Each entry records `key`, `code`, `assetId`, `category`, `name`, and an optional `note`; `key` identifies the source object or opening variant so regeneration reuses the existing code and ID. Every catalog type must have exactly one registry entry and every registry entry must resolve to a catalog type.
+The registry file holds `schemaVersion`, the `grammar` string, the open `categories` list, and `entries`. Each entry records `key`, `code`, `assetId`, `category`, `name`, and an optional `note`; `key` is required and must be unique because it identifies the source object or opening variant so regeneration reuses the existing code and ID. Every catalog type must have exactly one registry entry and every registry entry must resolve to a catalog type.
 
 ## Assignment rules
 

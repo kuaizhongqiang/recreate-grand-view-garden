@@ -12,8 +12,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y11_芦雪广_数据.json, Y13_凹晶溪馆_数据.json, Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y11_芦雪广_数据.json#/openings/0",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y11_芦雪广_数据.json, Y13_凹晶溪馆_数据.json, Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -37,8 +37,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y11_芦雪广_数据.json, Y13_凹晶溪馆_数据.json, Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y1_潇湘馆_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y11_芦雪广_数据.json#/openings/1",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y11_芦雪广_数据.json, Y13_凹晶溪馆_数据.json, Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y1_潇湘馆_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -62,8 +62,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y16_滴翠亭_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y16_滴翠亭_数据.json#/openings/4",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y16_滴翠亭_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -87,8 +87,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y10_藕香榭_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y10_藕香榭_数据.json#/openings/4",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y10_藕香榭_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -112,8 +112,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/openings/2",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y1_潇湘馆_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -137,8 +137,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/openings/3",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y1_潇湘馆_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -162,8 +162,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y5_秋爽斋_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y5_秋爽斋_数据.json#/openings/0",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y5_秋爽斋_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -187,8 +187,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y8_栊翠庵_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/openings/0",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y8_栊翠庵_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -212,8 +212,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y7_蓼风轩暖香坞_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y7_蓼风轩暖香坞_数据.json#/openings/2",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y7_蓼风轩暖香坞_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -237,8 +237,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y5_秋爽斋_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/openings/11",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y1_潇湘馆_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y5_秋爽斋_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -262,8 +262,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/openings/0",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -287,8 +287,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/openings/0",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y1_潇湘馆_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -312,8 +312,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json#/openings/0",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y9_省亲正殿区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -337,8 +337,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y3_蘅芜苑_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y3_蘅芜苑_数据.json#/openings/1",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y3_蘅芜苑_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -362,8 +362,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y2_怡红院_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y2_怡红院_数据.json#/openings/24",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y2_怡红院_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -387,8 +387,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/openings/6",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y1_潇湘馆_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -412,8 +412,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/openings/7",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -437,8 +437,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y18_后门小厨房_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/openings/0",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y18_后门小厨房_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -462,8 +462,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json#/openings/2",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y9_省亲正殿区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -487,8 +487,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y6_紫菱洲缀锦楼_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y6_紫菱洲缀锦楼_数据.json#/openings/0",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y6_紫菱洲缀锦楼_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -512,8 +512,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json#/openings/1",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y9_省亲正殿区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -537,8 +537,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y18_后门小厨房_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y18_后门小厨房_数据.json#/openings/1",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y18_后门小厨房_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -562,8 +562,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y4_稻香村_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y4_稻香村_数据.json#/openings/0",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y4_稻香村_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -587,8 +587,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y11_芦雪广_数据.json, Y4_稻香村_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y11_芦雪广_数据.json#/openings/14",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y11_芦雪广_数据.json, Y4_稻香村_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -612,8 +612,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y7_蓼风轩暖香坞_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y7_蓼风轩暖香坞_数据.json#/openings/1",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y7_蓼风轩暖香坞_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -637,8 +637,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y7_蓼风轩暖香坞_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y7_蓼风轩暖香坞_数据.json#/openings/0",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y7_蓼风轩暖香坞_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -662,8 +662,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/openings/1",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y1_潇湘馆_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -687,8 +687,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y10_藕香榭_数据.json, Y16_滴翠亭_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y10_藕香榭_数据.json#/openings/0",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y10_藕香榭_数据.json, Y16_滴翠亭_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -712,8 +712,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y17_园门区_数据.json, Y7_蓼风轩暖香坞_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/openings/18",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y17_园门区_数据.json, Y7_蓼风轩暖香坞_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -737,8 +737,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y17_园门区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/openings/3",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y17_园门区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -762,8 +762,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y13_凹晶溪馆_数据.json, Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y13_凹晶溪馆_数据.json#/openings/2",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y13_凹晶溪馆_数据.json, Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y5_秋爽斋_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -787,8 +787,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y8_栊翠庵_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/openings/20",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y17_园门区_数据.json, Y18_后门小厨房_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y8_栊翠庵_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -812,8 +812,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y17_园门区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y17_园门区_数据.json#/openings/2",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y17_园门区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -837,8 +837,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json#/openings/21",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y9_省亲正殿区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -862,8 +862,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json#/openings/9",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y9_省亲正殿区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -887,8 +887,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/openings/4",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y1_潇湘馆_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -912,8 +912,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y11_芦雪广_数据.json, Y13_凹晶溪馆_数据.json, Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y11_芦雪广_数据.json#/openings/10",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y11_芦雪广_数据.json, Y13_凹晶溪馆_数据.json, Y18_后门小厨房_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y6_紫菱洲缀锦楼_数据.json, Y7_蓼风轩暖香坞_数据.json, Y8_栊翠庵_数据.json, Y9_省亲正殿区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -937,8 +937,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/openings/12",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y1_潇湘馆_数据.json, Y2_怡红院_数据.json, Y3_蘅芜苑_数据.json, Y4_稻香村_数据.json, Y5_秋爽斋_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -962,8 +962,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y9_省亲正殿区_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y9_省亲正殿区_数据.json#/openings/43",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y9_省亲正殿区_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -987,8 +987,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y11_芦雪广_数据.json, Y4_稻香村_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y11_芦雪广_数据.json#/openings/4",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y11_芦雪广_数据.json, Y4_稻香村_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -1012,8 +1012,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y8_栊翠庵_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y8_栊翠庵_数据.json#/openings/11",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y8_栊翠庵_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -1037,8 +1037,8 @@
       },
       "basis": {
         "kind": "fill",
-        "reference": "docs/garden-plan/v0.5/园_定稿包/院落 (Y1_潇湘馆_数据.json openings arrays)",
-        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data; the opening position comes from the courtyard openings array through this fit rule."
+        "reference": "docs/garden-plan/v0.5/园_定稿包/院落/Y1_潇湘馆_数据.json#/openings/9",
+        "reason": "Opening type derived from the opening name and size in the v0.5 courtyard data (Y1_潇湘馆_数据.json openings arrays); the opening position comes from the courtyard openings array through this fit rule."
       },
       "models": [],
       "status": "proposed",
@@ -1209,20 +1209,6 @@
           {
             "sourceId": "source-wikisource-hongloumeng",
             "chapterId": "chapter-017",
-            "paragraphStart": 11,
-            "paragraphEnd": 11,
-            "quote": "頭皆用稻莖掩護。有幾百株杏花，如噴火蒸霞一般。里面數楹茅屋。外面卻是桑，榆，槿，柘，"
-          },
-          {
-            "sourceId": "source-wikisource-hongloumeng",
-            "chapterId": "chapter-017",
-            "paragraphStart": 12,
-            "paragraphEnd": 12,
-            "quote": "古人已道盡矣，莫若直書‘杏花村’妙极，”賈政聽了，笑向賈珍道：“正虧提醒了我。此處都"
-          },
-          {
-            "sourceId": "source-wikisource-hongloumeng",
-            "chapterId": "chapter-017",
             "paragraphStart": 13,
             "paragraphEnd": 13,
             "quote": "“好個‘在望’！又暗合‘杏花村’意。”寶玉冷笑道：“村名若用‘杏花’二字，則俗陋不堪"
@@ -1301,24 +1287,10 @@
         "sourceRefs": [
           {
             "sourceId": "source-wikisource-hongloumeng",
-            "chapterId": "chapter-017",
-            "paragraphStart": 6,
-            "paragraphEnd": 6,
-            "quote": "繞堤柳借三篙翠，隔岸花分一脈香。"
-          },
-          {
-            "sourceId": "source-wikisource-hongloumeng",
             "chapterId": "chapter-058",
             "paragraphStart": 8,
             "paragraphEnd": 8,
             "quote": "沁芳橋一帶堤上走來。只見柳垂金線，桃吐丹霞，山石之後，一株大杏樹，花已全落，葉稠陰翠"
-          },
-          {
-            "sourceId": "source-wikisource-hongloumeng",
-            "chapterId": "chapter-027",
-            "paragraphStart": 4,
-            "paragraphEnd": 4,
-            "quote": "忽起忽落，來來往往，穿花度柳，將欲過河去了。倒引的寶釵躡手躡腳的，一直跟到池中滴翠亭"
           }
         ]
       },
@@ -1554,8 +1526,7 @@
         "radius": 1.4
       },
       "basis": {
-        "kind": "inferred",
-        "reasoning": "Chapter 17 describes the courtyard before chapter 18 names it 怡紅院.",
+        "kind": "text",
         "sourceRefs": [
           {
             "sourceId": "source-wikisource-hongloumeng",
@@ -1640,8 +1611,7 @@
         "radius": 2.2
       },
       "basis": {
-        "kind": "inferred",
-        "reasoning": "Chapter 17 describes the courtyard before chapter 18 names it 怡紅院.",
+        "kind": "text",
         "sourceRefs": [
           {
             "sourceId": "source-wikisource-hongloumeng",
@@ -1761,8 +1731,7 @@
         "note": "Derived from textual collation; nominal size not fixed."
       },
       "basis": {
-        "kind": "inferred",
-        "reasoning": "Chapter 40 enters 蘅蕪苑 and describes the plants and vase of chrysanthemums inside.",
+        "kind": "text",
         "sourceRefs": [
           {
             "sourceId": "source-wikisource-hongloumeng",
@@ -1811,13 +1780,6 @@
       "basis": {
         "kind": "text",
         "sourceRefs": [
-          {
-            "sourceId": "source-wikisource-hongloumeng",
-            "chapterId": "chapter-017",
-            "paragraphStart": 27,
-            "paragraphEnd": 27,
-            "quote": "，果得一門出去，院中滿架薔薇，寶相。轉過花障，則見青溪前阻。眾人吒异：“這股水又是從"
-          },
           {
             "sourceId": "source-wikisource-hongloumeng",
             "chapterId": "chapter-031",
@@ -1923,13 +1885,6 @@
       "basis": {
         "kind": "text",
         "sourceRefs": [
-          {
-            "sourceId": "source-wikisource-hongloumeng",
-            "chapterId": "chapter-017",
-            "paragraphStart": 7,
-            "paragraphEnd": 7,
-            "quote": "，里面數楹修舍，有千百竿翠竹遮映。眾人都道：“好個所在！”于是大家進入，只見入門便是"
-          },
           {
             "sourceId": "source-wikisource-hongloumeng",
             "chapterId": "chapter-040",
@@ -2283,8 +2238,7 @@
         "note": "Derived from textual collation; nominal size not fixed."
       },
       "basis": {
-        "kind": "inferred",
-        "reasoning": "Chapter 49 describes 蘆雪庵 on the bank amid reeds.",
+        "kind": "text",
         "sourceRefs": [
           {
             "sourceId": "source-wikisource-hongloumeng",
@@ -2323,8 +2277,7 @@
         "note": "Derived from textual collation; nominal size not fixed."
       },
       "basis": {
-        "kind": "inferred",
-        "reasoning": "Chapter 49 describes 蘆雪庵 on the bank amid reeds.",
+        "kind": "text",
         "sourceRefs": [
           {
             "sourceId": "source-wikisource-hongloumeng",
@@ -2410,7 +2363,8 @@
         "note": "Derived from textual collation; nominal size not fixed."
       },
       "basis": {
-        "kind": "text",
+        "kind": "inferred",
+        "reasoning": "Chapter 17 names the pavilion 沁芳 and writes a couplet about willows on the embankment.",
         "sourceRefs": [
           {
             "sourceId": "source-wikisource-hongloumeng",
