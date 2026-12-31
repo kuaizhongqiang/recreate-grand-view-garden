@@ -34,12 +34,12 @@ npm run preview
 
 The default entry runs the Stage 1 first-person functional verification environment under `src/stage1/`. Its flow is loading screen -> Start (Roaming enabled; RPG and Animation disabled as not yet available) -> first-person main sandbox -> three sub-scenes (Yihong Courtyard, Xiaoxiang Lodge with Lin Daiyu and Zijuan placeholder dialogues, and Grandmother Jia's room with two placeholder props) via a doorway or the road list -> return to the main sandbox. It includes WASD and mouse pointer-lock movement, collision and out-of-bounds recovery, info and dialogue panels, pause, help, settings, end journey, retry and error states, resource disposal, and mouse sensitivity persisted under the local-storage key `gvg.stage1.settings`. All Stage 1 geometry, labels, dialogue, and props are `testOnly` placeholders with the visible `功能验证环境 · 非正式内容` marker; formal art, level design, script, and production content have not started.
 
-`?preview=mockup#/start` selects the retained interactive, landscape-only UI mockup proposed for the HTML and Windows shells, with four hash routes, the requested interface components, and complete dark and light themes; its hash routes and `?theme=` overrides still work under that preview. `?preview=shader` lazy-loads a separate provisional Three.js shader preview with procedural sky, clouds, terrain, vegetation, a simple pavilion, props, and water. It is a material review blockout, not a production garden or final scene. `src/viewport.js` remains retained and unused. Mockup values, place labels, and dialogue are review proposals, not a settled design specification.
+`?preview=mockup#/start` selects the retained interactive, landscape-only UI mockup proposed for the HTML and Windows shells, with four hash routes, the requested interface components, and complete dark and light themes; its hash routes and `?theme=` overrides still work under that preview. `?preview=shader` lazy-loads a separate provisional Three.js shader preview with procedural sky, clouds, terrain, vegetation, a simple pavilion, props, and water. It is a material review blockout, not a production garden or final scene. `?preview=measure&manifest=<url-path>` lazy-loads a developer measurement preview that loads terrain and courtyard glb units from a manifest, applies the baseline streaming tiers, and records renderer and frame metrics; it is developer tooling, not production content. `src/viewport.js` remains retained and unused. Mockup values, place labels, and dialogue are review proposals, not a settled design specification.
 
 | Path | Role |
 | --- | --- |
-| `index.html` | HTML shell for the default Stage 1 entry and both previews |
-| `src/main.ts` | Entry point; mounts the Stage 1 app by default, the mockup for `?preview=mockup`, or the lazy-loaded shader preview for `?preview=shader` |
+| `index.html` | HTML shell for the default Stage 1 entry and previews |
+| `src/main.ts` | Entry point; mounts the Stage 1 app by default, the mockup for `?preview=mockup`, the lazy-loaded shader preview for `?preview=shader`, or the lazy-loaded measurement preview for `?preview=measure` |
 | `src/stage1/main.ts` | Stage 1 entry importing the Stage 1 stylesheet and exporting `mountStage1App` |
 | `src/stage1/app/controller.ts` | App coordinator: loading and Start flow, scene switching, interaction dispatch, panels, retry and error handling, settings wiring, and resource disposal |
 | `src/stage1/content/` | Content contract types, validator with error locations, and asynchronous package loader |
@@ -57,7 +57,8 @@ The default entry runs the Stage 1 first-person functional verification environm
 | `src/styles.css` | Style entry point importing tokens and mockup styles |
 | `src/viewport.js` | Retained empty Three.js viewport setup, checked through JSDoc |
 | `src/shader-preview/` | Standalone Three.js preview: query helper, palettes, cel-tone and shadow-map GLSL, screen-space composite, procedural world, controls, and styles |
-| `scripts/e2e/` | Browser harnesses for Stage 1 acceptance, reliability, accessibility, static-build smoke, and performance, plus shared static-server and browser helpers |
+| `src/measure/` | Developer measurement preview: query helper, pure streaming/LOD/manifest rules, Three.js glTF measurement scene, and styles |
+| `scripts/e2e/` | Browser harnesses for Stage 1 acceptance, reliability, accessibility, static-build smoke, performance, and glTF measurement, plus shared static-server and browser helpers |
 | `scripts/tests/` | Node unit and contract tests for the validators, UI mockup, literature corpus, and Stage 1 modules |
 | `data/literature/hongloumeng/` | Pinned 120-chapter corpus, chapter records, and provenance manifest |
 | `data/schema/` | Narrative catalog schema, asset catalog and placement schemas, and the empty narrative template |
@@ -115,9 +116,10 @@ npm run test:reliability
 npm run test:a11y
 npm run test:smoke
 npm run test:perf
+npm run test:measure
 ```
 
-`npm run test:e2e` runs the main Stage 1 journey. The others cover failure paths and recovery, keyboard accessibility, static-build smoke at the domain root and a configured subpath, and loading, frame-time, and memory baselines. The suites require a desktop Microsoft Edge or Google Chrome installation on Windows; Playwright Core is a dev-only dependency and no browser is downloaded. Edge is the default; pass `-- --browser=chrome` to `npm run test:e2e` to select Chrome, or set `GVG_BROWSER_PATH` to another installed executable. Hardware WebGL is the default; set `GVG_E2E_SOFTWARE=1` to opt in to software WebGL for non-performance suites. The performance baseline requires hardware WebGL and refuses software mode. Reports and failure captures are written to gitignored `test-results/` and must not be committed. Performance results measured in the functional sandbox are a baseline, not a promise for production content.
+`npm run test:e2e` runs the main Stage 1 journey. The others cover failure paths and recovery, keyboard accessibility, static-build smoke at the domain root and a configured subpath, loading, frame-time, and memory baselines, and the measurement preview. The suites require a desktop Microsoft Edge or Google Chrome installation on Windows; Playwright Core is a dev-only dependency and no browser is downloaded. Edge is the default; pass `-- --browser=chrome` to `npm run test:e2e` to select Chrome, or set `GVG_BROWSER_PATH` to another installed executable. Hardware WebGL is the default; set `GVG_E2E_SOFTWARE=1` to opt in to software WebGL for non-performance suites. The performance baseline requires hardware WebGL and refuses software mode. `npm run test:measure` targets `dist/measurement/manifest.json` (or `--manifest=<url-path>`) and writes `test-results/asset-measure-report.json`; missing #97, #99, and #101 artifacts are listed as missing dependencies, and `--fixture` self-tests with ephemeral fixtures under `test-results/` that are not baseline evidence. Reports and failure captures are written to gitignored `test-results/` and must not be committed. Performance results measured in the functional sandbox are a baseline, not a promise for production content.
 
 ## Current limits
 
