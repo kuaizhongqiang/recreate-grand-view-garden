@@ -8,8 +8,8 @@ The `blender/` directory is reserved for editable Blender sources as the project
 
 | Path | Purpose |
 | --- | --- |
-| `blender/` | Editable `.blend` sources, reproducible modeling `.py` scripts, and recorded manual steps. |
-| `public/models/` | Reviewed runtime exports served by Vite, normally glTF 2.0 binary (`.glb`). |
+| `blender/` | Editable type-asset sources at `blender/<asset>/<asset>.blend`, reproducible modeling `.py` scripts, recorded manual steps, and pipeline artifacts under `blender/base/` and `blender/blockout/<scene-slug>/`. |
+| `public/models/` | Reviewed runtime exports served by Vite at `public/models/<asset>/<asset>-lod<n>.glb`, normally glTF 2.0 binary (`.glb`). |
 | `docs/development.md` | Prerequisites, dependency setup, verification, and the human-facing modeling workflow summary. |
 
 ## Workflow at a glance
@@ -24,6 +24,7 @@ The `blender/` directory is reserved for editable Blender sources as the project
 - Use only original, public-domain, or properly licensed content. Record source, author, license, modifications, Blender version, and verification evidence for every asset.
 - Paid generators and external asset libraries require explicit approval and a provenance review before any resulting asset is committed.
 - The default handoff is glTF 2.0 binary (`.glb`) unless the user approves another format. Keep source `.blend` files as the source of truth.
+- Type-asset sources and runtime exports follow one nested convention: `blender/<asset>/<asset>.blend` and `public/models/<asset>/<asset>-lod<n>.glb`, where `<asset>` is the catalog asset ID such as `asset-rock-008` and `<n>` is the registered LOD level (`0` through `3`); paths stay lowercase, and the catalog validator rejects flat or mismatched paths and sources. The shared base and blockout artifacts follow the [asset production pipeline planning baseline](../docs/asset-production-pipeline.md).
 - Do not add demonstration or test models to the repository merely to exercise the workflow. This directory remains a reserved convention until a scoped modeling task is approved.
 
 ## Related guides
