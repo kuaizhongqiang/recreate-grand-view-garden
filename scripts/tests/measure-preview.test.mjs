@@ -3,22 +3,30 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { isMeasurePreviewRequest, parseMeasureRequest } from '../../src/measure/request.js';
 import {
+  COURTYARD_LOD0_EXPORT_SET_LIMIT_BYTES,
   COURTYARD_LOAD_DISTANCE,
   COURTYARD_UNLOAD_DISTANCE,
   FRAME_LIMITS,
+  INSTANCE_LIMITS,
   LOD_LEVELS,
+  TERRAIN_SHARED_TEXTURE_LIMIT_MIB,
   UNIT_LIMITS,
+  classifyMeasurementAssertion,
+  courtyardLod0ExportSetChecks,
   distanceToBounds,
   estimateTextureBytes,
+  evaluateMeasurementGates,
   evaluateReferenceMachine,
   frameBudgetChecks,
   frameRateWithinFloor,
   lod0SwitchForUnit,
   lodForUnitDistance,
   parseMeasureManifest,
+  placementMeshContribution,
   provenanceComplete,
   residencyForDistance,
   resolveLodFile,
+  terrainSharedTextureCheck,
   tierLodForDistance,
   unitBudgetChecks,
 } from '../../src/measure/rules.js';
@@ -199,6 +207,158 @@ test('measurement gate helpers enforce reference machine, frame floor, budgets, 
   assert.equal(provenanceComplete({ baseVersion: null, sourceRevision: 'abc1234' }), false);
   assert.equal(provenanceComplete({ baseVersion: 1, sourceRevision: '  ' }), false);
   assert.equal(FRAME_LIMITS.maxP95FrameMs, 33.33);
+});
+
+test('placement mesh accounting excludes structural meshes and counts instanced or scatter nodes', () => {
+  assert.deepEqual(
+    placementMeshContribution({ isInstancedMesh: false, count: 1, drawCalls: 1, triangles: 12, scatterNamed: false }),
+    { instanceCount: 0, scatterDrawCalls: 0, scatterTriangles: 0 },
+  );
+  assert.deepEqual(
+    placementMeshContribution({ isInstancedMesh: false, count: 1, drawCalls: 2, triangles: 30, scatterNamed: true }),
+    { instanceCount: 1, scatterDrawCalls: 2, scatterTriangles: 30 },
+  );
+  assert.deepEqual(
+    placementMeshContribution({ isInstancedMesh: true, count: 5, drawCalls: 1, triangles: 300, scatterNamed: false }),
+    { instanceCount: 5, scatterDrawCalls: 1, scatterTriangles: 300 },
+  );
+  assert.deepEqual(
+    placementMeshContribution({ isInstancedMesh: true, count: 0, drawCalls: 1, triangles: 0, scatterNamed: true }),
+    { instanceCount: 0, scatterDrawCalls: 0, scatterTriangles: 0 },
+  );
+});
+
+test('unit budgets cover courtyard instance and placement triangle caps', () => {
+  assert.equal(INSTANCE_LIMITS.perSceneUnit, 400);
+  assert.equal(INSTANCE_LIMITS.perType, 400);
+  assert.equal(INSTANCE_LIMITS.lod0SceneTriangleSum, 24000);
+  const ok = unitBudgetChecks('courtyard', 'lod0', {
+    triangles: 60000,
+    estimatedDrawCalls: 10,
+    estimatedTextureBytes: 24 * 1024 * 1024,
+    instanceCount: 400,
+    scatterTriangles: 24000,
+  });
+  assert.equal(ok.every((check) => check.within), true);
+  const over = unitBudgetChecks('courtyard', 'lod0', {
+    triangles: 60000,
+    estimatedDrawCalls: 10,
+    estimatedTextureBytes: 0,
+    instanceCount: 401,
+    scatterTriangles: 24001,
+  });
+  assert.equal(over.find((check) => check.metric === 'instanceCount').within, false);
+  assert.equal(over.find((check) => check.metric === 'scatterTriangles').within, false);
+  const lod1 = unitBudgetChecks('courtyard', 'lod1', {
+    triangles: 15000,
+    estimatedDrawCalls: 3,
+    estimatedTextureBytes: 0,
+    instanceCount: 401,
+    scatterTriangles: 0,
+  });
+  assert.equal(lod1.find((check) => check.metric === 'instanceCount').within, false);
+  assert.equal(lod1.some((check) => check.metric === 'scatterTriangles'), false);
+  const lod2 = unitBudgetChecks('courtyard', 'lod2', {
+    triangles: 4000,
+    estimatedDrawCalls: 1,
+    estimatedTextureBytes: 0,
+    instanceCount: 401,
+  });
+  assert.equal(lod2.some((check) => check.metric === 'instanceCount'), false);
+});
+
+test('terrain shared texture set and courtyard LOD0 export sets enforce baseline budgets', () => {
+  assert.equal(TERRAIN_SHARED_TEXTURE_LIMIT_MIB, 64);
+  assert.equal(COURTYARD_LOD0_EXPORT_SET_LIMIT_BYTES, 40 * 1024 * 1024);
+  const terrainUnits = [
+    { id: 't1', kind: 'terrain', loaded: true, estimatedTextureBytes: 32 * 1024 * 1024 },
+    { id: 't2', kind: 'terrain', loaded: true, estimatedTextureBytes: 32 * 1024 * 1024 },
+    { id: 'c1', kind: 'courtyard', loaded: true, estimatedTextureBytes: 100 * 1024 * 1024 },
+    { id: 't3', kind: 'terrain', loaded: false, estimatedTextureBytes: 100 * 1024 * 1024 },
+  ];
+  assert.equal(terrainSharedTextureCheck(terrainUnits).terrainSharedTextureWithinCap, true);
+  assert.equal(terrainSharedTextureCheck([
+    ...terrainUnits,
+    { id: 't4', kind: 'terrain', loaded: true, estimatedTextureBytes: 1 },
+  ]).terrainSharedTextureWithinCap, false);
+
+  const sets = courtyardLod0ExportSetChecks(
+    [
+      { id: 'c1', kind: 'courtyard', lodFiles: { lod0: 'a.glb' } },
+      { id: 't1', kind: 'terrain', lodFiles: { lod0: 't.glb' } },
+      { id: 'c2', kind: 'courtyard', lodFiles: { lod0: 'b.glb' } },
+    ],
+    (file) => (file === 'a.glb' ? 40 * 1024 * 1024 : 40 * 1024 * 1024 + 1),
+  );
+  assert.equal(sets.length, 2);
+  assert.equal(sets[0].unitId, 'c1');
+  assert.equal(sets[0].within, true);
+  assert.equal(sets[1].unitId, 'c2');
+  assert.equal(sets[1].within, false);
+});
+
+test('measurement gates classify model size as budget and isolate measurementOk from budget failures', () => {
+  assert.equal(classifyMeasurementAssertion('model.sizeWithinCap'), 'budget');
+  assert.equal(classifyMeasurementAssertion('view.near.budget.triangles'), 'budget');
+  assert.equal(classifyMeasurementAssertion('view.near.unit.courtyard-fixture.budget'), 'budget');
+  assert.equal(classifyMeasurementAssertion('view.near.frameRateFloor'), 'budget');
+  assert.equal(classifyMeasurementAssertion('scene.ready'), 'flow');
+  assert.equal(classifyMeasurementAssertion('view.near.instancesRecorded'), 'flow');
+  assert.equal(classifyMeasurementAssertion('view.near.unit.c1.instancesMatch'), 'flow');
+  assert.equal(classifyMeasurementAssertion('referenceMachine.matched'), 'gate');
+  assert.equal(classifyMeasurementAssertion('manifest.provenance'), 'gate');
+
+  const budgetFailure = [
+    { id: 'scene.ready', passed: true },
+    { id: 'model.sizeWithinCap', passed: false },
+    { id: 'view.near.budget.triangles', passed: true },
+    { id: 'view.near.unit.courtyard-fixture.budget', passed: true },
+    { id: 'view.near.instancesRecorded', passed: true },
+    { id: 'referenceMachine.matched', passed: true },
+  ];
+  const fromBudget = evaluateMeasurementGates({ assertions: budgetFailure, mode: 'artifacts', viewCount: 1 });
+  assert.equal(fromBudget.measurementOk, true);
+  assert.equal(fromBudget.budgetOk, false);
+  assert.equal(fromBudget.passed, false);
+  assert.equal(fromBudget.baselineEvidence, false);
+
+  const flowFailure = [
+    { id: 'scene.ready', passed: false },
+    { id: 'model.sizeWithinCap', passed: true },
+    { id: 'view.near.unit.courtyard-fixture.budget', passed: true },
+    { id: 'referenceMachine.matched', passed: true },
+  ];
+  const fromFlow = evaluateMeasurementGates({ assertions: flowFailure, mode: 'artifacts', viewCount: 1 });
+  assert.equal(fromFlow.measurementOk, false);
+  assert.equal(fromFlow.budgetOk, true);
+  assert.equal(fromFlow.passed, false);
+  assert.equal(fromFlow.baselineEvidence, false);
+
+  const fixture = evaluateMeasurementGates({
+    assertions: [
+      { id: 'scene.ready', passed: true },
+      { id: 'model.sizeWithinCap', passed: true },
+      { id: 'referenceMachine.matched', passed: false },
+    ],
+    mode: 'fixture',
+    viewCount: 1,
+  });
+  assert.equal(fixture.passed, true);
+  assert.equal(fixture.measurementOk, true);
+  assert.equal(fixture.budgetOk, true);
+  assert.equal(fixture.baselineEvidence, false);
+
+  const artifact = evaluateMeasurementGates({
+    assertions: [
+      { id: 'scene.ready', passed: true },
+      { id: 'model.sizeWithinCap', passed: true },
+      { id: 'referenceMachine.matched', passed: false },
+    ],
+    mode: 'artifacts',
+    viewCount: 1,
+  });
+  assert.equal(artifact.passed, false);
+  assert.equal(artifact.baselineEvidence, false);
 });
 
 test('parseMeasureManifest rejects invalid shapes and out-of-range values', () => {

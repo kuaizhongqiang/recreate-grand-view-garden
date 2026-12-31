@@ -190,6 +190,7 @@ When a metric exceeds budget, the report names the metric, the value, the respon
 - Only gate-passing glbs are exported under `public/models/<asset>/<asset>-lod<n>.glb` with stage-independent names and are registered in `models[]` of the type catalog with `lod`, `path`, `triangles`, `sha256`, `source` at `blender/<asset>/<asset>.blend`, and Blender version.
 - Blender sources live under `blender/`; unpassed intermediate stages are not published to the runtime.
 - Placement adjustments made in Blender are written back to the placement JSON, and the next round starts from that JSON.
+- Placement and set-dressing exports mark placement instances as glTF instanced meshes (`EXT_mesh_gpu_instancing`) or place non-instanced placement meshes under a node whose name contains `scatter` (case-insensitive); structural meshes stay non-instanced and outside `scatter` names so measurement can separate placement metrics from structural geometry.
 - Blockout exports remain available under `blender/blockout/` as LOD1 or distant-proxy candidates and are kept even after later stages pass.
 - Every export, write-back, seam check, and performance report cites the base version and the source data revision it used.
 

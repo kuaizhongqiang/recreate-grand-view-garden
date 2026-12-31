@@ -599,6 +599,59 @@ test('prerequisite decisions cite v0.5 bridge, roof, and name-only facts accurat
   }
 });
 
+test('type dimension rules define unique expected heights for TB rock and variable-r Y1 trees', () => {
+  const courtyard = (file) => readJson(ROOT, `docs/garden-plan/v0.5/园_定稿包/院落/${file}`);
+  const y12 = courtyard('Y12_嘉荫堂凸碧山庄_数据.json');
+  const y1 = courtyard('Y1_潇湘馆_数据.json');
+  const catalogTypes = readJson(ROOT, ASSET_DATA_PATHS.catalog).types;
+  const catalogType = (id) => catalogTypes.find((type) => type.id === id);
+
+  const rock = y12.furniture[22];
+  const rockType = catalogType('asset-rock-008');
+  assert.deepEqual({ name: rock.name, r: rock.r }, { name: '山石', r: 1.3 });
+  assert.equal(rock.h, undefined);
+  assert.equal(rock.outline, undefined);
+  assert.deepEqual(rockType.nominalSize, { radius: 1.8, height: 2.2 });
+  const tbPlacements = readJson(ROOT, `${ASSET_DATA_PATHS.placementsDirectory}/TB.json`).placements;
+  const rockPlacement = tbPlacements.find((placement) => placement.id === 'placement-tb-furniture-023');
+  assert.equal(rockPlacement.assetId, 'asset-rock-008');
+  assert.equal(rockPlacement.basis.reference.endsWith('#/furniture/22'), true);
+  assert.deepEqual(
+    { footprint: 2 * rock.r, height: rockType.nominalSize.height },
+    { footprint: 2.6, height: 2.2 },
+  );
+
+  const pearType = catalogType('asset-plant-013');
+  assert.deepEqual(pearType.nominalSize, { radius: 2 });
+  const pears = y1.trees
+    .filter(([name]) => name === '梨树')
+    .map(([, , , radius]) => ({ r: radius, footprint: 2 * radius, height: Math.max(2 * radius, 2.5) }));
+  assert.deepEqual(pears, [
+    { r: 2, footprint: 4, height: 4 },
+    { r: 1.5, footprint: 3, height: 3 },
+  ]);
+
+  const bananaType = catalogType('asset-plant-037');
+  assert.deepEqual(bananaType.nominalSize, { radius: 1.3, width: 10, depth: 10 });
+  const bananas = y1.trees
+    .filter(([name]) => name === '芭蕉')
+    .map(([, , , radius]) => ({ r: radius, footprint: 2 * radius, height: Math.max(2 * radius, 2.5) }));
+  assert.deepEqual(bananas, [
+    { r: 1.3, footprint: 2.6, height: 2.6 },
+    { r: 1.1, footprint: 2.2, height: 2.5 },
+  ]);
+
+  for (const relative of ['docs/asset-prerequisite-decisions.md', 'docs/asset-prerequisite-decisions.zh.md']) {
+    const text = fs.readFileSync(path.join(ROOT, relative), 'utf8');
+    assert.ok(text.includes('placement-tb-furniture-023'), `${relative} missing TB rock example`);
+    assert.ok(text.includes('2.6 m') && text.includes('2.2 m'), `${relative} missing TB rock expected values`);
+    assert.ok(text.includes('4.0 m') && text.includes('3.0 m'), `${relative} missing Y1 pear expected values`);
+    assert.ok(text.includes('2.6 m') && text.includes('2.5 m'), `${relative} missing Y1 banana expected values`);
+    assert.equal(text.includes('only without instance data'), false, `${relative} fallback conflict`);
+    assert.equal(text.includes('只在没有实例数据时'), false, `${relative} fallback conflict`);
+  }
+});
+
 test('validation resolves fill references and rejects dangling paths, pointers, and malformed citations', () => {
   const file = clone(validPlacementFile('Y2'));
   assert.ok(file.placements[0].basis.kind === 'fill');

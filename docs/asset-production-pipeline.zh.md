@@ -190,6 +190,7 @@
 - 只有过关的 glb 才导出到 `public/models/<asset>/<asset>-lod<n>.glb`，命名与阶段无关，并按 `lod`、`path`、`triangles`、`sha256`、`source`（`blender/<asset>/<asset>.blend`）与 Blender 版本登记进类型目录的 `models[]`。
 - Blender 源文件留在 `blender/`；未过关的中间态不发布到运行时。
 - 在 Blender 里调整过的摆放回写到摆放 JSON，下一轮从该 JSON 起步。
+- 摆放与地编导出把摆放实例标记为 glTF 实例化网格（`EXT_mesh_gpu_instancing`），或把非实例化的摆放网格放在名称含 `scatter`（不区分大小写）的节点下；结构网格保持非实例化且不使用 `scatter` 名称，使测量能把摆放指标与结构几何分开统计。
 - 简模导出留在 `blender/blockout/`，作为 LOD1 或远景代理候选保留，后续阶段过关后也不删除。
 - 每次导出、回写、接缝检查与性能报告都注明所用的底座版本与源数据修订。
 

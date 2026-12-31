@@ -23,7 +23,7 @@
 | `scripts/e2e/stage1-accessibility.mjs` | 本地键盘与可访问性套件：焦点顺序与恢复、对话框语义、减少动效、可访问名称与状态，以及 `1280x720`、`1440x900` 与 `1920x1080` 下的布局检查。 |
 | `scripts/e2e/static-smoke.mjs` | 域名根路径与 `/garden` 子路径下的构建冒烟：相对资源与内容 URL、阶段 1 入口，以及保留的原型与 Shader 预览。 |
 | `scripts/e2e/stage1-perf.mjs` | 硬件 WebGL 性能基线：`1920x1080` 下的启动采样、帧时间、场景切换时间，以及内存与资源趋势。 |
-| `scripts/e2e/asset-measure.mjs` | 面向 `?preview=measure` 的硬件 WebGL glTF 测量工具：加载单元与 LOD 清单，应用流式档位与院落滞回，并在 `1920x1080` 下记录 `renderer.info` 指标、按视图与按单元的 `instanceCount`、`scatterDrawCalls`、`scatterTriangles`、纹理估算、glb 体积与帧采样；同时断言参考机匹配、帧率下限、聚合与每单元预算、清单来源信息与模型体积，区分 `measurementOk` 与 `baselineEvidence`，并在缺失 #97、#99、#101 产物时报告，`--fixture` 在 `test-results/` 下运行临时夹具自测。 |
+| `scripts/e2e/asset-measure.mjs` | 面向 `?preview=measure` 的硬件 WebGL glTF 测量工具：加载单元与 LOD 清单，应用流式档位与院落滞回，并在 `1920x1080` 下记录 `renderer.info` 指标、按视图与按单元的 `instanceCount`、`scatterDrawCalls`、`scatterTriangles`（只统计来自实例化网格与名称含 `scatter` 节点的摆放实例，排除结构网格）、纹理估算、glb 体积、院落 LOD0 导出集合体积与帧采样；它把清单 `instances` 声明与观测值核对，并断言参考机匹配、帧率下限、聚合、每单元、地形共享纹理、院落实例与摆放三角面、导出集合与模型体积预算以及清单来源信息；区分流程（`measurementOk`）、预算（`budgetOk`）与 `baselineEvidence`，在缺失 #97、#99、#101 产物时报告，`--fixture` 在 `test-results/` 下运行包含结构网格与散布网格的临时夹具自测。 |
 | `scripts/e2e/static-server.mjs` | 用于 `dist/` 的无额外依赖本地静态服务器，可选挂在 URL 前缀下或附加挂载目录；由冒烟、阶段 1 与测量套件共用。 |
 | `scripts/e2e/browser.mjs` | 共享的已安装桌面 Edge 或 Chrome 启动器，支持 `GVG_BROWSER_PATH` 覆盖与显式软件 WebGL 选项。 |
 | `scripts/e2e/checks.mjs` | 可靠性/可访问性共享套件：CLI 解析、场景执行、诊断、JSON 报告与失败截图。 |
@@ -61,7 +61,7 @@ npm run test:perf
 npm run test:measure
 ```
 
-前置条件为 Node.js 22.12 或更高版本，以及 Windows 上已安装的桌面版 Microsoft Edge 或 Google Chrome。`playwright-core` 是随 Playwright 维护、采用 Apache-2.0 的仅开发依赖；它通过已安装浏览器的可执行文件路径驱动它，不下载浏览器，不向运行时或产物加入代码，也不收集遥测。默认使用 Edge：例如向 `npm run test:e2e` 传入 `-- --browser=chrome` 可选择 Chrome，也可通过 `GVG_BROWSER_PATH` 指定其他已安装的可执行文件。`stage1-perf.mjs` 还接受 `--samples=1` 至 `--samples=10`。`asset-measure.mjs` 接受 `dist/` 下的 `--manifest=<url-path>`（默认 `/measurement/manifest.json`）、用于临时自测的 `--fixture` 与 `--sample-ms=<ms>`；它会写出 `test-results/asset-measure-report.json`，缺少清单时记录缺失的 #97、#99 与 #101 产物。清单单元可声明可选的 `instances` 元数据（`count`、`scatterDrawCalls`、`scatterTriangles`），由解析器校验；预览还会从加载的 glb 中观测实例数与名称含 scatter 的网格。在 artifact 模式下，`passed` 要求全部流程断言、硬件 WebGL、参考机匹配、聚合帧预算、每单元三角面、draw call（网格/材质组估算）与纹理预算、帧率下限（`avgFps >= 30` 且 `p95Ms <= 33.33`）、清单 `baseVersion`/`sourceRevision` 来源信息与模型体积全部满足；`measurementOk` 只覆盖可运行流程，`baselineEvidence` 仅在 artifact 模式 PASS 时为真。夹具模式的 PASS 只是自测，绝不作为基线证据。夹具模型只在 `test-results/` 下生成，绝不提交，也不作为基线性能证据报告。
+前置条件为 Node.js 22.12 或更高版本，以及 Windows 上已安装的桌面版 Microsoft Edge 或 Google Chrome。`playwright-core` 是随 Playwright 维护、采用 Apache-2.0 的仅开发依赖；它通过已安装浏览器的可执行文件路径驱动它，不下载浏览器，不向运行时或产物加入代码，也不收集遥测。默认使用 Edge：例如向 `npm run test:e2e` 传入 `-- --browser=chrome` 可选择 Chrome，也可通过 `GVG_BROWSER_PATH` 指定其他已安装的可执行文件。`stage1-perf.mjs` 还接受 `--samples=1` 至 `--samples=10`。`asset-measure.mjs` 接受 `dist/` 下的 `--manifest=<url-path>`（默认 `/measurement/manifest.json`）、用于临时自测的 `--fixture` 与 `--sample-ms=<ms>`；它会写出 `test-results/asset-measure-report.json`，缺少清单时记录缺失的 #97、#99 与 #101 产物。清单单元可声明可选的 `instances` 元数据（`count`、`scatterDrawCalls`、`scatterTriangles`），由解析器校验；存在时必须等于观测值，不一致会使实例核对断言失败，缺省时以观测值为准。预览只从实例化网格（`EXT_mesh_gpu_instancing` / Three.js `InstancedMesh`）与名称含 `scatter`（不区分大小写）的节点下的网格观测 `instanceCount`、`scatterDrawCalls` 与 `scatterTriangles`；结构网格贡献为零。每类型 ≤ 400 实例上限与摆放清单计数由院落摆放与地编回写报告负责；测量报告记录观测到的按单元数值作为交叉核对证据。在 artifact 模式下，`passed` 要求全部流程断言、硬件 WebGL、参考机匹配、聚合帧预算（三角面、draw call、纹理内存）、地形共享纹理集 ≤ 64 MiB、每单元三角面、draw call（网格/材质组估算）与纹理预算、院落 LOD0/LOD1 每场景实例上限 ≤ 400 与由 `scatterTriangles` 得出的 LOD0 摆放三角面总和 ≤ 24,000、院落 LOD0 导出集合体积 ≤ 40 MiB、单个 glb 体积 ≤ 8 MiB、帧率下限（`avgFps >= 30` 且 `p95Ms <= 33.33`）与清单 `baseVersion`/`sourceRevision` 来源信息全部满足；`measurementOk` 只覆盖可运行流程，`budgetOk` 只覆盖预算断言（含 glb 与导出集合体积），`baselineEvidence` 仅在 artifact 模式 PASS 且两者均为真时为真。夹具模式的 PASS 只是自测，绝不作为基线证据。夹具模型只在 `test-results/` 下生成，绝不提交，也不作为基线性能证据报告。
 
 默认使用硬件 WebGL。设置 `GVG_E2E_SOFTWARE=1` 可为非性能检查显式启用软件 WebGL；性能基线拒绝在软件模式下运行，因为其数值必须来自硬件渲染器。报告、截图与 HTML 失败快照写入被 git 忽略的 `test-results/`，不得提交。浏览器套件属于本地检查，不纳入必需 CI；CI 只运行 Node 检查与构建。
 
@@ -73,7 +73,7 @@ npm run test:measure
 - UI 完整性：测试校验路由定义、主题令牌对等、令牌使用、素材清单校验和、提示词来源记录与主题变体。
 - 资产数据整理：测试校验两个资产 Schema、编号表语法、唯一性与必填 `key`、抽取候选与分离的 `text`/`inferred` 依据、多院别名歧义与存疑项、摆放种子与 `local_core` 及已知场景的关系、可选全园帧摆放相对总平面 `boundary` 与院落核心的范围、`fill` 参照路径与 JSON 指针、资产目录与摆放的依据指针和引文、模型导出路径与源路径约定及 LOD 后缀匹配、`lodSwitchDistance` 边界、开口适配覆盖率与生成器确定性，并为每条拒绝路径提供失败用例。
 - 阶段 1 契约与逻辑：Node 套件校验内容包及其跨记录对齐、输入上下文与移动映射、碰撞与越界恢复、设置默认值与恢复、UI 视图模型与集成路径。
-- 浏览器套件：本地 Playwright Core 运行覆盖阶段 1 主验收流程、失败与恢复路径、键盘可访问性、阶段 1 及保留预览在域名根路径与 `/garden` 子路径下的静态构建冒烟、加载、帧时间与内存基线，以及测量预览的流式档位、LOD 切换、指标、按视图实例/散布计数、帧采样与基线门禁断言（含缺失产物报告）。
+- 浏览器套件：本地 Playwright Core 运行覆盖阶段 1 主验收流程、失败与恢复路径、键盘可访问性、阶段 1 及保留预览在域名根路径与 `/garden` 子路径下的静态构建冒烟、加载、帧时间与内存基线，以及测量预览的流式档位、LOD 切换、指标、排除结构网格后的按视图与按单元实例/散布计数、清单声明核对、帧采样与基线门禁断言（含缺失产物报告）。
 
 ## 修改检查
 

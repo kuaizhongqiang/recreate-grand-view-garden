@@ -45,6 +45,7 @@ No record may omit its evidence, and a fact without a source must not be recorde
 - Each model entry lists the exported glb path at `public/models/<asset>/<asset>-lod<n>.glb` matching its `lod`, triangle count, SHA-256 checksum, source `.blend` path at `blender/<asset>/<asset>.blend`, and Blender version; the schema patterns and catalog validator require the nested per-asset directory, LOD suffix, and source path to match the owning type ID and entry LOD.
 - LOD belongs to the type, so a window type may carry several levels while a small prop carries one; `lodSwitchDistance` is optional on the type, must be greater than 0 and at most 80 m, and may only shorten the LOD0 switch distance while the 180 m and 320 m boundaries stay fixed.
 - Only exports enter the runtime; editable `.blend` sources stay under `blender/` and follow the Blender handbook. Catalog types currently carry empty `models` arrays until a model is exported.
+- Placement and set-dressing glb exports mark placement instances as glTF instanced meshes (`EXT_mesh_gpu_instancing`) or place non-instanced placement meshes under a node whose name contains `scatter` (case-insensitive); structural meshes stay non-instanced and outside `scatter` names so measurement counts placement instances separately from structural geometry.
 
 ## Coordinates and assembly
 
@@ -83,7 +84,7 @@ The following minimal `data/assets/placements/garden.json` structure is a struct
 ```
 
 - Use this structure only as the field and evidence template; replace placeholder IDs, positions, and reasons with real write-back records before creating `data/assets/placements/garden.json`.
-- Water-surface or underwater garden-frame entries use `z = -0.40` or higher, down to the pond bed `z = -1.20`; keep the point outside every `local_core` and inside `boundary`.
+- Water-surface or underwater garden-frame entries use heights from the pond bed `z = -1.20` up to the water surface `z = -0.40`, inclusive; keep the point outside every `local_core` and inside `boundary`.
 - #97 records the base manifest gaps notes and terrain output separately; #101 derives runtime chunks and performance validation from the same base and placement inputs.
 
 ## Validation

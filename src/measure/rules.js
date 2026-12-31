@@ -20,6 +20,15 @@ export const FRAME_LIMITS = Object.freeze({
   maxP95FrameMs: 33.33,
 });
 
+export const TERRAIN_SHARED_TEXTURE_LIMIT_MIB = 64;
+export const COURTYARD_LOD0_EXPORT_SET_LIMIT_BYTES = 40 * 1024 * 1024;
+
+export const INSTANCE_LIMITS = Object.freeze({
+  perSceneUnit: 400,
+  perType: 400,
+  lod0SceneTriangleSum: 24000,
+});
+
 export const UNIT_LIMITS = Object.freeze({
   courtyard: {
     lod0: { triangles: 60000, drawCalls: 10, textureMemoryMiB: 24 },
@@ -389,9 +398,17 @@ export function frameBudgetChecks(metrics) {
 /**
  * Per-unit budget checks for a loaded unit at its loaded LOD.
  * Draw calls use the mesh/material-group estimate recorded by the preview.
+ * Courtyard instance caps cover LOD0 and LOD1; the LOD0 placement triangle
+ * sum uses the observed scatter triangle sum.
  * @param {UnitKind} kind
  * @param {LodLevel | null} lod
- * @param {{ triangles?: number, estimatedDrawCalls?: number, estimatedTextureBytes?: number }} metrics
+ * @param {{
+ *   triangles?: number,
+ *   estimatedDrawCalls?: number,
+ *   estimatedTextureBytes?: number,
+ *   instanceCount?: number,
+ *   scatterTriangles?: number
+ * }} metrics
  * @returns {Array<{ metric: string, value: number, limit: number, within: boolean }>}
  */
 export function unitBudgetChecks(kind, lod, metrics) {
@@ -412,7 +429,134 @@ export function unitBudgetChecks(kind, lod, metrics) {
       within: textureMiB <= limits.textureMemoryMiB + 1e-9,
     });
   }
+  if (kind === 'courtyard' && (lod === 'lod0' || lod === 'lod1')) {
+    const instanceCount = Number(metrics.instanceCount ?? 0);
+    checks.push({
+      metric: 'instanceCount',
+      value: instanceCount,
+      limit: INSTANCE_LIMITS.perSceneUnit,
+      within: instanceCount <= INSTANCE_LIMITS.perSceneUnit,
+    });
+  }
+  if (kind === 'courtyard' && lod === 'lod0') {
+    const scatterTriangles = Number(metrics.scatterTriangles ?? 0);
+    checks.push({
+      metric: 'scatterTriangles',
+      value: scatterTriangles,
+      limit: INSTANCE_LIMITS.lod0SceneTriangleSum,
+      within: scatterTriangles <= INSTANCE_LIMITS.lod0SceneTriangleSum,
+    });
+  }
   return checks;
+}
+
+/**
+ * Placement instance and scatter accounting for one mesh. Structural meshes
+ * are non-instanced meshes outside any scatter-named node and contribute zero.
+ * Instanced meshes contribute their instance count; scatter-named meshes
+ * contribute one instance each.
+ * @param {{ isInstancedMesh?: boolean, count?: number, drawCalls?: number, triangles?: number, scatterNamed?: boolean }} mesh
+ * @returns {{ instanceCount: number, scatterDrawCalls: number, scatterTriangles: number }}
+ */
+export function placementMeshContribution(mesh) {
+  const isInstanced = Boolean(mesh.isInstancedMesh);
+  const instances = isInstanced ? Math.max(0, Math.trunc(Number(mesh.count ?? 0))) : 1;
+  if (!(isInstanced || mesh.scatterNamed) || instances <= 0) {
+    return { instanceCount: 0, scatterDrawCalls: 0, scatterTriangles: 0 };
+  }
+  return {
+    instanceCount: instances,
+    scatterDrawCalls: Math.max(0, Number(mesh.drawCalls ?? 0)),
+    scatterTriangles: Math.max(0, Number(mesh.triangles ?? 0)),
+  };
+}
+
+/**
+ * Shared terrain texture-set budget check for one view. Only loaded terrain
+ * units contribute; courtyard textures keep their own per-unit caps.
+ * @param {Array<{ kind?: string, loaded?: boolean, estimatedTextureBytes?: number }>} units
+ * @returns {{ terrainSharedTextureMiB: number, terrainSharedTextureWithinCap: boolean }}
+ */
+export function terrainSharedTextureCheck(units) {
+  const bytes = (units ?? [])
+    .filter((unit) => unit.kind === 'terrain' && unit.loaded)
+    .reduce((sum, unit) => sum + Number(unit.estimatedTextureBytes ?? 0), 0);
+  const terrainSharedTextureMiB = bytes / (1024 * 1024);
+  return {
+    terrainSharedTextureMiB,
+    terrainSharedTextureWithinCap: terrainSharedTextureMiB <= TERRAIN_SHARED_TEXTURE_LIMIT_MIB + 1e-9,
+  };
+}
+
+/**
+ * Per-courtyard LOD0 export-set budget checks. Each courtyard unit's resolved
+ * LOD0 file size is compared with the 40 MiB export-set budget.
+ * @param {MeasureUnit[]} units
+ * @param {(file: string) => number | undefined | null} resolveBytes
+ * @param {number} [limitBytes]
+ * @returns {Array<{ unitId: string, file: string | null, bytes: number | null, limitBytes: number, within: boolean }>}
+ */
+export function courtyardLod0ExportSetChecks(units, resolveBytes, limitBytes = COURTYARD_LOD0_EXPORT_SET_LIMIT_BYTES) {
+  return (units ?? [])
+    .filter((unit) => unit.kind === 'courtyard')
+    .map((unit) => {
+      const file = unit.lodFiles?.lod0 ?? null;
+      const rawBytes = file ? Number(resolveBytes(file)) : Number.NaN;
+      const bytes = Number.isFinite(rawBytes) && rawBytes >= 0 ? rawBytes : null;
+      return {
+        unitId: unit.id,
+        file,
+        bytes,
+        limitBytes,
+        within: bytes !== null && bytes <= limitBytes,
+      };
+    });
+}
+
+/**
+ * Classification of measurement assertions. Flow assertions describe whether
+ * the runnable measurement completed; budget assertions describe performance
+ * caps and resource budgets; gate assertions cover reference-machine match and
+ * manifest provenance.
+ * @param {string} id
+ * @returns {'flow' | 'budget' | 'gate'}
+ */
+export function classifyMeasurementAssertion(id) {
+  if (
+    id === 'model.sizeWithinCap' ||
+    /\.budget\./.test(id) ||
+    /\.unit\..*\.budget$/.test(id) ||
+    /\.frameRateFloor$/.test(id)
+  ) {
+    return 'budget';
+  }
+  if (
+    ['scene.ready', 'scene.hardwareWebGL', 'views.measured', 'lod.transitionsObserved', 'diagnostics.clean'].includes(id) ||
+    /^view\.[^.]+\.(streaming|metrics|frameSample|instancesRecorded)$/.test(id) ||
+    /^view\.[^.]+\.unit\..*\.instancesMatch$/.test(id)
+  ) {
+    return 'flow';
+  }
+  return 'gate';
+}
+
+/**
+ * Evaluate measurement gates from recorded assertions.
+ * @param {{ assertions: Array<{ id: string, passed: boolean }>, mode: 'artifacts' | 'fixture' | string, viewCount: number }} input
+ * @returns {{ measurementOk: boolean, budgetOk: boolean, passed: boolean, baselineEvidence: boolean }}
+ */
+export function evaluateMeasurementGates(input) {
+  const assertions = Array.isArray(input?.assertions) ? input.assertions : [];
+  const flowAssertions = assertions.filter((entry) => classifyMeasurementAssertion(entry.id) === 'flow');
+  const budgetAssertions = assertions.filter((entry) => classifyMeasurementAssertion(entry.id) === 'budget');
+  const measurementOk = flowAssertions.length > 0 && flowAssertions.every((entry) => entry.passed !== false);
+  const budgetOk = budgetAssertions.length > 0 && budgetAssertions.every((entry) => entry.passed !== false);
+  const gateAssertions =
+    input?.mode === 'fixture' ? assertions.filter((entry) => entry.id !== 'referenceMachine.matched') : assertions;
+  const viewCount = Number(input?.viewCount ?? 0);
+  const passed = gateAssertions.length > 0 && gateAssertions.every((entry) => entry.passed !== false) && viewCount > 0;
+  const baselineEvidence = input?.mode === 'artifacts' && passed && measurementOk && budgetOk;
+  return { measurementOk, budgetOk, passed, baselineEvidence };
 }
 
 /**
