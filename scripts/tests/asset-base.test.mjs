@@ -273,6 +273,26 @@ test('change records accept the documented shape and reject malformed or mis-ver
   );
 });
 
+test('shared base inspection scene and preview exist without changing frozen base artifacts', () => {
+  const manifest = JSON.parse(fs.readFileSync(baseFile, 'utf8'));
+  const blend = fs.readFileSync(path.join(baseDir, 'shared-base.blend'));
+  assert.equal(blend.subarray(0, 7).toString('ascii'), 'BLENDER');
+  assert.ok(blend.length > 100000);
+  const preview = fs.readFileSync(path.join(baseDir, 'shared-base-preview.png'));
+  assert.equal(preview.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.ok(preview.length > 10000);
+  const scriptPath = path.join(baseDir, 'generate-base-blend.py');
+  assert.ok(fs.existsSync(scriptPath));
+  const script = fs.readFileSync(scriptPath, 'utf8');
+  assert.ok(script.includes('shared-base.blend'));
+  assert.ok(script.includes('shared-base-preview.png'));
+  assert.ok(script.includes('terrain.glb'));
+  assert.ok(script.includes('water.glb'));
+  assert.equal(sha256(fs.readFileSync(terrainFile)), manifest.files.terrain.sha256);
+  assert.equal(sha256(fs.readFileSync(waterFile)), manifest.files.water.sha256);
+  assert.equal(JSON.parse(fs.readFileSync(baseFile, 'utf8')).files.terrain.sha256, manifest.files.terrain.sha256);
+});
+
 test('generator rejects malformed source master plan input and missing hill height entries', () => {
   const brokenHills = { ...masterPlan, hills: masterPlan.hills.slice(0, 5) };
   assert.throws(

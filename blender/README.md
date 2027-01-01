@@ -9,7 +9,7 @@ The `blender/` directory holds editable Blender sources and pipeline artifacts a
 | Path | Purpose |
 | --- | --- |
 | `blender/` | Editable type-asset sources at `blender/<asset>/<asset>.blend`, reproducible modeling `.py` scripts, recorded manual steps, and pipeline artifacts under `blender/base/` and `blender/blockout/<scene-slug>/`. |
-| `blender/base/` | Generated shared base files (`base.json`, `terrain.glb`, `water.glb`), the reproducible `generate-base.mjs` script, and approved change records under `changes/`. |
+| `blender/base/` | Generated shared base files (`base.json`, `terrain.glb`, `water.glb`, `shared-base.blend`, `shared-base-preview.png`), the reproducible `generate-base.mjs` and `generate-base-blend.py` scripts, and approved change records under `changes/`. |
 | `public/models/` | Reviewed runtime exports served by Vite at `public/models/<asset>/<asset>-lod<n>.glb`, normally glTF 2.0 binary (`.glb`). |
 | `docs/development.md` | Prerequisites, dependency setup, verification, and the human-facing modeling workflow summary. |
 
@@ -28,6 +28,8 @@ The shared base is the generated, frozen elevation and water baseline for the ga
 - The terrain mesh follows the v0.5 `boundary`, six `hills` ellipses, and every scene `local_core`; the water mesh carries water surface at `z = -0.40 m`, pond bed at `z = -1.20 m`, and the `2 m` shoreline blend for the master plan water polygons and in-core courtyard water entries.
 - The generator asserts continuity at every `local_core` edge and transition band outer edge, and asserts that the blended slope inside every band is at most `0.5`; a failed assertion stops generation.
 - The manifest gap notes record the #107 schematic state of roads, water, and garden scenery, the Y11 and Y13 waterside face gaps, the unconnected Y1 channel, and the #108 named deferred buildings described in the [asset production prerequisite decisions](../docs/asset-prerequisite-decisions.md).
+
+The generated inspection scene `blender/base/shared-base.blend` and its render `blender/base/shared-base-preview.png` show the terrain, hills, water outlines, and all 19 courtyard markers at their sampled elevations. Regenerate them from the frozen `baseVersion: 1` artifacts in Blender 5.3.1 with `blender --background --factory-startup --python blender/base/generate-base-blend.py`; the script reads `base.json`, `terrain.glb`, and `water.glb` without modifying them. The scene is an inspection preview only and does not change the frozen base version.
 
 The first frozen base is `baseVersion: 1` and needs no change record. Later changes follow the recorded version path described in the [asset production pipeline planning baseline](../docs/asset-production-pipeline.md): regenerate the base with the new version and add `blender/base/changes/<baseVersion>.json` in the same pull request. Only the maintainer or code owner approves a base change. The generator validates the record and the one-step increment before writing; run `npm run base:generate -- --version <n>` after adding the record.
 

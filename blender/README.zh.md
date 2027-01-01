@@ -9,7 +9,7 @@
 | 路径 | 用途 |
 | --- | --- |
 | `blender/` | 位于 `blender/<asset>/<asset>.blend` 的可编辑类型资产源文件、可复现的建模 `.py` 脚本、手工步骤记录，以及 `blender/base/` 与 `blender/blockout/<scene-slug>/` 下的流水线产物。 |
-| `blender/base/` | 生成的公共底座文件（`base.json`、`terrain.glb`、`water.glb`）、可复现的 `generate-base.mjs` 脚本，以及 `changes/` 下经批准的变更记录。 |
+| `blender/base/` | 生成的公共底座文件（`base.json`、`terrain.glb`、`water.glb`、`shared-base.blend`、`shared-base-preview.png`）、可复现的 `generate-base.mjs` 与 `generate-base-blend.py` 脚本，以及 `changes/` 下经批准的变更记录。 |
 | `public/models/` | 经评审并由 Vite 提供的运行时导出，位于 `public/models/<asset>/<asset>-lod<n>.glb`，通常为 glTF 2.0 二进制（`.glb`）。 |
 | `docs/development.md` | 前置条件、依赖配置、验证与面向人类的建模工作流摘要。 |
 
@@ -28,6 +28,8 @@
 - 地形网格依据 v0.5 的 `boundary`、六个 `hills` 椭圆与每个场景的 `local_core` 生成；水体网格为总平面水体多边形与核心内院落水体条目提供 `z = -0.40 m` 水面、`z = -1.20 m` 池底与 `2 m` 岸线混合。
 - 生成器断言每个 `local_core` 边缘与过渡带外缘连续，并断言每个过渡带内的混合坡度不超过 `0.5`；任一断言失败都会中止生成。
 - 清单中的缺口注释记录 #107 的道路、水系与园林示意状态、Y11 与 Y13 临水面缺口、未连通的 Y1 水沟，以及[资产制作前置决策](../docs/asset-prerequisite-decisions.zh.md)中所述的 #108 具名暂缓建筑。
+
+生成的查看场景 `blender/base/shared-base.blend` 及其渲染图 `blender/base/shared-base-preview.png` 展示地形、山体、水体轮廓与全部 19 个院落按其取样标高的标记位置。可在 Blender 5.3.1 中运行 `blender --background --factory-startup --python blender/base/generate-base-blend.py`，从已冻结的 `baseVersion: 1` 产物重新生成；该脚本只读取 `base.json`、`terrain.glb` 与 `water.glb`，不会修改它们。该场景仅用于查看，不改变已冻结的底座版本。
 
 首个冻结底座为 `baseVersion: 1`，不需要变更记录。后续改动遵循[资产制作流水线策划基线](../docs/asset-production-pipeline.zh.md)中的版本化流程：使用新版本号重新生成底座，并在同一拉取请求中添加 `blender/base/changes/<baseVersion>.json`。只有维护者或代码所有者可以批准底座变更。生成器在写入前会校验变更记录与单步递增；添加记录后运行 `npm run base:generate -- --version <n>`。
 
