@@ -38,6 +38,7 @@ MASTER_PLAN_PATH = (
 )
 BLEND_OUT_PATH = BASE_DIR / "shared-base.blend"
 PREVIEW_OUT_PATH = BASE_DIR / "shared-base-preview.png"
+DETAIL_PREVIEW_OUT_PATH = BASE_DIR / "shared-base-preview-detail.png"
 
 WATER_SURFACE = -0.4
 POND_BED = -1.2
@@ -45,7 +46,7 @@ SHORELINE_BLEND = 2.0
 CHANNEL_HALF_WIDTH = 2.0
 PLINTH_BOTTOM = -1.55
 PAPER_Z = -1.75
-TERRAIN_STEP = 1.5
+TERRAIN_STEP = 1.0
 CONTOUR_INTERVAL = 1.0
 
 
@@ -463,10 +464,720 @@ def add_bevel(obj, width=0.08, segments=2):
     modifier.limit_method = "ANGLE"
 
 
+def load_courtyard_data():
+    directory = MASTER_PLAN_PATH.parent.parent / "院落"
+    data = {}
+    for path in sorted(directory.glob("*_数据.json")):
+        code = path.name.split("_")[0]
+        data[code] = json.loads(path.read_text(encoding="utf-8"))
+    return data
+
+
+def smooth_polyline(points, iterations=3):
+    result = list(points)
+    for _ in range(iterations):
+        if len(result) < 3:
+            break
+        smoothed = [result[0]]
+        for index in range(len(result) - 1):
+            x0, y0 = result[index]
+            x1, y1 = result[index + 1]
+            smoothed.append((0.75 * x0 + 0.25 * x1, 0.75 * y0 + 0.25 * y1))
+            smoothed.append((0.25 * x0 + 0.75 * x1, 0.25 * y0 + 0.75 * y1))
+        smoothed.append(result[-1])
+        result = smoothed
+    return result
+
+
+def smooth_closed_ring(points, iterations=2):
+    result = clean_ring(points)
+    for _ in range(iterations):
+        if len(result) < 3:
+            break
+        smoothed = []
+        count = len(result)
+        for index in range(count):
+            x0, y0 = result[index]
+            x1, y1 = result[(index + 1) % count]
+            smoothed.append((0.75 * x0 + 0.25 * x1, 0.75 * y0 + 0.25 * y1))
+            smoothed.append((0.25 * x0 + 0.75 * x1, 0.25 * y0 + 0.75 * y1))
+        result = smoothed
+    return result
+
+
+def build_segment_index(segment_data, cell_size=10.0, padding=6.0):
+    index = {}
+    for segment in segment_data:
+        x0, y0, x1, y1, ax, ay, bx, by = segment
+        min_x = math.floor((x0 - padding) / cell_size)
+        max_x = math.floor((x1 + padding) / cell_size)
+        min_y = math.floor((y0 - padding) / cell_size)
+        max_y = math.floor((y1 + padding) / cell_size)
+        for cell_x in range(min_x, max_x + 1):
+            for cell_y in range(min_y, max_y + 1):
+                index.setdefault((cell_x, cell_y), []).append((ax, ay, bx, by))
+    return index
+
+
+def distance_to_indexed_polyline(x, y, index, cell_size=10.0):
+    segments = index.get((math.floor(x / cell_size), math.floor(y / cell_size)))
+    if not segments:
+        return float("inf")
+    best_sq = float("inf")
+    for ax, ay, bx, by in segments:
+        vx = bx - ax
+        vy = by - ay
+        wx = x - ax
+        wy = y - ay
+        length_sq = vx * vx + vy * vy
+        if length_sq <= 1e-18:
+            distance_sq = wx * wx + wy * wy
+        else:
+            t = max(0.0, min(1.0, (wx * vx + wy * vy) / length_sq))
+            dx = x - (ax + t * vx)
+            dy = y - (ay + t * vy)
+            distance_sq = dx * dx + dy * dy
+        if distance_sq < best_sq:
+            best_sq = distance_sq
+    return math.sqrt(best_sq)
+
+
+def add_oriented_box(vertices, faces, ax, ay, bx, by, start, end, thickness, z0, z1):
+    if end <= start + 1e-9:
+        return
+    dx = bx - ax
+    dy = by - ay
+    length = math.hypot(dx, dy)
+    if length <= 1e-9:
+        return
+    ux = dx / length
+    uy = dy / length
+    px = -uy * thickness / 2.0
+    py = ux * thickness / 2.0
+    sx = ax + ux * start
+    sy = ay + uy * start
+    ex = ax + ux * end
+    ey = ay + uy * end
+    points = [
+        (sx - px, sy - py, z0), (ex - px, ey - py, z0),
+        (ex + px, ey + py, z0), (sx + px, sy + py, z0),
+        (sx - px, sy - py, z1), (ex - px, ey - py, z1),
+        (ex + px, ey + py, z1), (sx + px, sy + py, z1),
+    ]
+    offset = len(vertices)
+    vertices.extend(points)
+    local_faces = [
+        (4, 5, 6, 7), (0, 3, 2, 1),
+        (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7),
+    ]
+    for face in local_faces:
+        faces.append(tuple(offset + index for index in face))
+
+
+def collect_wall_openings(ax, ay, bx, by, thickness, openings):
+    dx = bx - ax
+    dy = by - ay
+    length = math.hypot(dx, dy)
+    if length <= 1e-9:
+        return []
+    ux = dx / length
+    uy = dy / length
+    wall_axis = "x" if abs(dx) >= abs(dy) else "y"
+    intervals = []
+    for opening in openings:
+        if opening["axis"] != wall_axis:
+            continue
+        ox, oy = opening["x"], opening["y"]
+        along = (ox - ax) * ux + (oy - ay) * uy
+        perpendicular = abs((ox - ax) * (-uy) + (oy - ay) * ux)
+        if perpendicular > 0.9:
+            continue
+        half_width = opening["w"] / 2.0
+        start = max(0.0, along - half_width)
+        end = min(length, along + half_width)
+        if end <= start + 1e-6:
+            continue
+        intervals.append((start, end, opening["sill"], opening["h"]))
+    intervals.sort()
+    return intervals
+
+
+def add_wall_with_openings(vertices, faces, ax, ay, bx, by, thickness, base_z, height, intervals):
+    length = math.hypot(bx - ax, by - ay)
+    if length <= 1e-9:
+        return
+    top_z = base_z + height
+    merged = []
+    for start, end, sill, opening_height in intervals:
+        start = max(0.0, start)
+        end = min(length, end)
+        if end <= start + 1e-6:
+            continue
+        if merged and start <= merged[-1][1] + 1e-6:
+            old_start, old_end, old_sill, old_h = merged[-1]
+            merged[-1] = (
+                old_start, max(old_end, end),
+                min(old_sill, sill), max(old_h, opening_height),
+            )
+        else:
+            merged.append((start, end, sill, opening_height))
+    cursor = 0.0
+    for start, end, sill, opening_height in merged:
+        if start > cursor + 1e-6:
+            add_oriented_box(vertices, faces, ax, ay, bx, by, cursor, start, thickness, base_z, top_z)
+        bottom = base_z + max(0.0, sill)
+        opening_top = base_z + max(0.0, sill) + opening_height
+        if sill > 0.01 and bottom > base_z + 1e-4:
+            add_oriented_box(vertices, faces, ax, ay, bx, by, start, end, thickness, base_z, min(bottom, top_z))
+        if opening_top < top_z - 1e-4:
+            add_oriented_box(vertices, faces, ax, ay, bx, by, start, end, thickness, max(opening_top, base_z), top_z)
+        cursor = max(cursor, end)
+    if cursor < length - 1e-6:
+        add_oriented_box(vertices, faces, ax, ay, bx, by, cursor, length, thickness, base_z, top_z)
+
+
+def add_gable_roof(vertices, faces, ridge_vertices, ridge_faces, rect, eave_z, rise, overhang):
+    x0, y0, x1, y1 = rect
+    width = x1 - x0
+    depth = y1 - y0
+    swap = depth > width
+    if swap:
+        u0, u1 = y0 - overhang, y1 + overhang
+        v0, v1 = x0 - overhang, x1 + overhang
+    else:
+        u0, u1 = x0 - overhang, x1 + overhang
+        v0, v1 = y0 - overhang, y1 + overhang
+    vc = (v0 + v1) / 2.0
+    z_ridge = eave_z + rise
+
+    def world(u, v, z):
+        return (v, u, z) if swap else (u, v, z)
+
+    offset = len(vertices)
+    vertices.extend([
+        world(u0, v0, eave_z), world(u1, v0, eave_z),
+        world(u1, v1, eave_z), world(u0, v1, eave_z),
+        world(u0, vc, z_ridge), world(u1, vc, z_ridge),
+    ])
+    faces.extend([
+        (offset + 0, offset + 1, offset + 5, offset + 4),
+        (offset + 2, offset + 3, offset + 4, offset + 5),
+        (offset + 0, offset + 4, offset + 3),
+        (offset + 1, offset + 2, offset + 5),
+    ])
+    ridge_p0 = world(u0, vc, z_ridge)
+    ridge_p1 = world(u1, vc, z_ridge)
+    r0 = len(ridge_vertices)
+    half = 0.14
+    ridge_vertices.extend([
+        (ridge_p0[0], ridge_p0[1] - half, z_ridge - 0.10),
+        (ridge_p1[0], ridge_p1[1] - half, z_ridge - 0.10),
+        (ridge_p1[0], ridge_p1[1] + half, z_ridge - 0.10),
+        (ridge_p0[0], ridge_p0[1] + half, z_ridge - 0.10),
+        (ridge_p0[0], ridge_p0[1] - half, z_ridge + 0.16),
+        (ridge_p1[0], ridge_p1[1] - half, z_ridge + 0.16),
+        (ridge_p1[0], ridge_p1[1] + half, z_ridge + 0.16),
+        (ridge_p0[0], ridge_p0[1] + half, z_ridge + 0.16),
+    ])
+    for face in (
+        (4, 5, 6, 7), (0, 3, 2, 1),
+        (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7),
+    ):
+        ridge_faces.append(tuple(r0 + index for index in face))
+
+
+def add_pyramid_roof(vertices, faces, rect, eave_z, rise, overhang):
+    x0, y0, x1, y1 = rect
+    gx0, gy0 = x0 - overhang, y0 - overhang
+    gx1, gy1 = x1 + overhang, y1 + overhang
+    cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+    apex_z = eave_z + rise
+    offset = len(vertices)
+    vertices.extend([
+        (gx0, gy0, eave_z), (gx1, gy0, eave_z),
+        (gx1, gy1, eave_z), (gx0, gy1, eave_z),
+        (cx, cy, apex_z),
+    ])
+    faces.extend([
+        (offset + 0, offset + 1, offset + 4),
+        (offset + 1, offset + 2, offset + 4),
+        (offset + 2, offset + 3, offset + 4),
+        (offset + 3, offset + 0, offset + 4),
+    ])
+
+
+def add_cylinder(vertices, faces, cx, cy, z0, z1, radius, segments=6):
+    if z1 <= z0:
+        return
+    offset = len(vertices)
+    for index in range(segments):
+        angle = 2.0 * math.pi * index / segments
+        x = cx + math.cos(angle) * radius
+        y = cy + math.sin(angle) * radius
+        vertices.append((x, y, z0))
+    for index in range(segments):
+        angle = 2.0 * math.pi * index / segments
+        x = cx + math.cos(angle) * radius
+        y = cy + math.sin(angle) * radius
+        vertices.append((x, y, z1))
+    for index in range(segments):
+        nxt = (index + 1) % segments
+        faces.append((offset + index, offset + nxt, offset + segments + nxt, offset + segments + index))
+    faces.append(tuple(offset + segments + index for index in range(segments)))
+    faces.append(tuple(offset + index for index in reversed(range(segments))))
+
+
+def add_ellipsoid(vertices, faces, cx, cy, cz, rx, ry, rz, segments=8, rings=4):
+    offset = len(vertices)
+    vertices.append((cx, cy, cz + rz))
+    for ring in range(1, rings):
+        theta = math.pi * ring / rings
+        ring_z = cz + rz * math.cos(theta)
+        ring_radius = math.sin(theta)
+        for index in range(segments):
+            angle = 2.0 * math.pi * index / segments
+            vertices.append((
+                cx + math.cos(angle) * ring_radius * rx,
+                cy + math.sin(angle) * ring_radius * ry,
+                ring_z,
+            ))
+    bottom = len(vertices)
+    vertices.append((cx, cy, cz - rz))
+    for index in range(segments):
+        nxt = (index + 1) % segments
+        faces.append((offset, offset + 1 + index, offset + 1 + nxt))
+    for ring in range(rings - 2):
+        ring_start = offset + 1 + ring * segments
+        next_start = ring_start + segments
+        for index in range(segments):
+            nxt = (index + 1) % segments
+            faces.append((ring_start + index, next_start + index, next_start + nxt, ring_start + nxt))
+    last_ring = offset + 1 + (rings - 2) * segments
+    for index in range(segments):
+        nxt = (index + 1) % segments
+        faces.append((last_ring + index, bottom, last_ring + nxt))
+
+
+def add_rock(vertices, faces, outline, base_z, height):
+    points = clean_ring([(float(point[0]), float(point[1])) for point in outline])
+    if len(points) < 3:
+        return
+    center_x = sum(point[0] for point in points) / len(points)
+    center_y = sum(point[1] for point in points) / len(points)
+    offset = len(vertices)
+    count = len(points)
+    for x, y in points:
+        vertices.append((x, y, base_z))
+    for x, y in points:
+        sx = center_x + (x - center_x) * 0.62
+        sy = center_y + (y - center_y) * 0.62
+        vertices.append((sx, sy, base_z + height * 0.72))
+    peak = len(vertices)
+    vertices.append((center_x, center_y, base_z + height))
+    for index in range(count):
+        nxt = (index + 1) % count
+        faces.append((offset + index, offset + nxt, offset + count + nxt, offset + count + index))
+        faces.append((offset + count + index, offset + count + nxt, peak))
+
+
+def build_architecture(architecture_collection, manifest, master_plan, courtyard_data):
+    materials = {
+        "platform": make_material("ArchPlatformStone", (0.76, 0.71, 0.60), roughness=0.8),
+        "column": make_material("ArchColumnWood", (0.55, 0.22, 0.16), roughness=0.65),
+        "wall_plaster": make_material("ArchWallPlaster", (0.88, 0.85, 0.77), roughness=0.88),
+        "wall_hedge": make_material("ArchWallHedge", (0.27, 0.44, 0.24), roughness=0.95),
+        "wall_fence": make_material("ArchWallFenceWood", (0.58, 0.43, 0.28), roughness=0.8),
+        "roof": make_material("ArchRoofSlate", (0.31, 0.36, 0.38), roughness=0.72),
+        "ridge": make_material("ArchRoofRidge", (0.14, 0.17, 0.18), roughness=0.7),
+        "gallery_roof": make_material("ArchGalleryRoof", (0.27, 0.31, 0.32), roughness=0.8),
+        "gallery_post": make_material("ArchGalleryPost", (0.48, 0.20, 0.15), roughness=0.7),
+        "bridge_stone": make_material("ArchBridgeStone", (0.70, 0.68, 0.62), roughness=0.85),
+        "bridge_wood": make_material("ArchBridgeWood", (0.55, 0.40, 0.25), roughness=0.8),
+        "rock": make_material("ArchRock", (0.47, 0.47, 0.42), roughness=0.95),
+        "trunk": make_material("ArchTreeTrunk", (0.34, 0.26, 0.18), roughness=0.95),
+        "canopy": make_material("ArchTreeCanopy", (0.24, 0.41, 0.21), roughness=0.92),
+    }
+    geometry = {
+        "platform": ([], []),
+        "column": ([], []),
+        "wall_plaster": ([], []),
+        "wall_hedge": ([], []),
+        "wall_fence": ([], []),
+        "roof": ([], []),
+        "ridge": ([], []),
+        "gallery_roof": ([], []),
+        "gallery_post": ([], []),
+        "bridge_stone": ([], []),
+        "bridge_wood": ([], []),
+        "rock": ([], []),
+        "trunk": ([], []),
+        "canopy": ([], []),
+    }
+    courtyard_tops = {}
+    tree_filter_words = ("柳", "松", "梅", "桂", "桃", "竹", "蕉", "梧", "桐", "榴", "棠", "杏", "槐", "梨", "枣", "柏", "枫")
+    for scene_id, courtyard in manifest["courtyards"].items():
+        placement = master_plan["placements"][scene_id]
+        data = courtyard_data[placement["yard_file"]]
+        ox, oy = placement["offset"]
+        lx0, ly0, lx1, ly1 = placement["local_core"]
+        elevation = float(courtyard["sampledElevation"])
+
+        def inside_core(x, y):
+            return lx0 - 1e-6 <= x <= lx1 + 1e-6 and ly0 - 1e-6 <= y <= ly1 + 1e-6
+
+        def to_garden(x, y):
+            return x + ox, y + oy
+
+        platforms = []
+        if "platforms" in data:
+            for entry in data["platforms"]:
+                rect = [float(value) for value in entry["rect"]]
+                center_x = (rect[0] + rect[2]) / 2.0
+                center_y = (rect[1] + rect[3]) / 2.0
+                if not inside_core(center_x, center_y):
+                    continue
+                z = float(entry.get("z", 0.0))
+                if z <= 0:
+                    continue
+                platforms.append({"name": entry.get("name", ""), "rect": rect, "z": z})
+        elif "floors" in data:
+            for entry in data["floors"]:
+                rect = [float(value) for value in entry[1:5]]
+                center_x = (rect[0] + rect[2]) / 2.0
+                center_y = (rect[1] + rect[3]) / 2.0
+                if not inside_core(center_x, center_y):
+                    continue
+                z = float(entry[5])
+                if z <= 0:
+                    continue
+                platforms.append({"name": entry[0], "rect": rect, "z": z})
+
+        scene_columns = []
+        for column in data.get("columns", []):
+            x, y = float(column["x"]), float(column["y"])
+            if not inside_core(x, y):
+                continue
+            scene_columns.append({
+                "x": x, "y": y,
+                "d": float(column.get("d", 0.2)),
+                "h": float(column.get("h", 2.8)),
+            })
+
+        openings = []
+        for opening in data.get("openings", []):
+            x, y = float(opening["x"]), float(opening["y"])
+            if not inside_core(x, y):
+                continue
+            gx, gy = to_garden(x, y)
+            openings.append({
+                "x": gx, "y": gy,
+                "w": float(opening["w"]), "h": float(opening["h"]),
+                "sill": float(opening.get("sill", 0.0)),
+                "axis": opening.get("axis", "x"),
+            })
+
+        raw_walls = []
+        for wall in data.get("walls", []):
+            if isinstance(wall, dict):
+                ax, ay = float(wall["a"][0]), float(wall["a"][1])
+                bx, by = float(wall["b"][0]), float(wall["b"][1])
+                thickness = float(wall.get("t", 0.24))
+                height = float(wall.get("h", 2.6))
+                kind = wall.get("kind", "墙")
+            else:
+                ax, ay, bx, by = (float(wall[0]), float(wall[1]), float(wall[2]), float(wall[3]))
+                thickness = float(wall[4]) if len(wall) > 4 else 0.24
+                height = float(wall[5]) if len(wall) > 5 else 2.6
+                kind = "墙"
+            mid_x, mid_y = (ax + bx) / 2.0, (ay + by) / 2.0
+            if not inside_core(mid_x, mid_y):
+                continue
+            raw_walls.append({
+                "a": (ax + ox, ay + oy),
+                "b": (bx + ox, by + oy),
+                "t": thickness, "h": height, "kind": kind,
+                "mid": (mid_x, mid_y),
+                "local_a": (ax, ay), "local_b": (bx, by),
+            })
+
+        platform_rects_garden = []
+        for platform in platforms:
+            rect = platform["rect"]
+            gx0, gy0 = to_garden(rect[0], rect[1])
+            gx1, gy1 = to_garden(rect[2], rect[3])
+            platform_rects_garden.append((gx0, gy0, gx1, gy1))
+            absent = geometry["platform"][0]
+            absent_f = geometry["platform"][1]
+            add_boxes_to_lists(
+                absent, absent_f,
+                [(gx0 - 0.15, gy0 - 0.15, gx1 + 0.15, gy1 + 0.15,
+                  elevation - 0.02, elevation + platform["z"])],
+            )
+
+        scene_max_top = elevation
+        for platform_index, platform in enumerate(platforms):
+            rect = platform["rect"]
+            gx0, gy0, gx1, gy1 = platform_rects_garden[platform_index]
+            base_z = elevation + platform["z"]
+            platform_columns = [
+                column for column in scene_columns
+                if rect[0] - 0.1 <= column["x"] <= rect[2] + 0.1
+                and rect[1] - 0.1 <= column["y"] <= rect[3] + 0.1
+            ]
+            assigned_walls = []
+            remaining_walls = []
+            for wall in raw_walls:
+                mid_x, mid_y = wall["mid"]
+                if rect[0] - 0.35 <= mid_x <= rect[2] + 0.35 and rect[1] - 0.35 <= mid_y <= rect[3] + 0.35:
+                    assigned_walls.append(wall)
+                else:
+                    remaining_walls.append(wall)
+            raw_walls = remaining_walls
+            if platform_columns:
+                max_column_height = max(column["h"] for column in platform_columns)
+            else:
+                max_column_height = 2.5
+            wall_height = max_column_height
+            if len(assigned_walls) >= 2:
+                for wall in assigned_walls:
+                    intervals = collect_wall_openings(
+                        wall["a"][0], wall["a"][1], wall["b"][0], wall["b"][1],
+                        wall["t"], openings,
+                    )
+                    vertices_key = "wall_plaster"
+                    if "篱" in wall["kind"]:
+                        vertices_key = "wall_hedge"
+                    elif "障" in wall["kind"]:
+                        vertices_key = "wall_fence"
+                    vertices, faces = geometry[vertices_key]
+                    add_wall_with_openings(
+                        vertices, faces,
+                        wall["a"][0], wall["a"][1], wall["b"][0], wall["b"][1],
+                        wall["t"], base_z, wall["h"], intervals,
+                    )
+            else:
+                inset = 0.28
+                ex0, ey0, ex1, ey1 = gx0 + inset, gy0 + inset, gx1 - inset, gy1 - inset
+                wall_thickness = 0.26
+                generated = [
+                    ((ex0, ey0), (ex1, ey0), "x"),
+                    ((ex1, ey0), (ex1, ey1), "y"),
+                    ((ex1, ey1), (ex0, ey1), "x"),
+                    ((ex0, ey1), (ex0, ey0), "y"),
+                ]
+                vertices, faces = geometry["wall_plaster"]
+                for (ax, ay), (bx, by), _axis in generated:
+                    intervals = collect_wall_openings(ax, ay, bx, by, wall_thickness, openings)
+                    add_wall_with_openings(
+                        vertices, faces, ax, ay, bx, by, wall_thickness,
+                        base_z, wall_height, intervals,
+                    )
+
+            width = rect[2] - rect[0]
+            depth = rect[3] - rect[1]
+            short_side = min(width, depth)
+            rise = min(2.5, 0.25 * short_side)
+            eave_z = base_z + max_column_height
+            name = platform["name"]
+            is_pavilion = "亭" in name or (short_side > 0 and abs(width - depth) / max(width, depth) < 0.22 and width * depth < 130.0)
+            roof_vertices, roof_faces = geometry["roof"]
+            if is_pavilion:
+                add_pyramid_roof(roof_vertices, roof_faces, rect_garden_rect(gx0, gy0, gx1, gy1), eave_z, rise, 0.9)
+            else:
+                ridge_vertices, ridge_faces = geometry["ridge"]
+                add_gable_roof(
+                    roof_vertices, roof_faces, ridge_vertices, ridge_faces,
+                    rect_garden_rect(gx0, gy0, gx1, gy1), eave_z, rise, 0.9,
+                )
+            scene_max_top = max(scene_max_top, eave_z + rise + 0.3)
+
+        for wall in raw_walls:
+            intervals = collect_wall_openings(
+                wall["a"][0], wall["a"][1], wall["b"][0], wall["b"][1],
+                wall["t"], openings,
+            )
+            vertices_key = "wall_plaster"
+            if "篱" in wall["kind"]:
+                vertices_key = "wall_hedge"
+            elif "障" in wall["kind"]:
+                vertices_key = "wall_fence"
+            vertices, faces = geometry[vertices_key]
+            add_wall_with_openings(
+                vertices, faces,
+                wall["a"][0], wall["a"][1], wall["b"][0], wall["b"][1],
+                wall["t"], elevation, wall["h"], intervals,
+            )
+            scene_max_top = max(scene_max_top, elevation + wall["h"])
+
+        for column in scene_columns:
+            base_z = elevation
+            for platform, platform_rect in zip(platforms, platform_rects_garden):
+                rect = platform["rect"]
+                if rect[0] - 0.1 <= column["x"] <= rect[2] + 0.1 and rect[1] - 0.1 <= column["y"] <= rect[3] + 0.1:
+                    base_z = max(base_z, elevation + platform["z"])
+            gx, gy = to_garden(column["x"], column["y"])
+            side = max(0.34, column["d"] * 1.35)
+            half = side / 2.0
+            vertices, faces = geometry["column"]
+            add_boxes_to_lists(
+                vertices, faces,
+                [(gx - half, gy - half, gx + half, gy + half, base_z, base_z + column["h"])],
+            )
+            scene_max_top = max(scene_max_top, base_z + column["h"])
+
+        for rock in data.get("rocks", []):
+            outline = rock["outline"]
+            center_x = sum(float(point[0]) for point in outline) / len(outline)
+            center_y = sum(float(point[1]) for point in outline) / len(outline)
+            if not inside_core(center_x, center_y):
+                continue
+            garden_outline = [(float(p[0]) + ox, float(p[1]) + oy) for p in outline]
+            vertices, faces = geometry["rock"]
+            add_rock(vertices, faces, garden_outline, elevation, float(rock.get("h", 2.0)))
+            scene_max_top = max(scene_max_top, elevation + float(rock.get("h", 2.0)))
+        rock_furniture = {"置石", "太湖石", "石笋", "山石", "翠嶂"}
+        for item in data.get("furniture", []):
+            name = item.get("name", "")
+            if name not in rock_furniture:
+                continue
+            x, y = float(item["x"]), float(item["y"])
+            if not inside_core(x, y):
+                continue
+            radius = float(item.get("r", 0.6))
+            gx, gy = to_garden(x, y)
+            cx = gx
+            cy = gy
+            height = max(0.8, radius * 1.2)
+            base_shape = [
+                (gx - radius, gy - radius * 0.7),
+                (gx + radius * 0.8, gy - radius * 0.8),
+                (gx + radius, gy + radius * 0.6),
+                (gx - radius * 0.6, gy + radius * 0.9),
+            ]
+            vertices, faces = geometry["rock"]
+            add_rock(vertices, faces, base_shape, elevation, height)
+
+        tree_entries = []
+        for entry in data.get("trees", []):
+            if len(entry) >= 4:
+                name = str(entry[0])
+                x, y, radius = float(entry[1]), float(entry[2]), float(entry[3])
+            else:
+                continue
+            if not inside_core(x, y):
+                continue
+            tree_entries.append((name, x, y, radius))
+        for item in data.get("furniture", []):
+            name = str(item.get("name", ""))
+            if not any(word in name for word in tree_filter_words):
+                continue
+            radius = float(item.get("r", 0.8))
+            if radius < 0.55:
+                continue
+            x, y = float(item["x"]), float(item["y"])
+            if not inside_core(x, y):
+                continue
+            tree_entries.append((name, x, y, radius))
+        for name, x, y, radius in tree_entries:
+            height = max(2.5, 2.0 * radius)
+            gx, gy = to_garden(x, y)
+            trunk_height = max(0.8, height * 0.38)
+            trunk_radius = max(0.11, 0.045 * height)
+            add_cylinder(geometry["trunk"][0], geometry["trunk"][1], gx, gy, elevation, elevation + trunk_height, trunk_radius)
+            canopy_rx = max(0.8, radius * 0.95)
+            canopy_ry = max(0.8, radius * 0.85)
+            canopy_rz = max(1.0, height * 0.34)
+            canopy_cz = elevation + height - canopy_rz * 0.9
+            add_ellipsoid(
+                geometry["canopy"][0], geometry["canopy"][1],
+                gx, gy, canopy_cz, canopy_rx, canopy_ry, canopy_rz,
+            )
+            scene_max_top = max(scene_max_top, elevation + height)
+
+        for bridge in data.get("bridges", []):
+            if len(bridge) < 5:
+                continue
+            name = str(bridge[0])
+            x, y, w, d = float(bridge[1]), float(bridge[2]), float(bridge[3]), float(bridge[4])
+            if not inside_core(x, y):
+                continue
+            gx, gy = to_garden(x, y)
+            top = elevation + 0.32
+            key = "bridge_stone" if "桥" in name else "bridge_wood"
+            add_boxes_to_lists(
+                geometry[key][0], geometry[key][1],
+                [(gx - w / 2.0, gy - d / 2.0, gx + w / 2.0, gy + d / 2.0, top - 0.24, top)],
+            )
+            scene_max_top = max(scene_max_top, top)
+
+        gallery_items = data.get("gallery")
+        if isinstance(gallery_items, dict):
+            gallery_items = [gallery_items]
+        if isinstance(gallery_items, list):
+            for gallery in gallery_items:
+                if isinstance(gallery, dict):
+                    outline = gallery.get("outline", [])
+                    gallery_z = float(gallery.get("z", 0.15))
+                else:
+                    outline = gallery
+                    gallery_z = 0.15
+                points_local = clean_ring([(float(p[0]), float(p[1])) for p in outline])
+                if len(points_local) < 3:
+                    continue
+                center_x = sum(point[0] for point in points_local) / len(points_local)
+                center_y = sum(point[1] for point in points_local) / len(points_local)
+                if not inside_core(center_x, center_y):
+                    continue
+                points = [to_garden(x, y) for x, y in points_local]
+                base_z = elevation + gallery_z
+                roof_bottom = base_z + 2.35
+                roof_top = roof_bottom + 0.16
+                for x, y in points:
+                    add_boxes_to_lists(
+                        geometry["gallery_post"][0], geometry["gallery_post"][1],
+                        [(x - 0.10, y - 0.10, x + 0.10, y + 0.10, base_z, roof_bottom)],
+                    )
+                triangles = triangulate_polygon_2d(points)
+                roof_vertices, roof_faces = geometry["gallery_roof"]
+                base = len(roof_vertices)
+                for x, y in points:
+                    roof_vertices.append((x, y, roof_bottom))
+                for x, y in points:
+                    roof_vertices.append((x, y, roof_top))
+                count = len(points)
+                for triangle in triangles:
+                    a, b, c = triangle
+                    roof_faces.append((base + c, base + b, base + a))
+                    roof_faces.append((base + count + a, base + count + b, base + count + c))
+                for index in range(count):
+                    nxt = (index + 1) % count
+                    roof_faces.append((
+                        base + index, base + nxt,
+                        base + count + nxt, base + count + index,
+                    ))
+                scene_max_top = max(scene_max_top, roof_top)
+
+        courtyard_tops[scene_id] = scene_max_top
+
+    for key, (vertices, faces) in geometry.items():
+        if not vertices:
+            continue
+        obj, mesh = build_mesh_object(f"arch-{key}", vertices, faces, architecture_collection, smooth=(key in {"canopy", "trunk"}))
+        add_mesh_material(mesh, materials[key])
+        if key == "roof" or key == "ridge":
+            obj["assumption"] = "Simplified roof massing from platform dimensions; not final roof form."
+    return courtyard_tops
+
+
+def rect_garden_rect(gx0, gy0, gx1, gy1):
+    return (gx0, gy0, gx1, gy1)
+
+
 def build_scene():
     manifest = json.loads(BASE_JSON_PATH.read_text(encoding="utf-8"))
     if manifest.get("baseVersion") != 1:
         raise ValueError(f"expected baseVersion 1, got {manifest.get('baseVersion')}")
+    courtyard_data = load_courtyard_data()
     terrain_nodes = load_glb_nodes(TERRAIN_GLB_PATH)
     water_nodes = load_glb_nodes(WATER_GLB_PATH)
     if len(terrain_nodes) != 1 or terrain_nodes[0][0] != "terrain":
@@ -484,7 +1195,8 @@ def build_scene():
     scene["sourceRevision"] = manifest["source"]["revision"]
 
     shared_collection = new_collection("SharedBase")
-    marker_collection = new_collection("CourtyardMarkers")
+    architecture_collection = new_collection("Architecture")
+    label_collection = new_collection("CourtyardLabels")
     outline_collection = new_collection("WaterOutlines")
     guide_collection = new_collection("BaseGuides")
     rig_collection = new_collection("PreviewRig")
@@ -519,6 +1231,13 @@ def build_scene():
             ):
                 containing_core = core[0]
                 break
+        if containing_core is not None:
+            points = smooth_closed_ring(points, 2)
+            if len(points) < 3:
+                continue
+            xs = [point[0] for point in points]
+            ys = [point[1] for point in points]
+            bbox = (min(xs), min(ys), max(xs), max(ys))
         water_polygons.append({"points": points, "bbox": bbox, "sceneId": containing_core})
     master_plan = json.loads(MASTER_PLAN_PATH.read_text(encoding="utf-8"))
     boundary = [(float(x), float(y)) for x, y in master_plan["boundary"]]
@@ -527,7 +1246,9 @@ def build_scene():
         for line in master_plan.get("water", [])
         if len(line) >= 2
     ]
-    channel_segments = build_channel_segment_data(master_polylines)
+    smoothed_master_polylines = [smooth_polyline(line, 3) for line in master_polylines]
+    channel_segments = build_channel_segment_data(smoothed_master_polylines)
+    channel_index = build_segment_index(channel_segments)
     water_by_scene = {}
     for polygon in water_polygons:
         if polygon["sceneId"] is not None:
@@ -569,7 +1290,7 @@ def build_scene():
                 return ground
             blend = smoothstep(depth / SHORELINE_BLEND)
             return ground + (POND_BED - ground) * blend
-        distance = distance_to_polyline(x, y, channel_segments)
+        distance = distance_to_indexed_polyline(x, y, channel_index)
         bank_limit = CHANNEL_HALF_WIDTH + SHORELINE_BLEND
         if distance >= bank_limit:
             return ground
@@ -774,7 +1495,7 @@ def build_scene():
         for triangle in triangulate_polygon_2d(points):
             display_water_faces.append((base + triangle[0], base + triangle[1], base + triangle[2]))
 
-    for line in master_polylines:
+    for line in smoothed_master_polylines:
         add_water_polygon(clean_ring(ribbon_polygon(line, CHANNEL_HALF_WIDTH)))
     for polygon in water_polygons:
         if polygon["sceneId"] is not None:
@@ -829,50 +1550,46 @@ def build_scene():
             cyclic=True,
         )
 
-    curb_material = make_material("CourtyardCurbMaterial", (0.78, 0.66, 0.48), roughness=0.72)
-    label_material = make_material("CourtyardLabelMaterial", (0.12, 0.11, 0.09), roughness=0.6)
-    curb_thickness = 0.9
-    curb_height = 0.42
+    courtyard_tops = build_architecture(architecture_collection, manifest, master_plan, courtyard_data)
+    plaque_material = make_material("CourtyardLabelPlaqueMaterial", (0.15, 0.17, 0.18), roughness=0.78)
+    label_material = make_material(
+        "CourtyardLabelMaterial", (0.96, 0.93, 0.85), roughness=0.55,
+        emission=(0.30, 0.28, 0.22), emission_strength=0.18,
+    )
+    plaque_vertices = []
+    plaque_faces = []
     for scene_id, rect, elevation in cores:
         x0, y0, x1, y1 = rect
-        z0 = elevation + 0.02
-        z1 = elevation + curb_height
-        boxes = [
-            (x0, y0, x1, y0 + curb_thickness, z0, z1),
-            (x0, y1 - curb_thickness, x1, y1, z0, z1),
-            (x0, y0 + curb_thickness, x0 + curb_thickness, y1 - curb_thickness, z0, z1),
-            (x1 - curb_thickness, y0 + curb_thickness, x1, y1 - curb_thickness, z0, z1),
-        ]
-        vertices = []
-        faces = []
-        add_boxes_to_lists(vertices, faces, boxes)
-        frame_obj, frame_mesh = build_mesh_object(
-            f"courtyard-frame-{scene_id}", vertices, faces, marker_collection, smooth=False
-        )
-        add_mesh_material(frame_mesh, curb_material)
-        add_bevel(frame_obj, width=0.08, segments=2)
-        frame_obj["sceneId"] = scene_id
-        frame_obj["sampledElevation"] = elevation
-        frame_obj["transitionBandWidth"] = manifest["courtyards"][scene_id]["transitionBandWidth"]
-        frame_obj["inCoreNaturalRelief"] = manifest["courtyards"][scene_id]["inCoreNaturalRelief"]
         center_x = (x0 + x1) / 2.0
         center_y = (y0 + y1) / 2.0
+        top_z = courtyard_tops.get(scene_id, elevation)
+        label_z = max(elevation + 4.0, top_z + 2.2)
+        add_boxes_to_lists(
+            plaque_vertices, plaque_faces,
+            [(center_x - 7.4, center_y - 5.2, center_x + 7.4, center_y + 5.2,
+              label_z - 0.34, label_z - 0.18)],
+        )
         make_text_object(
             f"courtyard-label-{scene_id}",
             scene_id,
-            (center_x, center_y + 2.4, elevation + 0.85),
-            8.2,
+            (center_x, center_y + 1.5, label_z),
+            6.0,
             label_material,
-            marker_collection,
+            label_collection,
         )
         make_text_object(
             f"courtyard-elevation-{scene_id}",
             f"{elevation:+.2f} m",
-            (center_x, center_y - 4.4, elevation + 0.85),
-            4.9,
+            (center_x, center_y - 2.8, label_z),
+            4.1,
             label_material,
-            marker_collection,
+            label_collection,
         )
+    if plaque_vertices:
+        _plaque_object, plaque_mesh = build_mesh_object(
+            "courtyard-label-plaques", plaque_vertices, plaque_faces, label_collection, smooth=False
+        )
+        add_mesh_material(plaque_mesh, plaque_material)
 
     hill_label_material = make_material("HillLabelMaterial", (0.38, 0.28, 0.18), roughness=0.6)
     hill_labels = [
@@ -979,13 +1696,13 @@ def build_scene():
     background.inputs["Strength"].default_value = 0.7
 
     sun_data = bpy.data.lights.new("KeySun", "SUN")
-    sun_data.energy = 3.0
+    sun_data.energy = 3.3
     sun_data.angle = math.radians(2.0)
     sun_object = link_object("KeySun", sun_data, rig_collection)
-    sun_object.rotation_euler = (math.radians(50.0), math.radians(4.0), math.radians(-42.0))
+    sun_object.rotation_euler = (math.radians(58.0), math.radians(4.0), math.radians(-48.0))
 
     fill_data = bpy.data.lights.new("FillSun", "SUN")
-    fill_data.energy = 0.75
+    fill_data.energy = 0.55
     fill_data.angle = math.radians(20.0)
     fill_object = link_object("FillSun", fill_data, rig_collection)
     fill_object.rotation_euler = (math.radians(68.0), 0.0, math.radians(135.0))
@@ -1006,8 +1723,8 @@ def build_scene():
     detail_data.clip_start = 1.0
     detail_data.clip_end = 5000.0
     detail_object = link_object("DetailCamera", detail_data, rig_collection)
-    detail_location = Vector((120.0, 30.0, 150.0))
-    detail_target = Vector((170.0, 180.0, 4.0))
+    detail_location = Vector((55.0, -75.0, 185.0))
+    detail_target = Vector((195.0, 255.0, 2.0))
     detail_object.location = detail_location
     detail_object.rotation_euler = (detail_target - detail_location).to_track_quat("-Z", "Y").to_euler()
 
@@ -1035,14 +1752,19 @@ def build_scene():
         f"pondBed: {manifest['pondBed']} m\n"
         f"shorelineBlend: {manifest['shorelineBlend']} m\n"
         f"sourceRevision: {manifest['source']['revision']}\n"
-        "Generated by blender/base/generate-base-blend.py from base.json, terrain.glb, and water.glb.\n"
+        "Generated by blender/base/generate-base-blend.py from base.json, terrain.glb, water.glb,\n"
+        "and the v0.5 courtyard data.\n"
         "terrain-display is a presentation mesh derived from terrain.glb; the master plan water\n"
-        "chains are displayed at the 4 m plan stroke width with carved pond beds, a 2 m shoreline\n"
-        "blend, and in-core courtyard water polygons. The frozen terrain.glb, water.glb, and base.json\n"
-        "are never modified by this inspection scene; the original water.glb meshes stay in the hidden\n"
-        "FrozenWaterReference collection for reference.\n"
-        "Collections: SharedBase, FrozenWaterReference, CourtyardMarkers, WaterOutlines, BaseGuides,\n"
-        "PreviewRig.\n"
+        "chains are smoothed and displayed at the 4 m plan stroke width with carved pond beds, a\n"
+        "2 m shoreline blend, and rounded in-core courtyard water polygons. The frozen terrain.glb,\n"
+        "water.glb, and base.json are never modified by this inspection scene; the original water.glb\n"
+        "meshes stay in the hidden FrozenWaterReference collection for reference.\n"
+        "Architecture is simplified inspection massing from courtyard platforms, columns, walls,\n"
+        "openings, galleries, bridges, rocks, and trees; roofs are placeholder gable or pyramidal\n"
+        "forms, not final roof designs.\n"
+        "Collections: SharedBase, FrozenWaterReference, Architecture, CourtyardLabels, WaterOutlines,\n"
+        "BaseGuides, PreviewRig.\n"
+        "Cameras: PreviewCamera (overview render) and DetailCamera (detail render).\n"
     )
 
     try:
@@ -1056,6 +1778,12 @@ def build_scene():
         pass
 
     bpy.ops.render.render(write_still=True)
+    label_collection.hide_render = True
+    scene.camera = detail_object
+    scene.render.filepath = str(DETAIL_PREVIEW_OUT_PATH)
+    bpy.ops.render.render(write_still=True)
+    label_collection.hide_render = False
+    scene.camera = camera_object
     scene.render.filepath = "//shared-base-preview.png"
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_OUT_PATH), check_existing=False, compress=False)

@@ -9,7 +9,7 @@
 | 路径 | 用途 |
 | --- | --- |
 | `blender/` | 位于 `blender/<asset>/<asset>.blend` 的可编辑类型资产源文件、可复现的建模 `.py` 脚本、手工步骤记录，以及 `blender/base/` 与 `blender/blockout/<scene-slug>/` 下的流水线产物。 |
-| `blender/base/` | 生成的公共底座文件（`base.json`、`terrain.glb`、`water.glb`、`shared-base.blend`、`shared-base-preview.png`）、可复现的 `generate-base.mjs` 与 `generate-base-blend.py` 脚本，以及 `changes/` 下经批准的变更记录。 |
+| `blender/base/` | 生成的公共底座文件（`base.json`、`terrain.glb`、`water.glb`、`shared-base.blend`、`shared-base-preview.png`、`shared-base-preview-detail.png`）、可复现的 `generate-base.mjs` 与 `generate-base-blend.py` 脚本，以及 `changes/` 下经批准的变更记录。 |
 | `public/models/` | 经评审并由 Vite 提供的运行时导出，位于 `public/models/<asset>/<asset>-lod<n>.glb`，通常为 glTF 2.0 二进制（`.glb`）。 |
 | `docs/development.md` | 前置条件、依赖配置、验证与面向人类的建模工作流摘要。 |
 
@@ -29,7 +29,7 @@
 - 生成器断言每个 `local_core` 边缘与过渡带外缘连续，并断言每个过渡带内的混合坡度不超过 `0.5`；任一断言失败都会中止生成。
 - 清单中的缺口注释记录 #107 的道路、水系与园林示意状态、Y11 与 Y13 临水面缺口、未连通的 Y1 水沟，以及[资产制作前置决策](../docs/asset-prerequisite-decisions.zh.md)中所述的 #108 具名暂缓建筑。
 
-生成的查看模型 `blender/base/shared-base.blend` 及其渲染图 `blender/base/shared-base-preview.png` 以场地模型方式展示公共底座：底座台座上的高程着色地形、等高线与开挖水体通道，按取样标高的院落边框与标签，以及纸面背景、标题、比例尺与指北针。可在 Blender 5.3.1 中运行 `blender --background --factory-startup --python blender/base/generate-base-blend.py`，从已冻结的 `baseVersion: 1` 产物重新生成；该脚本只读取 `base.json`、`terrain.glb` 与 `water.glb`，不会修改它们。展示水体按 v0.5 总平面水系折线的 4 m 图面线宽生成，原始 `water.glb` 网格保留在隐藏的 `FrozenWaterReference` 集合中。该场景仅用于查看，不改变已冻结的底座版本。
+生成的查看模型 `blender/base/shared-base.blend` 及其渲染图 `blender/base/shared-base-preview.png`（总览）与 `blender/base/shared-base-preview-detail.png`（近景）以场地模型方式展示公共底座：底座台座上的高程着色地形、等高线与平滑开挖水体通道，由 v0.5 院落数据生成的简化建筑体量（台基、柱、带门窗洞口的墙、占位屋顶、游廊、桥、山石与树木），院落地坪与标高标签，以及纸面背景、标题、比例尺与指北针。建筑仅是简化查看体量，不是白模或最终屋顶形式。可在 Blender 5.3.1 中运行 `blender --background --factory-startup --python blender/base/generate-base-blend.py`，从已冻结的 `baseVersion: 1` 产物重新生成场景与两张渲染图；该脚本读取 `base.json`、`terrain.glb`、`water.glb` 与 v0.5 院落数据，不会修改冻结的底座文件。展示水体沿 v0.5 总平面水系折线平滑并以图面 4 m 线宽生成，原始 `water.glb` 网格保留在隐藏的 `FrozenWaterReference` 集合中。该场景仅用于查看，不改变已冻结的底座版本。
 
 首个冻结底座为 `baseVersion: 1`，不需要变更记录。后续改动遵循[资产制作流水线策划基线](../docs/asset-production-pipeline.zh.md)中的版本化流程：使用新版本号重新生成底座，并在同一拉取请求中添加 `blender/base/changes/<baseVersion>.json`。只有维护者或代码所有者可以批准底座变更。生成器在写入前会校验变更记录与单步递增；添加记录后运行 `npm run base:generate -- --version <n>`。
 
