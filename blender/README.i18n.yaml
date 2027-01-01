@@ -3,17 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   npm run i18n:record -- blender/README.md
 /blender-workspace:
-  en: 5d3fffdf534beda8
-  zh: 24de5e486cb34a84
+  en: be5e16a08a9924c9
+  zh: 21d857f3df3a09fa
 /blender-workspace/layout:
-  en: 43cf0298cc3ecfd5
-  zh: 27d807eb0cac1d98
+  en: 6061b999a8d7edc6
+  zh: ec85607e58780768
 /blender-workspace/workflow-at-a-glance:
   en: 894c58b2d141b11d
   zh: 0a0a08e1013f74c3
+/blender-workspace/shared-base:
+  en: 86c93b9b3f40a95f
+  zh: d3bfec14eb22e6cc
 /blender-workspace/asset-requirements:
-  en: 32e4fccbeae56e11
-  zh: e26ea35c76b17a69
+  en: 211a1993ffca8eae
+  zh: 8e18dde4cffb45c1
 /blender-workspace/related-guides:
   en: 4fd3b156daddeb16
   zh: 8ea7355294f85ccd

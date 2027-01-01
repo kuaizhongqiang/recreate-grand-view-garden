@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 1,
+  "baseVersion": 1,
+  "generator": {
+    "script": "blender/base/generate-base.mjs",
+    "runtime": "node",
+    "deterministic": true
+  },
+  "source": {
+    "masterPlan": "docs/garden-plan/v0.5/园_定稿包/总平面/总平面_数据.json",
+    "courtyards": "docs/garden-plan/v0.5/园_定稿包/院落",
+    "revision": "5b02a7882cdd17699f31a47078ac8e26bd6127748caa2e40ff848f8da8ef5a37"
+  },
+  "units": "metres",
+  "coordinates": {
+    "authoring": "x east, y north, z up; courtyard-local + offset = garden coordinates",
+    "runtime": "x, z, -y"
+  },
+  "datum": 0,
+  "datumReference": "general garden ground at the Y17 garden gate ground",
+  "waterSurface": -0.4,
+  "pondBed": -1.2,
+  "shorelineBlend": 2,
+  "slopeLimit": 0.5,
+  "hillFormula": "H * (1 - d^2)^2",
+  "hillHeights": [
+    15,
+    10,
+    8,
+    3,
+    4,
+    4
+  ],
+  "hillHeightTable": [
+    {
+      "index": 0,
+      "name": "主山(峰脊置凸碧山庄)",
+      "x": 160,
+      "y": 395,
+      "rx": 100,
+      "ry": 34,
+      "height": 15,
+      "falloff": "H * (1 - d^2)^2",
+      "assumption": true
+    },
+    {
+      "index": 1,
+      "name": "北部群山·东北山坳",
+      "x": 345,
+      "y": 385,
+      "rx": 65,
+      "ry": 34,
+      "height": 10,
+      "falloff": "H * (1 - d^2)^2",
+      "assumption": true
+    },
+    {
+      "index": 2,
+      "name": "群山",
+      "x": 30,
+      "y": 400,
+      "rx": 28,
+      "ry": 45,
+      "height": 8,
+      "falloff": "H * (1 - d^2)^2",
+      "assumption": true
+    },
+    {
+      "index": 3,
+      "name": "山脚",
+      "x": 148,
+      "y": 105,
+      "rx": 12,
+      "ry": 10,
+      "height": 3,
+      "falloff": "H * (1 - d^2)^2",
+      "assumption": true
+    },
+    {
+      "index": 4,
+      "name": "青山斜阻",
+      "x": 262,
+      "y": 142,
+      "rx": 16,
+      "ry": 10,
+      "height": 4,
+      "falloff": "H * (1 - d^2)^2",
+      "assumption": true
+    },
+    {
+      "index": 5,
+      "name": "山坡",
+      "x": 72,
+      "y": 285,
+      "rx": 12,
+      "ry": 20,
+      "height": 4,
+      "falloff": "H * (1 - d^2)^2",
+      "assumption": true
+    }
+  ],
+  "assumptions": {
+    "hillHeights": true,
+    "hillFalloff": true,
+    "hillOverlapMaximum": true,
+    "hillLocalCoreZeroing": true,
+    "transitionBandSlopeCone": true,
+    "terrainMeshGrid": true,
+    "waterSchematic": true,
+    "notes": [
+      "Hill heights 15, 10, 8, 3, 4, and 4 m are assumed from docs/asset-production-pipeline.md because v0.5 hills entries give only centre and radii.",
+      "Hill height is H * (1 - d^2)^2 with the maximum where ellipses overlap; hill contributions are zeroed inside every local_core and replaced by the courtyard plateau at its sampled elevation.",
+      "Outside every local_core, natural height is clamped to the 0.5-slope cone around each courtyard plateau at Euclidean distance from the local_core boundary; transition band width is computed where the clamp is active.",
+      "The coarse terrain mesh uses a deterministic 5 m grid extended with boundary and local_core coordinate lines; terrain refinement is a later stage.",
+      "The master plan water entries are treated as polygons closed implicitly for the coarse water mesh and remain schematic; the 2 m shoreline blend is represented by the shoreline-blend strip between water surface and pond bed."
+    ]
+  },
+  "terrainFrame": {
+    "width": 420,
+    "depth": 455,
+    "columns": 7,
+    "rows": 8,
+    "cellSize": 64
+  },
+  "courtyards": {
+    "Y1": {
+      "sceneId": "Y1",
+      "name": "潇湘馆",
+      "yardFile": "Y1",
+      "center": [
+        282,
+        108
+      ],
+      "offset": [
+        278,
+        92
+      ],
+      "localCore": [
+        -12,
+        0,
+        20,
+        32
+      ],
+      "localCoreGarden": [
+        266,
+        92,
+        298,
+        124
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y2": {
+      "sceneId": "Y2",
+      "name": "怡红院",
+      "yardFile": "Y2",
+      "center": [
+        175,
+        80
+      ],
+      "offset": [
+        170.5,
+        58
+      ],
+      "localCore": [
+        -20,
+        -6,
+        29,
+        50
+      ],
+      "localCoreGarden": [
+        150.5,
+        52,
+        199.5,
+        108
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 2.745,
+      "transitionBandWidth": 5.3
+    },
+    "Y3": {
+      "sceneId": "Y3",
+      "name": "蘅芜苑",
+      "yardFile": "Y3",
+      "center": [
+        288,
+        215
+      ],
+      "offset": [
+        279.5,
+        190
+      ],
+      "localCore": [
+        -16,
+        0,
+        33,
+        50
+      ],
+      "localCoreGarden": [
+        263.5,
+        190,
+        312.5,
+        240
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y4": {
+      "sceneId": "Y4",
+      "name": "稻香村",
+      "yardFile": "Y4",
+      "center": [
+        180,
+        215
+      ],
+      "offset": [
+        174,
+        206
+      ],
+      "localCore": [
+        -16,
+        -12,
+        28,
+        30
+      ],
+      "localCoreGarden": [
+        158,
+        194,
+        202,
+        236
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y5": {
+      "sceneId": "Y5",
+      "name": "秋爽斋",
+      "yardFile": "Y5",
+      "center": [
+        135,
+        193
+      ],
+      "offset": [
+        130.5,
+        173
+      ],
+      "localCore": [
+        -15,
+        0,
+        24,
+        40
+      ],
+      "localCoreGarden": [
+        115.5,
+        173,
+        154.5,
+        213
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y6": {
+      "sceneId": "Y6",
+      "name": "缀锦楼",
+      "yardFile": "Y6",
+      "center": [
+        205,
+        174
+      ],
+      "offset": [
+        205,
+        164
+      ],
+      "localCore": [
+        -13,
+        0,
+        13,
+        20
+      ],
+      "localCoreGarden": [
+        192,
+        164,
+        218,
+        184
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y7": {
+      "sceneId": "Y7",
+      "name": "暖香坞",
+      "yardFile": "Y7",
+      "center": [
+        132.5,
+        234
+      ],
+      "offset": [
+        130.5,
+        220.5
+      ],
+      "localCore": [
+        -15,
+        -3,
+        19,
+        30
+      ],
+      "localCoreGarden": [
+        115.5,
+        217.5,
+        149.5,
+        250.5
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y8": {
+      "sceneId": "Y8",
+      "name": "栊翠庵",
+      "yardFile": "Y8",
+      "center": [
+        110,
+        135
+      ],
+      "offset": [
+        110,
+        116.5
+      ],
+      "localCore": [
+        -14,
+        0,
+        14,
+        37
+      ],
+      "localCoreGarden": [
+        96,
+        116.5,
+        124,
+        153.5
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y10": {
+      "sceneId": "Y10",
+      "name": "藕香榭",
+      "yardFile": "Y10",
+      "center": [
+        81,
+        232
+      ],
+      "offset": [
+        81,
+        212.5
+      ],
+      "localCore": [
+        -19,
+        3,
+        19,
+        36
+      ],
+      "localCoreGarden": [
+        62,
+        215.5,
+        100,
+        248.5
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y11": {
+      "sceneId": "Y11",
+      "name": "芦雪广",
+      "yardFile": "Y11",
+      "center": [
+        119,
+        163
+      ],
+      "offset": [
+        119,
+        159.5
+      ],
+      "localCore": [
+        -16,
+        -3,
+        16,
+        10
+      ],
+      "localCoreGarden": [
+        103,
+        156.5,
+        135,
+        169.5
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "JY": {
+      "sceneId": "JY",
+      "name": "嘉荫堂",
+      "yardFile": "Y12",
+      "center": [
+        188,
+        352
+      ],
+      "offset": [
+        188,
+        347
+      ],
+      "localCore": [
+        -12,
+        -4,
+        12,
+        14
+      ],
+      "localCoreGarden": [
+        176,
+        343,
+        200,
+        361
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "TB": {
+      "sceneId": "TB",
+      "name": "凸碧山庄",
+      "yardFile": "Y12",
+      "center": [
+        106,
+        378
+      ],
+      "offset": [
+        106,
+        327
+      ],
+      "localCore": [
+        -12,
+        43,
+        12,
+        59
+      ],
+      "localCoreGarden": [
+        94,
+        370,
+        118,
+        386
+      ],
+      "naturalCenterHeight": 3.152,
+      "sampledElevation": 3.15,
+      "inCoreNaturalRelief": 8.509,
+      "transitionBandWidth": 20.54
+    },
+    "Y13": {
+      "sceneId": "Y13",
+      "name": "凹晶溪馆",
+      "yardFile": "Y13",
+      "center": [
+        138,
+        282
+      ],
+      "offset": [
+        138,
+        271.5
+      ],
+      "localCore": [
+        -14,
+        3,
+        14,
+        18
+      ],
+      "localCoreGarden": [
+        124,
+        274.5,
+        152,
+        289.5
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y14": {
+      "sceneId": "Y14",
+      "name": "红香圃",
+      "yardFile": "Y14",
+      "center": [
+        315,
+        165
+      ],
+      "offset": [
+        315,
+        162
+      ],
+      "localCore": [
+        -12,
+        -10,
+        12,
+        16
+      ],
+      "localCoreGarden": [
+        303,
+        152,
+        327,
+        178
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y15": {
+      "sceneId": "Y15",
+      "name": "沁芳亭",
+      "yardFile": "Y15",
+      "center": [
+        240,
+        75
+      ],
+      "offset": [
+        240,
+        74
+      ],
+      "localCore": [
+        -15,
+        -9,
+        15,
+        11
+      ],
+      "localCoreGarden": [
+        225,
+        65,
+        255,
+        85
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y16": {
+      "sceneId": "Y16",
+      "name": "滴翠亭",
+      "yardFile": "Y16",
+      "center": [
+        330,
+        100
+      ],
+      "offset": [
+        330,
+        99
+      ],
+      "localCore": [
+        -12,
+        -10,
+        12,
+        12
+      ],
+      "localCoreGarden": [
+        318,
+        89,
+        342,
+        111
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y17": {
+      "sceneId": "Y17",
+      "name": "园门区",
+      "yardFile": "Y17",
+      "center": [
+        240,
+        6
+      ],
+      "offset": [
+        240,
+        5.5
+      ],
+      "localCore": [
+        -16,
+        -13,
+        16,
+        14
+      ],
+      "localCoreGarden": [
+        224,
+        -7.5,
+        256,
+        19.5
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y18": {
+      "sceneId": "Y18",
+      "name": "后门厨房",
+      "yardFile": "Y18",
+      "center": [
+        300,
+        444
+      ],
+      "offset": [
+        300,
+        435.5
+      ],
+      "localCore": [
+        -13,
+        0,
+        13,
+        17
+      ],
+      "localCoreGarden": [
+        287,
+        435.5,
+        313,
+        452.5
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    },
+    "Y9": {
+      "sceneId": "Y9",
+      "name": "省亲正殿区",
+      "yardFile": "Y9",
+      "center": [
+        240,
+        302
+      ],
+      "offset": [
+        240,
+        267
+      ],
+      "localCore": [
+        -32,
+        -6,
+        32,
+        76
+      ],
+      "localCoreGarden": [
+        208,
+        261,
+        272,
+        343
+      ],
+      "naturalCenterHeight": 0,
+      "sampledElevation": 0,
+      "inCoreNaturalRelief": 0,
+      "transitionBandWidth": 0
+    }
+  },
+  "waterSources": {
+    "masterPlanPolygons": 6,
+    "courtyardPolygons": 12,
+    "surfaceLevel": -0.4,
+    "pondBed": -1.2,
+    "shorelineBlend": 2
+  },
+  "assertions": {
+    "coreEdgeContinuity": {
+      "passed": true,
+      "courtyardsChecked": 19,
+      "samplesChecked": 2492,
+      "maxDelta": 0
+    },
+    "bandOuterContinuity": {
+      "passed": true,
+      "bandsChecked": 2,
+      "raysChecked": 1440,
+      "samplesChecked": 744,
+      "maxDelta": 0.000007281
+    },
+    "bandSlope": {
+      "passed": true,
+      "limit": 0.5,
+      "maxObservedSlope": 0.5,
+      "samplesChecked": 116488
+    }
+  },
+  "gaps": {
+    "notes": [
+      "#107 schematic gaps: roads, water systems, and garden scenery remain schematic; the Y11 Luxue Guang and Y13 Aojing Creek Lodge waterside faces do not face the water; the Y1 Xiaoxiang Lodge channel is not connected to the garden water system. Responsible stages and check criteria are in docs/asset-prerequisite-decisions.md (#107).",
+      "#108 named deferred buildings: 榆荫堂 (Yuyin Hall), 舡坞 (boat dock), 玉皇庙与达摩庵 (Jade Emperor Temple and Dharma Hermitage), 东北角楼 (northeast corner tower), and 薛姨妈新居 (Aunt Xue's new residence). No Blockout, white-model, or terrain geometry is generated for them; responsible stages are in docs/asset-prerequisite-decisions.md (#108).",
+      "The coarse base terrain and water are derived from v0.5 data only; the schematic state alone is not a Blockout or white-model gate failure, and seam and terrain reports record each gap as open until its check passes."
+    ],
+    "Y11_waterside_face": {
+      "issue": "#107",
+      "status": "known gap",
+      "responsibleStage": "Y11 courtyard stage (white-model and placement gates); corrections wait for new v0.5-equivalent or maintainer-approved data",
+      "checkField": "gaps.Y11_waterside_face",
+      "note": "The primary entrance wall faces south while the courtyard water lies to the north; keep v0.5 data and layout unchanged and do not adjust orientation or openings locally.",
+      "doc": "docs/asset-prerequisite-decisions.md#107"
+    },
+    "Y13_waterside_face": {
+      "issue": "#107",
+      "status": "known gap",
+      "responsibleStage": "Y13 courtyard stage (white-model and placement gates); Terrain stage owns any water connection",
+      "checkField": "gaps.Y13_waterside_face",
+      "note": "The primary entrance wall faces the courtyard water polygon, but the nearest whole-garden water polygon is about 15.4 m from the wall midpoint; keep v0.5 data and layout unchanged.",
+      "doc": "docs/asset-prerequisite-decisions.md#107"
+    },
+    "Y1_channel": {
+      "issue": "#107",
+      "status": "known gap",
+      "responsibleStage": "Terrain stage, reported in the terrain and seam report",
+      "checkField": "gaps.Y1_channel",
+      "note": "The Y1 water.line endpoints in garden coordinates (269, 124) and (266.2, 101) are about 17.5 m from the nearest whole-garden water polygon; keep v0.5 Y1 data and layout unchanged.",
+      "doc": "docs/asset-prerequisite-decisions.md#107"
+    },
+    "schematicState": {
+      "issue": "#107",
+      "roads": "schematic",
+      "water": "schematic",
+      "gardenScenery": "schematic",
+      "note": "Roads, water systems, and garden scenery remain schematic in v0.5; record each item in the terrain and seam report until its check passes.",
+      "doc": "docs/asset-prerequisite-decisions.md#107"
+    },
+    "deferredBuildings": [
+      {
+        "name": "榆荫堂",
+        "nameEn": "Yuyin Hall",
+        "issue": "#108",
+        "status": "deferred",
+        "disposition": "No Blockout, white-model, or terrain geometry in this milestone; no coordinates or shapes are invented; revisit only with new v0.5-equivalent or maintainer-approved data."
+      },
+      {
+        "name": "舡坞",
+        "nameEn": "boat dock",
+        "issue": "#108",
+        "status": "deferred",
+        "disposition": "No Blockout, white-model, or terrain geometry in this milestone; no coordinates or shapes are invented; revisit only with new v0.5-equivalent or maintainer-approved data."
+      },
+      {
+        "name": "玉皇庙与达摩庵",
+        "nameEn": "Jade Emperor Temple and Dharma Hermitage",
+        "issue": "#108",
+        "status": "deferred",
+        "disposition": "No Blockout, white-model, or terrain geometry in this milestone; no coordinates or shapes are invented; revisit only with new v0.5-equivalent or maintainer-approved data."
+      },
+      {
+        "name": "东北角楼",
+        "nameEn": "northeast corner tower",
+        "issue": "#108",
+        "status": "deferred",
+        "disposition": "No Blockout, white-model, or terrain geometry in this milestone; no coordinates or shapes are invented; revisit only with new v0.5-equivalent or maintainer-approved data."
+      },
+      {
+        "name": "薛姨妈新居",
+        "nameEn": "Aunt Xue's new residence",
+        "issue": "#108",
+        "status": "deferred",
+        "disposition": "No Blockout, white-model, or terrain geometry in this milestone; no coordinates or shapes are invented; revisit only with new v0.5-equivalent or maintainer-approved data."
+      }
+    ]
+  },
+  "changeRecords": [],
+  "files": {
+    "terrain": {
+      "path": "blender/base/terrain.glb",
+      "format": "glb",
+      "bytes": 637404,
+      "sha256": "1795122fb2253477bb74febf49aa760d677c0ded4de7ef700938706662b49e81",
+      "vertices": 13380,
+      "triangles": 26284
+    },
+    "water": {
+      "path": "blender/base/water.glb",
+      "format": "glb",
+      "bytes": 23096,
+      "sha256": "8b48d061f5d2519c672a5f8aa3f5bece8feff38290cd8bb2368a49b9f08d3f80",
+      "vertices": 684,
+      "triangles": 384
+    }
+  }
+}
